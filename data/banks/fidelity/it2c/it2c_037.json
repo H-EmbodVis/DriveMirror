@@ -1,0 +1,291 @@
+{
+  "case_id": "it2c_037",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During ego travel from 0 to 8 seconds, the calibrated rear-axle road-projection origin remains on the local road and the ego attitude remains road-consistent, without floating, sinking or overturning. Local road elevation need not equal world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.7 seconds, the recording vehicle travels straight at a steady fast road speed in the right-hand lane of a divided road, following a small silver sedan at a fairly constant gap.\n\nText: From about 2.7 to about 6.6 seconds, the recording vehicle keeps traveling straight at a steady fast road speed in the right-hand lane while the cream-colored coach finishes overtaking and pulls farther ahead in the left-hand lane.\n\nText: From about 6.6 to 8 seconds, the recording vehicle continues straight at a steady fast road speed in the right-hand lane behind the silver sedan."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and structures are free of obvious unintended solid-body interpenetration, including between distinct entities and accidental intersections between components of the same entity. Legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Ordinary image occlusion is not penetration. Normal white-model assembly, harmless mesh overlap, hidden contact or insufficient evidence alone do not establish an error. Source-supported collision events must be distinguished from persistent passage through solid bodies caused by modelling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "Within 0–8 seconds, every applicable non-ego vehicle or two-wheeler remains supported by its local road surface during normal travel, including any slope, without evident floating or sinking. This does not require every participant to travel or remain visible for the whole clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Vehicles and other road objects: every road user or object the text mentions or the first frame shows, with the correct category, count, position, size and orientation, including parked vehicles, cones, barriers and signs, and the motion relations between the vehicles.\n\nText: A large cream-colored coach is already traveling alongside the recording vehicle in the adjacent left-hand lane.\n\nText: Beyond the median barrier, a nearer grey oncoming car approaches with headlights showing, while a more distant grey oncoming car follows with headlights on.\n\nText: The tiny distant vehicle travels away along the road, apparently in the left-hand lane, but the body shape and vehicle type remain indistinct.\n\nText: The silver sedan remains ahead with bright brake lamps, the coach continues farther away in the left-hand lane, and the recording vehicle is still moving straight at fast road speed when the recording ends."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable moving phases within 0–8 seconds, the ego viewpoint and moving participants retain continuous position, heading and physical scale, with consistent identity across occlusion and without unsupported teleportation or abrupt rescaling. Genuine abrupt maneuvers, normal occlusion and passage through the image boundary are not numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates and exhibits camera-consistent apparent motion, rather than following the camera, sliding relative to its surroundings or toggling visibility without an occlusion or view-boundary explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Divided Winter Corridor: Layout, Markings, Surface and Median Continuity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the almost-straight ego-side carriageway has two same-direction lanes. A parallel opposing carriageway lies to its left, separated by a raised metal median guardrail on repeated supports beside a narrow snow-covered strip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Road corridor from the exposed pavement left of the sedan to the snowy right shoulder, and the raised median rail with repeated posts extending from beside the coach's forward edge toward the vanishing point; opposing pavement and front-facing cars are beyond the rail."
+        },
+        {
+          "id": "CP012",
+          "criterion": "From 0 to about 6.6 seconds, the broken white divider between the two same-direction lanes is faint and partly obscured or lost amid longitudinal dirty snow and slush on the darker wheel-tracked road, rather than forming a clean, fully exposed series of white dashes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.6
+          },
+          "input_basis": "Text: The road surface is darker than the surrounding snow, with wet-looking wheel tracks and long brownish strips of slush. A faint broken white lane marking separates the recording vehicle's lane from the adjacent left-hand lane, although dirty snow obscures parts of the marking.\n\nText: The same-direction road continues straight as a pair of lanes, with broken white markings partly lost against the dirty snow and slush. Dark, cleared tire paths lead toward the silver sedan and the receding coach.\n\nFirst frame: Exposed diagonal lane divider left of the sedan, mixed with brown slush between darker longitudinal road tracks above the source hood occlusion."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During 0-8 seconds the ego-side carriageway continues almost straight to a low, hazy vanishing point with no junction, side road, driveway or intersection opening into either carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The road continues almost straight toward a low, hazy vanishing point without a junction interrupting the route.\n\nFirst frame: Straight road corridor to the hazy horizon with no openings on either side of either carriageway."
+        },
+        {
+          "id": "CP021",
+          "criterion": "Throughout 0-8 seconds the winter road surface contrast is coherent: snow covers the broad right shoulder while the travelled road stays darker and largely cleared, showing wet-looking wheel tracks and longitudinal brownish slush strips rather than a uniform snow cover or a clean dry road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Snow covers the broad right shoulder, the slightly raised ground beyond the shoulder and the densely packed trees lining both sides of the road.\n\nText: The road surface is darker than the surrounding snow, with wet-looking wheel tracks and long brownish strips of slush.\n\nFirst frame: Right snow shoulder band, dark wheel-tracked road with brownish slush strips, snow-covered vegetation on both sides."
+        },
+        {
+          "id": "CP030",
+          "criterion": "As the coach clears the near left side between about 2.7 and 6.6 seconds, the newly exposed longer stretch of the median guardrail remains an unbroken barrier on regularly spaced supports with no opening, gap or crossover into the opposing carriageway, and the opposing carriageway stays largely screened behind the barrier and snowy ground rather than opening into a clear view.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.6
+          },
+          "input_basis": "Text: As the coach clears the near left side, a longer stretch of the continuous median guardrail becomes exposed, with regularly spaced supports, a narrow snow-covered strip and snow-laden bushes and trees beyond the barrier.\n\nText: The opposing carriageway remains largely hidden behind the barrier and snowy ground rather than opening into a clear view."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Coach Body Design: Side and Rear Features",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_7bbb4c9f6075e1e2f60c54b1",
+          "criterion": "During the opening overtake, the coach's small amber marker lights are located along its lower side bodywork. The lights remain associated with the body panels as the coach passes the recording vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: A large cream-colored coach is already traveling alongside the recording vehicle in the adjacent left-hand lane.\n\nText: Small amber marker lights remain visible along the lower body."
+        },
+        {
+          "id": "CP_de8b45ff32cd6adc50925e4a",
+          "criterion": "During the opening overtake, the coach's exposed lower side has distinguishable luggage-compartment panels below the passenger windows. The requirement concerns the large compartment divisions visible during the close passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: As the faster coach overtakes, more of the cream body, luggage-compartment panels and a large sweeping dark-blue side graphic move forward past the recording vehicle.\n\nFirst frame: Exposed lower cream side of the near coach, with large horizontal and vertical compartment boundaries."
+        },
+        {
+          "id": "CP_ac21d0394e6a204eacf9e956",
+          "criterion": "At the initial alongside position, the coach's front passenger door lies ahead of its visible front wheel along the coach body. The entrance occupies the front side section between that wheel and the coach's nose.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The coach's front passenger door, projecting side mirror and broad band of dark tinted windows occupy much of the near left side.\n\nFirst frame: Near coach front wheel below the side body and passenger entrance farther forward, toward the nose on the right of the visible coach side."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During the close overtake (0 to about 2.7 seconds) the cream coach's side carries a large sweeping dark-blue graphic band along the lower and mid bodywork, and a remaining strip of that blue graphic is still visible on the rear-side view while the coach pulls away (about 2.7-6.6 seconds).",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.6
+          },
+          "input_basis": "Text: As the faster coach overtakes, more of the cream body, luggage-compartment panels and a large sweeping dark-blue side graphic move forward past the recording vehicle.\n\nText: The coach now presents a tall, nearly vertical cream rear, a broad dark upper window, red lamps near the lower corners, a narrow red strip across the lower rear panel and a remaining strip of the blue side graphic."
+        },
+        {
+          "id": "CP027",
+          "criterion": "From about 2.7 to about 6.6 seconds the coach's rear presents a tall, nearly vertical cream face with a broad dark upper window, red lamp elements near both lower corners and a narrow red strip across the lower rear panel, rather than a full-height red frame or an unrelated lamp layout.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.6
+          },
+          "input_basis": "Text: The coach now presents a tall, nearly vertical cream rear, a broad dark upper window, red lamps near the lower corners, a narrow red strip across the lower rear panel and a remaining strip of the blue side graphic."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Main-stream Longitudinal Dynamics: Following, Brake Event and Coach Overtake",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "Throughout 0–8 seconds, ego travels straight in the right-hand lane behind the small silver sedan at an essentially unchanged gap. Both maintain approximately the same steady fast road speed, including during the final interval from about 6.6 to 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.7 seconds, the recording vehicle travels straight at a steady fast road speed in the right-hand lane of a divided road, following a small silver sedan at a fairly constant gap.\n\nText: From about 2.7 to about 6.6 seconds, the recording vehicle keeps traveling straight at a steady fast road speed in the right-hand lane while the cream-colored coach finishes overtaking and pulls farther ahead in the left-hand lane. The silver sedan continues at about the same fast road speed as the recording vehicle, maintaining an essentially unchanged separation.\n\nText: From about 6.6 to 8 seconds, the recording vehicle continues straight at a steady fast road speed in the right-hand lane behind the silver sedan.\n\nText: The silver sedan keeps traveling ahead at about the same fast road speed, with the gap to the recording vehicle essentially unchanged and the brake lamps remaining brightly lit through the end.\n\nFirst frame: Rear-facing small silver sedan centered ahead between the same-direction divider and the snowy right shoulder."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At time 0, the silver sedan shows small red lamps at both rear corners. Around 6.6 seconds, the paired rear lamps brighten and a high central red brake lamp near the rear window illuminates; these brake lamps remain brightly lit through the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Two small red rear-corner light points on the silver sedan ahead.\n\nText: From about 6.6 to 8 seconds, the recording vehicle continues straight at a steady fast road speed in the right-hand lane behind the silver sedan. The silver sedan's paired red rear lamps brighten, and a high central red brake lamp illuminates near the rear window around the start of the interval. The silver sedan keeps traveling ahead at about the same fast road speed, with the gap to the recording vehicle essentially unchanged and the brake lamps remaining brightly lit through the end."
+        },
+        {
+          "id": "CP016",
+          "criterion": "The large cream-colored coach starts alongside ego in the adjacent left-hand lane. During 0–about 2.7 seconds it advances past ego, revealing its tall rear corner toward the end of that interval; from about 2.7 to 8 seconds it completes the overtake and pulls farther ahead, becoming smaller with distance. Its route remains in the left-hand lane throughout.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Large cream coach filling the near-left view, with the front-side door and mirror at its forward end beside ego.\n\nText: A large cream-colored coach is already traveling alongside the recording vehicle in the adjacent left-hand lane.\n\nText: The coach's closely spaced rear wheels follow, and the tall rear corner becomes visible toward the end of the interval. The coach stays in the left-hand lane rather than cutting across the recording vehicle's path.\n\nText: From about 2.7 to about 6.6 seconds, the recording vehicle keeps traveling straight at a steady fast road speed in the right-hand lane while the cream-colored coach finishes overtaking and pulls farther ahead in the left-hand lane.\n\nText: The coach becomes progressively smaller because the coach is traveling faster than the recording vehicle and the silver sedan.\n\nText: Meanwhile, the cream-colored coach continues pulling away from the recording vehicle and becomes a smaller cream rear silhouette in the left-hand lane, moving up beside the silver sedan rather than crossing in front of the silver sedan."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 6.6–8 seconds, the coach gains longitudinally on the silver sedan and moves up beside it, rather than remaining wholly behind it.",
+          "time_scope": {
+            "start_s": 6.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: Meanwhile, the cream-colored coach continues pulling away from the recording vehicle and becomes a smaller cream rear silhouette in the left-hand lane, moving up beside the silver sedan rather than crossing in front of the silver sedan."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Secondary Traffic and Distant Forward Objects",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "During the opening second, two grey oncoming cars with headlights on approach along the opposing carriageway beyond the median. The nearer car becomes hidden behind the passing coach first, followed by the farther car before about 1 second.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1
+          },
+          "input_basis": "First frame: Opposing corridor beyond the median, between the coach's visible forward edge and the vanishing point: the nearer grey car and farther front-light pair.\n\nText: Beyond the median barrier, a nearer grey oncoming car approaches with headlights showing, while a more distant grey oncoming car follows with headlights on. The nearer grey oncoming car quickly disappears behind the passing coach. The more distant grey oncoming car grows larger while approaching along the opposing carriageway and is also hidden behind the coach before about 1 second. Neither oncoming car enters the recording vehicle's lanes."
+        },
+        {
+          "id": "CP028",
+          "criterion": "From 0 to about 6.6 seconds the grey box-bodied truck travels in the same direction much farther ahead than the silver sedan: its tall grey rectangular upper rear is visible above the sedan's roof line while its lower rear remains partly hidden behind the nearer sedan.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.6
+          },
+          "input_basis": "Text: The tall grey rectangular rear of a box-bodied truck is visible much farther along the road beyond the silver sedan, with the lower part of the truck hidden behind the nearer car.\n\nText: The grey box-bodied truck continues farther ahead, with the lower rear still partly hidden by the silver sedan.\n\nFirst frame: Small grey rectangular truck rear protruding above the roof of the silver sedan near the central vanishing region."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Right Roadside Enclosure and Passing Furniture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "During 0-8 seconds densely packed snow-covered trees and bushes line both sides of the road corridor; on the right a continuous low snow-covered vegetation band borders the broad shoulder beneath the taller trees, rather than open flat snow with isolated, individually standing trees.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Tall, thin trunks and fuller, dark evergreen crowns rise above lower bushes, with snow clinging heavily to branches almost down to the ground.\n\nText: The straight roadway remains streaked with brown slush between darker wheel paths, and the broad white shoulder continues alongside dense snow-covered bushes on the right.\n\nFirst frame: Continuous snow-coated bush and tree mass adjoining the right shoulder; dense treeline beyond the median on the left."
+        },
+        {
+          "id": "CP025",
+          "criterion": "Within 0 to about 2.7 seconds a small pale rectangular plaque on a thin post stands among the snowy vegetation on the right and passes out of view before the interval ends, and a slim white delineator post closer to the road edge passes the camera just before that plaque, in that order.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: A small pale rectangular roadside plaque on a thin post becomes clearer among the snowy vegetation on the right, moves toward the right edge as the recording vehicle draws level and disappears from view before the interval ends; the plaque's wording is not readable.\n\nText: A slim white delineator closer to the road edge passes on the right just before the pale plaque."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Between about 2.7 and 8 seconds, white roadside delineator posts stand on the right verge between the road edge and the snow-covered shoulder, and a nearby post grows larger, slides toward the lower right and passes out of view around 7 seconds.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: White roadside delineator posts stand between the road and the snowy right verge. A nearby post grows larger, slides toward the lower right edge and passes out of view as the recording vehicle advances.\n\nText: The nearby white delineator post passes out of view around 7 seconds, while successive bushes and taller trees continue sweeping outward and behind the recording vehicle.\n\nFirst frame: Slim white delineator post with a dark reflector band standing on the snow verge at the right road edge."
+        }
+      ]
+    }
+  ]
+}

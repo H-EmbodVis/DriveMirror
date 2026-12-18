@@ -1,0 +1,400 @@
+{
+  "case_id": "nuscenes_it2c_042",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8 second ego travel, maintain the supplied rear-axle-origin support relationship and a road-consistent attitude relative to the local surface, without unsupported levitation, sinking or overturning. Do not impose a constant world-space Z coordinate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle on the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame, and parent the camera to it with exactly the given camera-to-ego transform, so the camera height, pitch and mounting come from the calibration.\n\nText: Ahead, the road rises slightly toward a junction beneath more large trees.\n\nText: The recording vehicle takes the continuing road ahead rather than either side branch and follows a very gentle leftward bend onto a slightly descending stretch near the end."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and solid structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration errors; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid bodies caused by modeling errors. Do not infer an error from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their local road surfaces, including slopes, without evident floating or sinking. Occluded contact points alone do not establish an error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The orange bus crosses leftward in front of the recording vehicle during a broad right turn out of the right-hand side road, sweeping across the opposing lane toward the continuing road ahead.\n\nText: The orange bus completes the broad right turn by about 6 seconds and drives away in the recording vehicle's lane.\n\nText: The silver sedan edges forward at walking pace down the side road toward the transverse white line, advancing relative to the orange entrance posts and the umbrella pair behind the sedan."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across eligible moving phases within 0–8 seconds, applicable participants maintain continuous world position, heading and physical scale, with consistent identity across occlusion, rather than unsupported teleportation, orientation snaps or sudden resizing. Real abrupt maneuvers and occlusion alone are not numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates. Apparent movement and visibility changes follow the camera and ordinary occlusion, rather than camera-following geometry or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: 4. Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB101",
+      "title": "Road Connections and Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the narrow paved access beside the low white wall and dark posts connects to the immediate right edge of the main road through an open mouth, with pale yellow paving at ground level; a continuous raised kerb must not close that mouth.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-right foreground: curved kerb end, paved mouth, pale yellow ground patch, low white wall and dark posts.\n\nText: A narrow paved access meets the road from the immediate right beside a low white wall, dark posts and a patch of pale yellow paving."
+        },
+        {
+          "id": "CP_983a81e601e8c77c9eefcc97",
+          "criterion": "During the approximately 4.4-8 second junction passage, the left branch beside the low hedge opens through a rounded pavement corner carrying pale yellow tactile paving and leads toward the screened parking area through a continuous, traversable paved connection whose mouth meets the continuing road coherently across the vehicle entry path.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The left branch opens beside a low hedge and a rounded pavement corner with pale yellow tactile paving, leading toward the partly screened parked cars."
+        },
+        {
+          "id": "CP_1d86d7a5e75c3236c2979a45",
+          "criterion": "During the approximately 4.4–8 second junction passage, the right-hand branch from the light-coloured multistorey building joins the continuing road around the grassy corner as a continuous, traversable paved connection, and the tree-covered bank beside the branch mouth remains a ground-supported roadside slope: its mouth surface meets the main-road surface coherently across the vehicle entry path, without an elevated slab, open void or exposed underside projecting above the branch.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The right branch comes into fuller view around the grassy corner from the light-coloured multistorey building.\n\nText: The orange bus crosses leftward in front of the recording vehicle during a broad right turn out of the right-hand side road, sweeping across the opposing lane toward the continuing road ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB102",
+      "title": "Junction Traffic-Space Markings and Control",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, the yellow stopping-area outline beside the shelter lies in the ego vehicle's lane: a broad transverse yellow bar near the camera joined to a longitudinal yellow edge running alongside the centre separation until the far boundary passes beneath the camera.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "First frame: Foreground centre of the road: paired white lines and the yellow near transverse/longitudinal stopping-area boundary to their left.\n\nText: Double solid white lines separate the recording vehicle's lane from the opposing lane on the right. Yellow markings outline the stopping area beside the shelter, including a broad yellow line across the recording vehicle's lane and a yellow line alongside the centre separation."
+        },
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the large white lettering in the right-hand opposing lane reads X-ING and is oriented for oncoming traffic, not for ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Large inverted X-ING lettering on the lower-right opposing-lane pavement.\n\nText: Large white lettering faces approaching traffic in the opposing lane."
+        },
+        {
+          "id": "CP_d8cb66322cc07e86d308cb89",
+          "criterion": "From time zero to about 1.8 seconds, double solid white centre lines separate the opposing traffic streams; through the approximately 1.8-4.4 second approach and the 4.4-8 second junction passage the centre separation is a single solid white line on the continuing road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The centre separation continues toward the junction as a single solid white line.\n\nText: Short transverse white lines mark the side-road mouths, and the continuing road's solid white centre line runs through the open junction.\n\nText: Double solid white lines separate the recording vehicle's lane from the opposing lane on the right."
+        },
+        {
+          "id": "CP032",
+          "criterion": "As the junction comes into view during the approximately 1.8–4.4 second approach and through the 4.4–8 second passage, the junction is unsignalised: no traffic signal heads or signal poles control the main road or either side branch at any time in that span; guidance comes only from pavement markings and signs.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: No traffic signals are visible at the junction.\n\nFirst frame: Junction area ahead at t=0: no signal heads or poles at the main road or at either branch mouth."
+        }
+      ]
+    },
+    {
+      "id": "RB110",
+      "title": "Lane-Guidance Markings and Their Surface Integration",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "In the approximately 1.8-4.4 second approach, the ego lane presents white SLOW lettering oriented to be read by the approaching ego vehicle, followed in the direction of travel by a combined forward/left/right arrow and HUMP lettering. In the post-five-second passage, AHEAD lies farther along that same lane as the arrow and HUMP pass beneath the camera.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: Large white road lettering reading \"SLOW\" becomes prominent in the recording vehicle's lane, followed by a combined forward, left and right arrow and the word \"HUMP\".\n\nText: The white directional arrow and the word \"HUMP\" pass beneath the camera, while the large white word \"AHEAD\" grows nearer in the recording vehicle's lane."
+        },
+        {
+          "id": "CP_25a2bdb5ec684b95079dc608",
+          "criterion": "On the approximately 1.8–4.4 second junction approach, the lane to the right of the centre separation carries a bent white directional arrow. Preserve its allocation to the opposing lane, distinct from the combined arrow in the recording vehicle's lane.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: A bent white directional arrow is visible in the opposing lane."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During the approximately 4.4–8 second passage, short transverse white lines mark both side-road mouths across their branch pavement, outside the continuing main-road lanes rather than extending longitudinally through the ego lane.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Short transverse white lines mark the side-road mouths, and the continuing road's solid white centre line runs through the open junction."
+        },
+        {
+          "id": "CP_5d37394271faf103a1793bae",
+          "criterion": "During their visible approach and junction passage, the combined forward/left/right arrow and the short transverse white lines at the side-road mouths remain pavement markings lying flat in their local roadway surfaces, not raised or floating plates above the road plane; flat darker asphalt repair patches in the lane belong to the road surface.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: Large white road lettering reading \"SLOW\" becomes prominent in the recording vehicle's lane, followed by a combined forward, left and right arrow and the word \"HUMP\".\n\nText: The white directional arrow and the word \"HUMP\" pass beneath the camera, while the large white word \"AHEAD\" grows nearer in the recording vehicle's lane.\n\nText: Short transverse white lines mark the side-road mouths, and the continuing road's solid white centre line runs through the open junction."
+        }
+      ]
+    },
+    {
+      "id": "RB104",
+      "title": "Left Parking Area and Adjoining Walkway",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_ad71c092837cc9f20df1fb0d",
+          "criterion": "During the approximately 1.8–8 second approach and junction passage, a blue-topped direction board stands road-facing at the left parking access beside the low hedge and enlarges as the recording vehicle approaches; require its presence, position at the left access, blue-topped white panel and road-facing orientation, not legible destination text or a legible arrow.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue-topped direction board marks the left access, and a board with several orange horizontal bands becomes visible across the road.\n\nText: The left branch opens beside a low hedge and a rounded pavement corner with pale yellow tactile paving, leading toward the partly screened parked cars.\n\nText: The blue-and-white direction board on the left and the orange-banded board on the right enlarge as the recording vehicle approaches."
+        },
+        {
+          "id": "CP_743c72ab47f994f53148e56d",
+          "criterion": "During the visible junction passage, the lower parking area on the left behind the hedge contains the parked row of a white sedan, a silver car and a darker car partly hidden behind the row, and those parked vehicles rest on that parking surface with planted wheels while they remain parked; the row's presence and its grounded support are one fact.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.0
+          },
+          "input_basis": "Text: Gaps beside the hedge reveal a lower parking area with a white sedan, a silver car and a darker car partly hidden behind the parked row."
+        },
+        {
+          "id": "CP_2334c6cf2bbbb70c6c2459f3",
+          "criterion": "During the approximately 4.4–8 second junction passage through the final view, the paved sidewalk on the left beyond the left branch remains a grounded roadside walkway supported along the local ground and bordering kerb, without projecting as an unsupported slab above the kerb or adjacent parking area.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The final view retains the orange bus driving away ahead, the distant umbrella pair on the right sidewalk, the hedge and paved sidewalk on the left, and the tree-covered bank beneath the right-hand building.\n\nText: Black-and-white kerbs border the red-brown paved sidewalk on the left and a grassy bank on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB111",
+      "title": "Bus Shelter and Left-Verge Street Furniture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "criterion": "During 0–about 1.8 seconds the bus shelter on the left presents a broad shallow grey roof on slim supports with a large rear information panel and smaller upright timetable boards near its roadside end, with the waiting group standing beneath it on the sidewalk.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.8
+          },
+          "input_basis": "Text: The shelter has a broad, shallow grey roof, slim supports, a large rear information panel and smaller upright timetable boards near the roadside end.\n\nFirst frame: Left shelter region (about x 0.10-0.35, y 0.33-0.60 of the first frame): grey roof slab, slim posts, white rear panel and upright boards."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 2–4 seconds, a red fire hydrant stands on the grass beside the left pavement and a short white cylindrical post stands in the grass near it; both remain world-fixed as the recording vehicle passes.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 4
+          },
+          "input_basis": "Text: The dark-jacketed pedestrian ... continues past a red fire hydrant on the grass beside the pavement and leaves through the left edge at about 4 seconds.\n\nText: A short white cylindrical post stands in the grass near the hydrant, and a low brown parking display with glowing green digits is briefly visible beyond the grassy verge."
+        }
+      ]
+    },
+    {
+      "id": "RB105",
+      "title": "Ego and Turning-Bus Junction Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "Across 0–8 seconds, ego travels slowly forward in the left lane of the two-way road, with opposing traffic space on its right. It passes the shelter without stopping, maintains a clear gap from the bus turning ahead, and continues through the junction behind that bus without changing lanes or overtaking. In the late passage it takes the continuing road rather than either branch, following a very gentle left bend onto a slightly descending stretch near the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Ego's left-side road corridor, opposing lane to the right and orange bus ahead at the junction.\n\nText: From 0 to about 1.8 seconds, the recording vehicle moves forward at a slow speed in the left lane of a two-way, tree-lined road, passing a bus shelter on the left without stopping.\n\nText: Double solid white lines separate the recording vehicle's lane from the opposing lane on the right.\n\nText: The recording vehicle stays left of the centre lines and continues toward the junction with a clear gap from the orange bus as most of the shelter falls behind.\n\nText: From about 1.8 to about 4.4 seconds, the recording vehicle continues forward slowly along the left lane, passing the two approaching pedestrians while the junction becomes clearer.\n\nText: The recording vehicle maintains a substantial clear gap and continues toward the junction without changing lanes.\n\nText: From about 4.4 to 8 seconds, the recording vehicle continues through the open junction at a slow pace, remaining behind the orange bus without stopping or changing lanes. The recording vehicle takes the continuing road ahead rather than either side branch and follows a very gentle leftward bend onto a slightly descending stretch near the end.\n\nText: The recording vehicle continues behind with a clear gap and does not overtake."
+        },
+        {
+          "id": "CP022",
+          "criterion": "The long orange single-deck bus with a blue roof begins partly exposed from behind the right grassy bank, its front pointing leftward and slightly toward ego. It makes a broad right turn from the right branch across the opposing lane into the continuing road: its long door side is initially nearly side-on, its front swings away from about 2.5 seconds, and it completes the turn by about six seconds before driving away in ego's lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Orange, blue-roofed bus partly exposed beside the distant right grassy bank, with the front at the left end of its visible side.\n\nText: A long orange single-deck bus with a blue roof, a dark window band, dark side doors and a white side emblem is already emerging from behind the grassy bank at the road joining from the right. The orange bus faces leftward and slightly toward the recording vehicle, with the front door at the left end of the visible side. The orange bus crosses leftward in front of the recording vehicle during a broad right turn out of the right-hand side road, sweeping across the opposing lane toward the continuing road ahead.\n\nText: The long door side initially remains nearly side-on across the junction, with the bus front still pointing leftward. From about 2.5 seconds, the bus front swings away into the continuing road, gradually exposing more of the orange rear at the right end of the bus and less of the long windowed side.\n\nText: The orange bus completes the broad right turn by about 6 seconds and drives away in the recording vehicle's lane."
+        },
+        {
+          "id": "CP_b2de4c6258a5c47fa7131bb0",
+          "criterion": "From time zero through the approximately 1.8–4.4 second approach, a small pale sedan stands near the left kerb of the continuing road beyond the orange bus, visible or intermittently visible at that distance; require its presence and its placement beyond the bus near the left kerb during this window, without requiring the sub-second intermittent or late re-exposure sequence after about 4.4 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.4
+          },
+          "input_basis": "First frame: Small pale sedan near the left kerb of the continuing road beyond the orange bus at time zero.\n\nText: A small pale sedan is visible beyond the bus near the left edge of the continuing road, although independent movement is difficult to distinguish at the distance.\n\nText: The small pale sedan remains intermittently visible beyond the bus near the left kerb.\n\nText: The small pale sedan near the left kerb remains briefly visible beyond the bus's left side, then becomes hidden behind the orange bus as the bus straightens."
+        }
+      ]
+    },
+    {
+      "id": "RB107",
+      "title": "Right-Branch Entrance: Sedan, Waiting Pair and Entrance Furniture",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "During approximately 4.4–8 seconds, the silver sedan at the right branch faces diagonally toward the main road and ego and edges at walking pace toward the transverse white line, advancing relative to the entrance posts. It remains behind the line as ego passes and leaves through the right image edge shortly before the end without entering the main road or completing a turn. A near-line stop or continued very slow edging is allowed.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The sedan's nose faces diagonally toward the main road and the recording vehicle. The silver sedan edges forward at walking pace down the side road toward the transverse white line, advancing relative to the orange entrance posts and the umbrella pair behind the sedan. The silver sedan draws close to the line and remains behind the line while the recording vehicle passes, without entering the main road or completing a turn before leaving view; whether the silver sedan fully stops or continues edging very slowly is unclear.\n\nText: The umbrella pair at the branch corner remains beside the entrance as the silver sedan grows larger and passes out through the right edge shortly before the end."
+        },
+        {
+          "id": "CP030",
+          "criterion": "From the approximately 1.8–4.4 second approach into the later passage, the separate pair sharing a dark umbrella at the right branch's far corner waits close together beside the entrance at the far pavement edge. During the 4.4–8 second sedan passage, it remains there while the sedan partly masks the pair's lower bodies and then leaves view; the pair does not move into the main road.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: At the far corner of the right-hand branch, a separate pair of closely grouped pedestrians stands beneath a dark umbrella near orange upright structures and a light-coloured building. The dark-trousered pedestrian and the pale-trousered pedestrian remain near the far pavement edge rather than entering the main road.\n\nText: The silver sedan partly masks the lower bodies of the dark-trousered and pale-trousered pedestrians beneath the umbrella. The umbrella pair at the branch corner remains beside the entrance as the silver sedan grows larger and passes out through the right edge shortly before the end."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During the approximately 4-6.5 second junction passage, orange entrance posts and a pale barrier arm stand at the vehicle entrance of the right branch beside the light-coloured building, marking the entrance where the silver sedan waits.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Orange entrance posts and a pale barrier arm are visible near the building.\n\nText: The silver sedan edges forward at walking pace down the side road toward the transverse white line, advancing relative to the orange entrance posts and the umbrella pair behind the sedan."
+        },
+        {
+          "id": "CP_i3_2d9e7a6ca29455415318",
+          "criterion": "During the approximately 4.4–8 second junction passage, a board whose face carries several separate orange horizontal bands stands on the right side of the road, across from the left access, and grows larger as the ego vehicle approaches it.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue-topped direction board marks the left access, and a board with several orange horizontal bands becomes visible across the road.\n\nText: The blue-and-white direction board on the left and the orange-banded board on the right enlarge as the recording vehicle approaches."
+        }
+      ]
+    },
+    {
+      "id": "RB108",
+      "title": "Left Sidewalk Pedestrian Encounters",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "criterion": "During the opening 0–about-1.8-second shelter passage, the compact group of roughly eight waiting pedestrians stays on the left sidewalk and mostly waits or makes small stance changes. The black-graphic-top pedestrian at the roadside end takes a few steps toward ego along the pavement as ego draws alongside.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.8
+          },
+          "input_basis": "First frame: Compact overlapping pedestrian group beneath and beside the left shelter, distinct from the two farther sidewalk walkers.\n\nText: A compact group of roughly eight pedestrians occupies the waiting area.\n\nText: The shelter group mostly waits or makes small changes of stance; the black-graphic-top pedestrian takes a few steps toward the recording vehicle along the pavement as the recording vehicle draws alongside.\n\nText: The waiting pedestrians remain on the sidewalk while the roof, posts and pavement move outward through the left edge because of the recording vehicle's advance."
+        },
+        {
+          "id": "CP029",
+          "criterion": "The two separate pedestrians initially beyond the shelter walk toward ego along the left sidewalk with forward steps and remain out of the traffic lane. The nearer, leading pale-sleeved walker with the beige tote passes ego and exits left at about three seconds; the following dark-jacketed walker with white footwear passes the red hydrant and exits left at about four seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "First frame: Two figures on the left sidewalk beyond the shelter, the pale-sleeved figure nearer ego than the darker following figure.\n\nText: Two separate pedestrians farther along the same sidewalk walk toward the shelter from the direction of the junction. The leading walker has pale sleeves, a dark torso, denim shorts and a beige shoulder tote; the following walker has a dark outer layer and white footwear.\n\nText: The pale-sleeved pedestrian walks toward the recording vehicle along the left sidewalk while holding a small object before the torso, passes close beside the recording vehicle and leaves through the left edge at about 3 seconds.\n\nText: The dark-jacketed pedestrian looks down toward a phone held in front of the chest, continues past a red fire hydrant on the grass beside the pavement and leaves through the left edge at about 4 seconds. Neither pedestrian steps into the traffic lane.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB109",
+      "title": "Right Roadside beyond the Junction",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "At time zero, spreading trees enclose the road, with a thick trunk behind the shelter and dense vegetation above the rising right grassy bank, and the right-side vegetation screens most of the building background rather than exposing a dominant open multistorey facade. During the approximately 4.4–8 second passage the same screening holds: the right-hand building with stacked dark horizontal balcony bands and pale walls remains largely screened by the huge spreading tree in front of it instead of standing as an open window-grid facade above the right branch.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Upper tree masses, thick shelter-side trunk and dense right-bank foliage; pale building wall is exposed principally near the outer-right edge."
+        },
+        {
+          "id": "CP031",
+          "criterion": "The distant pair beside the white-based tree beyond the junction is visible to the orange bus's left before the long bus body spans the sightline, becomes hidden behind the bus at about two seconds, and after about five seconds remains together beneath one dark umbrella on the right sidewalk close to the white-based tree through the final view, waiting or walking slowly without entering the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: After about 5 seconds, the orange bus's turn away begins to uncover the distant umbrella pair beside the white-based tree on the right sidewalk beyond the junction. The closer view separates a pedestrian in a reddish top and short dark bottoms from a darker-clothed pedestrian with a light-coloured bag, together beneath the dark umbrella. The distant umbrella pair remains close to the trunk through the end, growing larger as the recording vehicle approaches; whether the distant umbrella pair is waiting or walking slowly is unclear.\n\nText: The final view retains the orange bus driving away ahead, the distant umbrella pair on the right sidewalk, the hedge and paved sidewalk on the left, and the tree-covered bank beneath the right-hand building."
+        },
+        {
+          "id": "CP_d790d0b2ab851113a1dd1b6d",
+          "criterion": "After about five seconds, retain the right sidewalk beyond the junction beside the white-based tree. It forms a distinct pedestrian space alongside the continuing road at the foot of the grassy bank.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: After about 5 seconds, the orange bus's turn away begins to uncover the distant umbrella pair beside the white-based tree on the right sidewalk beyond the junction.\n\nText: The final view retains the orange bus driving away ahead, the distant umbrella pair on the right sidewalk, the hedge and paved sidewalk on the left, and the tree-covered bank beneath the right-hand building."
+        }
+      ]
+    }
+  ]
+}

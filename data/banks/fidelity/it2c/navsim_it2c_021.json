@@ -1,0 +1,402 @@
+{
+  "case_id": "navsim_it2c_021",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8-second drive, the ego vehicle remains upright and visibly supported by the road surface it travels on, without floating above, sinking into or overturning relative to that road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when)\n\nText: From 0 to about 1.9 seconds, the recording vehicle travels straight at a moderate city speed along the left lane of a broad downtown street, following a dark compact SUV toward green traffic lights.\n\nText: From about 1.9 to about 4.5 seconds, the recording vehicle continues at a moderate city speed toward the signal-controlled intersection and gradually changes from the median-side left lane into the adjacent right travel lane after clearing the postal truck.\n\nText: From about 4.5 to about 5.8 seconds, the recording vehicle proceeds at a moderate city speed in the right travel lane, straightening along the intersection approach and continuing toward the near pedestrian crossing without stopping.\n\nText: From about 5.8 to 8 seconds, the recording vehicle continues forward from the right approach lane through the near pedestrian crossing and into the wide intersection at a moderate city speed, heading for the continuing street rather than turning into the side street."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Solid-body Compatibility",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Across the clip, all applicable participants and structures remain free of unintended solid-body penetration. Ordinary occlusion, legitimate support, holding, riding and contacts between parts of one entity are not penetration errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases, all applicable non-ego vehicles and two-wheelers remain supported at their wheels by the corresponding local road surface, including any slope, without floating above or sinking through it. Parked or motion-uncertain vehicles are not thereby required to travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark compact SUV continues straight with an open gap behind the SUV.\n\nText: The dark compact SUV continues ahead in the median-side lane and becomes offset to the left of the recording vehicle's path.\n\nText: The overhead signals facing the recording vehicle remain green as the dark compact SUV continues through the junction ahead and to the left.\n\nText: The dark compact SUV continues away in the median-side lane, still ahead and to the left of the recording vehicle's forward alignment, and the overhead traffic lights remain green.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable motion, participants maintain continuous world positions, headings and physical scales, including consistent reappearance after occlusion, without unsupported teleportation, root-pose jumps or sudden rescaling. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery remains fixed in world coordinates and exhibits camera-consistent parallax, rather than following the camera, drifting independently or toggling visibility without an occlusion or view-boundary explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Divided Road, Median Island and Junction Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the ego-side carriageway has two forward travel lanes: the recording vehicle occupies the left lane beside a raised planted median, with a separate adjacent travel lane to its right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground carriageway: raised planted median on the left, ego's median-side lane, and adjacent right travel lane occupied by the postal truck."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During approximately 4.5–5.8 seconds, the cross street has genuine road openings to both sides beyond the near pedestrian crossing. During approximately 5.8–8 seconds, the wide junction also connects forward to the continuing street. The right-hand opening remains a road connection even though signs restrict entry into that side street.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The cross street opens to both sides beyond the near crossing, with pale temporary barriers and orange cones along the left side of the junction.\n\nText: From about 5.8 to 8 seconds, the recording vehicle continues forward from the right approach lane through the near pedestrian crossing and into the wide intersection at a moderate city speed, heading for the continuing street rather than turning into the side street.\n\nText: An orange diamond sign on a light tripod stands near the right edge of the junction and reads \"NO RIGHT TURN\". A lower white board farther into the side street reads \"ROAD CLOSED\"."
+        },
+        {
+          "id": "CP_6f5a1524c8767652a65a29a6",
+          "criterion": "The roadway through the near pedestrian crossing forms a continuous drivable surface into the junction. Across the forward travel lanes, the exposed asphalt between the crossing bars remains physically coherent rather than forming a jagged transverse break.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From about 5.8 to 8 seconds, the recording vehicle continues forward from the right approach lane through the near pedestrian crossing and into the wide intersection at a moderate city speed, heading for the continuing street rather than turning into the side street.\n\nText: The broad white crossing bars pass beneath the camera, and the rounded near corners move out to the sides."
+        },
+        {
+          "id": "CP036",
+          "criterion": "The planted median ends in a rounded nose beside the near pedestrian crossing and resumes across the junction with a rounded end carrying the tall multicoloured sculpture; the median is a discontinuous planted island interrupted by the junction, not a continuous barrier through the crossing or through the junction.",
+          "time_scope": {
+            "start_s": 1.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The planted median narrows to a rounded nose beside the crossing,\n\nText: Across the junction, the planted median resumes with a rounded end.\n\nFirst frame: Left of the ego lane at time zero: raised planted median running along the carriageway, whose nose and resumed island end are judged from the later approach and traversal views."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Route Markings from Approach to Continuing Street",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "During 0–about 1.9 seconds, the median-side lane has a yellow line beside its left median kerb and a broken white divider on its right, while additional white boundaries and a narrow green strip follow the right kerb. On the approach during approximately 1.9–5.8 seconds, the travel-lane divider becomes solid; by the 4.5–5.8-second phase it lies left of ego's right travel lane, with diagonal hatching and the green cycle strip on that lane's right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A raised planted median borders the left side of the lane, with a yellow line beside the kerb, dense shrubs, long grasses, and mature trees.\n\nText: A broken white line separates the recording vehicle's lane from the lane on the right, and further white boundaries and a narrow green-painted strip follow the right kerb.\n\nText: The broken lane divider gives way to a solid white line on the junction approach, and a solid transverse line precedes a broad ladder-pattern pedestrian crossing.\n\nText: The solid white lane divider now lies on the left of the recording vehicle, while diagonal hatching and the green cycle strip border the right."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During approximately 5.8–8 seconds, a further ladder-pattern pedestrian crossing spans the continuing street, whose forward lanes are separated by a broken white divider and whose right-kerb vehicle line borders a narrow painted cycle strip.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A further ladder-pattern crossing spans the continuing street, where a broken white divider separates the forward lanes and a line of parked vehicles occupies the right side beside a narrow painted cycle strip."
+        },
+        {
+          "id": "CP_1a42d06809c5ce9ce92b1c19",
+          "criterion": "During approximately 5.8–8 seconds, orange utility marks including H-shaped forms and short lines are present on the junction asphalt ahead of and to both sides of the ego vehicle's path, and pass beneath the camera as the ego vehicle crosses the junction.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.8 to 8 seconds, the recording vehicle continues forward from the right approach lane through the near pedestrian crossing and into the wide intersection at a moderate city speed, heading for the continuing street rather than turning into the side street.\n\nText: Orange spray-painted utility marks, including small H-shaped forms and short lines, become conspicuous on the dry junction asphalt ahead and to the left and right of the recording vehicle's path."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Stationary Kerbside Vehicles: Livery, Placement and Immobility",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_a5d34e16155432a40b964789",
+          "criterion": "The postal truck retains a recognizable eagle emblem on its long white side as that side is revealed during the initial pass. The side emblem corresponds to the emblem already visible on the rear.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.9
+          },
+          "input_basis": "Text: The rear of the postal truck becomes larger and shifts toward the right edge, followed by the long white side with the same eagle emblem and coloured stripes, then the front cab.\n\nText: The postal truck has a blue eagle emblem on the rear door, thin red and blue stripes, and paired amber hazard lamps flashing together.\n\nFirst frame: Large rear door of the stopped white postal truck, carrying its contrasting eagle emblem."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During 0 to about 1.9 seconds the dark van parked at the right kerb beside the double-parked postal truck, and the silver car partly visible at the extreme right edge, both remain parked and motionless relative to the kerb; neither pulls out, rolls or changes position while the recording vehicle passes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.9
+          },
+          "input_basis": "First frame: Right of the postal truck at time zero: dark van parked at the right kerb; at the extreme right edge, the front of a silver car.\n\nText: The partly hidden dark van and the silver car partly visible at the extreme right remain parked and do not move."
+        },
+        {
+          "id": "CP_133aed2fed4bcaf7862dba7e",
+          "criterion": "During approximately 5.8–8 seconds, the nearest black SUV in the continuing-street kerbside row remains clear of the far ladder-pattern crossing. Preserve the marked walking area across the street beside this parked vehicle.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A further ladder-pattern crossing spans the continuing street, where a broken white divider separates the forward lanes and a line of parked vehicles occupies the right side beside a narrow painted cycle strip.\n\nText: Farther along the same kerb, a person in a light top and dark trousers stands on the pavement facing the open pavement-side door of the nearest black SUV."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Near-Right Corner Pavement, Work Zone and Bicycle Docks",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_8d87ee1d7a439053635da5e4",
+          "criterion": "The near-right corner's yellow tactile paving forms a supported walking surface continuous with its pavement or kerb ramp. Its exposed edges follow the supporting pedestrian surface at the crossing access.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A black hydrant with a yellow cap, a slim red standpipe, two silver cylindrical bins, black lamp posts, and yellow tactile paving occupy the broad curved pavement."
+        },
+        {
+          "id": "CP_e9810db346876f57a678389b",
+          "criterion": "During approximately 4.5–5.8 seconds, yellow tape defines the near-right corner work area around orange barrels and dark equipment. The black pickup stands behind that tape beside the glass-building sidewalk.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: Two people in fluorescent yellow tops remain around a small taped-off work area containing orange barrels, yellow blocks, and dark equipment, with a black pickup standing behind the yellow tape."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During approximately 4.5-5.8 seconds a row of blue rental bicycles sits in docking stands on the near-right corner sidewalk beside the glass building, around and behind the corner work area; that dock area is not empty pavement.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A row of blue rental bicycles sits in docking stands beside the glass building.\n\nText: The corner's route signs, docked blue bicycles, fluorescent yellow tops, and orange work equipment become less obstructed as the silver pickup is passed."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Junction Restriction and Directional Signage",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "During approximately 4.5–5.8 seconds, the right-side restriction assembly has an orange diamond 'NO RIGHT TURN' sign on a light tripod near the junction edge and a lower white 'ROAD CLOSED' board farther into the side street, with both messages legible.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: An orange diamond sign on a light tripod stands near the right edge of the junction and reads \"NO RIGHT TURN\". A lower white board farther into the side street reads \"ROAD CLOSED\".\n\nTask instructions: Text, shape and colour each carry meaning, so reproduce all three, and keep decisive text legible from the camera."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During approximately 4.5–8 seconds, the far median nose has a recognizable white directional-arrow sign on a black post beside the tall irregular blue, white and brown sculpture on a dark base. Do not impose an exact arrow direction absent from the text.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the junction, a tall irregular multicoloured sculpture with blue, white, and brown portions becomes clearer on a dark base at the far median nose, beside the black post carrying a white directional-arrow sign, with a small yellow sign nearby.\n\nText: The tall blue, white, and brown sculpture remains visible on a dark base beside the black post carrying the white directional-arrow sign, with the small yellow sign nearby."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During approximately 4.5-5.8 seconds the near-right corner carries a stacked route-sign assembly on one post: a blue-and-red highway shield reading \"90\" above a green panel with a white airplane symbol, with a right-pointing arrow panel below; the three elements stay stacked in that order while visible.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: At the near-right corner, a blue and red highway shield reading \"90\" stands above a white airplane symbol on a green panel and a right-pointing arrow below."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Traffic Signal Indications and Support",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "The overhead vehicle signals facing the approaching recording vehicle start green and remain green through the described 0–8-second approach, lane change and junction traversal.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Green indications above the forward roadway, including the near overhead heads presenting their illuminated faces toward the camera.\n\nText: From 0 to about 1.9 seconds, the recording vehicle travels straight at a moderate city speed along the left lane of a broad downtown street, following a dark compact SUV toward green traffic lights.\n\nText: The green overhead signals remain visible ahead, and the recording vehicle finishes the interval established in the right travel lane.\n\nText: The overhead signals facing the recording vehicle remain green as the dark compact SUV continues through the junction ahead and to the left.\n\nText: The dark compact SUV continues away in the median-side lane, still ahead and to the left of the recording vehicle's forward alignment, and the overhead traffic lights remain green."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During approximately 5.8–8 seconds, a separately illuminated green bicycle-shaped indication is displayed beside the circular vehicle light in the overhead cluster; a filled luminous square does not preserve that bicycle indication.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: In the overhead signal cluster, a separate green bicycle-shaped indication is illuminated beside a circular green vehicle light."
+        },
+        {
+          "id": "CP_a8c2308a9457d7fa0a3e84f9",
+          "criterion": "During the visible approach and junction traversal, overhead traffic-signal heads and crossarms have coherent physical connections to their supporting assembly. Assess exposed attachments to a mast, cable or other supporting structure where the connection region is visible.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6
+          },
+          "input_basis": "Text: The green overhead signals remain visible ahead, and the recording vehicle finishes the interval established in the right travel lane.\n\nText: The overhead signals facing the recording vehicle remain green as the dark compact SUV continues through the junction ahead and to the left."
+        },
+        {
+          "id": "CP044",
+          "criterion": "During approximately 5.8–8 seconds, an illuminated orange pedestrian hand indication is displayed on the far-right corner pole, distinct from the green vehicle and bicycle indications in the overhead signal cluster.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: An orange pedestrian hand remains illuminated on the far-right corner pole."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego Progression: Approach Distance, Pass, Lane Change and Junction Traversal",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "From 0 to about 1.9 seconds, ego travels straight at a moderate city speed in the median-side left lane and passes the stationary white postal truck on its left. The truck is double-parked in the right travel lane beside the parked dark van at the right kerb; ego's advance reveals its rear, long side and front cab in that order.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.9
+          },
+          "input_basis": "First frame: Large white postal truck in the right travel lane beside the partly occluded dark kerbside van.\n\nText: From 0 to about 1.9 seconds, the recording vehicle travels straight at a moderate city speed along the left lane of a broad downtown street, following a dark compact SUV toward green traffic lights.\n\nText: A large white postal delivery truck stands stopped in the right travel lane immediately ahead, double-parked beside a dark van parked at the right kerb.\n\nText: The recording vehicle overtakes the stationary postal truck on the left, remaining in the median-side lane during the pass. The rear of the postal truck becomes larger and shifts toward the right edge, followed by the long white side with the same eagle emblem and coloured stripes, then the front cab. The postal truck remains stopped throughout the pass."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During approximately 1.9–4.5 seconds, after clearing the postal truck, ego gradually moves from the median-side lane into the adjacent right travel lane, passing the parked forward-facing low white car and then the parked silver pickup along the right kerb. Ego finishes established in the right travel lane while remaining left of the hatched buffer and narrow green cycle strip.",
+          "time_scope": {
+            "start_s": 1.9,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: From about 1.9 to about 4.5 seconds, the recording vehicle continues at a moderate city speed toward the signal-controlled intersection and gradually changes from the median-side left lane into the adjacent right travel lane after clearing the postal truck.\n\nText: A low white car and a silver four-door pickup are now clearly exposed along the right kerb, both facing forward and remaining parked. The recording vehicle passes the white car and then the silver pickup while making the gentle rightward move, with the pickup's rear, long side, and front successively sliding out to the right.\n\nText: The recording vehicle stays to the left of the diagonally hatched buffer and narrow green cycle strip, rather than entering the kerbside space.\n\nText: The green overhead signals remain visible ahead, and the recording vehicle finishes the interval established in the right travel lane."
+        },
+        {
+          "id": "CP024",
+          "criterion": "The lead actor is the dark compact SUV seen from behind in the initial median-side lane. It continues straight in that lane throughout the described drive: an open gap remains behind it during the initial pass, it becomes ahead-left of ego as ego changes lanes, and it continues through and away from the junction rather than following ego into the right lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Dark compact SUV viewed from the rear ahead in the median-side lane, left of the postal truck.\n\nText: The dark compact SUV continues straight with an open gap behind the SUV.\n\nText: The dark compact SUV continues ahead in the median-side lane and becomes offset to the left of the recording vehicle's path.\n\nText: The overhead signals facing the recording vehicle remain green as the dark compact SUV continues through the junction ahead and to the left.\n\nText: The dark compact SUV continues away in the median-side lane, still ahead and to the left of the recording vehicle's forward alignment, and the overhead traffic lights remain green."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During approximately 4.5–5.8 seconds, ego straightens in the right travel lane and reaches the transverse line and near crossing without stopping. During approximately 5.8–8 seconds, it proceeds through that crossing straight into the junction at a moderate city speed, with no visible braking or waiting accompanying the two peripheral pedestrian crossings, and remains short of the far pedestrian crossing at the recording's end.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 4.5 to about 5.8 seconds, the recording vehicle proceeds at a moderate city speed in the right travel lane, straightening along the intersection approach and continuing toward the near pedestrian crossing without stopping.\n\nText: The recording vehicle reaches the transverse line and near pedestrian crossing without stopping.\n\nText: From about 5.8 to 8 seconds, the recording vehicle continues forward from the right approach lane through the near pedestrian crossing and into the wide intersection at a moderate city speed, heading for the continuing street rather than turning into the side street.\n\nText: No visible braking or waiting by the recording vehicle accompanies either pedestrian movement.\n\nText: The reflective corner building, tree-lined median, tall multicoloured sculpture, and pale tower remain visible under the same cloudy daylight as the recording vehicle continues forward across the junction, still short of the far pedestrian crossing when the recording ends."
+        },
+        {
+          "id": "CP043",
+          "criterion": "At time zero the signal-controlled intersection is still far ahead of the ego vehicle: the overhead signal heads appear only as small distant green points, and the near ladder-pattern crossing, the median-nose sculpture and the corner sign assemblies are not yet distinguishable. While the ego vehicle is still overtaking the stopped postal truck at about 1.5–1.9 seconds, the near pedestrian crossing and the junction corner furniture remain well ahead of it rather than immediately in front of it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.9
+          },
+          "input_basis": "First frame: Whole forward view at time zero: overhead signal heads reduced to small green points near the vanishing point, no crossing bars and no median-nose sculpture resolvable in the distance.\n\nText: The recording vehicle overtakes the stationary postal truck on the left, remaining in the median-side lane during the pass.\n\nText: From about 4.5 to about 5.8 seconds, the recording vehicle proceeds at a moderate city speed in the right travel lane, straightening along the intersection approach and continuing toward the near pedestrian crossing without stopping."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Sidewalk and Peripheral Crossing Pedestrian Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "criterion": "During 0 to about 1.9 seconds a small pedestrian group, its clearest member in a maroon sleeveless top, walks toward the camera along the right sidewalk outside the building entrances and stays on the pavement as the ego vehicle passes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.9
+          },
+          "input_basis": "First frame: Right sidewalk outside the building entrances at time zero: a cluster of three to four pedestrians, clearest member in a maroon sleeveless top with loose grey trousers.\n\nText: A small group walks toward the camera along the right sidewalk outside the building entrances.\n\nText: The pedestrians stay on the pavement as the recording vehicle passes."
+        },
+        {
+          "id": "CP041",
+          "criterion": "During approximately 1.9-4.5 seconds two small pedestrians, one dressed mostly in dark clothing and one in a dark top with light blue trousers, remain on the left-corner pavement beside the planted median nose, intermittently obscured by the sculpture, tree trunks and barriers; that corner is not left empty of them.",
+          "time_scope": {
+            "start_s": 1.9,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Two small pedestrians, one dressed mostly in dark clothing and one in a dark top with light blue trousers, remain on the left-corner pavement, intermittently obscured by the sculpture, tree trunks, and barriers."
+        },
+        {
+          "id": "CP035",
+          "criterion": "Toward the end of the 4.5–5.8-second approach and through 5.8–8 seconds, a pedestrian in a light grey shirt and dark trousers crosses the side street from the far-right sidewalk toward the near-right corner beyond the orange sign, stays outside the ego vehicle's straight route and leaves the view toward the right edge.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Toward the end of the approach, a pedestrian in a light grey shirt and dark trousers becomes clearer walking from the far-right sidewalk toward the near corner across the side street, beyond the orange sign.\n\nText: Both crossings remain away from the recording vehicle's direct path.\n\nText: The light-grey-shirted pedestrian in dark trousers continues toward the near-right corner across the side street, carrying a long pale rectangular item low beside the pedestrian's left leg. The light-grey-shirted pedestrian approaches the right edge and disappears from view toward the end, without entering the recording vehicle's straight path."
+        },
+        {
+          "id": "CP042",
+          "criterion": "From about 4.5 seconds to the end of the recording, a pedestrian in a pale grey top and light trousers walks from the far median toward the left sidewalk across the opposite-direction lanes, passing in front of the facing kerbside vehicle row and staying clear of the ego vehicle's straight path.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: At the same time, a pedestrian in a pale grey top and light trousers walks from the far median toward the left sidewalk across the opposite-direction lanes, in front of the kerbside row and the dark vehicle nearer the median.\n\nText: Across the junction on the left, the pale-grey-clothed pedestrian continues toward the left pavement in front of the vehicles on the opposite carriageway and moves toward the left edge.\n\nText: No visible braking or waiting by the recording vehicle accompanies either pedestrian movement."
+        }
+      ]
+    }
+  ]
+}

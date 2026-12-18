@@ -1,0 +1,536 @@
+{
+  "case_id": "navsim_v2c_081",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Twilight",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, depict clear dusk/twilight with a pale sky gradient above the background buildings, dim street-level ambient illumination across the foreground apron and cross street, and no falling rain or snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use a pinhole projection with width=1280, height=720, fx=fy=1030.0, cx=640.0 and cy=373.3333333333333, or an exact uniform scaling thereof, and the exact supplied 4×4 camera_to_ego mounting matrix.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, maintain constant, physically grounded ego support, with the rear-axle origin approximately 0.30 m above the local driveway apron and stable upright roll and pitch relative to that surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, all reconstructed solid participants and static obstacles, including pedestrians, vehicles, protective bollards and curbs, must avoid unintended 3D geometric interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Motor-Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, all moving motor vehicles on the transverse boulevard must maintain continuous tire contact on top of the local roadway at both camera-near and camera-far wheels, without floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Motor-Vehicle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "Throughout 0.0–7.958333 s, wheels of moving motor vehicles on the transverse boulevard must rotate forward about their axles relative to their bodies, consistently with each vehicle's travel direction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Dynamic Participant Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, moving boulevard vehicles and visible left-sidewalk/apron pedestrians, together with any present hand-pushed cart, must maintain smooth, continuous world positions, orientations and scales over their visible intervals, without teleportation, unexplained disappearance in open view or sudden rescaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, pavement, apron, sidewalk, curbs, bollards, signal poles and mast arms, signs, roadside trees and hotels must remain fixed in world coordinates without drift, sliding or jitter. The signal structures, signs, trees and hotels must also avoid unexplained visibility popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Driveway and Divided Boulevard Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the foreground paved apron must open directly onto a wide boulevard continuing unobstructed left and right, without a wall or continuous barrier sealing the mouth. Its nearer multi-lane corridor carries left-to-right traffic and its farther corridor carries opposing right-to-left traffic, separated on the right by a raised curbed median around the palms and primary signal-pole base.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Apron and Boulevard Surface Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the foreground apron must have at least two distinct parallel, wide longitudinal contrasting rectangular paving bands across its central pedestrian crossing zone, with a large pale curved left-pointing arrow inlaid behind that crossing corridor on the lower center-left approach pavement. The arrow must have a curved shaft and a distinct left-pointing head.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the central boulevard asphalt directly ahead of the driveway mouth must remain free of a stacked vertical column or ladder-like array of bright horizontal bars or crosswalk stripes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic-Signal Assemblies and Persistent Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the primary right-side signal pole must support a mast arm extending leftward over the intersection with three spaced, vertically mounted three-section vehicle signal heads. All three fronts, lenses and visors face the ego approach. A separate lower ego-facing signal fixture must be mounted on that pole below the horizontal street-name sign.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, a traffic-signal pole assembly with a horizontal mast arm and mounted signal housings must stand at the far-left intersection corner near the left palm tree.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, on the ego-facing signal assembly supported by the right-side pole and its leftward mast arm, preserve the unchanged lit-arrow pattern on each fixture present in the reconstruction: the leftmost overhead head shows a left arrow, the middle and rightmost overhead heads show right arrows, and the lower fixture on the right pole also shows a right arrow. The illuminated arrows appear red to warm orange-red in the native video, with no visible change of signal phase.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a square white No U-Turn sign, showing a black U-turn arrow inside a red prohibition ring/slash, must face the ego approach on the primary mast arm immediately right of the leftmost signal head.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a vertical white rectangular regulatory panel bearing short, stacked lines of dark text must face the foreground driveway/ego approach on the primary mast arm to the right of the rightmost overhead head. Preserve its multi-line text layout; the supplied native views do not establish an exact transcription.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a white rectangular lane-control sign showing two side-by-side curved right-turn arrows must face the ego approach on the mast arm between the middle and rightmost vehicle signal heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a horizontal green street-name sign legibly reading 'LAS VEGAS BLVD' in white must face the ego approach near the right signal pole below the mast arm.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Boundaries and Background Streetscape",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, the left sidewalk must have a raised diagonal curb beside the lower driveway apron. Five dark cylindrical bollards, each with two pale horizontal bands, line the nearest curb run toward the boulevard. Preserve the open pedestrian gaps between posts and the pedestrian connection onto the apron; a continuous wall or closed fence must not seal this boundary.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, retain the three major hotel complexes across the boulevard: the left glass-tower complex with a dark horizontally striped tower and its immediately adjacent bright silver-white wing on the right; the central stepped mid-rise with warm illuminated horizontal cornices; and the wide right high-rise.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, palms must stand near both intersection corners, and a continuous band of roadside broadleaf/palm trees must line the far side of the boulevard in front of the hotels.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a horizontal pedestrian railing and a row of small warm illuminated post lamps must run along the far side of the boulevard behind the opposing traffic lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Stationary Ego State",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the recording ego vehicle must remain completely stationary behind the foreground pedestrian crossing apron, without creeping forward, reversing or turning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Boulevard Traffic Layout and Motion",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, the paved foreground driveway apron and pedestrian crossing corridor directly ahead of the ego must remain completely free of motor vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, retain the spaced row of several light sedans and dark SUVs/long cars stopped along the far curb in front of the pedestrian railing, from the left-center background toward the area left of the right palm cluster. Their bodies are approximately parallel to the boulevard and their fronts predominantly face left. Keep this stationary row distinct from the right-to-left vehicles passing in front of it. This checkpoint covers only the far-curb row and excludes the partly occluded far-right approach behind and around the right palms and primary signal pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, retain the occupied far-right approach behind and around the right palms and primary signal pole, where additional left-facing vehicles are partly visible through the tree and pole occlusions. This checkpoint covers only this approach group, excluding the far-curb row in front of the pedestrian railing to the left of the right palm cluster. Preserve its location and visible orientation without imposing an exact count or inferring whether the vehicles are parked or waiting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "D1",
+          "criterion": "The grey sedan initially on the right must travel straight left to right and completely exit the right frame border between 1.0 and 1.5 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "D1",
+          "criterion": "The white SUV initially in the center of the near-side traffic must advance rightward along the boulevard and clear the right image edge around 2.0 s, after the initial right-side grey sedan.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "D1",
+          "criterion": "The large black SUV initially on the left must advance rightward along the boulevard, remain partly visible at the right border at about 2.25 s, and be out of view by about 2.5 s. The dark sedan in the lane closer to the camera follows and gains on it during roughly 0.25–2.25 s, drawing approximately alongside on the camera-near side before both leave. Preserve their separate parallel lanes; this is a catch-up interaction, not a cut-in toward the ego apron.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "D1",
+          "criterion": "A second black SUV, distinct from the initial large black SUV, must begin entering from the left around 0.5–1.0 s behind the dark near-lane sedan, be in the left-center roadway by about 2.0 s, and continue rightward to the right edge around 4.0 s, out of view by about 4.3 s.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 4.333333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "D1",
+          "criterion": "The silver/grey sedan following the black SUV seen entering from the left around 0.5–1.0 s must already be entering at the left around 1.0–1.5 s, advance rightward through the center around 3.0–3.5 s and the right roadway around 4.5–5.0 s, and be out of view by 5.5 s.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "D1",
+          "criterion": "The first mid-clip white sedan must appear at the left by about 3.0 s, ahead of the higher-profile white SUV, and progress rightward along the boulevard. It remains clearly visible in the right roadway at 5.5 s, has only a small trailing portion at the right edge around 6.0 s, and has cleared the image by about 6.1 s.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 6.125
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D1",
+          "criterion": "The higher-profile white SUV/crossover following the first mid-clip white sedan must enter from the left around 3.25–3.75 s and progress rightward through the roadway behind the foreground pedestrians. It is center-right around 5.5 s, reaches the right edge around 6.0–6.25 s, and is clearing the image around 6.5 s. Keep it distinct from the white sedan ahead and the later white crossover becoming visible on the left around 6.25–6.75 s.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "D1",
+          "criterion": "The second near-side white sedan must enter from the left around 4.5–5.25 s behind the higher-profile white SUV. Around 6.5–7.0 s, it and a charcoal SUV slightly ahead in the adjacent farther lane travel rightward behind the foreground pedestrians. They continue out of view to the right and are both absent from the final frame at 7.958333 s. They remain distinct from the later white crossover becoming visible on the left around 6.25–6.75 s.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "During roughly 5.0–7.958333 s, an orange pickup must move right to left in the farther opposing lanes, from near the right palms around 5.0 s to the central roadway around 6.5–7.0 s and the left background by the final frame. It passes in front of the stopped far-curb vehicle row and remains distinct from that row.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "A separate late white crossover/SUV must become visible behind the left sidewalk crowd around 6.25–6.75 s, move rightward into the left-center roadway around 7.25 s, and reach the central roadway behind the foreground cart crossing by the final frame at 7.958333 s. It follows after the large white SUV entering from the left around 3.25–3.75 s and the late white-sedan/charcoal-SUV pair rather than replacing either identity.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Foreground Pedestrian Illumination",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "D2",
+          "criterion": "During approximately 3.0–7.958333 s, preserve the localized warm illumination reaching the foreground crossing pedestrians from the camera direction: lower legs, shorts and lower parts of dresses become visibly brighter as the walkers move through this lit area. Match the visible lighting effect without requiring an unobservable exact lamp mounting or beam specification.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Far-Side Pedestrian Crowd",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, retain a distributed crowd of distant pedestrian silhouettes along the far sidewalk behind the opposing traffic and pedestrian railing. Preserve the populated band across visible gaps without requiring an exact continuously visible headcount through vehicle and tree occlusions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Pedestrian Motion and Object Interaction",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "D3",
+          "criterion": "The green-shirt pedestrian in salmon/pink shorts must approach along the camera-near side of the left bollards during 0.0–3.5 s, curve rightward around the nearest bollard while moving diagonally closer across the bottom foreground during 3.5–6.0 s, and exit lower-right between 5.75 and 6.75 s. During his visible approach/crossing within 0.0–6.5 s, he holds a phone before his torso and looks downward at it, interrupted by a brief upward glance around 3.5–4.3 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D3",
+          "criterion": "Throughout 0.0–7.958333 s, the raised-arm photographer holding a phone/camera near the farther left-curb bollards must remain stationary at that curbside spot, without crossing the apron or stepping into the boulevard.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D3",
+          "criterion": "The near-side pedestrian stream starts on the left sidewalk, leaving the central and right apron empty during about 0.0–1.5 s. Its leading walkers include the striped sleeveless-top walker with dark shorts/backpack, a pale lower-face mask and a pale bundle; the white-dress walker; and the cream-top/light-jeans walker. They approach and pass through gaps in the bollard row onto the apron around 2.5–3.5 s, with the orange patterned maxi-dress walker following around 3.25–4.0 s. Individual posts may partly occlude them before emergence, but the walkers move in front of or between posts as they clear the curb. The crossing stream grows as more people follow and moves right across the apron, outside the active boulevard lanes. By the final frame, several leading walkers remain in the right apron, with the striped-top bundle carrier ahead of the patterned-dress walker.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "Around 4.0–5.0 s, the pale-olive-shirt shopper with a dark backpack, white shopping bag and pale lower-face mask must emerge through the left bollard gaps behind the mauve sleeveless-top/dark-trousers walker. He continues rightward across the apron behind that walker and the orange patterned maxi-dress walker through the end. Allow the changing partial occlusion as he clears the posts. His white bag remains carried in his hand, and the nearby mauve-top walker's visible bottle stays with her hand as she walks.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D3",
+          "criterion": "During 2.75–7.958333 s, the dark-top/orange-trousers cart handler advances along the left sidewalk, emerges through a bollard gap around 5.5–6.25 s and continues rightward across the left-center apron. The handler pushes a small tilted wheeled cart ahead, to the right in the travel direction, with a pale rectangular box and visible flowers carried on it. Preserve the hand-to-handle connection and the cart-ahead relation throughout the visible crossing.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During 5.5–7.958333 s, the trailing close-foreground pedestrians, including the taller man in a pale polo and dark shorts and the woman following in a knee-length dress, advance around the nearest bollard toward the left foreground apron and continue rightward.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D3",
+          "criterion": "Near the end, around 7.25–7.5 s, the grey-T-shirt youth in light shorts walking rightward across the close left-center foreground brings a hand to his nose or mouth and keeps it there through the final frame at 7.958333 s.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "case_id": "v2c_023",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Daylight and Weather",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, show daytime directional sunlight across the road, signs, vehicles and fields, with both blue-sky openings and cloud cover. Atmospheric visibility is clear and dry, without falling rain, snow or heavy fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mount Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, match the supplied f-theta fisheye model, bw_polynomial_ascending and fw_polynomial_ascending coefficients, with consistent active-pixel-grid scaling and no uncompensated overscan radial scaling. Preserve the 16:9 aspect ratio, principal point cx=637.0251463333333 and cy=505.1546223333333 on a 1280×720 grid or its uniform scaling, and the supplied full camera_to_ego transform, including translation x=2.142972m, y=-0.031628m, z=1.612459m and the forward-looking mounting orientation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, keep the ego rear-axle projection supported on the local road and the camera approximately 1.61m above local pavement, without floating or sinking. Maintain an upright, road-aligned attitude without abnormal roll, pitch or overturning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, the ego travel path, lead car, four roadwork trucks, four opposing vehicles and visible worker must remain free of unintended visible solid-body interpenetration with each other, vehicle bodies, cab doors or sills, guardrails, signs and lampposts. Exclude normal tire-road contact, connected components of one vehicle, and the worker's normal foot/step support and hand or upper-body lean into the open utility-truck doorway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Road Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible windows, the lead car, all four stationary roadwork trucks and all four opposing vehicles must be supported on their own carriageway's local pavement, without visibly floating above or sinking into it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving-Vehicle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During visible travel, the lead car, opposing articulated lorry and three opposing passenger cars must have wheels rotating about their horizontal axles relative to their bodies, in the direction consistent with forward rolling travel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Pose and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "During their visible windows, the ego vehicle, lead car, four opposing vehicles, four roadwork trucks and exposed worker must maintain continuous world positions, orientations and scales, without teleportation, numerical pose jumps or sudden rescaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Anchoring",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, roads, lane and channelization markings, guardrails, temporary and permanent signs, lampposts, deciduous trees, median grass, right verge, fields and pasture terrain must remain fixed in world coordinates, without camera-following drift, sliding or unnatural visibility popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Topology and Longitudinal Alignment",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "The main carriageway has two parallel same-direction lanes: a left work lane and an open right through lane. A separate opposing carriageway lies to the left across a raised, curbed grassy median. On the right, a narrow paved strip runs parallel outside the guardrail and grass verge; no connection from this strip into the main carriageway is visible in the clip. The available through corridor is the right lane, bounded by the left work lane and the right road edge/shoulder; no raised pedestrian sidewalk is visible immediately beside that lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "From 0.0–4.5s, the main carriageway and its longitudinal boundaries run straight toward the vanishing point up to the white maintenance trucks, rather than continuously curving left. From 6.5–7.958333s, the distant roadway and lane boundaries beyond the paired no-overtaking signs bend gently left ahead of the lead car.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane, Edge and Channelization Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "On the main carriageway, continuous solid white lines mark both the right outer edge and left median edge. At 0.0–0.583333s, the left-side diagonal white hatched taper has a solid right enclosing line that stays left of the open right lane and curves smoothly into the median edge line near the left orange temporary merge sign, without a dangling straight end inside the left lane. At 0.0–0.375s, the foreground between that taper boundary and the right edge line, up to the paired orange signs, has no broken lane-divider dashes. From 0.75s onward, a dashed white divider begins near the first yellow truck and separates the closed left lane from the open right lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "In unobstructed views, the opposing carriageway is one undivided paved surface between its outer edge lines, without a white dashed centerline splitting it into two lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Roadside Barriers, Lighting Poles and Delineators",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S5",
+          "criterion": "A continuous low metal W-beam guardrail borders the main carriageway's right shoulder throughout the clip. At 7.875–7.958333s, after the sweeper clears the left view, a post-mounted metal beam guardrail is exposed along the opposing carriageway behind the left no-overtaking sign.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S5",
+          "criterion": "Tall single-arm lampposts stand at intervals along the outer verges of both carriageways. Along the main carriageway's right shoulder, their bases are behind and outside the metal guardrail.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S5",
+          "criterion": "Short, pale delineator posts stand just outside the right guardrail. Around 2.5–3.0s, one is on the ego-approach side of the right priority/90 sign, nearer ego than that sign. At 7.958333s, another is just farther along the road than the right goods-vehicle overtaking-prohibition sign.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Roadside Fields and Tree-Line Transitions",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S5",
+          "criterion": "The right roadside transitions from an open, flat agricultural field at 0.0–2.5s to a tall deciduous tree line enclosing the right side at 4.5–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "At 2.0–4.0s, the near median and outer-left roadside are predominantly open grass and field, with taller deciduous tree rows farther ahead. As ego reaches the later work trucks, trees line the median and opposing roadside more closely. In the exposed late views at 6.333333–7.958333s, grass and tree trunks border the opposing road, with green field visible through gaps beyond them.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Traffic Signs and Corridor Signal Fixtures",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "At 0.0–0.5s, paired temporary rectangular orange signs stand on the left median and right shoulder, facing approaching ego-direction traffic. Each displays a black diagram of the right lane merging into the continuing left lane, with a black distance legend below, and carries a round yellow/amber warning lamp assembly on its top edge. The right sign's legend reads '950 m'; the exact characters of the left sign's legend are not specified because they are not reliably readable in the native reference views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S3",
+          "criterion": "The visible highway and exposed roadsides contain no permanent red-yellow-green intersection traffic-signal heads anywhere in the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "A post with two vertically stacked circular sign backs stands on the outer-left grass verge beyond the opposing carriageway, downstream of the first yellow truck and upstream of the paired '90' signs. It remains visible approaching the left frame edge around 1.67–2.0s after the first yellow truck clears.",
+          "time_scope": {
+            "start_s": 0.125,
+            "end_s": 2.083333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "A single circular grey/white sign back on a post is visible outside the right guardrail between the utility-truck and sweeper positions. It is clearly exposed during 5.5–6.5s, remains partly visible near the right edge at 6.666667s, and is out of view by 6.75s. Its face points away from approaching ego-direction traffic.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S4",
+          "criterion": "At 2.0–3.25s, paired posts on the left grassy median and right shoulder behind the guardrail face approaching ego-direction traffic. Each carries a yellow-and-white priority-road diamond directly above a circular red-bordered white speed-limit sign with black '90'.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S4",
+          "criterion": "Near the end of the clip, paired approach-facing signs stand on the left median and right shoulder. The left sign becomes exposed as ego draws past the sweeper; both are clearly visible at 7.75–7.958333s. Each is a circular red-bordered white goods-vehicle overtaking-prohibition sign, with a red truck silhouette on the left and a black passenger-car silhouette on the right.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S4",
+          "criterion": "Below the LED matrix on each yellow crash-attenuator truck, the lower-left rear displays a blue circular keep-right sign with a white down-right arrow, and the lower-right rear displays a red-bordered white roadworks triangle with a black digging-worker symbol. Apply this configuration to the first truck at 0.0–1.25s and the second at 3.25–4.85s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.85
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "At 5.5–5.833333s, the small blue circular direction sign on the utility truck's rear-left red-and-white striped panel faces approaching ego-direction traffic and displays a white arrow pointing down-left.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 5.833333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S4",
+          "criterion": "At 6.666667–7.333333s, the fourth, larger white sweeper displays rear red-and-white hazard chevrons/stripes, a lower-left blue circular keep-right sign with a white down-right arrow, and a lower-right red-bordered triangular roadworks warning sign.",
+          "time_scope": {
+            "start_s": 6.666667,
+            "end_s": 7.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Yellow-Truck Warning Boards and Flashing Sequences",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S3",
+          "criterion": "Both yellow crash-attenuator trucks have large upright rectangular rear LED matrix boards above their lower signs, facing approaching traffic. Red-and-white striped hazard panels run across the top and down both sides of each assembly. Plain horizontal metal supports below the matrix separate the display from the lower signs. Apply the first-truck view at 0.0–1.25s and second-truck view at 3.25–5.0s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "D2",
+          "criterion": "Both yellow trucks' rear matrices flash amber down-right arrows. On the first truck, the matrix is dark at 0.0s and 0.25s, lit at 0.333333s and 0.625s, and dark again at 1.125s. On the second, it is lit at 3.333333s and 3.75s, dark at 4.0s and 4.25s, and lit again at 4.625s. Corner amber warning lamps also change brightness; upper and lower lamps need not share a phase, and an illuminated arrow can coexist with bright corner lamps. These times identify observed states rather than exact switching instants or a required flash period.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.916667
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Four-Truck Work-Zone Fleet and Ego Passing Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S1",
+          "criterion": "Four distinct stationary roadwork trucks are spaced longitudinally in the left work lane, in this order: a yellow crash-attenuator truck, a second yellow crash-attenuator truck, a white utility truck, and a larger white road-sweeper with a bulky machinery body. All face forward along the carriageway and are parked parallel to it, with their vehicle bodies on the left side of the lane divider, leaving the right lane available for passage. The two yellow trucks each have a low rearward-projecting crash attenuator. Their apparent enlargement and movement toward the left image edge result from ego passing them; they do not pull into the right lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, ego proceeds within the open right travel lane without an observed lane change. The ego passes the four work trucks on their right in order: alongside the first yellow truck around 1.0–1.5s and clear by 1.67s; alongside the second around 4.67–5.25s and clear by 5.33s; alongside the utility truck's body and open cab door around 5.67–6.25s and clear by 6.33s; and alongside the sweeper's body and cab around 7.25–7.75s and clear by 7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "White Utility-Truck Configuration and Beacon",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S6",
+          "criterion": "Around 5.25–6.25s, the white utility truck's right cab door is swung outward toward the dashed lane divider, while remaining on the left-lane side. Its rear equipment bay is visibly open during the approach around 5.5–5.833333s, with equipment visible inside.",
+          "time_scope": {
+            "start_s": 5.25,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "D2",
+          "criterion": "During ego's approach and passage around 5.666667–6.0s, show active amber warning lighting from the beacon above the utility truck's cab/front roof. Bright reference samples at 5.833333s and 6.0s document the observed illumination; they are observation anchors, not required flash-phase alignment or exact switching instants. No exact flash cadence or uninterrupted illumination is specified.",
+          "time_scope": {
+            "start_s": 5.666667,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "White Sweeper Warning Lighting",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "D2",
+          "criterion": "During the sweeper passage around 7.0–7.333333s, show active amber warning lighting along the upper rear roof edge. Bright reference samples at 7.25s and 7.333333s document the observed illumination; they are observation anchors, not required flash-phase alignment or exact switching instants. No exact flash cadence or uninterrupted illumination is specified.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Maintenance Worker at the Utility-Truck Door",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "D3",
+          "criterion": "Exactly one high-visibility-clothed maintenance worker is present beside the utility truck at 5.666667–6.25s, with no other pedestrians or cyclists anywhere in the clip. The worker remains stationary on the truck's right, lane-divider side at the open cab doorway, facing or leaning inward into the cab rather than toward approaching traffic, and makes no hand-signaling gestures. The worker stays wholly on the left-lane side of the dashed divider, without stepping or extending into the active right lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Lead-Car Right-Lane Progression",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "D1",
+          "criterion": "A single grey lead passenger car stays ahead of ego in the open right lane, with no intervening vehicle. It travels forward without an observed stop or lane change. At 0.0s it is beyond the first yellow truck's rear attenuator but still short of the second yellow truck. It then progresses past the second yellow truck, utility truck and sweeper before ego reaches them. At 7.958333s it remains ahead in the right lane, beyond the paired goods-vehicle overtaking-prohibition signs and approaching the distant gentle left bend.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Opposing-Traffic Passage Events",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "At the clip opening, a white articulated lorry/semi-trailer is partially visible at the far-left frame edge on the opposing carriageway. It travels opposite to ego and finishes exiting the left edge by approximately 0.25–0.30s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.3
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "An early dark passenger car approaches on the opposing carriageway across the median, initially visible to the left of and beyond the first yellow truck. It remains exposed immediately left of that truck at 0.625s and is hidden by the truck by about 0.833333s as ego draws alongside. It does not reappear when the first truck clears around 1.5–1.666667s; the later exposed silver/grey opposing car is a distinct vehicle. The dark car's exact path and passing instant while hidden are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.666667
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "At 1.5–2.625s, a silver/grey passenger car on the opposing carriageway beyond the grassy median faces and travels opposite to ego, approaching and reaching or exiting the left frame edge around 2.4–2.6s.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 2.625
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "A late dark opposing passenger car is clearly exposed across the tree-lined median around 6.25–6.666667s. It faces and travels opposite to ego, approaches the left image edge, is partly visible there at 6.666667s, and is out of view by 6.75s. This clear late exposure is not a claim that the car first entered the scene at 6.25s.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 6.75
+          }
+        }
+      ]
+    }
+  ]
+}

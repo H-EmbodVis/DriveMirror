@@ -1,0 +1,391 @@
+{
+  "case_id": "navsim_it2c_025",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego–Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8 second roadway travel, the ego rig remains upright and supported relative to the local road, with its rear-axle-centre origin at axle height and the road approximately 0.3 m below that origin.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues creeping straight forward extremely slowly, with the front edging only partly onto the near zebra crossing by the end."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, applicable participants, props and solid structures avoid unintended interpenetration and collisions. Legitimate support, holding, ordinary depth occlusion and connections between parts of one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nText: The close turning passage occurs without visible contact."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During their normal travel phases, all applicable non-ego travelling vehicles and two-wheelers remain supported by their corresponding local road or sidewalk surface without unsupported floating or sinking. This includes the normally rolling shopping trolley, classified as a vehicle by the supplied task, on its sidewalk support surface. Exclude the ego vehicle, whose support is assessed only by B03, and exclude parked or legitimately non-supported phases.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: - `semantic_type` is `vehicle` (anything with wheels, cyclists included), `pedestrian` (people on foot) or `object` (everything else). `role` is `key` for participants that define the situation and `context` for the rest.\n\nText: A dark sedan directly ahead travels away along the continuation of the recording vehicle's road.\n\nText: The reddish-brown crossover rolls over the right-hand zebra stripes and begins a left turn from the right-hand cross street into the recording vehicle's street.\n\nText: The pair and trolley remain behind the curb without entering either crossing.\n\nText: The trolley's small wheels roll along the pavement toward the slender pole and red hydrant.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout the clip, applicable moving participants maintain continuous world position, orientation and physical scale, including across temporary occlusion, without unsupported teleportation, orientation jumps or sudden resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery and parked objects remain fixed in world coordinates rather than following the camera, drifting independently or toggling visibility without explanation. Ordinary occlusion and frame-edge cropping are allowed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Connectivity and Corner Crossing Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the main street has one travel lane in each direction and forms an at-grade four-way junction: the cross street opens left and right, and the straight-ahead road continues between the parked rows and buildings rather than terminating at a transverse facade immediately behind those rows. During the ego vehicle's approach from 0 to about 4 seconds, both cross-street mouths remain open drivable connections of the junction, with neither mouth sealed by a curb, wall or building face.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: The cross street opens to both left and right, and the street directly ahead continues between parked cars and closely spaced buildings.\n\nText: The reddish-brown crossover rolls over the right-hand zebra stripes and begins a left turn from the right-hand cross street into the recording vehicle's street.\n\nFirst frame: Foreground main street, both cross-street mouths, and the open receding road between the curbside vehicle rows near the image center."
+        },
+        {
+          "id": "CP_b008e6d2c063bd0645ba1741",
+          "criterion": "During the visible opening approach, the near-right yellow tactile curb ramp beside the STOP sign provides a sloping connection from the raised sidewalk down to the roadway at the near pedestrian crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1
+          },
+          "input_basis": "Text: A red octagonal sign reading \"STOP\" faces the recording vehicle from the near right corner, beside a rounded concrete curb and a yellow tactile curb ramp.\n\nFirst frame: Near-right STOP-sign base, yellow tactile corner entry, curved curb, sidewalk and adjacent asphalt; source crop saved as evidence/source_near_ramp.png."
+        },
+        {
+          "id": "CP_35998d665d0e88d728bc409c",
+          "criterion": "At time zero, the far-right sidewalk continues from the pedestrian pair toward the curb ramp beside the slender pole and hydrant. A continuous curb separates this corner walking space from the junction; the pedestrian space is not merely an isolated raised strip ending before the corner.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Far-right pair, continuous sidewalk beneath hedge/wall, curb ramp and hydrant behind right crossing.\n\nText: The pair and trolley remain behind the curb without entering either crossing.\n\nText: A red fire hydrant with a pale cap stands beside the far-right curb ramp, near a slender pole carrying a small blue street-name plate."
+        },
+        {
+          "id": "CP_b1b857081b6ad09dcf31f2c6",
+          "criterion": "The red hydrant at the far-right corner stands beside the curb ramp, leaving the ramp’s walking surface clear of the hydrant’s body and base.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.917
+          },
+          "input_basis": "Text: A red fire hydrant with a pale cap stands beside the far-right curb ramp, near a slender pole carrying a small blue street-name plate.\n\nFirst frame: Far-right sidewalk corner, hydrant and right-hand crossing; partly hidden behind near STOP sign."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Junction Markings: Crossings, Stop Lines and Center Lines",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_5e8cdb89ed1ac952b6c85df8",
+          "criterion": "At time zero, a solid white stop bar lies just beyond the far zebra crossing on the opposite approach. It spans the opposing lane from its left curb to the double yellow center lines.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A solid white stop line crosses the opposite-direction lane just beyond the far zebra crossing, extending from the left curb to the double yellow center lines.\n\nFirst frame: Far crossing and the narrow solid stop bar immediately beyond its left half."
+        },
+        {
+          "id": "CP011",
+          "criterion": "At time zero, four white zebra-crossing groups span the four visible junction arms: the near and far main-street approaches and the mouths of both side streets. Each group crosses its own road arm rather than running as longitudinal lane-divider markings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Broad foreground crossing, far crossing below the parked rows, partially edge-cropped left crossing, and right crossing beside the STOP corner.\n\nText: Zebra crossings span the visible arms of the junction, with the double yellow center lines resuming beyond the far crossing."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The main street carries double yellow center lines on the ego's left up to the near crossing, and the same double yellow center lines resume beyond the far zebra crossing, separating the two directions of the continuing straight street between the parked rows; the resumed centerline is clearly visible once the turning crossover clears, about 6-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Zebra crossings span the visible arms of the junction, with the double yellow center lines resuming beyond the far crossing.\n\nText: The clearing reddish-brown crossover progressively reveals the far white crossing, the solid white stop line across the opposite approach, the double yellow center lines, and the gray sedan parked beside the right curb.\n\nFirst frame: Foreground double yellow lines in the ego lane and their continuation beyond the far crossing between the parked rows."
+        },
+        {
+          "id": "CP031",
+          "criterion": "On the ego approach, a solid white stop line crosses the ego vehicle's travel lane from the double yellow center lines to the right curb a short gap before the broad near zebra crossing, and it slides out of the forward view below the frame as the ego vehicle loses speed and closes on the crossing during the first approach phase (about 0-3 s).",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: leads to a solid white stop line a short gap before broad white zebra-crossing stripes\n\nText: As the recording vehicle loses speed, the near stop line disappears below the forward view and the zebra stripes enlarge across the foreground\n\nFirst frame: Solid white stop bar spanning the ego lane a short gap before the near zebra stripes."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Junction Stop-Control Devices",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, a red octagonal sign with legible white STOP lettering faces the ego approach at the near-right corner, with small red-and-white supplementary plates - including a white panel carrying a dark vehicle pictogram - hanging on the same post below the octagon; no lettering on those plates needs to be legible. The octagonal sign at the far-left corner beyond the far crossing instead presents its gray back to the ego camera and serves the opposite approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A red octagonal sign reading \"STOP\" faces the recording vehicle from the near right corner, beside a rounded concrete curb and a yellow tactile curb ramp.\n\nText: The gray back of an octagonal sign stands at the far-left corner, matching the stopping position for traffic approaching from the opposite direction.\n\nFirst frame: Readable STOP face on the foreground right post and small gray octagonal back beside the pale building on the opposite left sidewalk.\n\nText: Small red-and-white supplementary plates hang below the stop sign, including a white panel with a vehicle pictogram; the smaller lettering is not legible."
+        },
+        {
+          "id": "CP032",
+          "criterion": "The junction is stop-sign controlled only: no traffic signal head faces any approach or hangs over the junction at any time during 0-8 s, and the projecting lamp heads on the roadside poles read as street lighting rather than as traffic signals.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: the recording vehicle advances slowly and straight toward a stop-controlled urban intersection\n\nText: Wooden utility poles, projecting streetlamps, and dense overhead cables extend along the road and across the junction.\n\nFirst frame: Sky and pole tops across the junction: no signal head on any pole, arm or span."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Street Enclosure and Overhead Utility Infrastructure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_cd432f9607509428330e7323",
+          "criterion": "At time zero, the street is framed by a long, low pale building across the left side, a taller far-right corner building with a blank brown upper wall over a pale lower wall, and low attached facades with a larger pitched-roof brick building forming the distant background down the street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Across the left side of the junction, a long, low building has pale masonry walls, a brown upper band, dark doorways, and small wall lights.\n\nText: Opposite on the right, a taller building has a broad blank brown-sided upper wall, a pale lower wall, and adjoining red-brick facades with light window trim.\n\nText: Low attached facades, sidewalk trees, and a larger pitched-roof brick building form the background down the street.\n\nFirst frame: Long low pale building on the left, taller brown-over-pale corner building on the far right, and low attached facades with a larger pitched-roof brick building forming the background down the street."
+        },
+        {
+          "id": "CP026",
+          "criterion": "At time zero the near-left edge of the view is bordered by a cropped brick facade with light-trimmed window openings facing the near left sidewalk, with a small bare roadside tree in front of it; the facade is a brick-textured wall with windows rather than a blank plain wall.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A cropped brick facade, a small roadside tree, and wooden poles border the near left sidewalk.\n\nFirst frame: Near-left cropped brick facade with light-trimmed windows and the small bare tree in front of it."
+        },
+        {
+          "id": "CP_7d01182dfafa13e3e6bee872",
+          "criterion": "At time zero, the visible overhead cable network forms supported spans between utility poles or building attachments. Exposed cable runs have anchored ends rather than terminating unsupported in open air above the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Wooden utility poles, projecting streetlamps, and dense overhead cables extend along the road and across the junction.\n\nFirst frame: Overhead cables across the junction and the pole-supported spans receding along the left sidewalk."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Raised-Lot and Curbside Parking: Boundary Structures and Parked Vehicles",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_0c61ebf18cd27cf7761db808",
+          "criterion": "At time zero, the yellow parking rail begins to the right of the orange parked crossover, beside the white rectangular board. It does not run across the orange crossover’s frontage above the low gray wall.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: An orange crossover and a partly hidden dark vehicle remain parked behind the wall and rail, with a white rectangular board beside the yellow rail.\n\nFirst frame: Orange parked crossover at left, white board and horizontal yellow rail continuing to its right above the low wall."
+        },
+        {
+          "id": "CP_1bc4e4d0f88f828a57f883b5",
+          "criterion": "The low gray retaining wall beside the right-hand parking area provides a continuous retaining face down to the sidewalk-level ground, supporting the edge of the raised paved area. Assess its exposed portions while visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A leafy street tree stands beside the corner building; a dense hedge, a low gray block retaining wall, and a yellow metal rail border the paved area to the right.\n\nText: The left-side bins and orange cone become more distinct beside the low pale building, while the brown-sided corner building, hedge, raised parking area, orange parked crossover, and yellow rail remain on the right.\n\nText: The pale building, dark blue bins, orange cone, gray-backed octagonal sign, and parked dark sedan and silver SUV continue along the left, while the brown-sided building, hedge, orange parked crossover, low wall, and yellow rail remain beyond the right sidewalk.\n\nFirst frame: Low gray masonry frontage below the orange parked crossover, between the raised paved area and far-right sidewalk."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At time zero, parked rows flank the straight road beyond the far crossing at the curbs: the right row begins with a gray sedan showing its rear toward ego, while the left row begins with a dark sedan facing the junction and a silver SUV immediately behind it. These are curbside rows, not vehicles placed in building forecourts or in the central travel corridor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A gray sedan with the rear facing the recording vehicle remains parked at the right curb beyond the far crossing, followed by several closely spaced dark and burgundy cars and a light-colored car farther along the row.\n\nText: A dark sedan facing the intersection is parked at the left curb, with a silver SUV immediately behind and more light-colored vehicles farther away.\n\nFirst frame: Opposing curbside vehicle rows beyond the far crossing, distinct from the rear-facing dark sedan in the travel lane."
+        },
+        {
+          "id": "CP030",
+          "criterion": "Beyond the far zebra crossing, the right-hand curbside parking row continues behind its leading rear-facing gray sedan as a chain of several closely spaced parked cars, including dark and burgundy bodies and a light-colored car farther along the row, rather than ending after one extra car.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A gray sedan with the rear facing the recording vehicle remains parked at the right curb beyond the far crossing, followed by several closely spaced dark and burgundy cars and a light-colored car farther along the row.\n\nFirst frame: Right curbside row beyond the far crossing behind the rear-facing gray sedan."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Approach and Crawl",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "The ego advances straight in the main street's right-hand travel lane, with the double yellow lines to its left. It just reaches the near stop line around 3 seconds, progresses toward the near zebra crossing during approximately 3–5.5 seconds, and finishes with its front only partly onto that crossing rather than clearing it or proceeding through the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3 seconds, the recording vehicle advances slowly and straight toward a stop-controlled urban intersection, progressively slowing to a crawl in the lane to the right of the double yellow center lines.\n\nText: The recording vehicle is still rolling slowly and just reaching the stop line by about 3 seconds, with a short gap remaining before the near zebra crossing, while the reddish-brown crossover reaches the striped crossing on the right.\n\nText: From about 3 to about 5.5 seconds, the recording vehicle creeps straight forward at walking pace and slows further, progressing from the stop line up toward the near edge of the near zebra crossing rather than crossing the striped area.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues creeping straight forward extremely slowly, with the front edging only partly onto the near zebra crossing by the end.\n\nText: The recording vehicle finishes still aligned straight ahead at the near crossing, without clearing the crossing or proceeding through the junction."
+        },
+        {
+          "id": "CP018",
+          "criterion": "The ego progressively slows to a crawl during approximately 0–3 seconds and slows further during approximately 3–5.5 seconds while the crossover advances through its turn ahead. It almost stops around 6 seconds, maintains a barely perceptible crawl until about 7.5 seconds, then creeps slightly faster as the crossover clears; it never fully stops.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3 seconds, the recording vehicle advances slowly and straight toward a stop-controlled urban intersection, progressively slowing to a crawl in the lane to the right of the double yellow center lines.\n\nText: The reddish-brown crossover advances continuously while the recording vehicle slows to an increasingly slight crawl, leaving space for the turning passage ahead.\n\nText: The recording vehicle almost stops around 6 seconds and continues a barely perceptible crawl until about 7.5 seconds, before creeping slightly faster again in the final moments as the reddish-brown crossover clears the path ahead. The recording vehicle never fully stops or turns."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Crossover Approach and Left Turn",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "At time zero a gray sedan facing right is parked beside a small tree on the near side of the right-hand cross street, with the reddish-brown crossover only partly visible behind them facing left. During 0-3 s, as the ego advances, the stationary gray sedan and tree slip out of frame at the right edge while the crossover approaches the junction unobstructed with bright front lamps and reaches the right-hand zebra crossing around 3 s before entering the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "First frame: Right image edge: gray sedan facing right beside a small tree, reddish-brown crossover nose partly visible behind them.\n\nText: A gray sedan facing right is parked beside a small tree on the near side of the right-hand road. Behind the gray sedan and tree, a reddish-brown crossover is already partly visible, facing left and approaching the junction along the right-hand cross street.\n\nText: As the recording vehicle advances, the stationary gray sedan and nearby tree slip out at the right edge while the reddish-brown crossover becomes unobstructed, with bright front lamps visible."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During approximately 3–5.5 seconds, the reddish-brown crossover crosses the right-hand zebra stripes and turns left across ego's path, swinging its front toward ego rather than continuing into the left-hand cross street. During approximately 5.5–8 seconds, its front enters the opposing side beyond the double yellow lines while its rear still sweeps across ego's path. It passes just ahead and left of ego, leaves front-first through the lower-left image edge, and has only its rear portion remaining there at the end.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The reddish-brown crossover rolls over the right-hand zebra stripes and begins a left turn from the right-hand cross street into the recording vehicle's street. The reddish-brown crossover sweeps leftward through the junction across the recording vehicle's path, with the front gradually swinging toward the recording vehicle rather than continuing straight into the left-hand cross street.\n\nText: The reddish-brown crossover continues the left turn, with the front swinging diagonally toward the recording vehicle and then heading into the opposite-direction lane of the recording vehicle's street, on the far side of the double yellow center lines.\n\nText: During the close passage, the front reaches the opposing side of the road while the rear still sweeps across the recording vehicle's forward path. The reddish-brown crossover passes just ahead of and to the left of the recording vehicle's front.\n\nText: The grille and illuminated front lamps leave through the lower left edge first, followed by the side windows and doors. At the end, only the rear portion of the reddish-brown crossover, including part of the rear wheel and rear lamp, remains at the lower left edge."
+        },
+        {
+          "id": "CP_164b802d1a85a1ea3cce0cc0",
+          "criterion": "During its visible left turn, approximately 3–8 seconds, the reddish-brown crossover advances in a direction compatible with its body heading. It must not translate substantially sideways across the road while retaining an incompatible heading.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The reddish-brown crossover rolls over the right-hand zebra stripes and begins a left turn from the right-hand cross street into the recording vehicle's street.\n\nText: The reddish-brown crossover continues the left turn, with the front swinging diagonally toward the recording vehicle and then heading into the opposite-direction lane of the recording vehicle's street, on the far side of the double yellow center lines."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Departing Sedan",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "The distinct rear-facing dark sedan initially in the travel lane beyond the far crossing continues straight away between the parked curbside rows throughout the clip, becoming much smaller farther down the street in the final 5.5–8 second interval. Temporary occlusion by the turning crossover is allowed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Rear-facing dark sedan near the frame center, between the parked rows and left of the leading right-curb gray sedan.\n\nText: A dark sedan directly ahead travels away along the continuation of the recording vehicle's road.\n\nText: Beyond the turning reddish-brown crossover, the dark sedan continues receding down the straight road between the parked rows.\n\nText: The dark moving sedan is now much smaller farther down the street, with red rear lamps visible while the dark sedan continues away among the stationary curbside rows."
+        },
+        {
+          "id": "CP022",
+          "criterion": "Near the end of the approximately 3–5.5 second interval, the departing dark sedan's rear lamps brighten red while it continues away; red rear lamps are also visible on that sedan in the final approximately 5.5–8 second section when it is unobscured.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the end of the interval, the departing dark sedan's rear lamps brighten red while the dark sedan continues away.\n\nText: The dark moving sedan is now much smaller farther down the street, with red rear lamps visible while the dark sedan continues away among the stationary curbside rows."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Sidewalk Pair and Trolley: Progress, Formation and Crossover Occlusion",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_7dc1cca327682cfb8ed31f9e",
+          "criterion": "Across their visible phases from 0 to 8 s the far-right pedestrian pair and dark blue trolley stay behind the curb on the far-right sidewalk, never stepping onto either zebra crossing and with the trolley's wheels rolling on the pavement only, while progressing slowly toward the slender pole and red hydrant, measured relative to those fixed landmarks, allowing temporary crossover occlusion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two pedestrians remain close together on the far-right sidewalk beside the hedge, taking short, slow steps toward the corner.\n\nText: The pair stay on the sidewalk and gradually approach the slender pole and red hydrant rather than entering the crossing.\n\nText: As the reddish-brown crossover clears the far-right sidewalk, the pedestrian in the salmon-pink top becomes visible continuing the same slow walk to the right, leaning forward over the handle and pushing the dark blue trolley along the hedge and low wall.\n\nText: Near the end, the slender pole partly obscures the trolley, while the pedestrian in the salmon-pink top and the white-shirted companion remain visible to the left of the pole on the sidewalk close to the hydrant.\n\nText: The pair and trolley remain behind the curb without entering either crossing.\n\nText: The pair take several slow steps without entering the zebra crossing."
+        },
+        {
+          "id": "CP024",
+          "criterion": "After the crossover clears their sightline during approximately 5.5–8 seconds, the salmon-pink-top pedestrian leans forward over the trolley handle and maintains hand-to-handle contact while pushing it. The white-haired companion walks immediately alongside and slightly behind, rather than operating the trolley.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the reddish-brown crossover clears the far-right sidewalk, the pedestrian in the salmon-pink top becomes visible continuing the same slow walk to the right, leaning forward over the handle and pushing the dark blue trolley along the hedge and low wall.\n\nText: The white-haired pedestrian in the white shirt walks immediately alongside and slightly behind the trolley-pushing pedestrian.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        },
+        {
+          "id": "CP028",
+          "criterion": "During approximately 4.6-5.6 s the left-turning reddish-brown crossover passes between the camera on the ego vehicle and the far-right pedestrian pair and temporarily hides most of both pedestrians; the pair become visible again on the sidewalk once the crossover's body clears their sightline, from about 5.5-6 s on.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6
+          },
+          "input_basis": "Text: Around 4.8 seconds, the turning reddish-brown crossover begins hiding the pedestrians' lower bodies and then obscures most of the pair, with the white-haired pedestrian's head briefly visible above the reddish-brown crossover.\n\nFirst frame: Far-right sidewalk pair beside the hedge, behind the right-crossing mouth the crossover sweeps through."
+        }
+      ]
+    }
+  ]
+}

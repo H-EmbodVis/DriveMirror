@@ -1,0 +1,502 @@
+{
+  "case_id": "navsim_v2c_039",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Weather, Lighting, and Road Surface",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, show bright, clear daytime conditions with direct sunlight, distinct ground shadows, no precipitation, and a uniformly dry road surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use a pinhole camera with fx = fy = 1030.0, cx = 640.0, cy = 373.3333333333333 at 1280×720, or an exact uniform scaling. Reproduce the supplied 4×4 camera_to_ego transform within standard floating-point tolerance, using the rear-axle ego frame (+X forward, +Y left, +Z up) and Blender camera convention (−Z forward, +Y up).",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Support Height and Road-Following Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, maintain source-consistent local road support: approximately 0.30 m rear-axle height and 1.82 m camera eye height. Keep the rig upright and steadily road-following while preserving calibrated camera-to-ego pitch and roll, without levitation, pavement sinking, overturning, or erratic pitch/roll.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, avoid clearly visible unintended 3D interpenetration among vehicles, pedestrians, curbs, sidewalks, poles, and buildings. This includes the crossing pedestrian beside the parked maroon sedan and passing through the open gap between the silver sedan's front and the maroon sedan's rear during 2.5–4.25s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, wherever tire-to-road contacts are resolved, all applicable moving and parked non-ego roadway vehicles must rest on the local road surface without visibly floating above it or sinking below it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving Vehicle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During normal forward travel throughout the clip, observable wheels and rims/spokes must rotate about their horizontal axles relative to the vehicle body in a forward-motion-consistent direction rather than remain static. Applicable examples include the foreground grey SUV at 0.0–0.75s and the later maroon and light-colored oncoming vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving Participant Continuity and Identity Stability",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout their visible intervals, the ego vehicle, crossing pedestrian, and oncoming/distant moving vehicles must have continuous 3D positions and attitudes, without unsupported teleportation, position jumps, or instantaneous heading/pitch/roll snaps. The pedestrian and non-ego moving vehicles must also retain stable physical scale and identity, without scaling pops, stretching/shrinking, or identity swaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Anchoring and Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, source-static road surfaces, curbs, sidewalks, buildings, street trees, roadside poles, and overhead sign/signal mast arms must remain fixed in world coordinates rather than follow the advancing camera, and must not inexplicably flicker or appear/disappear while unoccluded inside the camera frustum.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Connectivity and Curb Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "At the approached signalized intersection, the paved avenue must continue straight beyond the junction from 5.0s onward, not terminate at a dead end or T-junction wall. An at-grade cross street must open left between the near- and far-left corners from 5.0s, and right between the near-right commercial block beyond the lead parked white van and the far-right corner block from 5.5s, in exposed views through the clip end.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S5",
+          "criterion": "During 3.5–6.5s, beside the tall beige building and white compact car at the outer-left curb upstream of the near-left intersection corner, the left curb and sidewalk edge must follow a continuous straight line, with no recessed forecourt parking bay cut into the sidewalk.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Pavement Marking Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "In exposed, sufficiently resolved portions of the approached block and the avenue beyond the intersection, show a double-solid-yellow center division between opposing directions. During 2.5–6.5s, the approached block’s center division bends left relative to ego travel, providing space for the ego-side left-turn pocket. Distant continuation must retain the yellow center division without requiring its two strips to remain separately resolvable at small image scale.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During 5.75–7.958333s, the ego left-turn pocket must lie between the yellow center division and a solid longitudinal white separator on its right, with the motor through lane beyond that separator. A legible white 'ONLY' legend must lie wholly inside the pocket, upright to the ego approach. During 7.0–7.958333s, a white curved left-turn arrow must appear ahead of 'ONLY' inside the pocket. Assess the white separator independently of whether the yellow center division is rendered as two separate strips or one fused band; whether the yellow center division is double-solid is outside this assessment.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 7.25–7.958333s, the exposed right-hand motor through/right lane alongside the left-turn pocket's 'ONLY' legend and arrow must remain bare asphalt without a painted directional arrow.",
+          "time_scope": {
+            "start_s": 7.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "During 6.5–7.958333s, before the cross street at the downstream ends of the left-turn-pocket divider and bicycle-corridor lines, there must be no transverse solid white stop line spanning the ego left-turn pocket and motor through lane.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout exposed portions of the approached block, the narrow bicycle corridor between the ego motor lane and right curbside parking row must have two continuous parallel solid white boundaries, one on each side. During 7.5–7.958333s, a white bicycle stencil must lie inside this corridor beside the parked white cargo van and gold crossover; stencil presence is assessed independently of whether the outer parking-side line is present.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "During exposed views at 0.0–4.5s, the inner opposing turn-only lane immediately left of the double yellow lines must have a solid white outer-left boundary separating it from the outer curb corridor. Its white 'ONLY' legend must face opposing traffic during 0.0–2.5s, appearing upside-down to ego, and an opposing-facing curved turn arrow must be present during 3.0–4.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Intersection Signal Assemblies and Displayed States",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S3",
+          "criterion": "During 5.0–7.958333s, the far-side horizontal mast arm extending left from the far-right corner pole must carry three vertical signal heads facing the ego approach: a middle and rightmost pair over the through corridor, plus a third head near the arm's left end. All three must expose their front lens/visor faces toward ego.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S3",
+          "criterion": "In exposed views during 4.0–7.958333s, the near-left corner pole supports a right-extending signal arm. Preserve the prominent dark-backed vertical head at its right tip and the two slimmer yellow-backed or obliquely viewed housings inboard, with two rectangular sign backs interleaved along the arm; these show backs or sides rather than the ego-facing lens fronts of the far-side assembly. In the clearer 6.0–7.958333s views, also preserve the lower pair of elongated yellow-backed heads and the smaller corner signal housing above the sidewalk. The exact support attachment of these lower, overlapping heads is not resolved.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "D2",
+          "criterion": "During 5.0–7.958333s, the middle and rightmost approach-facing heads on the far-side mast show green bottom aspects with no observed change to another color. The leftmost head has an intermittently visible warm non-green aspect: it is bright in views at 5.5, 6.5 and 7.5–7.958333s, and dark or much dimmer in views at 5.0, 6.25 and 7.0–7.25s. Preserve this visible bright/dim variation rather than require uninterrupted illumination. The precise warm hue, symbol and electrical flash frequency are not specified.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs and Sign Gantries",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "During 7.0–7.958333s, the far-side signal mast must carry two white rectangular panels beside the left and middle approach-facing heads and a horizontal blue street-name panel immediately right of the rightmost head. The blue panel must remain visibly exposed, not omitted or completely hidden by foreground foliage. Unreadable small text need not be transcribed.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "During 0.0–1.666667s, a white rectangular regulatory sign on a right-side sidewalk post must face the ego approach and legibly display both 'SPEED LIMIT' and '25'.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.666667
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S4",
+          "criterion": "During exposed views at 6.5–7.958333s, show the vertical stack of light rectangular parking/regulatory sign faces on a right-side curbside post beside the gold crossover’s rear. Preserve the two prominent front-facing rectangles above one another. Do not require an exact total of three plates on that post: smaller oblique or overlapping panels are not resolved well enough to establish that inventory or shared mounting. Small text need not be transcribed.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S4",
+          "criterion": "During 7.333333–7.958333s, a white rectangular supplemental sign near or beyond the parked white cargo van on the right must face the ego approach and legibly display the black word 'END'.",
+          "time_scope": {
+            "start_s": 7.333333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S4",
+          "criterion": "During 0.0–4.0s, a mast arm from a left-side sidewalk pole must extend over the opposing lanes and carry exactly three distinct rectangular panels spaced at inner, middle, and outer positions. They must face opposing traffic away from ego, showing plain grey backs to the camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "During 4.5–7.5s, the ego-side overhead lane-control mast before the intersection must carry three approach-facing white rectangular signs: leftmost above the left-turn pocket with a curved left arrow and 'ONLY'; middle above the through lane with a combined straight/right split arrow; and rightmost with 'PARKING' above a downward arrow.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Sidewalk Streetscape and Roadside Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Throughout exposed sections, paved sidewalks line both sides of the avenue, with visible curb edges separating the pedestrian surfaces from the asphalt roadway and curbside parking. The left sidewalk lies between the outer-left curb corridor and building frontage up to the near-left intersection corner; the right sidewalk lies between the parked row and building frontage. Apply the curb requirement where the edge is exposed, without inventing a metric curb height behind vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, rows of street trees with recognizable trunks and canopy volumes must stand along both sidewalks between curbside parked vehicles and building frontages; the left-side row consists of small street trees.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, multi-story building volumes must line the left sidewalk through the near-left intersection corner. On the right, continuous multi-story commercial building volumes must line the sidewalk behind the street trees along the block.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, tall dark streetlamp poles with curved overhanging luminaire arms must be present along both sidewalks of the approached avenue.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "During 3.5–7.958333s, a tall wooden utility pole with horizontal crossarms must stand on the near-left sidewalk before the near-left intersection signal mast.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "In exposed views around 2.5–3.25s, an upright dark rectangular roadside post or kiosk stands at the right curb/sidewalk edge beside the rear portion of the parked silver sedan. It is farther back along the row than the pedestrian gap between that sedan’s front and the maroon sedan’s rear, and leaves the right image edge as ego advances. Its precise function is not required.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 3.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Curbside Parked Vehicle Rows",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S1",
+          "criterion": "Across their visible intervals during 0.0–7.958333s, the scoped right curbside group contains ten distinct vehicles, from the nearest dark passenger coupe/car at the start to the lead white cargo van before the junction. They form one stationary row on the road side of the curb, outside the bicycle strip, parallel to the curb and facing ego’s travel direction with rears toward the camera. In order toward the intersection, the row comprises the dark coupe/car, dark SUV, white SUV, silver sedan, maroon sedan, dark crossover, grey minivan, dark SUV, gold crossover and white cargo van. The silver-front/maroon-rear gap and the directly adjacent gold-crossover/white-van end pair remain identifiable; no vehicle intervenes in the end pair. Maintain their curb-relative positions as ego passes, without pull-outs. Do not impose a precise world-space lateral offset between the gold crossover and van from their perspective image alignment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "Across exposed intervals during 0.5–7.0s, preserve the six-vehicle outer-left curb group scoped from the nearest black sedan through the small white compact beside the tall beige building: black sedan, white sedan, red/maroon van, dark sedan, silver sedan/wagon, then the white compact. They occupy the road-side curb corridor outside the opposing turn-lane white boundary and remain fixed relative to the curb as ego passes. The first five are parallel-parked facing against ego’s travel direction; the far white compact also presents its front toward ego at the curb, without prescribing its exact yaw. Keep that last compact present whenever exposed, including the 4.0–6.75s views. The initial moving grey SUV, moving maroon sedan and later light-colored oncoming sedan are separate objects, not members or later trajectories of this parked group. Any partially visible car upstream of the nearest black sedan lies outside this six-car scope.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Ego Progression and Approach Clearance",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, ego must travel continuously forward in the main through lane, bounded left by the double yellow lines and later the white left-turn-pocket separator, and right by the bicycle-lane white boundary. It must not stop, reverse, or change into the turn pocket, opposing lanes, or bicycle corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S1",
+          "criterion": "During 2.0–7.958333s, do not add an unrelated blocking object or an additional non-ego participant in the exposed ego through corridor. During 5.5–7.958333s, likewise keep the visible left-turn pocket free of such additional content. This is an additional-content requirement only: exclude from this assessment the clearance timing of the mid-block adult crossing left-to-right toward the right curbside parked row, the placement of the parked rows along both curbs, the trajectories of the initial grey SUV and subsequent maroon and light-colored oncoming cars, and ego lane keeping.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Oncoming Encounters and Downstream Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "During 0.0–1.0s, the foreground grey SUV is the first oncoming vehicle: it approaches and passes in the opposing lane immediately left of the double yellow lines, initially presenting its front toward ego with a heading opposite ego’s. As the two vehicles pass, part of the SUV remains visible at the left image edge at 0.5–0.75s, and it is completely out of view by 1.0s. It stays distinct from the curbside parked vehicles and does not cut into ego’s lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "During 2.0–6.75s, the second oncoming vehicle is a low-profile maroon passenger sedan, clearly identifiable in the closer 3.5–6.5s views. It advances in the opposing corridor left of the double yellow lines through the mid-block bend, without entering ego’s side. It is still partly visible at the left edge at 6.5s and is completely out of view by 6.75s. Keep it separate from the tall red/maroon van parked in the outer-left group and from the later light-colored oncoming sedan. Its low sedan body and its oncoming trajectory are attributes of this one encounter.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "During 4.0–7.958333s, a third oncoming light-colored passenger car must approach from the intersection in the opposing corridor left of the double yellow lines, with an opposing heading, and remain visible ahead on the left at the final frame. It must be distinct from the stationary white compact car at the outer-left curb beside the tall beige building.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S1",
+          "criterion": "Across sampled exposed views during 5.0–7.958333s, at least two distant vehicles must be visibly present beyond the intersection in the avenue's straight-ahead downstream ego-direction corridor.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Pedestrian Presence and Roadway Interaction",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "One adult is already in the ego through lane at 0.0s and walks left-to-right across the remaining through lane and bicycle strip. The adult clears the through-lane boundary by about 2.0s while ego is still behind the parked white SUV, then reaches the street-facing side of the right parked row by about 2.75s. During roughly 2.5–4.25s, continue beside the parked maroon sedan’s rear-left quarter into the gap between its rear bumper and the silver sedan’s front. After clearing the through lane, remain to its right as ego approaches the gap. Allow the observed partial car occlusion and departure from the right image edge near 4.2s; a completed arrival on the sidewalk is not visible. Define this route by the roadway and parked cars even if the bicycle paint is imperfect; do not require an unmeasured two-car-length clearance distance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D3",
+          "criterion": "During exposed views at 5.5–7.958333s, an adult pedestrian must be present on the near-left corner sidewalk beside the utility and signal poles and remain there at the curb, without entering the opposing lane or crossing in front of the approaching oncoming sedan.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D3",
+          "criterion": "During exposed views at 5.5–7.5s, preserve an additional adult pedestrian on the left sidewalk along the tall beige building, upstream of the near-left intersection corner and its utility/signal poles. As ego passes, this adult remains on the sidewalk on the building side of the curb, without entering the opposing roadway. This is a separate person from the adult at the near-left intersection corner beside the utility/signal poles and the mid-block adult crossing left-to-right toward the right curbside parked row. The leftward movement in the image alone does not prescribe a walking direction or speed.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.5
+          }
+        }
+      ]
+    }
+  ]
+}

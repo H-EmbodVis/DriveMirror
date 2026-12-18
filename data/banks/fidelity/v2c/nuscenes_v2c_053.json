@@ -1,0 +1,536 @@
+{
+  "case_id": "nuscenes_v2c_053",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Nighttime Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene is dark nighttime, with an unlit night sky and dark ambient surroundings; active vehicle headlights and overhead streetlights illuminate the wet asphalt and roadside verge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the render camera reproduces the supplied pinhole intrinsics: fx=1013.1338, fy=1013.1338, cx=653.0136, cy=393.2057 on a 1280×720 grid, or a uniform resolution scaling thereof. It also reproduces the supplied 4×4 camera-to-ego mounting transform under the stated coordinate conventions, approximately 1.701 m forward, 0.016 m left and 1.511 m up from the rear-axle road-surface origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Rig Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle's camera rig maintains a source-consistent height of approximately 1.51 m above the local road and a stable upright roll/pitch attitude. Mild pitch variation over the traffic-calming stripe band is allowed; levitation, ground sinking and overturning are not.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, modeled vehicles, pedestrians and solid roadside objects—including refuse bins, railings, gates, walls and raised curbs—remain geometrically separate without unintended visible solid-body interpenetration. Normal tire-to-ground and foot-to-ground support contact is permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Actor Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, all modeled non-ego vehicles and two-wheelers maintain proper tire contact with their local road, driveway or apron surface, and pedestrians plant their stance feet on the local asphalt or raised curb/walkway beneath them. Neither tires nor stance feet float above or sink into their supporting surfaces.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Motion Continuity and Pedestrian Heading",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle follows a smooth, continuous world-space position and orientation trajectory, without frame-to-frame teleportation, position jumps or abrupt angle snaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "During their visible intervals within 0.0–7.958333 s, all modeled pedestrians maintain continuous world-space trajectories and constant physical body scale, without teleportation, position jumps or sudden resizing. During 1.5–5.5 s, the roadward member of the first approaching left-side pair keeps body yaw aligned with the tangent of the curving walking path rather than crab-walking with a fixed world yaw.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, asphalt, raised curbs, boundary walls, fences, gates and static roadside furniture—including traffic signs, streetlight poles and wheeled bins—remain fixed in world coordinates without drifting, sliding or following the camera. Static roadside furniture also has no unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Main Road and Side-Access Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the main road is a narrow, undivided two-lane single carriageway with a left-hand ego lane and a right-hand opposing lane on a shared flat or sloped roadbed, without grade separation or a raised median. It curves gently left beyond the foreground traffic-calming band.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "During 1.0–6.5 s, an open paved side-road/access branch joins the right side of the main road beyond the traffic-calming band. At the waiting van, the opening interrupts the raised right road edge and roadside verge.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During 1.0–4.0 s, the gated driveway/parking access on the left, before the traffic-calming band, forms a paved recess set back from the main-road edge. Its entrance apron occupies the space between the road edge and the recessed gate/car area; it does not project as an isolated raised block into the travel lane. The exact curb-drop height and ramp profile are not specified.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Lane and Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a continuous, unbroken solid white longitudinal centerline separates the left-hand ego lane from the right-hand opposing lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 3.5–6.5 s, white junction-throat or edge markings cross the asphalt mouth of the right-side access in front of the waiting van, delineating the access boundary with the right-hand main-road lane.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "During 0.25–3.0 s, the foreground traffic-calming band consists of parallel light-colored or yellow diagonal stripes angled obliquely across the roadway, not transverse zebra-crosswalk bars or unmarked asphalt. The band spans the full width of both lanes across the solid white centerline.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During 0.5–5.25 s, a white straight-ahead directional arrow is painted in the left-hand travel lane immediately downstream of the foreground traffic-calming band and points along the recording vehicle's forward travel direction.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "During 6.75–7.958333 s, a second white directional arrow is painted in the opposing right-hand lane beyond the left bend. Viewed from ego, it lies just beyond that lane's pavement text, farther along the road from ego, and its arrowhead points toward the foreground in the oncoming direction.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "During 6.666667–7.958333 s, the opposing lane after the left bend carries white painted text reading the five-letter English word 'AHEAD', not 'SLOW', to the right of the centerline, oriented for oncoming traffic and appearing upside down from ego's view. During 3.9–6.4 s, before the bend while the waiting vehicle remains in view, the opposing lane near the junction mouth has no prematurely legible or self-luminous pavement word.",
+          "time_scope": {
+            "start_s": 3.9,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Traffic Signs and Street-Name Board",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "The right-side access mouth has two No Entry signs, each a red circle with a horizontal white bar. Their fronts face outward toward traffic approaching on the main road; they restrict entry into the access. In the early views, the far-corner sign has a light rectangular backing and stands to the left of the van's headlights, while the near-corner sign stands beside/above the van on the right side of the opening. As ego passes the junction, the signs move toward the right image edge. The far-corner sign is still visible at 7.5 s, and both signs are outside the frame at clip end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "During 0.0–3.5 s, a small horizontal green rectangular street-name board is mounted immediately above/beside the near-corner No Entry sign at the right-side access opening. Its small lettering need not be legible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "During 6.75–7.958333 s, a post-mounted rectangular warning board stands on the left verge along the curve, facing approaching traffic in the left-hand lane. Its upper white field contains a red-bordered triangular hump warning, above a lower red panel with white 'SLOW' text.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Road-Edge Structures and Enclosure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a raised left curb separates the asphalt travel lane from the verge/walkway, with the recessed driveway access on the left before the traffic-calming band. During 0.0–2.5 s, a residential wall or fence with gate pillars is set back behind the left verge and bins. During 0.0–1.8 s, the curb in front of that boundary, pale sacks and bins remains open to the road, without an added continuous metal post-and-rail barrier at the curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "During 1.0–4.3 s, a light-colored vertical-bar metal gate lies along the recessed left driveway/boundary before the traffic-calming band. It follows the recessed access boundary rather than standing across the roadside walkway as a transverse barrier.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 4.3
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "During 3.5–6.5 s, a light-colored fence/railing and low wall border the right roadside corner and curve behind the right curb immediately beyond the side-road opening and waiting van.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "During 1.0–2.5 s, a rectangular drain cover or grate is set into the asphalt of the left-hand lane near the left curb, immediately upstream of the foreground traffic-calming band.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, tree trunks and dark canopy/foliage border and enclose the right side of the main-road corridor beyond the right-side junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Left-Verge Refuse Placement",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S1",
+          "criterion": "During 0.0–3.5 s, upright wheeled refuse bins stand along the left curb/verge on the approach to the traffic-calming band. During 0.0–0.4 s, pale refuse sacks or bags lie on the same verge in the close lower-left foreground, upstream of the bins. In the 3.5–5.4 s views of the first pedestrian pair, the bins remain on the verge/driveway side of their walking corridor; no bin is positioned between the two walkers or in front of the kerbward walker so as to occlude that person.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Streetlights and Vehicle Illumination",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "At the start of the clip, a tall streetlight stands at the near-right corner of the access, to the right of the waiting van and near-corner No Entry sign, with its overhead lamp lit. As ego approaches and passes the junction, the pole remains beside the van in the scene and is visible through approximately 5.8 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "During 1.5–7.958333 s, at least three spaced, illuminated pole-mounted streetlights follow the left-curving road beyond the junction. During 3.0–7.958333 s, the tall arched poles of this corridor row stand along the right roadside, not as a tall-pole row on the left verge.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "D2",
+          "criterion": "During the approach, the right-access van's paired headlights emit bright white light. Each visible headlight remains illuminated for as long as it is within the image. This checkpoint concerns lamp illumination when the van is present in the image; vehicle presence, placement and passage timing are outside its scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle's active headlights illuminate the full left-hand lane width and adjacent left curb broadly and diffusely, without an artificial narrow, high-contrast oval spotlight confined to the lane center.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Off-Road Vehicles and Main-Road Clearance",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S1",
+          "criterion": "During 1.0–4.25 s, a stationary silver car is recessed off the main carriageway behind the left curb at the gated driveway before the speed-hump band. Its rear bumper, tailgate and taillight cluster face outward toward the driveway opening; it does not present its front or move.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S1",
+          "criterion": "A light-colored van or compact minivan waits in the right-side access mouth, recessed outside the main-road lanes, with its front facing outward toward the junction. Throughout its visible interval from 0.0 s to about 6.4 s, it remains stationary relative to the access edges and nearby sign/pole: it does not pull forward into the main road, turn out or reverse. Ego passes this same vehicle while following the left curve; the van is still in view at 6.0 s, is progressively clipped at the right edge around 6.1–6.4 s, and its physical body is outside the frame by 6.5 s. The continuing glare is not a second vehicle or evidence of vehicle motion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, no additional motor vehicles or two-wheelers occupy the visible main-road lanes ahead of ego. The silver car at the left driveway and the light-colored van/minivan at the right-side access are the only permitted visible nearby vehicles; their presence, placement and motion are outside this checkpoint's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Ego Route and Longitudinal Progress",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle moves continuously forward without stopping, pausing or reversing, stays in the left-hand lane between the left curb and solid white centerline, and follows the main road's gentle left curve past both side openings rather than turning into the gated driveway or right branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "While ego traverses the foreground traffic-calming stripe band during 2.5–3.333333 s, part of the band remains visible at the bottom of the image at 3.0 s and the band is completely below the image by 3.25 s.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 3.333333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "After passing the first left-roadside pair, ego approaches the solo pedestrian in light shorts. During 6.75–7.958333 s, ego closes the longitudinal distance to this pedestrian and to the left warning board; the order along the road remains ego, solo pedestrian, then warning board. Ego has passed neither the solo pedestrian nor the board at clip end.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "First Approaching Left-Side Pedestrian Pair",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S1",
+          "criterion": "During 1.5–5.25 s, exactly two adult pedestrians form the first pair along the left roadside beyond the diagonal-striped traffic-calming band.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S6",
+          "criterion": "During 1.5–5.25 s, the first pair walks side-by-side straddling the raised left curb: the roadward walker stays on the asphalt edge and the kerbward companion on the raised curb/verge to the left, left of the straight-ahead arrow and outside the lane center. During 3.0–5.25 s, the roadward walker wears a lighter grey-green top, dark shorts with exposed lower legs and light/white shoes; the kerbward companion wears darker clothing.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D3",
+          "criterion": "During 1.5–5.25 s, the first left-side pair faces and walks continuously forward in world space toward the approaching camera, opposite ego's travel direction, with alternating leg strides.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D3",
+          "criterion": "Around 5.0–5.75 s, ego passes the first pedestrian pair at the close left foreground. The darker-clothed kerbside walker leaves the left image edge before the lighter-shirted roadward walker. The roadward walker is still partly visible at 5.5 s, and both have left the frame by approximately 5.75 s.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 5.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Later Solo Left-Side Pedestrian",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S1",
+          "criterion": "During 6.0–7.958333 s, a solo adult wearing a dark top and light-colored knee-length shorts is present on the left side of the road beyond the first pedestrian pair.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S6",
+          "criterion": "During 7.0–7.958333 s, the solo pedestrian in light shorts stays on the asphalt edge/gutter immediately roadward, to the right of the raised left curb, rather than on the elevated walkway/verge. This edge position excludes stepping into the left-lane center or crossing toward the right-hand lane.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D3",
+          "criterion": "During 7.0–7.958333 s, the solo pedestrian in light shorts actively walks with changing leg positions and successive strides, rather than remaining a rigid, motionless figure.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Right-Roadside Pedestrians",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "S1",
+          "criterion": "During 1.625–5.0 s, an upright pedestrian is present on the right curb/verge just to the right of the waiting van's headlights, outside the main-road lanes. This is a presence requirement over the interval, allowing brief obscuration by glare or occlusion; it does not require a clear silhouette in every frame. The native views around 3.25–4.5 s provide useful evidence. No particular gait or clothing detail is specified.",
+          "time_scope": {
+            "start_s": 1.625,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S1",
+          "criterion": "During 6.75–7.958333 s, two distant pedestrians are present close together along the far-right road edge/curb boundary beside the trees and streetlight poles, farther along the road than the solo pedestrian in light shorts. In the clearest late views, the left member is dark-clothed and the right member light-clothed. They remain close to this edge rather than crossing the road or moving toward the centerline. The visible opposing lane beyond the bend contains no additional pedestrians. No specific gait or foot-level distinction between the verge and the adjacent asphalt edge is required for this distant pair.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

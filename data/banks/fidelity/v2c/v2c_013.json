@@ -1,0 +1,577 @@
+{
+  "case_id": "v2c_013",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Frame-Zero Nighttime and Wet-Road Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00 s only, the intersection has a dark nighttime sky above the road and tree line, with artificial streetlight and vehicle-lamp illumination reflected by wet, specular asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Fisheye Camera Projection and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.00–7.958333 s, the camera uses the supplied f-theta calibration: a 1280×720 pixel grid or uniform scaling, principal point (640.2277016666667, 500.29089366666665), the supplied radial polynomials, and the complete supplied camera_to_ego transformation with translation [1.8181005716323853, -0.010570951737463474, 1.2999898195266724] m. Apply the transformation using its stated Blender-camera convention, looking along local -Z with local +Y up, yielding an approximately ego-forward view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Road Support and Local Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.00–7.958333 s, the ego rear-axle ground-projection origin remains supported on the local road surface, with source-consistent roll and pitch, allowing minor suspension variation during creep and stop phases but no levitation, sinking, or anomalous tilt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.00–7.958333 s, traffic participants and fixed structures remain free of clearly visible unintended solid-body interpenetration. This covers the three outbound vehicles, six oncoming vehicles, two waiting pedestrians, any modeled ego body, and the island, hazard board, signal poles, signposts, utility posts, curbs, and buildings. Normal tire support, foot support, and hand-to-umbrella contact are legitimate contacts, not interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible travel within 0.00–7.958333 s, all three outbound and all six oncoming vehicles remain supported at road-consistent elevation on the local asphalt, without floating above or sinking into it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During forward rolling travel within 0.00–7.958333 s, the wheels of modeled outbound and oncoming vehicles rotate about their axles relative to their bodies in the direction consistent with forward longitudinal travel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Vehicle Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout each moving vehicle's visible duration within 0.00–7.958333 s, its world position and attitude evolve smoothly while its three-dimensional body scale, proportions, and vehicle identity remain stable, without teleportation, position or orientation snaps, stretching, shrinking, or mesh-identity swaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Temporal Integrity",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.00–7.958333 s, static roads, markings, the island, poles, signs, roadside fixtures, trees, and buildings remain fixed in world space and persist whenever visible, without camera-following drift, ground sliding, unexplained popping, or z-fighting. Visibility changes caused by traffic occlusion, framing, perspective, or observation conditions are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Intersection Connectivity and Carriageway Structure",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333 s, the road network is a four-way at-grade intersection: the two-way main road continues ahead and side streets connect from both left and right. Beyond the junction, a raised curbed central refuge island separates two parallel outbound through lanes on its right from two parallel oncoming lanes on its left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane, Channelization, and Cycle-Crossing Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333 s, each main-road carriageway beyond the junction has a broken white longitudinal divider separating its inner and outer lanes: one on the outbound side right of the refuge island and one on the oncoming side left of it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333 s, upstream of the transverse red cycle crossing, white longitudinal markings on both sides of the ego approach lane delineate a central approach pocket between the oncoming corridor and outbound through lanes. Preserve the visible boundary linework. No particular directional-arrow shape or arrow direction is required in this pocket or the adjacent right-hand outbound lane, because those details are not reliably resolved in the source video.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333 s, diagonal white channelization stripes occupy the asphalt approach to the raised refuge-island nose, specifically between the foreground red cycle-crossing band and the striped hazard board. Hatching only alongside the island downstream of its nose does not represent this upstream marked zone.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333 s, a reddish transverse cycle-crossing band spans the main road immediately ahead of the ego, with broken white block lines bordering both its near and far edges.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333 s, reddish longitudinal cycle-path margins run along both outer edges of the main road beyond the junction. Each has a white longitudinal edge line on its inner, motor-carriageway-facing side, between the motor-vehicle lane and cycle strip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333 s, the left side-street mouth in front of the brick corner building has a reddish crossing corridor bordered by broken white lines, with longitudinal white carriageway lines extending into that side street behind the throat crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333 s, paired broken white lines define a crossing corridor across the right side-street mouth toward the waiting pedestrians, running parallel to the main road's right edge. Longitudinal white carriageway lines extend into the right side street behind this crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic and Street-Name Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.958333 s, an upright rectangular red-and-white diagonally striped hazard panel stands at the near nose of the central refuge island, facing the ego approach, without substitution by an octagonal STOP sign or invented text.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.958333 s, a small blue rectangular or square panel with a pale central inset is positioned immediately behind or above the striped hazard board in the central-median corridor. It is distinct from the larger left-roadside blue panel and is not displaced to the distant right verge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.958333 s, a vertical post carrying horizontal pale street-name blades stands at the far-left corner, left of the curved signal gantry and in front of the brick building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.958333 s, a post-mounted blue rectangular panel with pale inset markings stands along the left main-road margin beyond the curved signal pole, in the frontage corridor of the brick villa and pale house.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.958333 s, a vertical post carrying horizontal pale street-name blades stands at the far-right corner, to the right of the waiting pedestrians and their adjacent taller red-signal pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic-Signal Assemblies and Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00–7.958333 s, dark rear- or side-facing traffic-signal housings are mounted on vertical posts above and behind the hazard board on the central island, without an invented camera-facing illuminated aspect.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00–7.958333 s, the far-left corner in front of the brick building has a curved signal gantry whose cantilever extends rightward over the left side of the junction. A lower signal head attached to the same vertical shaft shows a red aspect visible from the ego whenever unobscured. Its controlled movement is not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "D2",
+          "criterion": "At the far-left corner, the pedestrian-crossing signal on the separate vertical post between the street-name post and curved gantry shows a green/cyan aspect visible from the ego at the opening, changes to red at approximately 2.4–2.5 s, and remains red through 7.958333 s whenever unobscured. The exact illuminated pictogram is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00–7.958333 s, two distinct red signal indications are visible from the ego at the far-right corner when unobscured: a higher head on the pole beside the two waiting pedestrians and a separate lower head farther right near the street-name post and illuminated display case. Both retain red aspects; their controlled movements are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Junction and Corridor Streetlighting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, the streetlighting arrangement includes a tall pole in the central-island corridor with two illuminated lamp heads over the junction, and rows of curved poles with illuminated luminaires receding along both sides of the main road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Left-Side Buildings and Property Frontage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a multi-story red-brown brick building with pale window trim and a dark sloping roof stands at the far-left corner behind the curved signal gantry. Its main-road frontage includes a low wall with hedging and a metal post-and-rail roadside barrier between the building and carriageway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a pale-walled multi-story house with a dark pitched roof stands along the left main-road corridor immediately beyond the brick corner building, set back behind the left roadside boundary wall and streetlight.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Public Roadside Landscape and Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a continuous line of tall roadside trees with dark foliage borders the right side of the forward main-road corridor beyond the far-right corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, an illuminated rectangular information or display case stands on the far-right corner sidewalk, right of the waiting pedestrians and near the street-name post.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "A pale cylindrical poster column stands on the far-right corner pavement behind or beyond the street-name post and rectangular display-case area. Its opening appearance places it at that corner, not in the immediate foreground; later visibility may be clipped as the ego viewpoint shifts. Poster lettering is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, raised curbed sidewalks border the intersection corners and main-road margins, including a rounded curb around the right side-street opening.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a narrow upright grey post or box stands at the outer right margin of the outbound carriageway beside the cycle-side strip. It belongs to that roadside margin, not the dashed divider between the two outbound lanes. Its precise equipment function is not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Far-Right Waiting Area and Adjacent Mouth Clearance",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "The far-right waiting group visible during 0.00–7.958333 s consists of two pedestrians under dark umbrella cover, with a lighter-clothed figure on the left and a darker-clothed figure on the right. Their opening arrangement is side by side on the sidewalk immediately left of the tall corner signal pole and outside the active roadway. Windshield glare is not an additional person; exact umbrella count and hand placement are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "D3",
+          "criterion": "During 0.00–7.958333 s, the represented members of the pedestrian pair waiting at the far-right corner beside the tall signal pole stay near their opening sidewalk position without walking into the marked crossing or roadway. Small posture adjustments are compatible with waiting; exact foot placement, gaze direction and hand gestures are not required. This assesses waiting behavior only, excluding pedestrian inventory and the accuracy of the opening placement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S1",
+          "criterion": "From 2.25 through 7.958333 s, the visible physical right side-street mouth and its crossing remain clear of additional vehicles, cyclists or pedestrians entering or traversing that branch. The two people waiting on the corner sidewalk are excluded from this clearance requirement. Main-road traffic merely overlapping the mouth in the image is not a side-street entrant.",
+          "time_scope": {
+            "start_s": 2.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Approach Placement and Creep Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S6",
+          "criterion": "At 0.00 s, the ego occupies the central or inner forward approach pocket, with the oncoming corridor immediately to its left and outbound through lanes to its right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "Across 0.00–7.958333 s, the ego creeps forward with a slight leftward change of view during roughly the first 1.5–2 s, is substantially stationary through the middle of the clip until about 6.5 s, and then resumes slow forward creep with a slight leftward change of view. It remains upstream of the near red transverse cycle crossing and does not complete a turn.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Outbound Traffic Composition, Arrangement, and Travel",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S1",
+          "criterion": "Over the opening 0.00–1.00 s, the near-intersection outbound inventory consists of exactly three distinct vehicles: a pale blue compact car and dark tall MPV already ahead at frame zero, plus a low black sports coupe appearing from the bottom-right foreground.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S6",
+          "criterion": "Across 0.00–2.00 s, the initially ahead pale blue compact car occupies the inner outbound lane left of the dashed outbound divider, while the dark tall MPV occupies the outer right lane. At 0.00 s, the compact is farther downroad than the MPV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "From 0.00 through 2.50 s, the initially ahead pale blue compact car and dark tall MPV both travel straight away from the intersection along the outbound main-road corridor right of the island, without stopping, reversing, or turning into a side street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "The low black coupe enters the bottom-right foreground at approximately 0.17–0.50 s. It overlaps the silver oncoming van's foreground passage, with the two visible on opposite sides around 0.50–0.75 s. The coupe overtakes the slow ego in the outer right outbound lane, follows behind the dark MPV and continues straight away along that corridor through 3.00 s. It does not cut into the ego pocket, stop, reverse or turn into a side street.",
+          "time_scope": {
+            "start_s": 0.166667,
+            "end_s": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Oncoming Traffic Composition, Arrangement, and Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S1",
+          "criterion": "Across 0.00–7.958333 s, the identifiable near-junction oncoming sequence left of the island contains six distinct vehicles, in encounter order: a silver boxy MPV/van, a small white rounded hatchback, a dark compact hatchback/MPV, a silver-grey estate/MPV, a white SUV with a dark roof, and a final white passenger van. Unresolved distant lights are not additional required actors.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S6",
+          "criterion": "Across 0.00–7.958333 s, the oncoming stream uses both parallel opposing lanes rather than a single file: the first four vehicles in encounter order—the silver boxy MPV/van, small white rounded hatchback, dark compact hatchback/MPV, and silver-grey estate/MPV—occupy the inner lane nearer the island, while the fifth white dark-roofed SUV and sixth white passenger van occupy the adjacent outer lane farther left, on the other side of the dashed divider. This assesses lane distribution of represented vehicles, excluding vehicle inventory.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D1",
+          "criterion": "The first five identifiable oncoming vehicles pass straight along the main road in order. The silver boxy van approaches at the opening, passes the left foreground and exits around 0.75–1.25 s. The white hatchback follows, passes during roughly 1.00–2.00 s and is out by 2.25 s. The dark compact is visibly approaching behind it by 2.25 s, passes through the foreground around 3.6–4.25 s and exits by 4.50 s. The silver-grey estate/MPV approaches behind the dark compact, passes around 4.50–5.50 s and exits by 5.75 s. The white dark-roofed SUV follows, passes around 5.25–6.25 s and exits by 6.50 s. None turns into a side street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D1",
+          "criterion": "Between 6.00 and 7.958333 s, the sixth oncoming vehicle, a white passenger van, advances straight past the island nose into the junction toward the foreground red cycle crossing. At 7.958333 s it remains in the junction ahead of the ego, without having passed the ego or exited the view.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Outbound Tail Lamps and Oncoming Headlamps",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "D2",
+          "criterion": "The outbound vehicles show illuminated red rear lamps when their rears are visible and unobscured: the pale blue compact and dark tall MPV during 0.00–2.50 s, and the black coupe during 0.75–3.00 s. The coupe rear lamps have a long horizontal form. At the MPV right rear, a brief amber/yellow indication is visible around 0.33–0.50 s between red-looking states at the opening and around 0.71 s; no continued flashing pattern is required once that area becomes small or obscured.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D2",
+          "criterion": "Each oncoming vehicle displays two illuminated white front headlights toward the camera during its specified approach window whenever unoccluded: silver boxy van 0.00–0.50 s; small white hatchback 1.00–1.75 s; dark compact hatchback/MPV 3.00–3.75 s; silver-grey estate/MPV 4.50–5.25 s; white dark-roofed SUV 5.25–6.00 s; final white passenger van 6.75–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

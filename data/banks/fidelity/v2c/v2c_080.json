@@ -1,0 +1,541 @@
+{
+  "case_id": "v2c_080",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Weather, Lighting and Road Wetness",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, diffuse daytime lighting beneath an overcast grey sky illuminates a wet, reflective asphalt approach road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied 1280×720 f-theta fisheye polynomial intrinsics, principal point (637.7879, 505.5507), and supplied 4×4 camera_to_ego transform, allowing uniform resolution scaling. Preserve its translation [2.1294, -0.0334, 1.6058] m and supplied rotation in the ego frame (+X forward, +Y left, +Z up), with the Blender camera looking along local -Z and local +Y up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the approach, roundabout entry and right-hand exit, the recording vehicle's rear-axle origin and mounted camera rig maintain source-consistent local ground support height and pitch/roll relative to the local road grade; the camera is approximately 1.606 m above the local road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Absence of Visible Solid-Body Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, no clearly visible unintended solid-body interpenetration occurs between vehicles, or between vehicles and raised curbs, central/splitter islands, signposts, streetlight poles, barriers, viaduct piers or pier footings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible intervals, all present parked and moving non-ego vehicles have tires supported on the local road surface without visibly floating above or sinking below it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Motion-Consistent Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During visible forward travel from 1.0–7.958333 s, moving non-ego vehicle wheels rotate forward about their axles relative to the body, with angular displacement consistent with ground travel and modeled wheel radius under no-slip rolling; they do not remain locked, rotate backward, spin while stationary or grossly mismatch travel distance.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Continuity and Identity Stability",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, ego and all present non-ego vehicles maintain continuous world-space position and attitude without unsupported teleportation, position jumps or abrupt heading snaps. Non-ego vehicles also retain constant physical 3D body scale and stable identity, without unexplained visibility toggling in unoccluded view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Fixity and Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, modeled static anchors—roads, sidewalks, curbs, islands, viaduct deck/piers, signs and posts, streetlight/utility poles, barriers, buildings and trees—remain fixed in world coordinates and persist whenever in the unoccluded field of view, without drifting, following the camera or unexplained frame-to-frame popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Approach Curbside Parking and Passage",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S1",
+          "criterion": "During the initial approach, five passenger cars form one stationary, longitudinal single-file row on the roadway beside the left raised curb, outside the central travel corridor. From nearest to farthest relative to the initial camera, they are a partly clipped teal tall hatchback, a champagne compact, a dark two-seat city car, a silver tall hatchback and an olive-grey estate. All five are visible at 0.0 s. The champagne compact faces back toward the initial camera; the next three cars face the roundabout. During their visible intervals through about 3.5 s, their displacement in the image is due to ego passing them, with no independent departure maneuver.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S6",
+          "criterion": "At 0.0–1.0 s, one dark hatchback is parked on the roadway beside the right curb before the STOP post, facing the roundabout. It is longitudinally nearer the initial camera than the silver tall hatchback in the parked row beside the left curb; no additional parked car occupies the visible right-curb segment from this car to the entry. Together, the right-curb hatchback and the left-curb parked row leave an open central approach passage through 3.0 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Roundabout Road Network and Raised Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "The intersection is an at-grade roundabout with a raised grassy central island and continuous paved circulating roadway around its visible near, left and right sides at 0.0–6.5 s. The ego approach opens directly into the near-side roadway at the right-hand entry corner without a blocking curb or barrier at 0.0–4.5 s. An open paved branch joins the left side beneath the viaduct at 1.5–5.5 s. At 4.0–7.958333 s, a continuous paved exit branches right and extends straight along the right-hand outside of the viaduct.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "At 1.0–6.5 s, when the central island is present, its visible raised outer curb has alternating black/dark and yellow segments.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "At 4.0–7.958333 s, an elongated raised splitter island at the right-branch throat beside the viaduct separates the outbound road on its right from the opposing corridor on its left. Its tapered nose and outbound-facing perimeter curb are painted yellow at 6.0–7.958333 s.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "At 5.5–7.958333 s, the visible raised sidewalk and curb along the right edge of the outbound road form a continuous boundary extending from the roundabout entry corner past the 30 speed-limit sign and exit streetlights.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S2",
+          "criterion": "At 2.0–7.958333 s, visible curbs, verges or raised reservation boundaries distinguish the far-side circulating road and opposing corridor beneath the viaduct from non-drivable pier reservations; the under-bridge ground is not one undifferentiated asphalt sheet around isolated pier footings.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "Raised sidewalks and curbs border both sides of the approach in the initial 0.0–2.0 s views, with the left sidewalk outside the parked row along the property wall. The right sidewalk and curb continue along the straight approach at 0.0–4.0 s. At the entry corner at 3.0–5.5 s, the right sidewalk forms a continuous paved apron behind the curved curb, not a narrow pavement ribbon surrounding a recessed unpaved interior hole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Approach and Exit Road-Surface Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S2",
+          "criterion": "The approach has a painted white longitudinal line along its right curb/parking zone toward the entry at 0.0–3.666667 s, while the visible wet central corridor between the parked cars has no discernible painted longitudinal center divider at 0.0–3.5 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.666667
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S2",
+          "criterion": "At 6.333333–7.958333 s, a white channelization edge line curves around the tapered splitter nose into the roundabout/opposing throat to the left of the yellow bollard, as well as bordering the outbound side. In sampled views at 7.25–7.958333 s, the unoccluded foreground outbound asphalt behind the white two-door microcar has no white or grey broken/dashed longitudinal center-divider segments. This inspection region lies between the raised splitter island or opposing-channel separator on the left and the right exit sidewalk/verge carrying the 30 speed-limit sign; if those boundaries are simplified, inspect the corresponding visible outbound-exit asphalt. The channelization edge line is not a center divider.",
+          "time_scope": {
+            "start_s": 6.333333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs and Absence of Signal Heads",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, no lit or unlit vehicle or pedestrian traffic-signal heads are present at exposed control locations along the approach, right-hand entry corner, central-island curb, splitter throat or exit road. Streetlights, static traffic signs and viaduct railing fixtures do not count as traffic-signal heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S4",
+          "criterion": "At 0.0–3.5 s, the right-hand entry sidewalk post carries an approach-facing red octagonal STOP sign, with legible white 'STOP' lettering in closer views at 1.5–3.5 s. At 1.0–3.5 s, directly beneath it on the same post is an approach-facing blue circular mandatory-roundabout sign with white counterclockwise circulating arrows.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S4",
+          "criterion": "At 2.0–6.5 s, when the central island is present, a blue circular keep-right sign with one white diagonally down-right arrow stands above a yellow bollard on the island's near-side outer curb, with its marked front facing the ego approach mouth.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S4",
+          "criterion": "At 5.75–7.958333 s, a circular red no-entry sign with a horizontal white bar is mounted beside the opposing-channel throat immediately left of the splitter nose beneath the viaduct. Its red-and-white front faces the roundabout, toward traffic approaching that throat from the circulating roadway. Temporary occlusion by passing traffic is allowed.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S4",
+          "criterion": "At 4.0–7.958333 s, a blue circular pass-either-side sign with two white diverging downward arrows is mounted above a yellow bollard at the right-branch splitter nose, facing the roundabout.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S4",
+          "criterion": "At 6.25–7.958333 s, a post-mounted circular white speed-limit sign with a red border and legible '30' stands on the right-hand exit sidewalk, facing exiting traffic.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S4",
+          "criterion": "At 3.0–6.0 s, a post-mounted circular red no-entry sign with a horizontal white bar is present on the left-hand branch beneath the viaduct, left of the central grassy island, with its red-and-white front facing toward the roundabout.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Elevated Viaduct Structure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, an elevated viaduct on concrete piers spans the far side of the roundabout and continues along the left side of the right-hand exit road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Landscape and Property Edges",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S5",
+          "criterion": "At 0.0–2.5 s, a row of tall palm trees stands along the left side of the approach outside the left-curb parked-car row.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "At 0.0–1.5 s, outside the left-curb parked cars, a low roadside wall topped with fencing and white gate-arch frames borders the approach beside a low light-colored foreground building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "At 6.0–7.958333 s, a sloped vegetated embankment rises beyond the sidewalk and curb on the right side of the outbound road.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Streetlight and Utility-Pole Landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S5",
+          "criterion": "At 6.333333–7.958333 s, multiple vertical streetlight poles form a receding row along the right-hand exit sidewalk or verge beyond the 30 speed-limit sign.",
+          "time_scope": {
+            "start_s": 6.333333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S5",
+          "criterion": "During their visible intervals at 0.0–6.5 s, the right approach and entry corner contain a streetlight pole near the STOP post, a separate vertical utility pole behind the right fence/verge, and a tall streetlight at the right-hand roundabout corner. The STOP/roundabout sign assembly has its own post.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S5",
+          "criterion": "At 1.0–7.0 s, a tall streetlight with a clustered multi-head luminaire assembly has its base inside the raised grassy central island, not on the surrounding asphalt.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Ego Approach, Right Exit and Yielding Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP053",
+          "quota_group": "D1",
+          "criterion": "Ego advances straight along the central approach corridor at 0.0–3.5 s, slowing from its faster 0.0–2.0 s approach to noticeably slower forward travel near the mouth at 2.5–4.5 s. It remains predominantly straight until passing the right STOP/roundabout post around 3.5–4.5 s, begins sustained clockwise rightward yaw at 4.0–5.5 s as the white three-door compact and white two-door microcar cross ahead, and at 4.5–7.958333 s turns into and continues forward along the right-hand outbound road, right of the splitter island and viaduct.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP069",
+          "quota_group": "D1",
+          "criterion": "At 3.5–6.5 s, ego yields at the entry mouth so the white three-door compact and white two-door microcar both cross the near-side conflict zone left-to-right ahead of it before it completes entry. At 5.5–7.0 s, as the microcar passes the splitter nose onto the exit, ego merges directly behind its rear, not ahead of or alongside it.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Foreground Circulating Fleet and Exit Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP057",
+          "quota_group": "S1",
+          "criterion": "Cumulatively at 1.0–6.5 s, exactly three distinct foreground passenger cars traverse the near-side circulating stream ahead of ego: a silver hatchback, a white three-door compact and a white two-door microcar. At 6.5–7.958333 s, they continue ahead of ego on the right-hand outbound road in that order, with the silver hatchback farthest ahead, the white compact in the middle and the microcar nearest ego. This is a cumulative inventory; simultaneous visibility throughout the earlier interval is not required.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "D1",
+          "criterion": "When present, the leading silver hatchback crosses the near side left-to-right at 1.0–3.5 s, follows a curved counterclockwise path around the island at 1.0–4.0 s, and changes heading from broadside across the approach to an away-facing oblique exit alignment. It enters the right-hand road beside the viaduct and continues away through 7.958333 s, rather than sliding laterally with a fixed perpendicular heading.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "D1",
+          "criterion": "When present, the white three-door compact follows the silver hatchback across the near side left-to-right at 3.0–5.5 s on a curved counterclockwise path. It progresses from an approach-angled pose left of the island, visible right of the estate car parked beside the left approach curb by about 3.08 s, through broadside across ego's approach and then curves away onto the right-hand exit beside the viaduct, continuing forward through 7.958333 s rather than translating with a fixed perpendicular heading.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "D1",
+          "criterion": "When present, the white two-door microcar travels left-to-right through the near-side circulating roadway at about 3.5–6.5 s, then continues away along the right-hand exit beside the viaduct through 7.958333 s. Its heading changes continuously from front-oblique toward the approach around 4.0–5.0 s, through a mostly side-on view around 5.5–6.0 s, to rear-oblique recession by about 6.5 s. In the 3.958333 and 4.333333 s views it projects left of the light MPV, in under-viaduct openings farther left than the MPV's opening immediately left of the rectangular pier behind the central island's left end. The compact is the separate white car farther right beside the island. The microcar's curved near-side route must remain distinct from the MPV's leftward route; their brief silhouette overlap does not establish a world-space path intersection.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D2",
+          "criterion": "When present, the white two-door microcar has visibly illuminated front headlight elements when presenting its front while rounding the left and near sides of the roundabout at 3.958333–5.5 s. No rear-light activation or braking transition is required from the later rear views, whose red lamp areas do not resolve that state reliably.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Far-Left Roundabout Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP071",
+          "quota_group": "D1",
+          "criterion": "A distinct light-colored compact MPV approaches along the paved route left of the central island during its visible interval around 2.0–5.9 s. It progresses forward in its body-heading direction toward the left image edge, relative to the fixed island and bridge piers, rather than joining the near-side stream toward the right exit. Its headlights are visibly bright in the front-oblique views at 3.5–5.5 s. It clears the left image edge around 5.9 s and is absent at 6.0 s; continued visibility after departure is not required. This MPV is separate from the foreground white three-door compact and white two-door microcar and the small dark car farther behind it.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 6
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "S6",
+          "criterion": "At 2.0–4.5 s, an additional distinct dark passenger car is present in the far-left background beneath the viaduct, separate from the light MPV and right-branch opposing cars. In sampled views at 3.958333–4.5 s, it lies on the far-side road behind the central island's left end. Its visible portions project into the adjacent under-viaduct opening left of the large rectangular pier immediately behind that end (the pier left of the island's streetlight), not the opening on that pier's right. Ordinary occlusion is allowed.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Opposing Traffic Beneath the Viaduct",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "At 3.25–5.5 s, a first distinct dark passenger car approaches along the opposing corridor beneath the viaduct between the central island and the splitter. It moves leftward from beside the splitter, passes from the right side of the fixed central pier to its left and continues toward the rear of the central island. It remains separate from the near-side stream of three cars—a silver hatchback, a white three-door compact and a white two-door microcar—and from the light-colored compact MPV and small dark background car farther left. Its displacement relative to the piers establishes independent travel, not merely ego-camera yaw.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "D1",
+          "criterion": "In sampled views at 4.0–4.75 s, while the first dark passenger car in the opposing corridor beneath the viaduct between the central island and the right-branch splitter is near the central pier behind the island, no second vehicle prematurely occupies the exposed inbound segment beyond the splitter nose between the central pier and the next pier to its right. At 5.25–7.5 s, a second distinct dark passenger car is present behind the first in the opposing corridor and progresses right-to-left relative to the fixed piers and the no-entry sign beside the splitter nose toward the roundabout.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Absence of Vulnerable Road Users",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S1",
+          "criterion": "Across sampled views throughout the clip, no pedestrians, cyclists or motorcycles occupy reference-visible, unoccluded portions of the approach road and sidewalks, roundabout entry and circulating roadway, or right-hand exit road and sidewalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

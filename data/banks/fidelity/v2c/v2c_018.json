@@ -1,0 +1,545 @@
+{
+  "case_id": "v2c_018",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00 s, the scene has bright clear or hazy daytime illumination, with upper-left sunlight casting distinct lower-right shadows beneath scene objects on dry roadway and sidewalk surfaces, without rain, snow or fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.00–7.958333 s, use the supplied f-theta fisheye calibration on the 1280×720 grid or a uniform scaling, including principal point (642.051, 368.459), correct principal-point shift signs, forward/backward distortion polynomial coefficients and the complete supplied 4×4 camera-to-ego mounting matrix, with translation approximately [2.020, -0.002, 1.321] m. Preserve ego axes +X forward, +Y left, +Z up and Blender camera axes looking along local -Z with +Y up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.00–7.958333 s, the ego vehicle's road-projected origin remains at nominal z=0 on the local supporting roadway, with the camera rig approximately 1.321 m above it and upright road-relative roll and pitch. Allow minor braking and suspension settling, but no floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.00–7.958333 s, all modeled road vehicles, including the bus, passing van, passing pickup and parked work vehicles, both sidewalk pedestrians, the bicycle, construction drums, curbs and street furniture including the shelter, dark-blue bin and bench maintain non-interpenetrating solid volumes. Allow designed internal joins and normal tire, foot and seated support contacts; projected occlusion is not physical penetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Tire Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Maintain proper tire contact with the local supporting surface for the white passenger van during 3.65–4.50 s, the white pickup during 4.75–6.50 s, and the stopped yellow bus and parked bicycle throughout 0.00–7.958333 s. Road vehicles rest on their roadway and the bicycle on the upper surface of the raised right sidewalk, without visible floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Passing-Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During the white van's forward travel at 2.833333–6.00 s and the white pickup's forward travel at 4.75–7.958333 s, their wheels rotate forward about their axles relative to the vehicle body in accordance with forward rolling, rather than remaining rotationally static or spinning backward.",
+          "time_scope": {
+            "start_s": 2.833333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.00–7.958333 s, present vehicle participants—the ego vehicle, yellow bus, passing van, passing pickup and distant silver car—and the seated and emerging sidewalk pedestrians maintain continuous world positions, orientations and 3D scales, without teleportation or abrupt frame-to-frame transform jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.00–7.958333 s, static roadway, curbs, sidewalk, overpass, cranes, buildings, shelter, bin, bench, bicycle rack, signs, signal poles and construction drums remain fixed in world coordinates without unexplained drift or visibility toggling. Ordinary ego-induced parallax, occlusion and frustum exits are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Traffic Actors and Lane Relationships",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.00–7.958333 s, a yellow city transit bus remains stationary at the curbside bus stop directly ahead of the ego vehicle in the rightmost lane, facing forward with its rear toward the camera and its longitudinal axis aligned with the straight right curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "D1",
+          "criterion": "From 0.00 s, the ego vehicle advances in the rightmost lane while progressively decelerating, stops behind the stationary yellow bus between 3.00 and 4.25 s, and remains stopped from 4.25 through 7.958333 s without restarting, reversing or shifting laterally. Minor suspension and attitude settling are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00–7.958333 s, the visible rightmost-lane gap between the ego front and the yellow bus rear contains no additional vehicle, fixed obstacle or additional pedestrian/cyclist. This checkpoint concerns extra occupants of that stopping space; exclude the trajectories of the white passenger van and white pickup passing in the adjacent left corridor, and of the two right-side bus-stop pedestrians (the seated bench occupant and the person emerging at the shelter edge).",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "D1",
+          "criterion": "A white high-roof passenger van with side passenger windows and split rear doors enters the near-left view at approximately 2.8 s. It overtakes ego nose-first and recedes along the adjacent left corridor, right of the construction drums and left of the stopped bus lane, without a visible lane change. Around 4.5 s its rear is ahead of ego and an exposed pavement strip separates its right body outline from the bus left edge; that projected gap narrows as the van recedes. Preserve this one straight passing trajectory and lateral separation, allowing later occlusion. The native-frame entry times in the evidence are observation anchors, not exact-frame timing requirements.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "D1",
+          "criterion": "A white pickup with a dark rear-mounted work attachment enters the near-left view at approximately 4.6 s, following the van as the second passing vehicle. It overtakes ego nose-first and recedes straight in the same adjacent left corridor, right of the construction drums and left of the bus lane, without a visible lane change. Around 6.00 s the pickup is behind the more distant van, which is separately visible between the pickup right side and the bus left edge; at 6.50 s a portion of the van remains beside that edge. Preserve the following order and relative placement within this single pickup passing event, allowing later occlusion. The native-frame entry times in the evidence are observation anchors, not exact-frame timing requirements.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S1",
+          "criterion": "During 0.00–1.00 s, a small silver/light passenger car is visible far ahead in the adjacent left through-lane between the construction drums/barriers and the yellow bus, becoming progressively occluded behind the bus's left side by 2.00 s as the camera approaches.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S6",
+          "criterion": "Throughout the clip, two distinct white work trucks remain parked together on the far-left paved frontage/work area beyond the construction-drum row: a smaller pickup on the viewer-left and a larger service/bucket truck with a service body and overhead boom/bucket apparatus on the viewer-right. Both are seen broadly side-on with their cabs/noses toward image-right, approximately transverse to the ego forward corridor. Their mutual arrangement remains fixed as ego approaches; passing vehicles may temporarily occlude them. This parked pair is separate from the later van and pickup moving through the left passing corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S1",
+          "criterion": "During 0.00–0.333333 s, a recognizable light-colored passenger car or SUV with discernible body and cabin/wheels is visible inside the far-left image border on the cross street, left of the orange diamond sign and parked white work pickup.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.333333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.00–7.958333 s, exactly one unattended bicycle with a bright green front basket and no rider remains stationary in world coordinates on the right sidewalk. During 0.00–0.75 s it is longitudinally ahead of the foreground no-parking signpost and behind the bus's rear bumper. Its apparent rightward image displacement during the ego approach at 0.00–3.75 s is not bicycle travel; minor camera settling is allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Vehicle Lighting",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "D2",
+          "criterion": "From 0.25–7.958333 s, both narrow horizontal red brake-light bars directly below the yellow bus's rear window remain continuously illuminated.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.00–7.958333 s, the top circular amber lamps in the bus's left and right lower rear lamp stacks repeatedly illuminate and extinguish together at approximately 1 Hz, completing at least six ON–OFF cycles. These are distinct from the circular red lamps immediately below them and the narrow red strips below the rear window. Preserve paired ON states around 0.33, 1.50, 4.25, 5.25, 6.50 and 7.50 s, and paired OFF states around 0.67, 1.67, 2.67, 3.67, 4.67, 5.67, 6.67 and 7.63 s, rather than remaining steadily lit or dark or alternating sides.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Bus-Stop Pedestrian Behavior",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "D3",
+          "criterion": "Throughout 0.00–7.958333 s, the pedestrian on the right-side bus-stop bench beside the yellow bus remains continuously seated in place without standing or walking away, clearly resolved from approximately 1.75 s onward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "D3",
+          "criterion": "Around 5.0–5.5 s, a second pedestrian becomes discernible at the bus rear-right/shelter edge, distinct from the person who remains seated on the bench. The second person takes a few steps along the raised sidewalk toward that bench and is standing near it by approximately 6.75 s, remaining there through 7.958333 s. Both people are simultaneously visible in the later views and remain on the sidewalk; the second person does not enter the ego-to-bus roadway gap.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Road Topology and Access Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333 s, the active surface corridor has two adjacent same-direction forward lanes—the rightmost bus/ego lane and the open left passing lane—and continues straight beyond the bus stop through a grade-separated underpass beneath an elevated bridge spanning the corridor and curving downward toward the right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S2",
+          "criterion": "During 0.00–1.00 s, a wide paved left-side junction opening and work-zone expanse at the far-left signal-pole corner connects laterally to the main corridor left of the construction-drum row, without a continuous wall, fence or building facade sealing the junction mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a raised concrete curb and pedestrian sidewalk/platform are present along the right edge of the rightmost lane beside both the ego vehicle's approach and the stopped yellow bus. Within the narrower visible segment from alongside the ego vehicle to the bus's rear bumper, the curb and sidewalk run continuously without any driveway cut, curb opening or intersecting side-road gap.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Lane and Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333 s, the lighter-toned rightmost bus-stop lane strip meets the darker left passing-lane asphalt along a straight longitudinal pavement joint forming a continuous material/tone boundary, not a separately required painted line. Do not replace that demarcation or adjacent foreground asphalt with a broken white lane-divider pattern or regular rows of perpendicular transverse ticks.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S2",
+          "criterion": "From 1.875–7.958333 s, a white painted bicycle stencil is present on the raised right-hand paved surface immediately left of the parked bicycle's front wheel, between the bench and bicycle.",
+          "time_scope": {
+            "start_s": 1.875,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Intersection Traffic Controls",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S3",
+          "criterion": "During 0.00–0.50 s, a shared pole at the far-left junction corner carries signal heads and a curved streetlight arm at the top. The narrow signal head projecting to the viewer-right of the shaft presents an oblique visible face with a steady red/red-orange indication near its top. Other housings on the pole show different side/back aspects and are not assigned that indication. The precise signal type and controlled approach/crossing cannot be resolved, so do not assign this red indication to the ego/bus lanes. The street-name blade and nearby orange warning sign provide location context here; their presence, mounting and appearance are excluded from this checkpoint's assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Traffic and Transit Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S4",
+          "criterion": "Across 1.50–7.958333 s, the bus's upper-right rear header above the viewer-right side of its rear window displays readable 'D LINE' route identification on a light rectangular face within a dark surround.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S4",
+          "criterion": "Across 2.00–7.958333 s, the viewer-left rear bus panel beside the rear window carries a white regulatory decal bearing a red-bordered downward-pointing yield triangle.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S4",
+          "criterion": "During 0.00–0.50 s, a horizontal blue street-name blade is mounted on the upper shaft of the far-left junction signal pole above its signal heads. Its marked face is visible obliquely in the opening view, with white street-name lettering, and becomes partly clipped by the left image border as the ego approaches. The native lettering does not support a reliable full character-by-character transcription, so exact wording is not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S4",
+          "criterion": "During 0.00–0.50 s, an orange diamond construction-warning sign stands near the base of the far-left signal pole inside the visible left corner. Its marked front is visible obliquely toward the camera and displays a black lane-narrows/merge diagram.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S4",
+          "criterion": "During 0.00–0.75 s, the foreground right-sidewalk signpost presents the marked front of an upper white rectangular no-parking plate toward the approaching camera, bearing a black P with a red circle-and-diagonal-slash and a double-headed horizontal arrow below. Directly beneath it is an obliquely mounted green rectangular wayfinding panel. Its front carries white markings visible in the earlier opening views and becomes increasingly edge-on as the camera approaches. The green panel's exact words, numbers, units and arrow directions/count are not reliably resolved and are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S4",
+          "criterion": "During the opening 0.00–0.65 s approach, a second upright signpost with a rectangular sign panel stands on the outer-right sidewalk/apron. At 0.00 s it projects to the right of the primary no-parking signpost, then passes out through the right image border by 0.65 s and before the primary signpost exits.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.65
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Roadside Furnishings and Lighting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a stationary curved metal hoop bicycle rack stands on the right sidewalk immediately beside the parked bicycle's front wheel/frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, tall roadside streetlight poles stand both on the left before the overpass pier and on the right bus-stop/overpass approach. Their curved upper luminaire arms overhang inward toward the roadway, not outward or as straight right-angle box arms. These poles are distinct from the far-left junction signal pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a roofed glass-and-metal bus shelter stands on the right sidewalk immediately to the right of the stopped yellow bus.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, an upright dark-blue or dark rectangular public waste bin stands on the right sidewalk longitudinally between the near end of the shelter and the bench.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a silver backless metal bus-stop bench stands on the right sidewalk beside the bus's rear-right area, longitudinally behind and closer to the camera than the shelter and waste bin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Work-Zone Channelization and Separation",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, at least four recognizable cylindrical orange-and-white construction drums form a longitudinal line along the left boundary of the passing lane, separating the active corridor on their right from work-zone/intersection space on their left. Orange-and-white striped work barricades stand at the far forward end of this drum line near the overpass approach ahead of the bus.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, temporary wire-mesh/chain-link construction fence panels with upright posts and horizontal rails stand behind the right sidewalk, to the right of the shelter and bench, separating the pedestrian sidewalk from the outer work area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, orange-and-white striped construction drums are present on the outer-right sidewalk/work-apron area to the right of the parked bicycle and temporary fencing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Built Environment and Construction Skyline",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, the background elevated bridge has heavy vertical concrete support piers beneath it and red/orange temporary construction barriers along its upper deck edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, two tall lattice-boom construction cranes rise above the bridge: one near-vertical on the left beside the unfinished concrete core, and another leaning upward and rightward in the right-center sky above the bus and right bridge ramp.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a low, elongated dark building stands beyond the right sidewalk and work apron, with a flat roofline and a horizontal band of upper windows. Preserve its broad roadside massing without requiring a particular building use or exact story count.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a tall unfinished vertical concrete tower core rises above the left bridge section beside the left lattice-boom crane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333 s, a lower, broad building mass stands on the far left behind the parked white work-truck pair and below the unfinished tower core in the skyline. Its exact use and story count are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

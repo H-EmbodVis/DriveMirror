@@ -1,0 +1,577 @@
+{
+  "case_id": "v2c_007",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Frame-Zero Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, show a uniformly overcast grey sky and dim, diffuse winter daylight, without clear blue sky, sharp direct-sun shadows, or nighttime darkness.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s–7.958333s, honor the supplied f-theta radial-polynomial intrinsics, principal point (636.6123, 502.6123) on the 1280×720 grid, 1280:720 aspect ratio, and supplied 4×4 camera-to-ego mounting transform under the documented camera conventions and ego axes (+X forward, +Y left, +Z up).",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s–7.958333s, the ego rig must maintain consistent local ground-support elevation and stable pitch and roll relative to the road, while permitting normal rightward yaw during the turn.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s–7.958333s, moving or stationary motor vehicles, trams, and pedestrians must not exhibit unintended 3D solid-body interpenetration with one another or static structures, including island guardrails, signal poles, curbs, and buildings. Normal ground support and structural foundations are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Participant Surface Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0s–7.958333s, the stationary white van on the left approach and the moving dark SUV must remain supported on the asphalt roadway, without floating above the road or sinking into the pavement or adjacent raised central island, regardless of visibility. During the same interval, all visible trams on the background and far-right corridors must remain supported on their trackbeds without floating or sinking into raised pedestrian island/platform strips. All visible pedestrians on the near-left approach/crosswalk and central island/platform must have planted feet supported on the local walking surface, without floating or burying their feet or lower legs beneath the road or raised platform.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Dark SUV Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "From 3.25s to 7.958333s, whenever the moving dark SUV's wheels are visible, they must rotate forward about their axles relative to the body consistently with forward travel, without locked-wheel sliding or reverse rotation.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving Participant Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout their visible intervals within 0.0s–7.958333s, the moving dark SUV, departing multi-section tram, and pedestrians on the left crosswalk and central island must maintain continuous world-space 3D positions, orientations, and scales, including pedestrian elevation, without teleportation, single-frame jumps, unphysical snapping, or sudden rescaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0s–7.958333s, static road surfaces, curbs, pedestrian islands, crosswalk markings, signal poles, traffic signs, island guardrails, the transit shelter, and the right-corner building must remain fixed in world coordinates as the ego advances and turns right, without drift, camera-locked movement, or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road, Tramway, Islands and Winter Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the ego approach must connect across the foreground crossing into a continuous transverse motor-vehicle carriageway from the left cross-street approach to the right-hand exit. A dedicated tramway trackbed with parallel steel rails must run transversely behind it, parallel to the cross street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "From 0.0s to 6.5s, a raised curbed splitter island beneath the near-left directional signal pole must separate the ego-side approach space, where the dark SUV appears beside the ego, from the left cross-street crossing channel. The pole must stand on this raised island. No exact count of marked approach lanes is prescribed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, a raised curbed pedestrian refuge and tram-stop island must separate the foreground motor-vehicle cross street from the background tramway. Its guardrail alignment must leave an open pedestrian passage flanked by yellow posts directly opposite the distant twin red signals.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "S2",
+          "criterion": "Throughout the visible interval within 0.0s–7.958333s, preserve the winter surface contrast: a thin, patchy pale snow/slush covering on raised sidewalks, splitter/refuge islands and road margins, while the motor-vehicle travel corridor remains mostly exposed dark asphalt. Do not turn this into deep continuous snow across the travel corridor; no friction value is prescribed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Intersection Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "While visible from 0.0s to 6.0s, a white-striped zebra crosswalk must span the foreground ego approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 0.0s–7.0s, a white-striped zebra crossing must span the left cross-street approach and connect the near-left signal island to the central refuge platform. During 0.0s–6.5s, a continuous solid white longitudinal line must bound the nearer, right-hand side of the white van's approach lane up to that crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Throughout the visible interval within 0.0s–7.958333s, the right-hand motor-vehicle exit alongside the central island must remain predominantly dark asphalt without a prominent broken white lane divider. Any faint pale markings in the transverse road near the left crossing must remain subdued; no continuous guide line, exact paint endpoint, or lane count is required from these ambiguous surface traces.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Central Island Passenger Facilities",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, open post-and-rail metal pedestrian guardrails must line the central refuge island edges and preserve sightlines through the railing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a roofed, glass-walled transit waiting shelter must stand on the left-central island platform in front of the tramway, rather than only a narrow freestanding information cabinet.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a pedestrian-scale lamp topped by a white spherical globe must stand on the central island to the right of the transit shelter, in front of the tramway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Right-Corner Frontage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "From 0.0s to 7.0s, the immediate right intersection corner must have a multi-story glass-facade building with multiple horizontal floor levels and ground-floor shopfront windows behind a raised curbed sidewalk that bounds the ego approach and curves around the building's base.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a tall streetlight with an overhanging curved luminaire arm must stand on the raised right-hand sidewalk outside the asphalt carriageway, just beyond the corner building edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Junction Perimeter and Background",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a grove or line of tall bare winter trees must stand across the intersection behind the central island and tramway corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "From 0.0s to 3.5s, a low pedestrian barrier with alternating red and light-colored sections on a horizontal reflective band must stand at the near-side edge of the far-left approach sidewalk, closer to the ego than the white van.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "From 0.0s to 4.5s, the far-left background behind the white van must have a low horizontal built boundary with more distant multi-story facades and open sky above it. Preserve this low local foreground profile without requiring a particular overpass structure, chimney identity, or an uninterrupted van-roof-to-sky column.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Traffic Signal Assemblies and Operation",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S3",
+          "criterion": "During 0.0s–6.75s, the near-right signal pole must stand on the raised sidewalk corner just beyond the foreground crossing, not in asphalt, and carry a vertical three-lamp vehicle head facing the ego's initial approach. The near-left vehicle head must likewise be vertical, three-lamp, and face that approach during 0.0s–6.5s. During 0.0s–6.75s, both directional heads must use emissive colored right-pointing arrows on dark circular lenses for their illuminated red, amber, and green aspects, not glowing discs or black arrow cutouts. Each smaller pedestrian head must be bracket-mounted directly to its main signal pole during 0.0s–6.75s, with the near-right pedestrian head left of the vehicle head, rather than on a separate ground post or detached.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S3",
+          "criterion": "From 0.0s to 4.0s, a secondary signal pole carrying two distinguishable side-by-side heads must stand on the far-left island beside the rear-left end of the white van.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, the signal assembly at the right end of the central-island tram shelter must include an adjacent, obliquely viewed head displaying red beside the pedestrian head that faces across the left zebra crossing. This red head belongs to the shelter-end signal group, rather than a separate intermediate signal pole between that group and the distant twin signal assembly.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "D2",
+          "criterion": "The near-right and near-left vehicle heads must operate synchronously: illuminated red top aspects during 0.0s–1.25s, simultaneous red and amber during 1.75s–2.75s, then illuminated green bottom aspects continuously during 3.25s–6.5s. The near-right pedestrian head must retain its illuminated red upper aspect throughout 0.0s–6.75s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "D2",
+          "criterion": "The central-island pedestrian head at the right end of the tram shelter must face across the left zebra crossing toward the near-left island, show an illuminated green bottom aspect during 0.0s–6.75s, and transition to an illuminated red top aspect during 7.5s–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0s–7.958333s, the distant twin signal assembly beyond the central island, opposite the yellow-post passage, must continuously display two side-by-side illuminated red aspects.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "Downward-pointing triangular yellow-and-red yield signs must be mounted below the vehicle heads on the near-right corner pole during 0.0s–6.75s and near-left pole during 0.0s–6.5s, with their front faces directed toward the ego's initial approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S4",
+          "criterion": "From 0.0s to 7.5s, a circular red no-entry sign with a light horizontal bar must stand on a pole at the far, platform-side end of the left crosswalk beside the central tram-stop platform.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S4",
+          "criterion": "From 0.0s to 6.0s, the far-left signal pole beside the white van's rear-left end must carry two vertically stacked circular traffic-sign plates below its upper signal-head housings, rather than only one no-entry disc. Preserve their oblique presentation from the ego's initial approach, including the lower plate's visible red face and light horizontal bar. No exact symbol or wording is prescribed for the largely edge-on upper plate.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "White Van on the Left Approach",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S1",
+          "criterion": "Whenever visible between 0.0s and 7.0s, the white van or high-roof minibus on the left cross-street approach must remain stopped on the roadway immediately behind the left zebra crossing, with its front cab facing rightward toward the intersection. Preserve its fixed position relative to the crossing and nearby signal support as the ego moves; it is a separate vehicle from the dark SUV beside the ego.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Tram Actors and Movement",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0s–7.958333s, a long articulated multi-section tram with illuminated interior windows must be present on the tramway behind the central pedestrian island, aligned longitudinally along the corridor parallel to the cross street and island. It must comprise distinct coupled car sections rather than one uninterrupted rigid box.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "The tram initially behind the central pedestrian island must remain stationary relative to fixed island landmarks during 0.0s–3.0s, begin departing between 3.0s and 4.0s, and then translate leftward along the track corridor through 7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S1",
+          "criterion": "From 6.125s through 7.958333s, specifically including 6.125s and 6.25s, a distant second tram or light-rail vehicle must be present and visible on the far-right transit corridor beyond the right-hand carriageway and to the right of the dark SUV.",
+          "time_scope": {
+            "start_s": 6.125,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Ego and Dark SUV Maneuver",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "quota_group": "S1",
+          "criterion": "From 0.0s to 3.0s, the foreground crosswalk area directly ahead of the ego must remain completely empty of vehicles and pedestrians.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "The ego must initially wait immediately upstream of the foreground zebra crossing, with the view approximately stable through 3.0s. Around 3.5s–5.0s it must begin edging forward toward the crossing. During 5.0s–7.958333s it must advance across the crossing and turn right toward the right-hand exit. The clip need not show a completed turn or full alignment with the exit, and no numeric yaw or SUV image-position bound is prescribed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "The dark SUV must emerge beside the ego from the lower-left foreground, on the ego side of the near-left splitter island, separately from the stopped white van on the left cross street. It is outside that lower-left view through about 2.7s, has a front corner visible by 3.125s and a front body/headlight visible at 3.5s. It must then turn right across the foreground zebra crossing immediately ahead of the ego over the middle of the clip, approximately 4.0s–6.5s; its body still overlaps the stripes at 5.5s–6.0s. By 7.25s–7.958333s it must be receding along the right-hand road corridor, remaining ahead of the ego. No exact painted start/end lane or first lane-boundary crossing instant is inferred.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Vehicle Exterior Lighting",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "D2",
+          "criterion": "Whenever visible between 0.0s and 7.0s, the white van's front headlights must remain continuously illuminated.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D2",
+          "criterion": "From 4.75s to 7.958333s, whenever the dark SUV's rear is visible, its bent vertical rear tail lamps must remain continuously illuminated red.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Pedestrian Population and Movements",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "S1",
+          "criterion": "At 0.0s, at least four simultaneously distinguishable pedestrians must be present across the left zebra crossing and central pedestrian island.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "The leading long-coated pedestrian initially partway across the left zebra crossing must complete the crossing onto the central island during 0.0s–3.0s ahead of the trailing crosser from the near-left signal pole, then continue rightward along the railed platform toward the yellow-post passage during 3.0s–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D3",
+          "criterion": "The trailing light-trousered pedestrian initially beside the near-left signal pole must walk outward across the left zebra crossing onto the central island during 0.0s–4.5s and continue rightward onto the left-central platform during 4.5s–5.25s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During 0.0s–2.5s, the dark-clothed pedestrian initially on the central platform directly in front of the stationary tram's right-hand cab end must walk leftward along the railed platform toward the transit shelter.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D3",
+          "criterion": "During 0.0s–2.5s, the second platform pedestrian initially farther right on the central island beyond the stationary tram's right-hand end must walk leftward along the central island platform.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "D3",
+          "criterion": "During 6.5s–7.958333s, the leading leftward-moving dark-clothed pedestrian carrying a pale bag must continue across the left zebra crossing toward the near-left island. The pedestrian must already be in the crossing roadway at 6.5s and be farther toward its near-left end during 7.0s–7.375s.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "D3",
+          "criterion": "During 6.2s–7.958333s, the second returning pedestrian in light trousers and a dark jacket must continue walking leftward from the central island onto the right end of the left zebra crossing, trailing the bag-carrying pedestrian rather than turning back toward the tram tracks.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

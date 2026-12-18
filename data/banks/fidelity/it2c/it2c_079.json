@@ -1,0 +1,393 @@
+{
+  "case_id": "it2c_079",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described travel from 0–8 seconds, the ego rig remains supported relative to the local roadway, using the supplied rear-axle-projected road-surface origin convention, without unsupported levitation, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: No exit or stop by the recording vehicle is completed."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, there is no obvious unintended solid-body interpenetration among applicable participants, between participants and environmental structures, or between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every applicable normal road-travel phase within 0–8 seconds, all non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road.\n\nText: The same-direction traffic continues toward the junction without stopping.\n\nText: Farther ahead, the white sedan follows the road left around the snowy island, and the bronze-gray compact hatchback continues ahead-right before also becoming more side-on along the bend."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable motion in 0–8 seconds, the ego rig and moving participants maintain continuous world positions, orientations and physical scales, including through occlusion, without unsupported teleportation, pose jumps or abrupt rescaling; a genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed scenery remains fixed in world coordinates; image motion and visibility changes follow camera motion and ordinary occlusion rather than camera-following geometry or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Divided Approach, Entry Fork and Side Openings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, two same-direction approach lanes lie to the right of a long snowy central reservation, with a separate opposing carriageway on the reservation's left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower half: two approach lanes to the right of the long diagonal snowy reservation, with the opposing roadway to its left."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During about 2.5–5.5 seconds, the long central reservation broadens into the snowy entry splitter, while the roundabout opens ahead-left as a broad circulating roadway surrounding a large, low, snow-covered central island.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The long central reservation broadens into a snow-covered splitter beside the entry, and the roundabout's large low central island opens into view ahead and to the left. The island is covered in snow with faint parallel ridges, surrounded by a broad dark circulating roadway."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 2.5–5.5 seconds, the pre-entry paved branch curves right around a small snowy island, with the main roundabout approach continuing on the island's left and the branch on its right.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A paved branch curves away to the right around a small snowy island carrying a blue circular sign with white arrows pointing down to either side. The recording vehicle and the black crossover continue to the left of the small right-side island rather than taking the right-hand branch."
+        },
+        {
+          "id": "CP_b9608971fa6f199928aa4fa2",
+          "criterion": "The pre-entry paved branch to the right of the small snowy island connects to the approach through a traversable road-level opening. The roadside boundary accommodates this fork rather than continuing as a raised barrier across its mouth.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 3
+          },
+          "input_basis": "Text: A paved branch curves away to the right around a small snowy island carrying a blue circular sign with white arrows pointing down to either side.\n\nText: The recording vehicle and the black crossover continue to the left of the small right-side island rather than taking the right-hand branch."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 5.5–8 seconds, a separate road opening becomes visible between the trees farther around the central island beyond the white sedan, with stacked blue direction boards standing at the opening.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther around the island, a separate road opening also becomes visible between the trees beyond the white sedan, with stacked blue direction boards and a few small light and dark cars."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Entrance Give-way and Fork Signage with Painted Guidance",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_i3_9676d6176f9012f9e211",
+          "criterion": "On the opening approach, 0–about 2.5 seconds, white dashed markings separate the two approaching lanes and a separate dashed divider belongs to the opposing carriageway. During about 2.5–5.5 seconds, the approach separator becomes a solid white curve leading to rows of white triangular give-way markings across both entry lanes. The solid curve ends at those rows rather than continuing past them as a solid line, with dashed lane guides visible beyond.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: White dashed markings separate the two approaching lanes, and a separate opposing carriageway with a dashed lane divider runs beyond the central reservation.\n\nText: The approach lane separator becomes a solid white curve leading to rows of white triangular give-way markings across the entry lanes, with dashed lane guides visible beyond."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 2.5–5.5 seconds, both sides of the roundabout entrance carry matching assemblies with a yellow-centred, red-bordered triangular give-way sign above a blue circular sign bearing white roundabout arrows.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A yellow-centred, red-bordered triangular give-way sign above a blue circular sign with white roundabout arrows stands on the left side of the entrance, with a matching assembly on the right."
+        },
+        {
+          "id": "CP_f0ed1c9832493c324cc6e16e",
+          "criterion": "During about 3.5–5 seconds, the give-way and roundabout sign assembly on the left side of the entrance stands on the snow-covered splitter island beside the approach rather than having its support pole planted directly in the exposed dark asphalt roadway.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.0
+          },
+          "input_basis": "Text: The long central reservation broadens into a snow-covered splitter beside the entry, and the roundabout's large low central island opens into view ahead and to the left.\n\nText: A yellow-centred, red-bordered triangular give-way sign above a blue circular sign with white roundabout arrows stands on the left side of the entrance, with a matching assembly on the right."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 2–4.5 seconds, the small snowy island between the main roundabout entry and the right-hand paved branch carries a blue circular sign with white arrows pointing down to either side.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A paved branch curves away to the right around a small snowy island carrying a blue circular sign with white arrows pointing down to either side."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Roadside Enclosure and Screening",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_b11d796834dfdf8b60fa3291",
+          "criterion": "During about 2.5–5.5 seconds, a high snow-covered roadside bank with woodland behind it forms the raised backdrop beyond the junction traffic. Preserve this coarse roadside relief, distinct from the central roundabout island in front of the distant traffic.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Snow-dusted woodland and a high white roadside bank remain behind the vehicles, with tall single- and double-headed lamps above the junction in the subdued daylight."
+        },
+        {
+          "id": "CP021",
+          "criterion": "During about 5.5–8 seconds, snowbanks and the nearby black crossover screen much of the forecourt of the low building complex beyond the right-hand connection, leaving the parking arrangement and extent unclear.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The connecting road leads away between snowbanks toward low, broad buildings with a pale yellow-fronted block, a long dark-green facade, bright rectangular signs, and a conspicuous round yellow sign. A few distant vehicle-like shapes are visible in front of the buildings, but the snowbank and the nearby black crossover obscure much of the forecourt, leaving the parking arrangement and extent unclear."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego Entry and Adjacent Crossover",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_3472bd910050f8e1fbb29c0d",
+          "criterion": "Across 0–8 seconds, the recording vehicle follows the left approach lane behind the white sedan, passes left of the small pre-entry island and finishes in the inner circulating lane beside the central island. Its gentle rightward approach strengthens during about 2.5–5.5 seconds, continues through entry and eases from about 7.5 seconds to an almost straight heading.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle moves forward at a moderate city speed in the left lane of a divided road, following a gentle rightward approach toward a roundabout through a snowy wooded area.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle follows the approach lane's stronger rightward bend toward the roundabout entrance, initially at a moderate city speed and beginning to slow noticeably at about 5 seconds as the give-way markings approach.\n\nText: The recording vehicle remains in the left approaching lane behind the white sedan and gradually draws alongside the rear portion of the black crossover in the right lane.\n\nText: The recording vehicle and the black crossover continue to the left of the small right-side island rather than taking the right-hand branch.\n\nText: From about 5.5 to 8 seconds, the recording vehicle crosses the triangular give-way markings without stopping and follows the rightward entry curve into the inner circulating lane, entering noticeably slower than on the approach.\n\nText: The recording vehicle continues steering right after the entrance, with the distant wooded embankment and signboards shifting left across the view as the heading changes.\n\nText: The rightward turn gradually eases from about 7.5 seconds, leaving the recording vehicle travelling almost straight beside the island at the end."
+        },
+        {
+          "id": "CP023",
+          "criterion": "Across 0–8 seconds, the ego remains in motion: it initially travels at a moderate city speed, begins slowing noticeably around 5 seconds, enters slower than on the approach, and eases to a lower moderate city speed by about 6.5 seconds that it maintains for the remaining passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle moves forward at a moderate city speed in the left lane of a divided road, following a gentle rightward approach toward a roundabout through a snowy wooded area.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle follows the approach lane's stronger rightward bend toward the roundabout entrance, initially at a moderate city speed and beginning to slow noticeably at about 5 seconds as the give-way markings approach.\n\nText: From about 5.5 to 8 seconds, the recording vehicle crosses the triangular give-way markings without stopping and follows the rightward entry curve into the inner circulating lane, entering noticeably slower than on the approach. The recording vehicle continues easing down to a lower moderate city speed by about 6.5 seconds and maintains the reduced pace for the rest of the passage.\n\nText: No exit or stop by the recording vehicle is completed."
+        },
+        {
+          "id": "CP024",
+          "criterion": "The black crossover starts close ahead in the right approach lane, well behind the bronze-gray hatchback. The ego vehicle closes the gap during 0–about 2.5 seconds and draws alongside its rear portion during about 2.5–5.5 seconds, while the crossover stays in its own lane. During about 5.5–8 seconds, the crossover keeps pace immediately to the right of the ego vehicle in the outer circulating lane, without cutting across the ego vehicle or being completely passed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Near black crossover viewed from behind in the right approach lane, substantially nearer than the bronze-gray hatchback ahead.\n\nText: A black tall-bodied crossover with vertical red rear lamps and bright lower-bumper trim travels close ahead in the right lane, much nearer than the other same-direction traffic and well behind the bronze-gray compact hatchback. The recording vehicle gradually closes the gap to the black crossover without crossing the lane divider.\n\nText: The recording vehicle remains in the left approaching lane behind the white sedan and gradually draws alongside the rear portion of the black crossover in the right lane.\n\nText: The black crossover becomes larger and more side-on as the recording vehicle gains alongside, but the black crossover does not move across the lane separator.\n\nText: The recording vehicle and the black crossover continue to the left of the small right-side island rather than taking the right-hand branch.\n\nText: The black crossover keeps pace immediately beside the recording vehicle in the outer lane, with the black crossover's left side and vertical red rear lamps visible near the lower-right edge. The recording vehicle does not complete a pass of the black crossover, and the black crossover remains to the right rather than cutting across the recording vehicle's path."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Circulating Lane Usage and Leader Progression Around the Island",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "During about 5.5–8 seconds, dashed white markings separate the inner circulating lane beside the central island from the outer circulating lane on its right.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The snow-covered central island passes close along the left side while dashed white markings separate the inner lane from the outer lane on the right."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During 0–about 2.5 seconds, the white sedan travels ahead in the ego's left approach lane and the bronze-gray hatchback travels roughly level with it in the right lane, both continuing without stopping. They enter the roundabout before the ego during about 2.5–5.5 seconds. During about 5.5–8 seconds, the sedan follows the road left around the snowy island while the hatchback proceeds ahead-right along the bend; both remain ahead at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: The two smaller same-direction cars ahead: white sedan in the left approach lane and bronze-gray hatchback in the right lane.\n\nText: A white sedan with a sloping rear window and a dirty lower rear travels ahead in the recording vehicle's lane. A bronze-gray compact five-door hatchback travels in the right lane roughly level with the white sedan.\n\nText: The same-direction traffic continues toward the junction without stopping.\n\nText: The white sedan and the bronze-gray compact hatchback reach the entry before the recording vehicle and follow the roadway into the roundabout.\n\nText: Farther ahead, the white sedan follows the road left around the snowy island, and the bronze-gray compact hatchback continues ahead-right before also becoming more side-on along the bend.\n\nText: The black crossover remains alongside on the right, the white sedan and bronze-gray compact hatchback remain ahead, and the red estate car remains at the side-road mouth."
+        },
+        {
+          "id": "CP_50c16a905440395426248a9b",
+          "criterion": "During about 5.5–8 seconds, as the white sedan follows the inner circulating lane around the snowy central island, the bronze-gray compact hatchback continues along the bend in the outer circulating lane to the right of the dashed white markings rather than crossing into the inner lane.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A bronze-gray compact five-door hatchback travels in the right lane roughly level with the white sedan.\n\nText: The bronze-gray compact hatchback continues ahead in the right lane, with the white sedan ahead-left.\n\nText: The snow-covered central island passes close along the left side while dashed white markings separate the inner lane from the outer lane on the right.\n\nText: Farther ahead, the white sedan follows the road left around the snowy island, and the bronze-gray compact hatchback continues ahead-right before also becoming more side-on along the bend."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Secondary Traffic Around and Beyond the Junction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "criterion": "During the opening 0–about 2.5-second approach, a distinct boxy white long-roof car follows a white panel van farther ahead. During about 2.5–5.5 seconds, the van travels right-to-left farther around the circle, followed by the long-roof car ahead of the white sedan. During about 5.5–8 seconds, the long-roof car progresses left and becomes partly concealed by the island snowbank, while the van continues toward the far-left side with its lower body increasingly screened and its upper body briefly visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther ahead, a boxy white long-roof car with dark rear windows and an upright tailgate follows a white panel van toward the roundabout, with the nearer traffic and roadside signs partly obscuring the distant white vehicles.\n\nText: The white panel van continues farther around the roundabout from right to left, exposing a large red curved graphic along the van's side. The boxy white long-roof car follows the white panel van farther around the circle, ahead of the white sedan.\n\nText: The boxy white long-roof car remains farther ahead of the white sedan and becomes partly concealed by the island's snowbank as the boxy white long-roof car progresses left. The white panel van continues toward the far-left side, increasingly hidden below by the raised snow-covered island, while the van's upper body and red side graphic remain briefly visible beyond the snow."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 2.5–5.5 seconds, as the white panel van travels farther around the roundabout from right to left, the large red curved graphic runs along the side of the van facing the ego vehicle.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The white panel van continues farther around the roundabout from right to left, exposing a large red curved graphic along the van's side."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During 0–about 2.5 seconds, the initially nearer silver-gray estate with bright front lamps approaches on the opposing carriageway beyond the snowy reservation and passes out through the left image edge; the distinct dark crossover behind it follows along that carriageway and also passes out on the left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "First frame: Left opposing carriageway: larger silver-gray estate with front lamps and a separate smaller dark crossover farther back.\n\nText: Across the snowy central reservation, a silver-gray estate car approaches with bright front lamps and passes out through the left edge. A dark crossover follows along the opposing carriageway and also passes out on the left during the opening part of the approach."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Right-hand Connection Junction: Signs and Waiting Traffic",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "During about 5.5–8 seconds, a white right-pointing direction board bearing a blue parking symbol stands beside the snowy edge of the right-hand connecting-road junction; its unreadable smaller details impose no text requirement.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A right-hand road connection becomes much clearer beyond the outer lane, with a white right-pointing direction board carrying a blue parking symbol beside the snowy junction edge; the smaller details on the board remain unreadable."
+        },
+        {
+          "id": "CP_1008bd3594981cbd5da56d37",
+          "criterion": "During about 5.5–8 seconds, the grey back of a triangular sign is visible above the waiting red estate beside the right-hand side-road entry, viewed from the ego vehicle on the roundabout.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The red estate car waits at the mouth of the connecting road, pointing left toward the circle, with the grey back of a triangular sign visible above the red estate car beside the side-road entry."
+        },
+        {
+          "id": "CP028",
+          "criterion": "By about 1.5 seconds, the small red estate becomes visible at the right-hand connecting-road mouth, facing left toward the roundabout, and waits there through the end. Around 7.5 seconds, the bronze-gray hatchback passes across the camera's line of sight and almost completely hides the red body, which reappears at the same waiting position near the end.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: By about 1.5 seconds, a small red estate car becomes visible farther to the right at the mouth of a connecting road, facing left toward the roundabout and remaining in place.\n\nText: Nearer traffic intermittently obscures the red estate car, but the red estate car reappears at the same right-hand road mouth, still waiting rather than joining the circle.\n\nText: Around 7.5 seconds, the bronze-gray compact hatchback passes across the line of sight to the red estate car, almost completely hiding the red body before the red estate car becomes visible again in the same roadside position near the end.\n\nText: The black crossover remains alongside on the right, the white sedan and bronze-gray compact hatchback remain ahead, and the red estate car remains at the side-road mouth."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During about 5.5-8 seconds a distant dark vehicle with bright front lamps is visible along the right-hand connecting road beyond the junction edge, partly hidden by the black crossover, and it stays on that connecting road without entering the roundabout in front of the recording vehicle.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A distant dark vehicle with bright front lamps is visible along the connecting road, partly hidden by the black crossover.\n\nText: None of the distant traffic crosses immediately in front of the recording vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Passenger-car Body Forms",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_1608f2ae3486969ee11152fe",
+          "criterion": "At the opening view, the nearer silver-gray oncoming vehicle has the low, elongated passenger-car body of an estate, with its roof continuing over the rear cabin. Preserve this coarse body form shown on the opposing carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Across the snowy central reservation, a silver-gray estate car approaches with bright front lamps and passes out through the left edge.\n\nFirst frame: Nearest oncoming silver-gray estate, visible from the front and right side beyond the snowy central reservation in the 1280 by 720 source frame."
+        },
+        {
+          "id": "CP_0793bdb0e4dbf82c1052250e",
+          "criterion": "The bronze-gray vehicle ahead in the right lane has the compact passenger-car proportions and rear hatch of a five-door hatchback. Preserve its coarse hatchback body form in the visible rear and side views through the approach and roundabout entry.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A bronze-gray compact five-door hatchback travels in the right lane roughly level with the white sedan.\n\nText: The bronze-gray compact hatchback continues ahead in the right lane, with the white sedan ahead-left.\n\nText: Farther ahead, the white sedan follows the road left around the snowy island, and the bronze-gray compact hatchback continues ahead-right before also becoming more side-on along the bend."
+        },
+        {
+          "id": "CP_7fb5402089fd6cf45602684e",
+          "criterion": "The white sedan leading the recording vehicle has a sedan body with a sloping rear window and a distinct rear deck, preserving its coarse body form as its rear and side become visible during the approach and roundabout passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white sedan with a sloping rear window and a dirty lower rear travels ahead in the recording vehicle's lane.\n\nText: Farther ahead, the white sedan follows the road left around the snowy island, and the bronze-gray compact hatchback continues ahead-right before also becoming more side-on along the bend.\n\nFirst frame: White sedan ahead in the left approach lane; its rear deck and rear glazing are visible."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Throughout 0-8 seconds the black vehicle close ahead in the right lane and later immediately alongside on the right keeps the coarse body form of a tall-bodied passenger crossover: a car-like silhouette with sloping rear glass, vertical red rear lamps and bright lower-bumper trim, not a boxy van, pickup-with-canopy or hearse-like wagon.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A black tall-bodied crossover with vertical red rear lamps and bright lower-bumper trim travels close ahead in the right lane, much nearer than the other same-direction traffic and well behind the bronze-gray compact hatchback.\n\nFirst frame: Centre-right black crossover with sloping rear window, vertical red rear lamps and bright lower-bumper trim."
+        }
+      ]
+    }
+  ]
+}

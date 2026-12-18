@@ -1,0 +1,554 @@
+{
+  "case_id": "v2c_021",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, diffuse daytime illumination occurs beneath a continuous gray overcast sky, without harsh direct-sun shadows, snow cover, or falling precipitation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied f-theta polynomial fisheye intrinsics, with polynomial coefficients correctly scaled in sensor millimeters, principal point cx=638.197 and cy=502.781 on the 1280×720 grid up to uniform scaling, and the supplied 4×4 camera-to-ego mounting transformation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the recording vehicle and mounted camera rig maintain road-supported height and smooth, upright pitch and roll aligned with the local road surface, without floating, sinking, or erratic tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Clearance",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, distinct solid objects—including moving and stationary vehicles, both island workers, curbs, splitter and central islands, flowerbeds, work delineators, traffic signs, trees, and building walls and roofs—maintain physical clearance without unintended solid-body mesh interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Moving Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, including occluded intervals, both the lead dark gray station wagon and the ahead white SUV remain vertically supported on top of the local rendered road surface along the 6 o'clock approach lane, right-side circulatory roadway, and 12 o'clock continuation street, without floating or sinking. Throughout their visible intervals within 0.0–7.958333 s, the opposing white semi-truck, opposing red hatchback, circulating white delivery van, and any modeled left-side circulating passenger car likewise remain vertically supported on the local rendered road surface without floating or sinking; this includes both the truck tractor cab axles and rear trailer axles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During visible forward travel, every moving vehicle's wheels rotate forward about their lateral axles relative to the body in proportion to travel distance, including the station wagon, ahead SUV, semi-truck tractor and trailer, red hatchback, delivery van, and any modeled moving circulating car.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all modeled vehicles and both central-island workers maintain continuous world-space positions, orientations, and 3D scales, without unsupported teleportation, abrupt frame-to-frame jumps, or sudden rescaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, static road surfaces, curbed splitter and central islands, work delineators, traffic signs, buildings, streetlamp poles, and trees remain fixed in world coordinates, without camera-following drift, unexplained popping, or visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Layout, Surface, and Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, a continuous paved circulatory roadway surrounds the central island and connects openly to the 6 o'clock ego approach, 9 o'clock left branch, and 12 o'clock continuation street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "From 0.0–5.0 s, a raised, curbed splitter island at the 6 o'clock approach mouth physically separates the right-hand entry lane from the left-hand opposing exit lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "From 2.333333–4.5 s, a clear, flush paved opening on the left side of the 6 o'clock approach, just outside the roundabout exit, directly connects the apron holding the stationary dark car and orange tractor to the opposing exit lane. No continuous raised curb, sidewalk ribbon, or grass strip crosses the opening.",
+          "time_scope": {
+            "start_s": 2.333333,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "From 0.0–4.5 s, the right edge of the approach lane beside the two-story white building forecourt and inn parking area has a light-colored paved gutter strip and low or flush driveway transition, rather than an uninterrupted high vertical curb against the asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "From 5.125–7.958333 s, the 3 o'clock branch has an open paved near-side incoming passage directly in front of the green inn, connecting to the circulatory roadway rather than being sealed by a continuous sidewalk and curb. From 6.0 s onward, its central triangular curbed splitter island is detached from both the far-side branch curb and the near-right sidewalk by paved channels.",
+          "time_scope": {
+            "start_s": 5.125,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S1",
+          "criterion": "From 6.25–7.958333 s, the visible 3 o'clock side of the junction between the green inn and the orange/yellow buildings across the branch contains no vehicles, cyclists, or pedestrians.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "From 6.0–7.958333 s, the 12 o'clock branch beside the pale gabled building has an open two-way throat: the lead vehicles' right-hand outbound lane and an adjacent left-hand inbound corridor are separated by a channelizing splitter island. The right curb follows the outer road edge without a raised sidewalk or grass wedge intruding into the outbound throat.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, the approach, circulatory roadway and visible branch mouths have dark, visibly wet asphalt with a reflective sheen, including reflections of vehicle lights and roadside shapes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane, Yield, and Island-Edge Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "At the 6 o'clock approach, continuous solid white guide lines flank both sides of the raised splitter island from 0.0–4.5 s. From 3.25–6.25 s, a transverse dashed white yield/entry line crosses the ego entry lane to the right of the splitter tip where it joins the circulatory roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "From 5.0–7.958333 s, dashed white junction markings follow the 3 o'clock branch boundary with the circulatory roadway, including a transverse dashed white yield line across its near-side incoming lane.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "From 6.0–7.958333 s, white road markings at the 12 o'clock branch mouth beside the pale gabled building delineate the separation between the right-hand outbound lane and left-hand inbound lane around the splitter island.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S2",
+          "criterion": "From 6.666667–7.958333 s, a white line on the circulatory asphalt follows the curved outer edge of the central island curb.",
+          "time_scope": {
+            "start_s": 6.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S2",
+          "criterion": "From 3.0–5.666667 s, white surface markings delineate the splitter island and junction boundary at the 9 o'clock branch mouth, between the opposing exit lane and the branch holding the stationary SUV and tractor.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 5.666667
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Control and Roadside Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, no traffic-signal poles or traffic-light heads, lit or unlit, are present at the roundabout, its splitter or central islands, or visible branch mouths.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "From 2.0–7.5 s, multiple upright red-and-white diagonally striped work delineators on weighted bases surround the central-island gardening area. From 4.0–7.0 s, they run along the near/front perimeter of the flowerbeds and protection boards, from the left of the purple flowerbed/cart across to the yellow flowerbed's right end, rather than being displaced onto the far-left outer grass edge.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S4",
+          "criterion": "From 0.0–3.5 s, a circular blue keep-right sign with a white diagonally downward-right arrow is mounted at the near tip of the approach splitter island and faces the approaching recording vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S4",
+          "criterion": "From 6.0–7.958333 s, the small circular sign on a short post at the 3 o'clock branch mouth is seen from behind, presenting its gray rear disc toward the roundabout with no colored front face exposed.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S4",
+          "criterion": "From 0.0–5.5 s, the right-side entry post carries a downward-pointing red-bordered white triangular yield sign above a circular blue roundabout sign with white counterclockwise arrows. Both front faces are directed toward the recording vehicle's approaching entry lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Central Island Landscape and Gardening Equipment",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "From 1.25–7.25 s, the circulatory roadway encloses a raised, curbed landscaped central island with an upright rust-reddish sculpture or monument standing between its flowerbeds.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S1",
+          "criterion": "From 3.5–6.8 s, a low green wheeled gardening cart or load is present at the near edge of the central island beside the flowerbeds and workers.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Buildings, Trees, and Streetlamps",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "From 0.0–4.0 s, a two-story white building with a dark pitched roof stands immediately beside the approach road's right sidewalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "From 0.0–7.0 s, a tree cluster stands at the right-hand corner between the two-story white approach building and the 3 o'clock branch road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a multi-story orange building with a stepped gable stands across the roundabout between the 12 o'clock and 3 o'clock branches.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a pale or white gabled building stands on the right side of the 12 o'clock branch mouth, with a narrow church or belfry tower rising behind its roof ridge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S5",
+          "criterion": "From 2.5–7.5 s, curved-arm streetlamp poles stand around the outer perimeter of the circulatory roadway, outside the travel lane.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Stationary Roadside Vehicle Arrangements",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S1",
+          "criterion": "At 0.0–0.5 s, exactly two parked passenger cars are visible on the right-side paved forecourt beside the white building and corner trees, both off the approach travel lane. The nearer pale car is seen obliquely from the side/front, with its nose toward image left and the street and its rear partly beyond the right image edge. The farther dark gray car is rear-first toward the approach road, with its nose pointing away into the forecourt, and remains in that location through its visibility to about 4.5 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D2",
+          "criterion": "During their visible intervals within 0.0–5.5 s, the parked passenger cars on the right-side paved forecourt beside the white building (the pale car and the dark gray car) and at the 9 o'clock roadside/apron (the white SUV and the dark car beside the orange tractor) show no conspicuously illuminated exterior lamps on their exposed faces. In particular, the right gray car's visible rear lamps and the left white SUV's visible front lamps remain subdued. This requirement does not infer cabin occupancy or the electrical state of lamps hidden from view. This lamp-appearance requirement applies only to vehicles present in the reconstruction and does not assess vehicle presence, count, placement, orientation, or stationary state.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S1",
+          "criterion": "During visible intervals around 2.5–6.5 s, the 9 o'clock roadside/apron group comprises a white SUV, an orange agricultural tractor and a dark passenger car. The dark car is immediately left of the tractor on the far-left apron; both its nose and the tractor hood/small front wheels point right toward the roundabout. The white SUV is closer to the circulatory roadway and island than the tractor, with its nose pointing left along the branch, away from the roundabout. They retain their positions relative to the roadside and do not join the circulating traffic. Signs and passing vehicles may temporarily occlude group members. The moving white van and the dark car following it are separate vehicles.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Central Island Workers and Work Sequence",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP053",
+          "quota_group": "S1",
+          "criterion": "From 1.25–7.25 s, exactly two human figures, both road workers in high-visibility orange clothing, are present on the raised central island. Relative to the initial approach direction, from 2.0–6.5 s the worker tending the blue-purple flowerbed is left of the worker beside the yellow flowerbed.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "D3",
+          "criterion": "From 1.75–7.0 s, the left worker remains localized in a bent working posture beside the blue-purple flowerbed, without walking across the island or entering the roadway. From 4.5–6.5 s, while visible at the flowerbed's outer-left edge, the worker faces inward/right toward the bed and remains unobstructed from the camera by the gardening cart or any intervening vehicle.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "D3",
+          "criterion": "Across 0.0–7.5 s, the right worker remains confined to the raised central island and never enters the circulatory roadway. The worker begins bent near the front of the yellow flowerbed and is upright by about 1.5 s. Relative to the initial approach view, the worker then takes steps rightward from the front work area to the protection-board strip along the yellow flowerbed's left, between-bed side, and proceeds inward along that strip toward the sculpture. During 6.0–7.25 s, the worker is upright on this between-bed strip, not immediately beside the delineator at the yellow flowerbed's outer/front-right corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Ego and Lead Platoon Progression",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP059",
+          "quota_group": "D1",
+          "criterion": "From 0.0–4.5 s, the recording vehicle advances in the right-hand 6 o'clock entry lane, right of the raised splitter and keep-right sign, toward the yield line. During 4.0–7.958333 s it crosses that line without stopping, circulates counterclockwise around the island's right side past the front-right delineator and yellow flowerbed, and does not take the 3 o'clock branch. Steering progresses into leftward yaw; from 6.25 s onward the central curb remains in the lower-left foreground and the 12 o'clock exit lies left-center in view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "D1",
+          "criterion": "The dark gray station wagon directly ahead travels from the 6 o'clock approach around the island's right side counterclockwise and exits at 12 o'clock during 0.0–7.958333 s; the white SUV initially ahead of it follows the same circulation and exit route during 0.0–7.5 s. Neither takes the 3 o'clock branch. From 0.75–7.5 s, the path order remains white SUV, gray wagon, then ego without overtaking. During 6.5–7.958333 s, the SUV leads onto the 12 o'clock continuation street while the wagon follows through the exit mouth; both continue away along that street, with the SUV farther ahead and the wagon nearer the camera. At 7.0 s their rear silhouettes are still separately distinguishable. Near the end, approximately 7.25–7.958333 s, the nearer wagon overlaps and partially occludes the farther SUV in the camera view, leaving part of the SUV visible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "D2",
+          "criterion": "From 0.0–7.958333 s, the lead gray wagon's horizontal red rear light strips remain visibly illuminated on the approach, through circulation, and along the 12 o'clock exit.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "D2",
+          "criterion": "When the lead white SUV's rear is visible during 1.5–7.0 s, small red rear-lamp clusters are visible with a subdued appearance. Preserve the SUV's observed rear-lamp appearance without requiring an inferred brake-on/brake-off transition or a definite electrical off state.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Opposing Truck and Hatchback Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP068",
+          "quota_group": "D1",
+          "criterion": "From 0.0–2.75 s, the opposing white semi-truck with a gray curtain-side trailer advances along the exit lane left of the approach splitter, passes the recording vehicle, and clears the left image edge during 2.25–2.75 s. While its front is visible during 0.0–0.5 s, both lower front-bumper lamps are illuminated.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D1",
+          "criterion": "Within 0.6–3.88 s, the opposing red compact hatchback is initially largely occluded by the semi-truck trailer, with part of its front visible beside the trailer by about 1.0 s and more of its front exposed during 1.25–1.5 s. It follows the truck in the exit lane left of the splitter and clears the left image edge during 3.33–3.88 s. From 1.5–3.0 s, its two small front-bumper lamps, one on either side of the central grille/license-plate area, are illuminated while the upper main headlamp housings remain unlit.",
+          "time_scope": {
+            "start_s": 0.6,
+            "end_s": 3.88
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Left-Side Circulating Van and Following Car",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP072",
+          "quota_group": "D1",
+          "criterion": "During 1.75–6.85 s, the white delivery van circulates counterclockwise on asphalt outside the central curb from the 9 o'clock junction region into the 6 o'clock opposing exit lane. It leaves the left image edge completely during 6.0–6.45 s and stays out of view through 6.85 s. During its front-facing visibility within 2.0–5.75 s, its two main front-headlamp units flanking the upper grille are illuminated; no separate lower-bumper lamp pair is visibly lit.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 6.85
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D1",
+          "criterion": "From 2.5–6.75 s, a separate dark passenger car, distinct from both the white van and the stationary dark car beside the tractor, follows the van counterclockwise along the outer far-left circulatory roadway beyond the blue-purple flowerbed and outside the central curb. It neither overtakes the van nor cuts through the island. During 5.75–6.25 s, as the van exits, the foreground roadway strip directly in front of the near-left island curb and striped posts behind the van remains empty of moving vehicles.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 6.75
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "case_id": "v2c_020",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Opening Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene has bright clear daytime illumination, no precipitation or fog, and dry asphalt with directional cast shadows.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the render camera matches the supplied 1280×720 f-theta polynomial intrinsics, principal point (cx=639.636256, cy=362.472046), and full 4×4 camera-to-ego mounting matrix relative to the rear-axle road origin at z=0.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Upright Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle maintains consistent vertical ground support and a stable upright pitch and roll attitude relative to the local street surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle, instantiated workers, parked vehicles, trailers, mini excavator, wheeled bins, and traffic cones remain free of unintended solid-body interpenetration with one another and raised curbs. This includes the reaching right worker against the utility pickup's rear street-side tire, side body, and bed-mounted equipment housing; the flatbed tow tongue/coupling against the excavator's front blade; and bins against raised curbs.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, all wheeled motor vehicles and trailers, including downstream units and instantiated driveway vehicles, rest on their local asphalt or concrete apron with circular, un-squashed tires flush to the surface, without sinking or floating. During 2.5–7.958333 s, the mini excavator, instantiated middle-work-zone standing workers, and right-work-zone cones likewise rest flush on their supporting road, curb, or sidewalk surfaces, without floating tracks or cones, or unsupported cone overhang off a curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Participant Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, ego world position and orientation evolve smoothly without teleportation or angular snaps, and instantiated workers, vehicles, trailers, and construction machines maintain continuous world positions, orientations, and scales without sudden jumps, teleportation, or scaling artifacts.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, instantiated asphalt, curbs, sidewalks, driveway aprons, residential buildings, street trees, fences, hedges, streetlight/utility poles, wheeled bins, and orange cones remain fixed in world coordinates without drifting or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Residential Road Geometry and Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the traversed segment is a straight, undivided residential asphalt street. Curbside parking and work equipment on both sides narrow the usable roadway to an open shared passage between them. There is no median, traffic island, transverse barrier or public side-road opening within the segment actually approached and passed; the visible lateral access points are residential driveways. The passage remains open beside the work zone. The distant road connection beyond the visible frontage is unspecified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP009",
+          "quota_group": "S5",
+          "criterion": "Lowered concrete residential driveway aprons interrupt the curbs. Specifically during 3.0–5.0 s, beyond the right utility pickup, a wide lowered concrete apron spans the pale garage and wheeled-bin frontage, without a raised curb and brown soil planting strip running beneath the bins.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road and Curb Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the observed asphalt travel surface up to the coned work zone has no painted centerlines, lane dividers, longitudinal edge lines, stop lines, crosswalks, directional arrows, or traffic-control pavement text.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During 1.75–2.5 s, the right concrete curb face beside the fire hydrant, in the gap between the dark pickup and white utility pickup, is painted red.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Residential Frontages and Vegetation",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, low-rise single-story residential buildings line both sides of the street, set back behind roadside yards and driveways.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, mature street trees with substantial trunks stand along the roadside verges on both sides, with broad canopies extending over portions of the roadway and casting broken shadows on the asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S5",
+          "criterion": "Low shrubs and planted yard edges lie behind the right sidewalk near the opening white sedan/dark-pickup group during 0.0–1.75 s. During 4.5–7.958333 s, trimmed green hedges border the left residential frontage behind the white SUV and curbside bins. This low vegetation remains set back from the asphalt passage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Roadside Infrastructure and Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, raised concrete curbs and parallel concrete sidewalks bound both sides of the asphalt roadway, with the residential driveway interruptions retained.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "In the middle and later views, a tall curved-arm streetlight stands on the left roadside verge near the white SUV. A separate, slimmer utility pole with a crossarm is visible farther behind the left residential frontage. Overhead utility wires are visible in exposed sky areas where foliage permits; no exact wire angle or hidden connection to a particular pole is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "During 1.5–2.5 s, a small pale fire hydrant stands on the right planting verge in the gap between the dark grey pickup and white utility pickup.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "During 3.5–5.5 s, a bright blue recycling bin and a dark refuse bin stand as an adjacent pair at the right curb/apron edge between the utility pickup and box truck. Both are recognizable in the approaching view despite partial perspective overlap; the blue bin is not completely hidden behind the dark bin. During 4.0–7.958333 s, two further blue/dark wheeled-bin pairs stand along the left curb: one between the excavator and white SUV and another beyond the SUV.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Parked Vehicle Groups and Distinct Work Vehicles",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S6",
+          "criterion": "At the start, two vehicles form a curb-parallel parked group on the right asphalt: a white compact sedan nearest ego, followed downstream by a dark grey/green pickup with an open bed. Both face in ego’s travel direction, with their rears toward the approaching camera. A visible longitudinal gap separates the sedan’s front from the pickup’s rear where both ends are exposed. The pickup is before the hydrant gap. The sedan is clearest during 0.0–0.75 s and the pickup during 0.0–1.75 s; neither pulls into the passage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S6",
+          "criterion": "During the approach through about 4.0 s, a white utility pickup is parked parallel to the right curb beyond the hydrant gap, facing upstream toward ego. Its service body has side tool lockers, an overhead ladder/pipe rack and bed-mounted equipment. Dark trade lettering is visible on its street-facing cab door in the close view around 3.0–3.5 s. It remains fixed relative to the curb; it is a separate vehicle from the tall box truck farther downstream.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S6",
+          "criterion": "Throughout the clip, a separate tall white utility box truck remains parked along the right curb downstream of the utility pickup and driveway/bin gap. Its front cab faces upstream toward ego, with an enclosed service body behind it. In the close approach and alongside views, most clearly around 6.0–7.958333 s, large dark/red commercial lettering is visible on the upper street-facing side, becoming clipped near the end. The lettering need not be discernible in earlier distant views; no exact wording or first-visible frame is specified. Its body size, parking location and heading distinguish it from both white pickups in the right work area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S6",
+          "criterion": "During the opening approach, a white pickup with a rear utility canopy is parked parallel to the left curb, facing upstream toward ego. Its street-side front door is wide open over the asphalt during 0.0–2.0 s. Dark commercial branding is visible on the door and canopy in the close views around 1.5–2.5 s, with normal clipping as ego passes. The projecting door reduces clearance along this side of the passage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S6",
+          "criterion": "Downstream of the left excavator, a parked group lies parallel to the left curb on the roadway: first a white midsize SUV with a roof rack, then a grey/olive sedan beyond the intervening bin pair, followed immediately by a tall boxy enclosed trailer. The SUV and sedan face upstream toward ego, showing their fronts in the approach. The SUV is clear during about 2.75–7.5 s, the sedan during 4.5–7.958333 s and the trailer during 6.5–7.958333 s. They retain their positions relative to the curb; no trailer tow connection or hidden front orientation is specified.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S1",
+          "criterion": "During 0.0–0.25 s, part of a dark vehicle is visible in the initial left residential driveway, off the carriageway, with its rear toward the street. Its body is clipped by the left image boundary; a precise vehicle subtype or complete silhouette is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.25
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S1",
+          "criterion": "During 3.5–4.75 s, a maroon/red car is parked in the right garage driveway between the utility pickup and box truck, with its rear toward the street.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 4.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Construction Equipment and Work-Zone Layout",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "S6",
+          "criterion": "A low black flatbed equipment trailer lies lengthwise along the left curb immediately downstream of the initial canopy pickup, clearest during 0.0–4.0 s. Immediately beyond it, a mini excavator stands on the left asphalt with crawler tracks, a low grading blade, an open operator canopy and an articulated boom. In the close views around 2.5–4.75 s, the excavator remains in place without visible track travel, slewing or digging. Its boom and bucket extend upstream over the adjacent trailer deck end. The concealed coupling and exact drawbar shape are unspecified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "During about 3.5–4.65 s, a compact red/orange walk-behind construction machine stands near the right curb just downstream of the utility pickup. In the close views around 4.0–4.5 s, a rectangular lidded box sits immediately behind it at the adjoining concrete sidewalk/apron edge.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 4.65
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S6",
+          "criterion": "During 5.5–7.958333 s, multiple orange traffic cones, many with pale reflective bands, form a longitudinal boundary on the right portion of the asphalt, beginning near the box truck’s rear and extending toward the separate downstream white pickup. Additional cones stand around the curbside equipment area. The work area is on the right of the boundary, leaving the central/left roadway open for passage.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "During 7.5–7.958333 s, several small ground-level construction machines or tools occupy the right coned area beyond the box truck, including orange/red housings and dark metal frames. Dark hoses lie on or beside disturbed/patched asphalt near the curb. The equipment remains within the curbside work area, separate from the earlier machine-and-box station beside the utility pickup.",
+          "time_scope": {
+            "start_s": 7.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S6",
+          "criterion": "During 7.0–7.958333 s, a white pickup is parked on the right at the far downstream end of the coned work zone, facing away with its rear tailgate toward the camera.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Worker Activities",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "D3",
+          "criterion": "During 0.0–2.0 s, a person stands on the asphalt in the doorway space behind the initial left pickup's open street-side front door, with a lower leg and footwear visible beneath the door, remaining stationary there without stepping into the central travel corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D3",
+          "criterion": "During 2.25–4.0 s, an adult worker stands on the roadway asphalt immediately beside the street-facing utility body of the right pickup. The worker stays by the truck without entering the central passage. In the close views around 3.0–4.0 s, at least one arm reaches upward toward the rack or bed-mounted equipment.",
+          "time_scope": {
+            "start_s": 2.25,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D3",
+          "criterion": "During 2.5–4.5 s, an adult worker stands stationary on the left asphalt immediately beside the excavator's street-side tracks, without walking into the central travel corridor. During 4.0–4.5 s, his front torso and face point upstream toward the camera and his arms are lowered at his sides.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Ego Traversal and Other Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, ego proceeds forward through the open passage between the curbside vehicles and workers, without stopping, reversing or turning off the street. The passage sequence is: the initial right white sedan leaves view around 1.1 s and the dark pickup around 2 s; the right utility pickup and worker are passed around 4.0–4.25 s while the left worker remains visible; the left worker leaves view around 4.5–4.75 s, followed by the excavator around 4.9 s. During 7.0–7.958333 s, ego draws alongside the right box truck and stays left of the cone boundary. By clip end the left white SUV is out of view, while the box truck’s rear body and wheel remain at the right edge. These are approximate milestones of one ego traversal, not independent object-motion events or exact edge-pixel deadlines.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, no separate oncoming or leading through-traffic vehicle occupies the open central passage ahead of ego. This concerns additional traffic participants; it excludes the state and activity of vehicles and equipment shown along the curbs in the reference video.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Traffic-Signal Facilities",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the residential corridor and work zone contain no traffic-signal poles, traffic-light heads, pedestrian signals, or temporary portable traffic signals.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Traffic Signs and Flagger Paddles",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, the street corridor and work zone contain no roadside regulatory signs, construction-warning diamond signs, or handheld STOP/SLOW flagger paddles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Vehicle and Machinery Lamp States",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "D2",
+          "criterion": "In clear views throughout 0.0–7.958333 s, the parked vehicles and construction equipment show no unambiguous flashing turn signals, hazards or warning beacons, and no clear brake-light, reversing-light or headlight activation event. Treat bright chrome and sunlit lamp lenses as reflections unless illumination is visibly established; hidden or tiny lamp states are unspecified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

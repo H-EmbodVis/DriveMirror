@@ -1,0 +1,543 @@
+{
+  "case_id": "v2c_008",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Winter Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene depicts a low-light, overcast winter dusk/night environment with a uniformly dark gray sky without sun or blue patches, snow-covered verges, wet asphalt and no falling rain or snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s-7.958333s, the rendering camera applies the supplied f-theta model, forward and backward polynomials, principal point (cx=639.6319173333333, cy=501.205892) defined on the native 1280x720 reference grid, and the supplied 4x4 camera_to_ego transform using its stated coordinate and matrix conventions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s-7.958333s, the ego rig maintains consistent local ground support, with the camera approximately 1.28m above the road, and a stable upright roll and pitch attitude following the local road surface without sinking, levitating or tipping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s-7.958333s, reconstructed vehicles remain free of unintended solid-body mesh interpenetration with other vehicles or static solid structures, including splitter-island guardrails and posts, snowbanks, curbs, traffic signs and streetlight poles. Normal tire-to-road support contact is permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible intervals within 0.0s-7.958333s, the lead dark crossover, turning light SUV, right-approach black sedan, red panel van and trailing dark compact maintain flush tire contact with their local supporting asphalt without hovering or sinking. During 0.0s-1.67s, the white bus and distant passenger cars on the elevated separated left roadway likewise maintain flush wheel contact and pitch alignment with that roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "Wheels rotate forward about their axles relative to their vehicle bodies during forward travel: the lead dark crossover during 0.0s-7.958333s, with rotation proportional to travel; the turning light SUV during 0.0s-2.75s; the right-approach black sedan, red van and trailing dark compact during 0.0s-3.75s; and the separated-left-road bus and passenger cars during 0.0s-1.67s. The right-approach vehicles' wheels stop rotating when those vehicles stop.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Traffic Temporal and Rigid-Body Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0s-7.958333s, the ego camera rig and reconstructed traffic participants evolve with continuous world-space positions and headings without teleportation or orientation snaps. Throughout each vehicle's visible interval, its physical 3D dimensions, proportions and identity remain constant, without scale jumps, non-rigid stretching or mesh/category swaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0s-7.958333s, static roads, footpaths, islands, snowbanks, embankments, bridge structures, signs, pole panels, hazard markers, guardrails, streetlight poles and buildings remain fixed in world coordinates rather than drifting or moving with the ego camera. Static roadside furniture and buildings remain persistently visible while unoccluded, without unexplained visibility popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road and Path Network Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "The right-hand junction is channelized by a triangular snow-covered splitter island: during 0.0s-2.75s, a paved outbound branch diverges to the right around the island, separate from the continuing main carriageway; during 1.0s-3.75s, a distinct paved inbound side-road approach connects to the main carriageway immediately beyond the island's far side.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "During approximately 1.75s-3.5s, a narrow paved lateral connection crosses the left snow-covered verge opposite the right-hand junction, immediately before the two-post chevron board. Preserve this break in the snow verge and its connection to the main-road edge; the video does not establish whether it is a vehicle branch or a path connection.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During 0.0s-2.5s, a separate roadway on the left runs at an elevated grade above the main carriageway behind a raised snow-covered embankment slope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During 4.5s-7.958333s, a separated, cleared paved footpath or cycleway runs parallel to the main carriageway on the right beyond a snow-covered dividing strip.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 6.5s-7.958333s, a raised snow-topped splitter island ahead-left at the downstream end of the leftward curve separates the curving main approach on its right from an adjacent roadway branch on its left.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "During 2.0s-3.75s, the right-hand island junction has pale or white channelizing gore markings beside the triangular splitter island along its main-road edge and nose, together with broken white yield/give-way blocks across the inbound approach mouth in front of the waiting dark sedan.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 3.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs and Roadside Guidance Panels",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "During 0.0s-1.5s, a horizontal white rectangular direction board on two slender posts stands on the right shoulder immediately before the outbound fork. Its face is visible to approaching traffic and carries dark lettering and a black right-pointing arrow. No exact word or final letter is required from the blurred native views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "During its visible interval within 0.0s-2.5s, a separate circular sign with a red rim and pale interior stands farther along the right outbound branch, to the right of the white rectangular direction board. Its front is visible obliquely from the approach. The internal restriction symbol is not resolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "During 0.75s-2.75s, the triangular splitter-island nose carries a traffic-facing circular blue sign with a pale outer rim, above a vertical white hazard board with red chevron or diagonal stripes on the same slender support. During 1.25s-2.75s, two white arrows on the disc point down-left and down-right. This sign-and-marker support is separate from the thicker island streetlight shaft behind it.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "During 2.0s-3.5s, a horizontal rectangular white alignment board on two posts stands on the left verge opposite the right-hand side-road mouth, faces approaching traffic, and displays three red chevrons pointing right.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "During 7.0s-7.958333s, a circular blue mandatory sign with a white border and a vertical white hazard marker below it is mounted on a post at the nose of the downstream splitter island ahead-left of the curving main road.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "During 6.5s-7.958333s, a horizontal rectangular blue direction board with pale lettering, a white border and a right-pointing arrow is mounted on a post ahead along the outer side of the leftward curve.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S4",
+          "criterion": "During 5.5s-7.958333s, a vertical rectangular panel with a dark upper section and a yellow lower section bearing a dark upward arrow is mounted high on the second post-junction paired streetlight pole on the right, facing approaching traffic.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S4",
+          "criterion": "During the visible post-junction passage from about 3.0s to 4.83s, a small roadside sign panel on its own slender post stands at the outer edge of the separated right-hand path, appearing to the right of the first post-junction paired streetlight. Its oblique surface is pale or gray. It is still visible near the right border at 4.583333s and has left the view by 4.833333s. It is separate from the first streetlight shaft and from the farther dark-and-yellow panel mounted on the next paired streetlight.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 4.833333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Roadside Boundaries and Minor Furniture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "During 1.75s-2.75s, a low horizontal metal beam guardrail on posts follows the right-hand edges of the triangular splitter island behind its nose sign pole.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "During approximately 3.4s-4.5s, the right snow-covered verge connects continuously around the far corner of the inbound junction mouth, adjoining the start of the separated path. Beyond that corner through 7.958333s, a low raised curb bounds the right edge of the wet main carriageway below the snow-covered strip that separates it from the path. The verge and curb form a continuous grounded road edge.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "During 3.333s-7.958333s, a continuous pale edge strip follows the left boundary of the continuing main carriageway beside the snowbank as the road curves left. During 3.667s-7.958333s, this boundary includes a raised curb separating the wet asphalt from the snow-covered verge.",
+          "time_scope": {
+            "start_s": 3.333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Built Structures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "During 0.0s-2.5s, an overpass deck spans the far-right branch above a dark underpass opening. A broad snow-covered earthwork slope rises into and joins the bridge on the left side of that opening, behind the right-approach vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "During 3.0s-7.958333s, low-rise buildings with illuminated windows are present in the right-hand background beyond the separated paved footpath and trees.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Streetlight Installations and Illumination",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "Throughout the visible corridor in 0.0s-7.958333s, tall streetlight poles line the main carriageway's right side, including the initial single-arm pole, splitter-island triple-head pole and post-junction paired-head poles. Their lamp heads are illuminated and produce light reflections on the wet asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "During 0.0s-3.167s, a lower cantilever streetlight stands on the left verge just before the chevron board, with a horizontal arm extending rightward toward the roadway; its lamp is illuminated and contributes light reflected on the wet asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.167
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Main-Road Traffic Arrangement and Routes",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S6",
+          "criterion": "During 0.0s-1.0s, the light-colored SUV at the right-hand fork entrance is longitudinally closer to ego and laterally farther right than the dark compact crossover or hatchback on the continuing main carriageway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S1",
+          "criterion": "During 1.75s-7.958333s, after the light SUV has diverged, the main carriageway between ego and the lead dark crossover remains clear of other vehicles, pedestrians, cyclists and obstacles.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "D1",
+          "criterion": "A small light-colored or silver passenger car is visible farther ahead than the dark lead crossover. In the opening and middle views it follows the forward road corridor, remaining ahead-left of the crossover near 4.0s. During the latter part of the clip it progresses leftward through the downstream road connection, becoming more side-on and reaching the far-left background by 7.958333s. Preserve this distinct moving car and its ordered progression; the exact turn-start instant and an unseen starting lane are not established.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D1",
+          "criterion": "A dark compact crossover or hatchback is already ahead of ego on the continuing main-road corridor at 0.0s. In the opening approximately 0.0s-1.25s it has an oblique forward-left heading with its rear and a flank visible, then straightens. It travels forward past the two right-hand junction mouths while staying on the continuing road. From about 3.0s it is near the center of ego's passage with its rear facing the camera, and in the later views it continues toward and into the gentle leftward bend. The clip does not show an earlier starting lane or a complete before-and-after cut-in.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "D1",
+          "criterion": "During 0.0s-2.85s, a distinct foreground light-colored SUV diverges from the main road onto the right-hand exit branch around the near/right side of the triangular snow-covered splitter island, travels away along that branch and exits the right image border around 2.7s-2.85s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.85
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Ego Junction Passage and Following Maneuver",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0s-7.958333s, ego continues forward without a full stop. During 0.0s-4.0s it passes straight along the main road to the left of the triangular splitter island and past the right-hand side-road mouth without taking a branch. During 4.0s-7.958333s it continues into the gentle leftward curve, initiating left steering late in the clip while substantially reducing its longitudinal gap to the lead dark crossover, which is markedly closer at the end than at 4.0s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Right-Approach Queue Arrangement and Behavior",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "A black or dark sedan occupies the inbound right-hand approach beyond the splitter island during its visible interval within approximately 1.0s-3.92s. It creeps toward the approach mouth in the early views, then waits short of the continuing main passage by roughly 2.7s while ego passes. Around 2.5s-3.5s its visible pose is side-dominant and slightly oblique, exposing its left flank with the front toward image-left and rear toward image-right. It stays behind the approach boundary during the remaining visible passage; its front is partly visible at the right border at 3.666667s and it is out of view by 3.916667s.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 3.916667
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "During its visible interval within 0.0s-3.9s, a red panel van advances along the right inbound branch toward the junction and queues in the same approach behind the dark sedan. Its front points generally toward image-left while visible, and it remains off the continuing main carriageway during ego passage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.9
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "During its visible interval within 1.25s-3.5s, a distinct dark compact passenger car occupies the right-hand inbound approach in single file behind the dark sedan and red panel van, generally facing toward the main road. During 1.25s-2.5s it advances from near the far-right underpass embankment toward the van's rear. Its advance is measured relative to the fixed bridge/approach geometry rather than requiring leftward image motion as ego moves. The trailing order applies only while the vehicle remains in view, including partial right-edge visibility.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Separated Left-Roadway Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "S1",
+          "criterion": "During 0.0s-1.25s, three distant passenger cars are present on the separated left roadway behind or to the right of the white bus.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "A white or light-colored single-deck bus is present on the separated left roadway and moves continuously forward in world space from right to left during 0.0s-1.5s. It is already partly clipped at the left image edge by 1.25s, remains narrowly visible there at approximately 1.67s, and is completely out of view by 1.75s. It does not reappear later in the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Vehicle Lights",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "D2",
+          "criterion": "During 0.0s-7.958333s, the dark lead crossover displays illuminated red rear lamps on the portions visible to the camera. As ego approaches, both rear lamp clusters are clearly visible and produce red streaks on the wet asphalt behind the vehicle. Preserve the red rear-light state and its road reflections without requiring both lamps or a measurable reflection to be resolved through opening-distance blur or occlusion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D2",
+          "criterion": "During 0.0s-2.5s, while the relevant rear lamps remain visible, the light SUV's rear-right amber turn indicator flashes periodically between bright on and off phases, while its red rear tail lamps remain steadily illuminated, including during the amber off phases.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D2",
+          "criterion": "The waiting black sedan displays illuminated white front-headlamp glow at its image-left front during 2.0s-3.75s and, while its rear remains in view during 2.0s-3.5s, a clearly visible red tail/brake-lamp glow at its image-right rear end.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D2",
+          "criterion": "During their visible intervals within 1.25s-3.5s, the red panel van and trailing dark compact on the right-hand approach display illuminated white front headlights at their leftward-facing fronts.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D2",
+          "criterion": "During 0.0s-1.25s, the three distant passenger cars on the separated left roadway display illuminated headlamps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        }
+      ]
+    }
+  ]
+}

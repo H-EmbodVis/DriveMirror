@@ -1,0 +1,366 @@
+{
+  "case_id": "it2c_002",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support Relative to the Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0-8 s travel, the ego vehicle stays supported by the local road with a road-consistent attitude, without unsupported lifting, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle advances at a slow speed along the right-hand lane of a straight, tree-lined road, begins slowing around 1 second, and reaches a walking-pace crawl by the end of the interval while continuing forward behind turkeys on the asphalt.\n\nText: From about 2.5 to about 4 seconds, the recording vehicle continues creeping straight at walking pace in the right-hand lane, still closing the gap to the three road-going turkeys rather than waiting at rest.\n\nText: From about 4 to about 6 seconds, the recording vehicle gently increases speed near the start of the interval, settles into a slow, steady forward roll a little faster than walking pace, and continues straight behind the turkeys in the right-hand lane.\n\nText: From about 6 to 8 seconds, the recording vehicle continues the same slow, steady roll straight along the right-hand lane while the leading turkeys step up onto the verge."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and solid scene structures must be free of obvious unintended solid-body interpenetration between entities, with the environment, or between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically constitute penetration; intended assembly does not exempt accidental self-interpenetration. Do not infer penetration from harmless mesh overlap, hidden contact or insufficient evidence. Distinguish source-supported real collision events from persistent passage through solids caused by modeling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "All applicable non-ego travelling vehicles and two-wheelers must remain supported by their corresponding local road surfaces during normal supported travel, including slopes, without floating or sinking. This conditional rule does not require introducing a vehicle absent from the inputs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nFirst frame: Visible roadway and verges above the hood contain turkeys; no non-ego travelling wheeled actor is discernible."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, the ego rig and applicable moving participants maintain continuous world positions, orientations and physical scales, including coherent continuation through occlusion, without unsupported jumps, teleportation or rescaling. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed scenery remains fixed in world coordinates, with camera-consistent parallax and occlusion rather than following the camera, drifting relative to the ground or toggling without explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Carriageway Cross-Section, Markings and Hatched Strip",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the road extends straight ahead. From the ego's right to left, its cross-section comprises the ego travel lane, an adjacent paved strip approximately one traffic lane wide, and a single opposing lane. The middle strip's unspecified traffic function must not be treated as an established additional travel lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Visible road above the hood, from the right kerb across the two longitudinal boundaries to the left verge, continuing toward the central distance.\n\nText: A pair of continuous yellow centre lines separates the second lane-width strip from a single opposing lane farther left. The strip is approximately as broad as a traffic lane and carries diagonal white hatch bars farther ahead, although the precise use of the strip is unclear.\n\nText: The road continues straight between trees and utility poles, without a nearby junction, stop line, or marked pedestrian crossing."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero, a broken white longitudinal divider bounds the ego lane on its left; farther left, two continuous yellow centre lines separate the intervening paved strip from the opposing lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: White longitudinal dashes beside the road-going turkeys and the double yellow lines farther left, visible above the hood.\n\nText: A broken white longitudinal line separates the recording vehicle's lane from a second lane-width paved strip on the left. A pair of continuous yellow centre lines separates the second lane-width strip from a single opposing lane farther left."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 4–6 s, diagonal white hatch bars occupy the strip between the broken white divider and the double yellow centre lines and become clearer with the ego's approach.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 6
+          },
+          "input_basis": "Text: The broken white divider and double yellow centre lines remain to the recording vehicle's left, and the diagonal white hatch bars in the intervening lane-width strip become larger and clearer with the continued approach."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At time zero, a continuous raised right kerb separates the asphalt from the bare-earth and sparse-grass verge, including beside the farther kerbside tree. A narrow paved footpath runs parallel beyond that verge on the field side.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right asphalt edge from the foreground toward the farther tree and verge turkey, with the raised kerb, earth strip and paved path outside it."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Left Roadside Enclosure, Vegetation and Buildings",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the visible left roadside boundary is an open-mesh chain-link fence: the wire mesh between its slender posts leaves vegetation behind it visible, and the fence occupies the near left verge on the camera-near side of the nearest wooden pole rather than continuing across the visible frontage of the reddish structure farther along the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near left fence mesh, nearest wooden utility pole and reddish frontage immediately farther along the roadside.\n\nText: Tall evergreen trees, shrubs, a chain-link fence, and a narrow dirt-and-grass verge line the opposite side of the road.\n\nFirst frame: The near left fence has slender posts and visible chain-link mesh with vegetation behind it."
+        },
+        {
+          "id": "CP_10aa98f1c50519c441c11b3f",
+          "criterion": "At time zero, a narrow dirt-and-grass verge borders the opposite lane beside the shrubs and chain-link fence. This roadside strip has the unpaved ground character visible in the input image.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Tall evergreen trees, shrubs, a chain-link fence, and a narrow dirt-and-grass verge line the opposite side of the road.\n\nFirst frame: Opposite lane edge and unpaved verge beneath the fence, pole and shrubs."
+        },
+        {
+          "id": "CP_f277ee6bc4f76264aa40bc9c",
+          "criterion": "At time zero, a stand of tall trees forms the dominant tree cover along the opposite roadside, rising above the shrubs and chain-link fence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Tall evergreen trees, shrubs, a chain-link fence, and a narrow dirt-and-grass verge line the opposite side of the road.\n\nFirst frame: The tall coniferous evergreen stand behind the left fence and shrubs, with layered branches extending above the left roadside."
+        },
+        {
+          "id": "CP_0721d6b8573fc56072a291d7",
+          "criterion": "At time zero a reddish structure with pale panels stands on the left roadside beside the low building with a pale metal roof, partly screened by the roadside vegetation and the near wooden pole rather than standing fully exposed in front of the tree and shrub line; during about 4-6 s the low building with the pale metal roof becomes more exposed along the left roadside as the nearest trees move out of view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "Text: A reddish structure with pale panels and yellow railings is partly hidden behind the trees beside a low building with a pale metal roof.\n\nText: The pale metal-roofed building and dense shrubs on the left also become more exposed as the nearest trees slip out of view.\n\nFirst frame: Reddish body with pale panel screened by pole trunks and shrubs on the left mid-distance roadside, pale metal roof line behind."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Right Verge and Pathside Installations",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "At time zero the right kerbside order from near to far is: the large near tree with the yellow-post-protected dark cabinet, then a wooden utility pole standing at the kerb, then the farther kerbside tree with bare ground around its trunk; during about 4-6 s the wooden pole passes out of view beyond the right edge while the farther kerbside tree remains ahead of the ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "Text: A wooden utility pole stands farther along the right kerb, and the farther kerbside tree stands beyond the wooden pole, well ahead of the large tree beside the cabinet.\n\nText: The wooden utility pole passes beyond the right edge, leaving a clearer view of the farther kerbside tree, the bare ground around the trunk, and the narrow parallel path.\n\nFirst frame: Right side near-to-far: yellow posts and dark cabinet beside the large trunk, wooden pole at the kerb, farther kerbside tree trunk."
+        },
+        {
+          "id": "CP024",
+          "criterion": "At time zero a dark bench stands at the near right edge of the view, partly cut off by the frame edge, on the path side beyond the verge; during 0-2.5 s it passes toward and beyond the right edge together with the cabinet tree and the yellow posts, and no bench remains at the near right afterwards.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: A dark bench is partly cut off at the near right edge.\n\nText: The near bench, large tree beside the cabinet, and yellow posts pass toward and beyond the right edge as the recording vehicle advances.\n\nFirst frame: Dark slatted bench partly cut by the right frame edge, standing on the paved path beyond the bare verge."
+        },
+        {
+          "id": "CP_6e8330eb2eb286330c1b302f",
+          "criterion": "During about 4–6 s, multiple dark benches farther along the narrow parallel path are visible beneath the roadside trees beyond the farther kerbside tree.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 6
+          },
+          "input_basis": "Text: The wooden utility pole passes beyond the right edge, leaving a clearer view of the farther kerbside tree, the bare ground around the trunk, and the narrow parallel path. Dark benches farther along the path become more prominent beneath the roadside trees.\n\nText: The lane-width strip with diagonal white bars remains open to the left, while the parallel path, farther benches, scattered field turkeys, long pale building, and tawny hillside remain visible beyond the right kerb.\n\nFirst frame: Dark benches along the right-hand parallel path beneath the roadside trees beyond the farther kerbside tree."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Field and Background Beyond the Footpath",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero, an open grassy field lies beyond the right-hand footpath, with a long low white building across the field and a dry tawny hillside farther behind.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Open field beyond the right path, long horizontal white building behind roadside trees, and tawny hillside in the distant right background."
+        },
+        {
+          "id": "CP_7680415d1e23b57b7260094b",
+          "criterion": "At time zero, the field beyond the right-hand footpath includes a smaller brown-roofed structure visibly separate from the long low white building; both buildings belong to the background across the field.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: An open grassy field extends behind the path, with scattered broad-canopied trees, a long low white building with dark windows, a smaller brown-roofed structure, and a dry tawny hillside in the distance.\n\nFirst frame: The long white building and the smaller brown-roofed structure to its right across the open field."
+        },
+        {
+          "id": "CP025",
+          "criterion": "At time zero and throughout, the grassy field beyond the right-hand footpath carries only a few scattered broad-canopied trees at irregular spacing, as in the first frame; it does not carry a continuous, evenly spaced row of small trees strung across the field.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: An open grassy field extends behind the path, with scattered broad-canopied trees, a long low white building with dark windows, a smaller brown-roofed structure, and a dry tawny hillside in the distance.\n\nFirst frame: Field trees irregular: one in front of the white building, one mid-field, one farther right, with large gaps between them."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Roadside Lighting Fixtures and Absence of Traffic Control",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "At time zero, a streetlamp arm projects from the nearest left-side wooden pole out over the roadway, and the wooden utility poles along the left roadside carry overhead cables visible against the sky; these are ordinary lighting and utility fixtures, with no traffic-signal head mounted on them.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Wooden poles carry overhead cables, and a streetlamp projects from the nearest left-side pole.\n\nFirst frame: Upper-left quadrant: nearest wooden pole with a curved lamp arm and head reaching over the road; parallel cable lines crossing the left sky."
+        },
+        {
+          "id": "CP030",
+          "criterion": "Throughout 0-8 s the visible corridor is an uncontrolled straight stretch: no traffic signal, no marked pedestrian crossing, no stop line and no intersecting side road or driveway junction appears on either side, and the turkeys cross the carriageway without any control device.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The road continues straight between trees and utility poles, without a nearby junction, stop line, or marked pedestrian crossing.\n\nText: The white roadside sign remains ahead on the right with unreadable lettering; no traffic signal or marked crossing controls the turkeys' movement.\n\nFirst frame: Whole corridor: continuous kerbs and fence/field edges on both sides, no junction mouth, no signal pole, no crossing paint."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Ego Approach Behind the Flock in an Empty Corridor",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "Throughout 0–8 s, the ego travels straight in the right-hand lane without changing lanes or stopping. From an initially slow speed it begins slowing around 1 s, reaches walking pace by about 2.5 s and continues that crawl to about 4 s. Near the start of 4–6 s it gently increases speed to a steady slow roll slightly faster than walking pace, maintaining that roll through the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle advances at a slow speed along the right-hand lane of a straight, tree-lined road, begins slowing around 1 second, and reaches a walking-pace crawl by the end of the interval while continuing forward behind turkeys on the asphalt. The recording vehicle does not stop or change lanes.\n\nText: From about 2.5 to about 4 seconds, the recording vehicle continues creeping straight at walking pace in the right-hand lane, still closing the gap to the three road-going turkeys rather than waiting at rest.\n\nText: From about 4 to about 6 seconds, the recording vehicle gently increases speed near the start of the interval, settles into a slow, steady forward roll a little faster than walking pace, and continues straight behind the turkeys in the right-hand lane.\n\nText: The recording vehicle neither changes lanes nor pauses as the leading birds reach the verge.\n\nText: From about 6 to 8 seconds, the recording vehicle continues the same slow, steady roll straight along the right-hand lane while the leading turkeys step up onto the verge.\n\nText: The recording vehicle is still rolling slowly forward at the end."
+        },
+        {
+          "id": "CP016",
+          "criterion": "The ego remains behind the road-going flock without overtaking throughout the encounter. It reduces the gap during about 2.5–6 s and remains behind-left without contact during about 6–8 s. At the end, the farther kerbside tree and all four roadside turkeys remain ahead-right, roughly one or two car lengths ahead, rather than alongside or behind the ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle keeps rolling behind the three road-going turkeys without overtaking the flock.\n\nText: From about 2.5 to about 4 seconds, the recording vehicle continues creeping straight at walking pace in the right-hand lane, still closing the gap to the three road-going turkeys rather than waiting at rest.\n\nText: The recording vehicle continues reducing the distance to the flock while the leading pair approaches the kerb.\n\nText: The recording vehicle remains to the right of the broken white divider, behind and to the left of the flock, without contact. The farther kerbside tree and all four roadside turkeys are still ahead and to the right, roughly a car length or two beyond the hood, when the recording ends; the recording vehicle has not yet drawn alongside or passed the flock."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During 0-8 s no participant other than the turkeys uses the road: no car, truck, cyclist or pedestrian enters either lane, the verges or the path, and the opposing lane beyond the double yellow centre lines remains empty throughout.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: the opposing lane remains clear.\n\nText: No other nearby vehicle or pedestrian enters the lane between the recording vehicle and the crossing birds."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Roadway Flock Crossing to the Tree",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_03ec5a86db8ce14a1a8dd670",
+          "criterion": "During the opening, the slimmer pink-headed road turkey is beside the broader dark turkey, with the pale-headed turkey standing apart toward the right kerb, while the fourth verge turkey already stands on the bare ground beside the farther kerbside tree with a dark back and barred tail facing the road. By about 2.5-4 seconds, the slimmer bird moves diagonally right toward the pale-headed bird, forming a close leading pair heading toward the verge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: The slimmer pink-headed turkey initially faces left and takes short steps toward the broader dark turkey, becoming partly hidden by the broader body before turning back toward the right.\n\nText: The pale-headed kerb-side turkey stands a little apart to the right, with an upright neck, and starts turning toward the verge.\n\nText: The slimmer pink-headed turkey emerges from the overlap beside the broader dark turkey and walks diagonally right toward the pale-headed kerb-side turkey. The pale-headed kerb-side turkey also turns and steps toward the right verge, forming a close leading pair with the slimmer pink-headed turkey.\n\nText: A fourth turkey, the verge turkey, is already on the bare ground beside the farther kerbside tree, with a dark back and barred tail facing the road.\n\nFirst frame: Three road-going turkeys near the broken white divider: adjacent broader/slimmer birds and the separated bird to their right.\n\nFirst frame: The original verge turkey on the earth to the right of the farther kerbside tree trunk."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During about 4-6 s, the slimmer pink-headed and pale-headed leading turkeys walk close together toward the farther kerbside tree while the original verge turkey remains on the bare earth near the tree base, separate from the approaching pair. They reach the asphalt edge and begin stepping onto bare earth by about the end of that interval, completing the climb early in 6-8 s. During 6-8 s they continue rightward around the road-facing side of the trunk and converge with the original verge turkey at the tree base.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The slimmer pink-headed turkey and the pale-headed kerb-side turkey walk close together toward the farther kerbside tree, repeatedly overlapping as the leading pair approaches the road edge. The slimmer pink-headed turkey draws level with the pale-headed kerb-side turkey and edges slightly ahead near the kerb. By the end of the interval, the leading pair reaches the asphalt edge and begins stepping onto the bare ground.\n\nText: The slimmer pink-headed turkey and the pale-headed kerb-side turkey complete the short climb from the asphalt onto the bare earth around the farther kerbside tree during the first part of the interval. The leading pair continues rightward around the road-facing side of the trunk and draws close to the verge turkey standing farther into the bare verge. The three verge birds partly overlap around the tree base, with dark backs, mottled wings, and barred tails still visible.\n\nText: The verge turkey stays near the tree base, separate from the approaching road-going turkeys."
+        },
+        {
+          "id": "CP019",
+          "criterion": "The broader dark third road-going turkey starts nearest a white dash with a rounded, partly spread tail and pivots slowly during 0–about 2.5 s. During about 2.5–4 s it turns right and follows the leading pair, remaining nearer the divider and farther from the kerb. During about 4–6 s it follows diagonally right on the asphalt behind them as its broad tail narrows into a trailing shape. It reaches the kerb by the end of 6–8 s with its body and tail still trailing roadward.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Broader dark bird on the divider side of the road-going group beside the white dash.\n\nText: The broader dark turkey nearest a white dash holds a rounded, partly spread tail and pivots slowly on the roadway.\n\nText: The broader dark turkey turns right and follows, remaining nearer the broken white line and farther from the kerb.\n\nText: The broader dark turkey follows diagonally right across the lane but remains on the asphalt behind the pair, with the broad tail settling into a narrower trailing shape.\n\nText: The broader dark turkey follows across the remaining asphalt with an upright pale head and reaches the kerb by the end, with the trailing body and tail still extending toward the roadway."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The road-going turkeys are rendered as birds rather than four-legged animals or featureless blobs: bodies carried on long thin legs with small pale or pinkish heads on bare necks and visible tails. During about 2.5-4 s the three road turkeys move toward the right verge using alternating leg steps wherever their legs are adequately observable, rather than translating with immobile legs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Mottled brown-and-grey feathers, long thin legs, and small pale or pinkish heads on bare necks distinguish the road-going turkeys.\n\nText: Raised necks, alternating steps, and trailing patterned tails make the rightward movement apparent.\n\nText: The three verge birds partly overlap around the tree base, with dark backs, mottled wings, and barred tails still visible.\n\nFirst frame: Road birds as upright bird silhouettes with thin legs and pale heads near the broken white divider."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Off-Road Flocks",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "During 0–about 2.5 s, two turkeys forage on the left verge outside the opposing-lane asphalt: one is near the kerb in the open, while the other is initially difficult to distinguish in shade near the pole and reddish structure. As the ego passes, the shaded bird leaves view at the left edge by about 3.5 s. The kerb-nearer bird continues foraging during about 2.5–4 s, stays outside the opposing lane, and leaves at the left edge around the end of 4–6 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "First frame: Open left verge beyond the opposing lane and the shaded vegetation around the left pole and reddish structure; the kerb-nearer bird is discernible.\n\nText: Two dark turkeys forage on the left verge beyond the opposing lane: one is easier to see near the kerb, while the second is initially difficult to separate from the shaded vegetation near the left-side pole and reddish structure. The left-verge pair becomes more clearly separated as the recording vehicle approaches, and both birds remain off the asphalt.\n\nText: By about 3.5 seconds, the shaded left-verge turkey has passed out of view at the left edge as the recording vehicle advances. The left-verge turkey nearer the kerb continues foraging near the evergreen tree and fence, with intermittent overlap against the dark vegetation.\n\nText: The left-verge turkey nearer the kerb stays outside the opposing lane and disappears past the left edge around the end of the interval as the recording vehicle passes the left-side verge."
+        },
+        {
+          "id": "CP_a5738f8fedc9d2456e53aafc",
+          "criterion": "From the opening through about 6 seconds, approximately five additional turkeys remain scattered across the right-hand field beyond the paved footpath. They form an off-road group separate from the birds on the carriageway and the bare verge beside the kerbside tree.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "Text: Around five more turkeys are scattered across the right-hand field beyond the footpath.\n\nText: Across the field, the raised-tail turkey and the smaller head-down turkeys remain spread out beyond the paved path.\n\nText: Field turkeys continue making small foraging steps and changing head height beyond the footpath, while the conspicuous rounded tail remains raised.\n\nFirst frame: Field beyond the parallel right footpath, including distant birds around and beyond the field tree."
+        }
+      ]
+    }
+  ]
+}

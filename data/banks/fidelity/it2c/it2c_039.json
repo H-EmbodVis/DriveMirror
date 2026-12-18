@@ -1,0 +1,402 @@
+{
+  "case_id": "it2c_039",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8 second drive, the ego rig's rear-axle-projected origin and attitude remain consistent with support on the local carriageway, without unsupported floating, sinking or overturning; no fixed global world-Z value is required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nText: From 0 to about 2.7 seconds, the recording vehicle proceeds straight at a moderate city speed in the leftmost through lane of a broad commercial road, beside a raised grassy median and to the left of slower traffic and heavy equipment.\n\nText: From about 2.7 to about 5.4 seconds, the recording vehicle continues straight at a moderate city speed in the same median-side through lane, passing the long building load, the gray tractor ahead of the load, and finally the dark red sedan without changing lanes.\n\nText: From about 5.4 to 8 seconds, the recording vehicle maintains the same roughly steady moderate city speed and continues straight in the same through lane, leaving the silver sedan, dark red sedan, crane, and building-carrying trucks behind."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Across 0–8 seconds, all applicable scene participants, loads and environmental structures are free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically constitute penetration; intended assembly does not exempt accidental self-interpenetration. A source-supported collision event must be distinguished from a modeling error in which solids persistently pass through one another. Harmless mesh overlap, hidden contact or insufficient evidence alone does not establish a defect.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: A white tractor is attached to a flatbed carrying stacked metal equipment and tall blue boxes, while a separate low trailer supports a small rectangular gray building."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During each normal-travel phase within 0–8 seconds, all applicable non-ego travelling vehicles and two-wheelers remain supported by their corresponding local road surfaces, including local slopes, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Opposing traffic travels beyond the median.\n\nText: The dark red sedan continues forward slowly alongside the building and gray tractor, with bright rear lamps visible during the approach, while the recording vehicle gains on the dark red sedan from the left.\n\nText: A dark crossover and a white sedan remain farther along the opposing road and continue approaching near the end, with smaller vehicles beyond.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across 0–8 seconds, applicable moving participants maintain continuous world position, orientation and physical scale, including across occlusion, without unsupported teleportation, pose jumps or sudden resizing. A source-supported abrupt maneuver is not itself a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Across 0–8 seconds, all source-fixed scenery remains fixed in world coordinates and changes its rendered position consistently with the moving camera, without independent drift, camera-following motion or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Divided Carriageway Structure, Lane Markings and Late Median Pocket",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, three same-direction through lanes continue straight on the nearly level ego carriageway, with the outer lane partly obscured by work vehicles; a raised, kerbed grassy median immediately left of the ego lane separates this carriageway from the opposing road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Road from the grassy median and its ego-side kerb through the SUV lane, sedan lane and partly hidden work-vehicle lane; opposing pickup beyond the median.\n\nText: The nearly level carriageway has three same-direction lanes separated by broken white lines, although large vehicles obscure much of the outer lane. Opposing traffic travels beyond the median."
+        },
+        {
+          "id": "CP_369b12fcc27f1fa8aee4b72a",
+          "criterion": "The ego carriageway’s through-lane divisions are broken white lines during the drive. As the near roadway opens during approximately 5.4–8 seconds, these dividers remain clearly visible across the exposed carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The nearly level carriageway has three same-direction lanes separated by broken white lines, although large vehicles obscure much of the outer lane.\n\nText: The broken white dividers continue past the commercial driveways, while the recording vehicle remains beside the grass median and finishes passing the slower dark red sedan.\n\nText: The clear near roadway opens the view across the dry carriageway, and the broken white divisions between the three through lanes become clearer.\n\nFirst frame: Initial carriageway and visible broken white divider beside the median-side lane."
+        },
+        {
+          "id": "CP010",
+          "criterion": "Toward the end of approximately 5.4–8 seconds, the narrowing grass median exposes a paved pocket on the ego vehicle's left, and a long white separator defines the right edge of the exposed pocket.",
+          "time_scope": {
+            "start_s": 5.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Toward the end of the interval, the narrowing grass median exposes a paved pocket on the recording vehicle's left.\n\nText: A long white separator with raised reflective markers defines the right edge of the pocket."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Opposite Commercial Frontage: Access Openings, Bollard Boundary, Parked Row and Pole Sign",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "During approximately 0–2.7 seconds, driveway openings connect the opposite commercial parking frontage to its adjoining carriageway near the farther shops and pale advertising board.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: A white crossover and a red compact car remain by the shops farther along, beside a freestanding pale advertising board and driveway openings. White bollards border part of the parking area."
+        },
+        {
+          "id": "CP_697e889e91a0a08de7cdde56",
+          "criterion": "During approximately 0–5.4 seconds, white bollards line the roadside edge of the opposite commercial parking forecourt, with parked vehicles standing behind them on the shop side: a boxy white SUV/van, white and gray cars, and a dark pickup truck with large gold side graphics.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.4
+          },
+          "input_basis": "Text: The passing pickup reveals parked vehicles along the opposite frontage, including a dark SUV with a rear-mounted spare wheel, a boxy white SUV, and white and gray cars.\n\nText: The opposite commercial forecourt comes into clearer view between the moving vehicles: white pickups, a dark pickup truck with large gold side graphics, and several dark cars remain parked behind the white bollards."
+        },
+        {
+          "id": "CP032",
+          "criterion": "From time zero through approximately 5.4 seconds a tall red pole-mounted sign stands above the opposite shop row, farther along the row than the low beige shopfronts, on the far side of the opposing carriageway; only its existence, red colour and pole-mounted position are required, not legible lettering.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.4
+          },
+          "input_basis": "Text: a tall red \"Pep Boys\" sign farther along the row\n\nFirst frame: Left-centre of the first frame: tall red sign board on a pole above the opposite shop row."
+        },
+        {
+          "id": "CP_i3_9834aeabf6d2ad901e1c",
+          "criterion": "During approximately 0–2.7 seconds, a dark SUV with a rear-mounted spare wheel is among the parked vehicles along the opposite commercial frontage that are uncovered as the large dark pickup on the opposing carriageway passes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: A large dark pickup approaches and passes toward the left edge, followed by a white compact sedan, while dark oncoming vehicles approach from farther ahead.\n\nText: The passing pickup reveals parked vehicles along the opposite frontage, including a dark SUV with a rear-mounted spare wheel, a boxy white SUV, and white and gray cars."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Opening Right-hand Work Corridor: Transport Assemblies, Gray Building End Wall, Crane Rig, Wheel Support and Close Silver Sedan",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "At time zero, the right-hand work area contains two distinct transport assemblies: a white tractor with an equipment flatbed carrying stacked metal equipment and tall blue boxes, and a separate low trailer supporting a small rectangular gray building whose broad windowed end faces back along the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right work area: equipment flatbed behind the close silver sedan, blue upright boxes and partly hidden white tractor; separate gray windowed building beneath the crane lines.\n\nText: A white tractor is attached to a flatbed carrying stacked metal equipment and tall blue boxes, while a separate low trailer supports a small rectangular gray building.\n\nText: The building has pale horizontal siding, a broad windowed end facing back along the road, stone-textured cladding below the end windows, and a flat roof edged with a conspicuous red band and a sweeping white accent across the windowed end."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During approximately 0–5.4 seconds the gray building on the low trailer shows stone-textured cladding on its windowed end below the broad end windows, while that end faces back along the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.4
+          },
+          "input_basis": "Text: The building has pale horizontal siding, a broad windowed end facing back along the road, stone-textured cladding below the end windows, and a flat roof edged with a conspicuous red band and a sweeping white accent across the windowed end."
+        },
+        {
+          "id": "CP016",
+          "criterion": "At time zero, the crane beyond the right-hand trailers extends its boom diagonally from the right toward the upper middle of the view; its hook connects to a suspended yellow spreader bar, with two dark slings descending from the bar to the gray building's roof level.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Diagonal crane boom in the upper-right, sky-backed hook and triangular connection above the yellow bar, and paired descending lines above the gray roof.\n\nText: A mobile crane beyond the trailers raises a long dark boom diagonally from the right toward the upper middle of the view. A yellow spreader bar hangs from the crane hook, with two long dark slings and thinner looped ends descending to roof level."
+        },
+        {
+          "id": "CP_6ace82d5704323efd11fef1d",
+          "criterion": "While the stationary equipment flatbed is visibly exposed during the opening approach, its rear wheel assemblies rest on the local supporting surface, consistent with bearing the loaded trailer beside the roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: The outer right lane and adjoining roadside work area contain long trailers and heavy vehicles standing beside the shops.\n\nText: A white tractor is attached to a flatbed carrying stacked metal equipment and tall blue boxes, while a separate low trailer supports a small rectangular gray building."
+        },
+        {
+          "id": "CP017",
+          "criterion": "At time zero, the middle-lane silver sedan is already close alongside ego: its left side and front wheel dominate the near-right view, and its rear continues beyond the right image edge rather than presenting a substantial rear face ahead of ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Silver sedan in the right foreground, showing its left flank and front wheel while the rear body continues outside the right edge; compare only visible source regions, not the hood-covered pavement."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Brown Storefront Frontage: Metal Handrails and Parked Burgundy Vehicle",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_74c098ea4950b56629b994b2",
+          "criterion": "As the bulky load clears during approximately 2.7–5.4 seconds, metal handrails border the pedestrian frontage of the reddish-brown building with tall dark windows. The rails occupy the exposed space between the storefront and the roadside pavement.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 5.4
+          },
+          "input_basis": "Text: As the bulky load clears on the right, a reddish-brown facade with tall dark rectangular windows and a red sign reading \"Chipotle\" comes into view.\n\nText: Metal handrails, low spiky plants, a red-painted curb, and a burgundy vehicle parked beside the frontage become visible between the passing sedan and the building."
+        },
+        {
+          "id": "CP031",
+          "criterion": "As the bulky load clears during approximately 2.7–5.4 seconds, a burgundy vehicle remains parked beside the reddish-brown Chipotle frontage, off the carriageway behind the metal handrail and red-painted curb.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 5.4
+          },
+          "input_basis": "Text: Metal handrails, low spiky plants, a red-painted curb, and a burgundy vehicle parked beside the frontage become visible between the passing sedan and the building."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Late Right-hand Frontage: Driveway Access, Raised Terrace, Forecourt SUV and Driveway Parking",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "During approximately 5.4–8 seconds, right-hand commercial driveways connect the roadside properties to the outer right through lane.",
+          "time_scope": {
+            "start_s": 5.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Driveways connect the roadside commercial properties to the outer right lane, and the main road continues straight ahead under the bright, partly cloudy sky."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During approximately 5.4–8 seconds, after the brown frontage's entrance passes out of view, the revealed right-hand frontage includes shaded pavement and a tan building with large arched openings, an elevated terrace with reddish balustrades, and steps rising behind a pale retaining wall.",
+          "time_scope": {
+            "start_s": 5.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The entrance passes out of view, revealing a shaded pavement and a tan building with large arched openings, an elevated terrace, reddish balustrades, and steps rising behind a pale retaining wall."
+        },
+        {
+          "id": "CP_e03f7af99c99a64cd8fd4e64",
+          "criterion": "During approximately 5.4–8 seconds, the dark SUV occupies the raised right-side forecourt. Its parking position is elevated with the forecourt, rather than on the road-level strip outside the retaining frontage.",
+          "time_scope": {
+            "start_s": 5.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark SUV remains parked on the raised right-side forecourt."
+        },
+        {
+          "id": "CP_571b7bb07318a1accdd53e0a",
+          "criterion": "During approximately 5.4–8 seconds, a dark car occupies the right-hand driveway farther ahead, angled toward the road, with pale cars parked off the carriageway in the parking lot behind it.",
+          "time_scope": {
+            "start_s": 5.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark car remains angled toward the road at a driveway farther ahead, with pale cars parked behind the low planted verge."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego Forward Progression and Its Passing and Following Relations with Same-direction Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Across 0–8 seconds, ego continues straight in the median-side through lane without stopping or changing lanes, at a moderate city speed: acceleration is gentle during approximately 0–2.7 seconds and travel is roughly steady in the final section. On encountering the late paved pocket, ego stays to the right of its separator rather than entering the pocket or turning across the median.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.7 seconds, the recording vehicle proceeds straight at a moderate city speed in the leftmost through lane of a broad commercial road, beside a raised grassy median and to the left of slower traffic and heavy equipment. The recording vehicle gains speed only gently during the approach, without stopping or changing lanes.\n\nText: From about 2.7 to about 5.4 seconds, the recording vehicle continues straight at a moderate city speed in the same median-side through lane, passing the long building load, the gray tractor ahead of the load, and finally the dark red sedan without changing lanes.\n\nText: From about 5.4 to 8 seconds, the recording vehicle maintains the same roughly steady moderate city speed and continues straight in the same through lane, leaving the silver sedan, dark red sedan, crane, and building-carrying trucks behind.\n\nText: The recording vehicle remains to the right of the separator rather than entering the pocket or turning across the median."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Across 0–8 seconds, the light silver compact SUV continues straight ahead of ego in the median-side through lane; it gradually becomes more distant during approximately 0–2.7 seconds and remains ahead, continuing away, in the final section.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Light silver SUV seen from the rear in the median-side lane near the center of the image.\n\nText: A light silver compact SUV with a dark rear window continues straight ahead in the recording vehicle's lane and gradually becomes more distant.\n\nText: The light silver compact SUV continues straight ahead, farther along the open lane.\n\nText: The light silver compact SUV remains ahead in the recording vehicle's through lane and continues away."
+        },
+        {
+          "id": "CP021",
+          "criterion": "During approximately 0–2.7 seconds, ego steadily overtakes the middle-lane silver sedan from its left; the sedan's side, front wheel and finally front corner slip rearward toward the lower-right view, with its exit completed near the end of that interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: The recording vehicle steadily overtakes the silver sedan without crossing the broken white divider, and the silver sedan's side, front wheel, and finally front corner slip rearward toward the lower right edge.\n\nText: The silver sedan finishes leaving the view near the end of the interval."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During approximately 0–5.4 seconds, the dark red sedan ahead-right beside the work vehicles keeps to the left part of the middle lane without entering ego's lane. During approximately 2.7–5.4 seconds it continues forward slowly as ego gains from the left, passes its rear quarter and then its front, and leaves it behind as it exits the lower-right view near the section's end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.4
+          },
+          "input_basis": "First frame: Rear-facing dark red sedan ahead-right in the middle lane, left of the gray building load.\n\nText: The dark red sedan keeps to the left part of the middle lane, close to the dashed divider, without drifting into the recording vehicle's lane.\n\nText: The dark red sedan continues forward slowly alongside the building and gray tractor, with bright rear lamps visible during the approach, while the recording vehicle gains on the dark red sedan from the left. The dark red sedan holds the left part of the middle lane beside the dashed divider, keeping the median-side lane open.\n\nText: The recording vehicle draws level with the dark red sedan's rear quarter and dark side windows, then passes the front wheel and bonnet as the dark red sedan leaves the lower right edge near the end of the interval."
+        },
+        {
+          "id": "CP023",
+          "criterion": "Around 2 seconds during the opening approach, the dark red sedan's rear brake lamps brighten as it slows beside the wide building load.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: Around 2 seconds, the dark red sedan's rear brake lamps and small central lamp inside the rear window brighten as the dark red sedan slows beside the wide load."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Passing the Work Operation: Clearing Order, Non-lifting Building and Roof Crew",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "During approximately 0–5.4 seconds, ego passes the standing right-hand work rigs, while the gray building stays seated on its low trailer rather than lifting or turning. During approximately 2.7–5.4 seconds, the white tractor clears the right edge first, followed by the building load and the gray sleeper-cab tractor at its forward end; the gray tractor clears before the slowly moving dark red sedan.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.4
+          },
+          "input_basis": "Text: The outer right lane and adjoining roadside work area contain long trailers and heavy vehicles standing beside the shops.\n\nText: The building remains seated on the low trailer, with no visible lifting of the building.\n\nText: The white tractor clears the right edge first, briefly exposing part of the white-and-red crane carrier beyond the trailers. The gray building's windowed end and long pale side then fill the near right-hand view.\n\nText: The building stays on the low trailer, and the increasing size and rightward sweep of the building come from the recording vehicle passing rather than from a turn or a lifting action.\n\nText: A tall gray sleeper-cab tractor at the forward end of the building trailer becomes exposed as the gray wall falls behind.\n\nText: The gray tractor disappears to the right before the dark red sedan."
+        },
+        {
+          "id": "CP030",
+          "criterion": "At time zero two workers stand on the gray building's roof: one in dark clothing, and one in a fluorescent yellow-green top positioned lower behind the red roof edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A person in dark clothing with bright yellow upper-arm bands and pale headgear stands at the roof, while a person in a fluorescent yellow-green top and reddish headgear remains lower behind the red roof edge.\n\nFirst frame: Roof of the gray building at time zero: dark figure and yellow-green figure above the red roof band."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During approximately 0–2.7 seconds the dark-clothed roof worker on the gray building briefly holds a bent arm near the face and then lowers the arm while remaining at the roof.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: The dark-clothed roof worker briefly holds a bent arm near the face and then lowers the arm."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Opposing Traffic Succession on the Median-separated Carriageway",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "During approximately 0–2.7 seconds, the large dark pickup on the opposing carriageway approaches and passes toward the image's left edge, followed by a white compact sedan.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "First frame: Large dark pickup in the left foreground beyond the grassy median and white sedan farther along the opposing carriageway.\n\nText: A large dark pickup approaches and passes toward the left edge, followed by a white compact sedan, while dark oncoming vehicles approach from farther ahead."
+        },
+        {
+          "id": "CP028",
+          "criterion": "On the opposing carriageway, a white pickup passes toward the left around 5 seconds; a bright turquoise compact crossover follows farther back and passes toward the left edge shortly after 6 seconds.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white pickup approaches and passes toward the left around 5 seconds, with a bright turquoise compact crossover following farther back.\n\nText: The turquoise compact crossover approaches along the opposing carriageway and passes toward the left edge shortly after 6 seconds."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During approximately 2.7–5.4 seconds on the opposing carriageway, a succession of dark oncoming vehicles passes, led by a dark compact SUV, with a dark gray sedan followed closely by a black sedan.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 5.4
+          },
+          "input_basis": "Text: Across the median, a dark compact SUV passes, followed by a dark gray sedan and a black sedan close behind."
+        }
+      ]
+    }
+  ]
+}

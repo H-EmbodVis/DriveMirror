@@ -1,0 +1,416 @@
+{
+  "case_id": "it2c_048",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8-second travel, the ego vehicle follows the local road support surface, including the descending approach, without unsupported lifting, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The approach descends gently and runs nearly straight ahead, alongside a wider carriageway on the left.\n\nText: At the end, the silver hatchback, green articulated truck and white compact MPV remain visible ahead, and the recording vehicle is still rolling outside the tunnel."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and environmental structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. A source-supported collision event must be distinguished from a modeling error involving continued passage through solid bodies. Harmless mesh overlap, hidden contact or insufficient evidence alone does not establish a defect.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During each eligible normal-travel phase within 0–8 seconds, every applicable non-ego vehicle or two-wheeler remains supported by its corresponding local road surface, including slopes, without evident floating or sinking. An obscured contact point alone is not evidence of a defect.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Vehicles and other road objects: every road user or object the text mentions or the first frame shows, with the correct category, count, position, size and orientation, including parked vehicles, cones, barriers and signs, and the motion relations between the vehicles.\n\nText: A long dark green curtain-sided articulated truck with a pale cream cab travels in the same direction immediately to the left, beyond a low dark metal barrier separating the approach from the main carriageway.\n\nText: The opposing white panel van and concrete-mixer truck move towards the foreground and left, remaining separated from the recording vehicle by the central barrier and cones."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, the ego rig and all applicable moving participants maintain continuous world positions, orientations and physical scales, including through occlusion, without unsupported teleportation, pose snaps or scale jumps. A genuine abrupt maneuver is not by itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed roads, structures, vegetation and installations remain fixed in world coordinates. Their changing image positions and visibility follow camera motion, normal occlusion and leaving view, rather than camera-following geometry or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Approach Corridor Layout, Gate Equipment and Branch Closure",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the narrow, nearly straight, gently descending approach lies to the right of the wider carriageway, bounded by a low dark metal separator on its left and a raised kerb on its right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground corridor between the dark left separator and the right kerb, continuing toward the tunnel structure.\n\nText: The approach descends gently and runs nearly straight ahead, alongside a wider carriageway on the left."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During 0 to about 1.8 seconds, the left edge of the approach carries a gate equipment cluster beside the low dark separator: an orange gate cabinet, a blue roadside housing and an upright red-and-white striped barrier arm with a red circular sign attached to the raised arm; the arm stands upright beside the approach passage rather than across it, leaving the passage open. During about 1.8–4.7 seconds the arm and the orange cabinet pass out of the left side of the view as the recording vehicle advances.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.7
+          },
+          "input_basis": "Text: The recording vehicle approaches an orange gate cabinet, a blue roadside housing and an upright red-and-white barrier arm beside the left edge of the approach. A red circular sign is attached to the raised arm.\n\nText: The upright barrier arm and orange cabinet pass out of the left side as the recording vehicle advances.\n\nFirst frame: Left edge of the approach at t0: orange gate cabinet, blue roadside housing and upright red-and-white striped barrier arm with red circular sign beside the low dark separator."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During approximately 1.8–4.7 seconds, the separated approach opens into a right-hand joining lane aligned slightly left toward the main carriageway. The space revealed behind the truck during approximately 4.7–6.3 seconds contains two same-direction main lanes to the joining lane's left, with a low central crash barrier and spaced orange cones separating them from the opposing carriageway.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: From about 1.8 to about 4.7 seconds, the recording vehicle continues forward behind the silver hatchback, steadily slowing from a moderate city speed towards a slow speed as the barrier-separated approach opens into a right-hand joining lane. The recording vehicle follows the slight leftward alignment of the joining lane with the main carriageway, without overtaking the hatchback.\n\nText: The opening space behind the truck reveals two same-direction main lanes to the left of the joining lane, a low central crash barrier and the opposing carriageway beyond. Small orange cones stand at intervals beside the central barrier."
+        },
+        {
+          "id": "CP011",
+          "criterion": "The narrow paved branch revealed on the right during approximately 1.8–4.7 seconds rises beside the tunnel structure rather than entering the lower tunnel opening. A lowered red-and-white boom from a blue housing crosses the branch pavement and keeps that branch closed through the end. During approximately 4.7–6.3 seconds, the right kerb follows the grassy wedge at the split, preserving the branch's connection to the lower road rather than sealing its mouth with a kerb.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the recording vehicle approaches, a narrow paved access road becomes clearer on the right, rising beside the tunnel structure rather than entering the dark opening. A grassy wedge separates the uphill access road from the lower main route.\n\nText: a lowered red-and-white boom extends across the uphill pavement from a blue housing.\n\nText: The right kerb follows the edge of the grassy wedge at the access-road split.\n\nText: The access road remains blocked by the lowered striped boom\n\nText: The uphill access road remains closed by the striped boom, with the large no-entry sign, blue barrier housing, grassy wedge and narrow kerb becoming more prominent on the right as the recording vehicle approaches."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Tunnel Frontage Profile, Corridor Alignment and Portal Openness",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "At time 0, the grey tunnel frontage has two tall, closely spaced ribbed rectangular masses with a lower central section; the lower ribs flare outward into a broad base containing paired tunnel openings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central frontage above and around the tunnel mouths: twin vertical ribbed masses, lower middle section and conspicuous widening of the lower ribs toward the concrete base, particularly on the left."
+        },
+        {
+          "id": "CP032",
+          "criterion": "Within approximately 4.7–8 seconds, each exposed same-direction corridor at the tunnel frontage - the farther-left main lane, the main lane occupied by the green truck and the right-hand joining lane occupied by the silver hatchback - keeps a coherent drivable continuation into a corresponding open tunnel opening, rather than terminating at a solid pier, the portal wall or the sign area beside an opening.",
+          "time_scope": {
+            "start_s": 4.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The opening space behind the truck reveals two same-direction main lanes to the left of the joining lane, a low central crash barrier and the opposing carriageway beyond.\n\nText: From about 4.7 to about 6.3 seconds, the recording vehicle keeps rolling forward in the right-hand joining lane, easing a little further before maintaining a slow speed behind the silver hatchback.\n\nText: The illuminated speed-limit display remains visible beside the open entrance."
+        },
+        {
+          "id": "CP_f7ae32490064f617740996bc",
+          "criterion": "During the exposed approach views within approximately 1.8–8 seconds, the right-hand tunnel opening remains open and provides a usable continuation of the main carriageway for the traffic travelling toward it.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The main entrance remains open, with a receding line of small white lights inside the right-hand tunnel opening.\n\nText: The green articulated truck continues towards the right-hand opening, with the pale rear doors still visible and the white compact MPV to the truck's left.\n\nText: The illuminated speed-limit display remains visible beside the open entrance."
+        },
+        {
+          "id": "CP_i3_ec5700890e280f300a03",
+          "criterion": "At time 0, the decorative vertical relief on the central section between the two tall ribbed masses is pale, in a light grey to off-white tone like the surrounding ribbed cladding, rather than drawn as thick dark or black lines that stand out sharply against the facade.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central section between the two tall ribbed masses, below the pale sky gap that separates them and above-left of the yellow message board (approx. native x 555-600, y 385-465): the decorative vertical relief is a faint, pale grey-white sculpted pattern in the same light tone as the ribbed cladding, with only thin faint grey outlines and no thick dark or black lines.\n\nText: The tunnel structure has two tall, closely spaced rectangular sections clad in pale vertical ribs, a lower central section and a decorative vertical relief between the taller sections.\n\nText: The yellow electronic lettering continues glowing overhead, and the pale ribs and decorative relief rise above the dark mouth."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Lane Markings and Wet Road Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "During approximately 1.8–8 seconds, a long broken white boundary separates the joining lane from the main lane immediately to its left. During approximately 6.3–8 seconds, a separate broken white longitudinal divider distinguishes the two same-direction main lanes.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A long broken white boundary separates the joining lane from the main carriageway on the left\n\nText: The silver hatchback continues moving at a similar slow pace, maintaining a roughly steady gap ahead and staying just right of the broken white boundary.\n\nText: still just to the right of the joining lane's broken boundary.\n\nText: The wet main lanes retain the broken white dividers and broad transverse bars.\n\nText: two same-direction main lanes to the left of the joining lane"
+        },
+        {
+          "id": "CP013",
+          "criterion": "Broad pale transverse bars lie across the same-direction main carriageway. They are required wherever that carriageway is actually exposed behind the green truck from about 1.8 s, and unambiguously from about 4.7 s to 8 s; occlusion by the trailer or by lead traffic during 1.8-4.7 s is not by itself a defect.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: broad pale transverse bars become visible across the main lanes beyond the truck.\n\nText: The access road remains blocked by the lowered striped boom, while the broken boundary and broad transverse bars remain unobstructed on the main carriageway.\n\nText: The wet main lanes retain the broken white dividers and broad transverse bars."
+        },
+        {
+          "id": "CP033",
+          "criterion": "Throughout 0–8 seconds the asphalt reads wet beneath a uniformly pale grey overcast sky: a darker sheen with subdued reflections of sky, structures and, from about 2.7 seconds, red reflections of the hatchback's brake lamps on the road behind it; the road is not a dry matte surface.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The asphalt is wet beneath a uniformly pale grey sky, with subdued reflections and scattered droplets softening small parts of the view.\n\nText: casting red reflections onto the wet asphalt\n\nText: The wet approach reflects faint red vehicle lights, with darker tyre tracks between the pale road markings.\n\nFirst frame: Foreground asphalt at t0: dark wet surface with sheen and reflections under the pale sky."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Right-Bank Verge: Guidance Installations and Ground Cover",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_43f1105ea125bf945502e964",
+          "criterion": "During its visible approach passage within approximately 0–4.7 seconds, the white information board on the right bank is physically supported by its mounting structure, with the panel connected to the supports beneath or behind it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.7
+          },
+          "input_basis": "Text: A white information board stands on the right bank before an inverted red-bordered triangular give-way sign.\n\nText: The information board enlarges and passes out to the right, followed by the give-way sign.\n\nFirst frame: White information board on the right bank, including its visible mounting posts."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During approximately 1.8–4.7 seconds, the right-bank give-way assembly has an inverted red-bordered triangle above a plate reading \"CEDEZ LE PASSAGE\", visible before the assembly passes out to the right.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 4.7
+          },
+          "input_basis": "Text: A white information board stands on the right bank before an inverted red-bordered triangular give-way sign.\n\nText: The information board enlarges and passes out to the right, followed by the give-way sign. The plate below the give-way triangle reads \"CEDEZ LE PASSAGE\", meaning \"Give way\"."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During 0 to about 4.7 seconds, the raised grassy bank on the right of the approach is covered with scattered fallen leaves beneath the tree line.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.7
+          },
+          "input_basis": "Text: A raised kerb borders the right side beside a narrow paved strip and a grassy bank covered with fallen leaves.\n\nFirst frame: Right-hand grassy bank at t0 between the kerb and the tree line, speckled with fallen leaves."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Access-Split Bank Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "During approximately 1.8–4.7 seconds, the uphill access branch has a large roadside red no-entry sign facing approaching traffic and a distinct smaller no-entry disc attached to the lowered boom across that branch.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 4.7
+          },
+          "input_basis": "Text: A large red no-entry sign faces approaching traffic beside the access road, and a lowered red-and-white boom extends across the uphill pavement from a blue housing. A smaller no-entry disc is attached to the boom."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During about 6.3–8 seconds a tall, narrow green sign on a post stands on the grassy bank farther right against the trees; the lettering is not legible, so only its existence, upright narrow shape and position on the right bank are required.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall, narrow green sign on a post becomes clearer against the trees farther right on the grassy bank, although the lettering is not legible."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Tunnel Entrance Direction, Speed and Closure Displays",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "During approximately 4.7–6.3 seconds, the large white direction board beside the tunnel entrance carries a connected black branching diagram and several destination lines, with a blue square tunnel symbol below. Unspecified destination wording is not required.",
+          "time_scope": {
+            "start_s": 4.7,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: Beside the tunnel entrance, a large white direction board carries a black branching diagram and several destination lines, with a blue square tunnel symbol below."
+        },
+        {
+          "id": "CP_i3_54a9c2ebaa207c04c00d",
+          "criterion": "During approximately 4.7–8 seconds, the illuminated red-ringed speed-limit display beside the right-hand tunnel opening reads \"70\", allowing normal traffic occlusion. The display sits next to that opening, outside the dark opening itself, rather than hanging inside the dark tunnel mouth below the lintel.",
+          "time_scope": {
+            "start_s": 4.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: A red-ringed speed-limit display beside the opening reads \"70\" and remains illuminated.\n\nText: The illuminated speed-limit display remains visible beside the open entrance."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During 0–about 1.8 seconds, the electronic board above the right-hand tunnel opening displays several lines of yellow lettering without requiring readable wording at that distance. During approximately 4.7–6.3 seconds, the lettering is still glowing overhead. Near the end of the 6.3–8-second section, it is readable as \"DE 20H A 6H FERMETURE DU TUNNEL DANS LES DEUX SENS\", communicating a 20:00–06:00 closure in both directions, not a current physical closure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: An electronic board displays several lines of yellow lettering above the right-hand opening, although the wording is still too distant to read clearly.\n\nText: The yellow electronic lettering continues glowing overhead\n\nText: Near the end, the message board reads \"DE 20H A 6H FERMETURE DU TUNNEL DANS LES DEUX SENS\", meaning \"From eight in the evening to six in the morning, the tunnel is closed in both directions\".\n\nText: The illuminated speed-limit display remains visible beside the open entrance."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Ego Following and Joining-Lane Move",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_a912bd764df17401c6b78a49",
+          "criterion": "The ego vehicle follows the rolling silver hatchback through 0–8 seconds, easing from moderate city speed (0 to about 1.8 seconds), slowing toward a slow pace (approximately 1.8–4.7), easing further (approximately 4.7–6.3), then holding roughly steady slow speed and ending outside the tunnel; it never comes to a standstill. The ego vehicle closes the gap without overtaking (approximately 1.8–4.7) and holds it roughly steady (approximately 4.7–6.3), while the hatchback rolls just to the right of the broken joining boundary (approximately 1.8–8).",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Silver hatchback directly ahead in the narrow approach, rear toward the camera, between the left separator and right kerb.\n\nText: From 0 to about 1.8 seconds, the recording vehicle travels at a moderate city speed along a narrow approach lane behind a silver hatchback, already easing off while heading towards a large grey structure above tunnel openings.\n\nText: From about 1.8 to about 4.7 seconds, the recording vehicle continues forward behind the silver hatchback, steadily slowing from a moderate city speed towards a slow speed as the barrier-separated approach opens into a right-hand joining lane.\n\nText: The recording vehicle follows the slight leftward alignment of the joining lane with the main carriageway, without overtaking the hatchback.\n\nText: The recording vehicle eases closer behind the braking but still moving hatchback, reaching a slow speed towards the end of the interval.\n\nText: The silver hatchback stays just to the right of the broken boundary.\n\nText: From about 4.7 to about 6.3 seconds, the recording vehicle keeps rolling forward in the right-hand joining lane, easing a little further before maintaining a slow speed behind the silver hatchback.\n\nText: The silver hatchback continues moving at a similar slow pace, maintaining a roughly steady gap ahead and staying just right of the broken white boundary.\n\nText: From about 6.3 to 8 seconds, the recording vehicle continues forward at a roughly steady slow speed behind the moving silver hatchback\n\nText: The silver hatchback rolls on ahead with red rear lamps and intermittent amber flashes from the left indicator, still just to the right of the joining lane's broken boundary.\n\nText: At the end, the silver hatchback, green articulated truck and white compact MPV remain visible ahead, and the recording vehicle is still rolling outside the tunnel.\n\nText: The recording vehicle does not stop: the tunnel frontage grows larger, the transverse road bars approach the hood, and the right-side kerb and access-road signs draw steadily nearer."
+        },
+        {
+          "id": "CP021",
+          "criterion": "Around 6.5 seconds, ego begins edging gradually left from the joining lane toward the adjacent main lane. At the end, it is only part-way across the broken joining boundary and slightly left of the hatchback's path; the lane move remains unfinished.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.3 to 8 seconds, the recording vehicle continues forward at a roughly steady slow speed behind the moving silver hatchback and begins edging gradually left from about 6.5 seconds towards the adjacent main lane.\n\nText: leaving the recording vehicle part-way from the joining lane into the adjacent main lane and slightly left of the hatchback's path. The leftward move is still in progress, rather than a completed lane change."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Lead Hatchback Turn and Brake Signals",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "The silver hatchback's left rear indicator begins flashing amber during 0–about 1.8 seconds and continues flashing intermittently through the end; it is not required to be illuminated at time 0 or at every sampled instant.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: the left rear indicator begins flashing amber while the hatchback remains on the narrow approach.\n\nText: The silver hatchback's left indicator continues flashing.\n\nText: while the ordinary red rear lamps remain visible and the left indicator continues flashing.\n\nText: The silver hatchback rolls on ahead with red rear lamps and intermittent amber flashes from the left indicator"
+        },
+        {
+          "id": "CP023",
+          "criterion": "Around 2.7 seconds, the silver hatchback's high central brake lamp and rear brake lamps brighten. Around 4.7 seconds, the high central brake lamp goes dark while the ordinary red rear lamps remain visible.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: Around 2.7 seconds, the silver hatchback's high central brake lamp and rear brake lamps brighten\n\nText: From about 4.7 to about 6.3 seconds, the recording vehicle keeps rolling forward in the right-hand joining lane, easing a little further before maintaining a slow speed behind the silver hatchback. The silver hatchback's high central brake lamp goes dark around the beginning of the interval, while the ordinary red rear lamps remain visible and the left indicator continues flashing."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Tunnel-bound Traffic Progression and the Late MPV Overtake",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "The long dark green articulated truck with a pale cream cab initially travels alongside ego on the left beyond the approach separator. During approximately 1.8–4.7 seconds it gradually pulls ahead, revealing its rear corner, with its pale double rear doors fully exposed during approximately 4.7–6.3 seconds. During approximately 4.7–8 seconds it continues along the main carriageway toward the right-hand tunnel opening, not the uphill branch, and remains visible ahead at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Large green trailer and pale cab filling the left view beyond the dark approach separator.\n\nText: A long dark green curtain-sided articulated truck with a pale cream cab travels in the same direction immediately to the left, beyond a low dark metal barrier separating the approach from the main carriageway.\n\nText: The green articulated truck advances alongside on the left and gradually pulls ahead, bringing the trailer's rear corner into view.\n\nText: The trailer's pale grey double rear doors, red perimeter edging, red rear lights and yellow-red lower reflective panels come fully into view.\n\nText: The green articulated truck continues ahead on the main carriageway rather than taking the uphill access road.\n\nText: The green articulated truck continues towards the right-hand opening, with the pale rear doors still visible and the white compact MPV to the truck's left.\n\nText: At the end, the silver hatchback, green articulated truck and white compact MPV remain visible ahead, and the recording vehicle is still rolling outside the tunnel."
+        },
+        {
+          "id": "CP037",
+          "criterion": "At time 0 and during 0 to about 1.8 seconds a dark teal crossover travels ahead on the main carriageway to the left of the silver hatchback, between the separator and the tunnel, clearly visible above the left guardrail as a near vehicle while small white and dark cars move near the tunnel openings; during about 1.8–4.7 seconds the teal crossover and a small white car continue toward the entrance to the white panel van's left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.7
+          },
+          "input_basis": "Text: A dark teal crossover travels farther ahead on the main carriageway, and small white and dark cars move near the tunnel openings.\n\nText: The dark teal crossover and a small white car continue towards the entrance to the van's left.\n\nFirst frame: Main carriageway left of the hatchback at t0: dark teal body above the left guardrail between the separator and the tunnel."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During approximately 6.3–8 seconds, a white compact MPV, identifiable by its dark roof and rear windows and squared rear, enters from the near left and overtakes ego in the farther-left main lane, to the green truck's left. It draws alongside then slightly ahead of the hatchback and remains visible ahead at the end.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white compact MPV with a dark roof, dark rear windows and a squared rear enters from the near left side and overtakes the slowly moving recording vehicle. The white compact MPV advances in the farther-left main lane, to the left of the green articulated truck, and draws alongside and then slightly ahead of the silver hatchback.\n\nText: At the end, the silver hatchback, green articulated truck and white compact MPV remain visible ahead, and the recording vehicle is still rolling outside the tunnel."
+        },
+        {
+          "id": "CP_93264fcb7a846c661d5b2689",
+          "criterion": "During approximately 6.3–8 seconds, as the overtaking white compact MPV approaches the traffic near the tunnel, its high-mounted rear brake lamp and its red rear lamps illuminate, with the high lamp staying coherently attached to the upper rear body.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white compact MPV with a dark roof, dark rear windows and a squared rear enters from the near left side and overtakes the slowly moving recording vehicle.\n\nText: The white compact MPV's high rear brake lamp and red rear lamps illuminate as the MPV approaches the traffic near the tunnel."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Opposing Traffic Stream",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_00c70241116c5fdf204858d6",
+          "criterion": "During approximately 4.7–6.3 seconds, a tall-roofed silver car approaches on the opposing carriageway, followed by a lower silver car and a dark compact car. During approximately 6.3–8 seconds, a light-coloured compact follows the dark car toward the foreground and left. Preserve this opposing-traffic sequence across the central barrier, allowing ordinary occlusion.",
+          "time_scope": {
+            "start_s": 4.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: A short, tall-roofed silver car emerges from behind the trailer on the opposing carriageway, approaches and passes out towards the left edge.\n\nText: A low-roofed silver car follows along the opposing carriageway, with a dark compact car farther back.\n\nText: The dark compact car continues towards the left edge, followed by a light-coloured compact car with a reddish roof."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During approximately 6.3–8 seconds, a tall white panel van and a larger white concrete-mixer truck with a pale rounded drum become visible from the left-hand side of the tunnel structure and approach toward the foreground and left on the opposing side of the central barrier and cones. No relative order between these two vehicles is prescribed.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall white panel van and a larger white concrete-mixer truck with a pale rounded drum and bright headlights become visible coming from the left-hand side of the tunnel structure. The opposing white panel van and concrete-mixer truck move towards the foreground and left, remaining separated from the recording vehicle by the central barrier and cones."
+        }
+      ]
+    }
+  ]
+}

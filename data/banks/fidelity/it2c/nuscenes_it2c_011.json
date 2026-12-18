@@ -1,0 +1,402 @@
+{
+  "case_id": "nuscenes_it2c_011",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8-second ego travel, the rear-axle road-surface origin and vehicle attitude follow the local driving surface without unsupported floating, sinking or overturning; the road need not lie at world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle on the road surface (z = 0 is the road)\"\n\nText: From 0 to about 4.2 seconds, the recording vehicle creeps forward at walking pace along a single-lane slip-road approach to a larger divided road, with a zebra crossing immediately ahead and workers beside temporary barriers partly obstructing the crossing.\n\nText: From about 4.2 to about 5.8 seconds, the recording vehicle proceeds slowly over the cleared zebra crossing, steering gently left along the slip road toward the give-way line without coming to a stop.\n\nText: From about 5.8 to 8 seconds, the recording vehicle continues a slow left turn along the give-way approach toward the kerbside lane of the nearer carriageway."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid-Body Intersections",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, applicable participants, props and structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity, and collisions not implied by the source. Legitimate contact, ordinary projected occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid bodies caused by modeling errors, and do not infer penetration from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nText: The recording vehicle maintains a cautious creep behind the yellow-hard-hat worker and the sliding barrier, without contact."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "Within the clip, every applicable non-ego vehicle or two-wheeler remains supported by its corresponding local road surface during normal travelling phases, without evident floating or sinking, including on slopes. This does not require a stopped or motion-uncertain participant to travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: At about 1.8 seconds, a silver compact MPV enters from the left along the opposing carriageway and travels rightward toward the queue, gradually closing the gap behind the silver sloping-roof car.\n\nText: The silver compact MPV slows and comes to a stop by about 4.8 seconds behind the silver sloping-roof car, roughly alongside the tail of the long blue flatbed.\n\nText: The recording vehicle draws closer during the left turn, but any independent forward movement of the pale cargo lorry is difficult to separate from the recording vehicle's turn and approach."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable motion phases, participants and movable props maintain continuous position, orientation, physical scale and identity across occlusion, without unsupported numerical jumps, teleportation or sudden resizing. A real abrupt maneuver is not automatically a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery, infrastructure and the remaining fixed barrier line stay fixed in world coordinates. Their apparent movement and visibility follow camera motion, ordinary occlusion and view boundaries rather than world drift or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing.\n\nText: The remaining orange and white barrier line stays in place."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Topology and Crossing Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the single-lane slip road bends left into the nearer carriageway of the larger divided road, whose nearer and opposing carriageways are separated by a narrow raised black-and-white-kerbed central divider.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground slip road curving left beyond the zebra crossing, main road across the middle, and narrow black-and-white divider in front of the opposing vehicles."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During approximately 4.2-5.8 seconds, the right-hand island shows a tapering triangular outline enclosed by black-and-white kerbing; a small planted or grassy centre is required only where the island interior is actually exposed within that window.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: The black-and-white kerbed island, the give-way sign, and the tall poles enlarge rapidly along the right edge.\n\nText: On the right, a narrow triangular island has black-and-white kerbing, a small grassy centre, tall grey poles, and a red-bordered triangular sign that reads \"GIVE WAY\"."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During approximately 4.2–5.8 seconds, the pedestrian route beyond the island continues across the right-hand part of the junction to a lowered crossing point in the central divider.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: Beyond the island, rows of small white marks outline the continuation of a pedestrian route across the right-hand part of the junction, with a lowered crossing point in the central divider."
+        },
+        {
+          "id": "CP031",
+          "criterion": "At time zero the left side of the zebra crossing is bordered by a curved raised pavement corner carrying yellow tactile paving behind the curved kerb, with a grass patch behind the corner, forming a continuous raised pedestrian edge rather than open asphalt.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A curved pavement corner, yellow tactile paving, a grass patch, and a drainage grate border the crossing on the left.\n\nFirst frame: Lower left: curved kerb with ribbed yellow tactile paving at approx x=0-160, y=540-720, and the grass patch above the corner at approx x=0-130, y=430-500."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Slip-Road Markings, Surface Wear and Left Roadside Edge",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "While visible from time zero through about 5.8 seconds, diagonal white hatching borders the pointed end of the triangular island; during approximately 4.2-5.8 seconds two parallel rows of short white give-way bars extend across the slip-road exit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "First frame: chevron field of diagonal white hatching bars at the pointed left end of the triangular island, left of the stationary barrier start (approx x 490-660, y 465-505)\n\nText: White hatching borders the pointed end of the island, and the main-road entrance lies just beyond the crossing.\n\nText: Diagonal white hatching surrounds the island's pointed tip, and two parallel rows of short white give-way bars extend across the slip-road exit."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During approximately 5.8–8 seconds, the nearer carriageway's kerbside lane is bounded on the left by paired yellow lines following the curved kerb and separated from its divider-side lane by broken white lane markings.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: Paired yellow lines follow the curved left kerb past grass and drainage grates, and broken white lane markings separate the kerbside lane from the lane nearer the central divider."
+        },
+        {
+          "id": "CP035",
+          "criterion": "While visible from time zero through about 5.8 seconds, the grey asphalt of the slip road and of the larger road carries dark worn wheel tracks and darker resurfaced strips rather than a uniform clean grey surface.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: The grey asphalt is dry, with dark worn tracks and resurfaced strips under soft, overcast daylight.\n\nText: The larger road now opens across the front, with broken white lane markings and long darker asphalt repair strips along the nearer carriageway.\n\nFirst frame: curved dark worn wheel tracks on the slip-road asphalt in the foreground (approx x 150-520, y 590-720)"
+        },
+        {
+          "id": "CP_68ddc436433bb57253e6f8bd",
+          "criterion": "During approximately 5.8–8 seconds as the recording vehicle turns left toward the nearer carriageway, the left-side grass and kerb form a continuous curved roadside boundary past the drainage grates, rather than breaking into separate kerb islands with an open road gap or detached blocks.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: From about 5.8 to 8 seconds, the recording vehicle continues a slow left turn along the give-way approach toward the kerbside lane of the nearer carriageway.\n\nText: Paired yellow lines follow the curved left kerb past grass and drainage grates, and broken white lane markings separate the kerbside lane from the lane nearer the central divider.\n\nText: The road continues leftward beneath overhanging foliage, and the left-side grass and kerb grow closer during the turn.\n\nFirst frame: Left-side curved kerb, grass patch, and drainage grate beginning their curve from the crossing corner toward the nearer carriageway."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Junction Signage and Post Planting on the Island",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "At time zero, the island's post-mounted sign faces the slip-road approach and displays a closed red-bordered inverted triangle with legible GIVE WAY wording.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Post-mounted GIVE WAY board above the island, approximately x=669–723, y=253–306, facing the slip-road approach.\n\nText: On the right, a narrow triangular island has black-and-white kerbing, a small grassy centre, tall grey poles, and a red-bordered triangular sign that reads \"GIVE WAY\"."
+        },
+        {
+          "id": "CP_i3_7da7d07041d383d28d42",
+          "criterion": "While the smaller pedestrian signal beyond the island is visible during approximately 0–5.8 seconds, its mounting post stands on a raised kerbed pavement or refuge boundary outside the open asphalt carriageway, rather than being planted directly on the flat drivable road surface. The post stands beyond the island, farther from the ego vehicle than the island's far kerb, rather than on the island's own black-and-white kerbing, grassy centre or paved edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A smaller pedestrian signal beyond the island has a bright red upper display, with a green walking figure intermittently visible underneath. The smaller signal also becomes partly hidden behind nearer poles as the recording vehicle advances; no definite change to a stop indication is visible.\n\nText: Beyond the island, rows of small white marks outline the continuation of a pedestrian route across the right-hand part of the junction, with a lowered crossing point in the central divider. The smaller pedestrian signal's green walking figure and bright red upper display remain visible beyond the island until the leftward view carries the signal out to the right.\n\nText: On the right, a narrow triangular island has black-and-white kerbing, a small grassy centre, tall grey poles, and a red-bordered triangular sign that reads \"GIVE WAY\".\n\nFirst frame: Smaller pedestrian signal beyond the right-hand island and nearer pedestrians."
+        },
+        {
+          "id": "CP_6bf4d0c4221d2adf8b0b952c",
+          "criterion": "During approximately 4.2–5.8 seconds as the recording vehicle leaves the barrier line behind, the tall grey poles and the give-way sign post stand on the raised black-and-white kerbed island, rather than being planted on the surrounding asphalt roadway outside the island kerbing.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: On the right, a narrow triangular island has black-and-white kerbing, a small grassy centre, tall grey poles, and a red-bordered triangular sign that reads \"GIVE WAY\".\n\nText: A cropped end of the fixed orange barrier briefly remains on the right before the recording vehicle leaves the barrier line behind.\n\nText: The black-and-white kerbed island, the give-way sign, and the tall poles enlarge rapidly along the right edge.\n\nFirst frame: Right-hand island with the GIVE WAY sign post and tall grey poles rising above the barriers."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Junction Vehicle Configurations and Opposing Queue",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_1d2c1191072a6ba6fcd40e08",
+          "criterion": "At time zero the far-right branch roadway connects openly into the junction and carries a small light-coloured car standing on it with its front facing toward the junction and its front lamps lit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Down the branch of the junction at the far right, a small light-coloured car faces toward the junction with bright front lamps, partly hidden by the pedestrians.\n\nFirst frame: Small light car with front lamps down the far-right branch, between the pale-blue-shirted and right-cropped dark-clothed pedestrians; approx x=1167-1219, y=388-427."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The established opposing queue holds its road-relative positions while in view through the clip: the right-facing silver car and dark-grey sedan occupy the lane nearest the central divider, with the sedan farther ahead to the right and a white car partly concealed beyond it; the blue-cab truck occupies the farther opposing lane, its long low flatbed extending leftward behind the silver car. During the final leftward view swing, the sedan and white car leave the right edge and the blue cab follows near the end because of the changing view, not queue departure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Opposing queue across the divider: silver car before the left-extending flatbed, blue cab farther back, dark sedan to the right, and partly concealed white car beyond.\n\nText: A silver sloping-roof car and a dark grey sedan remain stationary in the opposing lane nearest the central divider, with the dark grey sedan farther ahead toward the right. A blue-cab truck occupies the opposing lane farther from the divider; the long, low, largely empty flatbed extends leftward behind the silver sloping-roof car. A white car is partly concealed beyond the dark grey sedan.\n\nText: The blue-cab truck, silver sloping-roof car, dark grey sedan, and partly hidden white car continue holding position across the divider.\n\nText: The dark grey sedan and the partly hidden white car leave through the right edge as the viewing direction swings left. The blue truck cab also passes beyond the right edge near the end, leaving the long flatbed, the partly cropped silver sloping-roof car, and the silver compact MPV still visible."
+        },
+        {
+          "id": "CP024",
+          "criterion": "A silver compact MPV enters from the left along the opposing carriageway at about 1.8 seconds, travels rightward toward the queue, slows to a stop by about 4.8 seconds behind the silver sloping-roof car roughly alongside the flatbed tail, and remains there through the end.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: At about 1.8 seconds, a silver compact MPV enters from the left along the opposing carriageway and travels rightward toward the queue, gradually closing the gap behind the silver sloping-roof car.\n\nText: The silver compact MPV slows and comes to a stop by about 4.8 seconds behind the silver sloping-roof car, roughly alongside the tail of the long blue flatbed.\n\nText: Across the divider, the silver compact MPV remains behind the stationary silver sloping-roof car alongside the long flatbed."
+        },
+        {
+          "id": "CP_4f19e30c49c86fc788bc5a3e",
+          "criterion": "While the blue-cab flatbed truck holds position in the opposing carriageway during the visible 0–8-second interval, its exposed wheels rest on the local road surface. The stationary truck must not remain suspended with a clear unsupported gap beneath its wheels.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue-cab truck occupies the opposing lane farther from the divider; the long, low, largely empty flatbed extends leftward behind the silver sloping-roof car.\n\nText: The blue-cab truck, silver sloping-roof car, dark grey sedan, and partly hidden white car continue holding position across the divider.\n\nText: The blue truck cab also passes beyond the right edge near the end, leaving the long flatbed, the partly cropped silver sloping-roof car, and the silver compact MPV still visible.\n\nFirst frame: Blue cab and long flatbed across the divider, with exposed rear wheels resting on the opposing road behind the silver car."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Far-Side Roadside Enclosure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_ca557407bfe150e541f2e447",
+          "criterion": "At time zero, the mature roadside tree row stands along the far pavement, beyond the opposing carriageway. The queued cars and blue flatbed truck lie on the road side of that row, rather than behind trees planted beside the central divider.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Across the larger road, mature leafy trees, slim street lamps, and a metal fence partly screen a large pale grey building with long horizontal bands of dark windows.\n\nFirst frame: Tree trunks and far pavement behind the blue flatbed and silver car, with the pale building farther behind."
+        },
+        {
+          "id": "CP_173aef28161364546b4f91f4",
+          "criterion": "At time zero, a large pale grey building forms the built backdrop beyond the far pavement, extending behind the roadside trees. Exposed facade sections show long horizontal bands of dark windows rather than an open horizon or unrelated small buildings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Across the larger road, mature leafy trees, slim street lamps, and a metal fence partly screen a large pale grey building with long horizontal bands of dark windows.\n\nFirst frame: Broad pale building behind the tree row, with exposed dark horizontal window bands."
+        },
+        {
+          "id": "CP_i3_8932afaf8e0d786ddb05",
+          "criterion": "At time zero, a slim street-lamp pole stands on the far pavement in the left half of the view, rising among the roadside trees in front of the pale building, above the long low flatbed and to the left of the blue truck cab.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Across the larger road, mature leafy trees, slim street lamps, and a metal fence partly screen a large pale grey building with long horizontal bands of dark windows.\n\nFirst frame: Left half: slim street lamp with a curved head at approx x=290-300, y=160-360, rising among the tree crowns in front of the pale building, above the long low flatbed (approx x=95-460, y=355-390) and left of the blue truck cab (approx x=460-565)."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Opening Crossing Work Zone and the Pedestrians Beside It",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "From 0 to about 4.2 seconds, the ego creeps forward at walking pace behind the yellow-hard-hat worker and the sliding orange barrier, remaining on the crossing approach without contact.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.2
+          },
+          "input_basis": "Text: From 0 to about 4.2 seconds, the recording vehicle creeps forward at walking pace along a single-lane slip-road approach to a larger divided road, with a zebra crossing immediately ahead and workers beside temporary barriers partly obstructing the crossing.\n\nText: The recording vehicle maintains a cautious creep behind the yellow-hard-hat worker and the sliding barrier, without contact.\n\nText: By the end of the interval, the yellow-hard-hat worker and the sliding orange barrier have just cleared beyond the left edge, and the recording vehicle is still moving slowly toward the open crossing."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During approximately 0–4.2 seconds, the pale-yellow-hard-hat worker clears the separate orange barrier from its initial position across the middle-right zebra stripes beside the right-hand orange-and-white barrier line. With an anatomically connected forward lean and both hands against its upper right end, the worker takes repeated grounded leftward steps while the broad ribbed barrier slides upright; worker and barrier clear beyond the left edge by about 4.2 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.2
+          },
+          "input_basis": "First frame: Foreground work zone: yellow-hard-hat worker at the separate orange barrier's upper right end, beside the fixed orange-and-white barrier line extending rightward.\n\nText: An orange plastic barrier stands across the middle-right part of the zebra crossing, beside a line of orange and white barriers extending along the right.\n\nText: The yellow-hard-hat worker leans forward with both hands against the upper right end of the barrier and takes repeated leftward steps as the broad ribbed barrier slides upright across the white stripes.\n\nText: By the end of the interval, the yellow-hard-hat worker and the sliding orange barrier have just cleared beyond the left edge, and the recording vehicle is still moving slowly toward the open crossing.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During approximately 0-4.2 seconds the orange-red-hard-hat worker in reflective vest and yellow boots, after briefly keeping a hand along the top of the fixed barrier, releases it and walks rightward beside the remaining fixed orange-and-white barrier line, opposite to the leftward motion of the sliding barrier.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.2
+          },
+          "input_basis": "Text: The red-hard-hat worker briefly keeps a hand along the top of the fixed barrier, releases the barrier, and continues rightward.\n\nText: An orange-red-hard-hat worker in a similar reflective vest, blue-grey trousers, and yellow boots walks in the opposite direction beside the remaining orange barrier.\n\nFirst frame: Centre of frame: red-hard-hat worker with one hand resting on the top of the orange barrier beside the crossing; approx x=730-835, y=355-575."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At time zero the stationary barrier line occupies the right-hand part of the slip road beside the crossing: orange water-filled segments start at the middle-right of the zebra stripes and continue into pale segments with red top rails toward the right edge, leaving the left portion of the zebra crossing unobstructed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: An orange plastic barrier stands across the middle-right part of the zebra crossing, beside a line of orange and white barriers extending along the right.\n\nFirst frame: Middle-right to right edge: orange segments at approx x=645-1000, y=430-645, then pale segments with red top rails at approx x=1000-1280, y=440-720 (red rails visible from approx x=1065 to the right edge); zebra stripes left of approx x=645 remain open."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During approximately 0–4.2 seconds, the three nearer non-worker pedestrians walk rightward out of view: the initially right-cropped dark-clothed backpack wearer leaves first, followed by the pale-blue-top pedestrian and the white-short-sleeved-shirt pedestrian carrying a black shoulder bag, both before the red-hard-hat worker. No order is required between those two shirted pedestrians. While the white-shirted pedestrian is visible behind the barrier line, the barriers conceal the lower legs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.2
+          },
+          "input_basis": "First frame: Right side behind the barriers: white-shirted shoulder-bag wearer behind the yellow-hat worker, pale-blue-top pedestrian farther right, and dark backpack wearer cropped by the right edge.\n\nText: At the same time, behind the barrier line, a tall pedestrian in a white short-sleeved shirt carries a large black shoulder bag and walks steadily toward the right. The lower legs of the white-shirted pedestrian remain hidden behind the barriers.\n\nText: A dark-clothed pedestrian with a dark backpack is already partly cropped at the right edge and soon walks out of view. The pale-blue-shirted pedestrian and the white-shirted pedestrian follow out through the right side, ahead of the red-hard-hat worker."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Left Turn Beside the Cargo Lorry",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "During approximately 4.2–5.8 seconds, the ego slowly crosses the cleared zebra crossing without stopping and steers gently left toward the give-way line. During approximately 5.8–8 seconds, it continues the slow left turn toward the nearer carriageway's kerbside lane and is still turning into alignment at the end; no exact final position relative to the unseen exit boundary is required.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 4.2 to about 5.8 seconds, the recording vehicle proceeds slowly over the cleared zebra crossing, steering gently left along the slip road toward the give-way line without coming to a stop.\n\nText: From about 5.8 to 8 seconds, the recording vehicle continues a slow left turn along the give-way approach toward the kerbside lane of the nearer carriageway.\n\nText: The closest road surface is outside the view, leaving the recording vehicle's exact position relative to the exit boundary unclear.\n\nText: The recording vehicle remains in motion, still turning into alignment with the main road at the end rather than completing a straight run along the road."
+        },
+        {
+          "id": "CP026",
+          "criterion": "Revealed during approximately 4.2–5.8 seconds, the pale cargo lorry remains ahead in the nearer carriageway's divider-side lane through 8 seconds, with its rear toward the ego and cab directed along the leftward road continuation. As the ego turns and approaches, the lorry does not visibly change lanes or turn across the ego; no definite independent lorry speed is required.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The widening view toward the left also reveals a small pale cargo lorry in the nearer carriageway close to the central divider, with the rear facing the recording vehicle and the cab pointing along the leftward continuation of the road.\n\nText: The pale cargo lorry stays ahead in the lane beside the central divider, with the rear load bed and small rear lamps visible. The recording vehicle draws closer during the left turn, but any independent forward movement of the pale cargo lorry is difficult to separate from the recording vehicle's turn and approach. The pale cargo lorry does not visibly change lanes or turn across the recording vehicle."
+        },
+        {
+          "id": "CP019",
+          "criterion": "When revealed during approximately 4.2–5.8 seconds, the small pale cargo lorry has a tall, boxy, open-sided canopy over its load bed, containing a large pale cuboid load held within dark framing.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: The widening view toward the left also reveals a small pale cargo lorry in the nearer carriageway close to the central divider, with the rear facing the recording vehicle and the cab pointing along the leftward continuation of the road. A tall, boxy, open-sided canopy covers the load bed, and a large pale cuboid load held within dark framing stands beside a smaller dark rectangular item near the rear."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Junction Signal Heads and Indications",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "At time zero, the nearer tall arched support above the right-hand island carries an attached signal head whose dark rear/side housing faces the ego view; its unseen lamp state and control association are not prescribed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper centre-right, approximately x=825–915, y=5–180: tall arched support terminating at the dark rear/side signal housing."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During its visible opening interval within approximately 0–4.2 seconds, the traffic signal on the curved support above the far-right corner displays a round green light and a green right-pointing arrow, retaining those green aspects until it passes beyond the right edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.2
+          },
+          "input_basis": "First frame: Upper far-right corner: curved support with green round aspect above the green right-pointing arrow.\n\nText: Above the far-right corner, a traffic signal on a curved support shows a round green light and a green right-pointing arrow. The green aspects remain visible until the signal passes beyond the right edge."
+        },
+        {
+          "id": "CP030",
+          "criterion": "The smaller pedestrian signal beyond the island has a bright red upper display at time zero and during the opening approach. Within approximately 0–4.2 seconds, a green walking figure is intermittently visible below it; its lower display's exact state at time zero is not prescribed. During approximately 4.2–5.8 seconds, the red upper display and green walking figure remain visible until the leftward view carries the signal out to the right, allowing ordinary pole occlusion and without requiring a blink cadence or a definite transition to a stop indication.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "First frame: Smaller pedestrian signal beyond the island, approximately x=905–950, y=315–375: bright red upper display, with the lower region too obscured to determine its exact initial state.\n\nText: A smaller pedestrian signal beyond the island has a bright red upper display, with a green walking figure intermittently visible underneath. The smaller signal also becomes partly hidden behind nearer poles as the recording vehicle advances; no definite change to a stop indication is visible.\n\nText: The smaller pedestrian signal's green walking figure and bright red upper display remain visible beyond the island until the leftward view carries the signal out to the right."
+        }
+      ]
+    }
+  ]
+}

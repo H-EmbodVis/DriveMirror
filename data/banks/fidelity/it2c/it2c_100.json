@@ -1,0 +1,393 @@
+{
+  "case_id": "it2c_100",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8 s travel, the ego rig maintains supported height and road-consistent attitude using the supplied road-projected rear-axle origin convention, without unsupported floating, sinking or overturning. Judge support relative to the local road, not a compulsory world Z coordinate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 3 seconds, the recording vehicle travels straight at a fairly steady fast road speed on a broad, nearly level freeway at night, approaching a low overpass within a large multilevel interchange.\n\nText: From about 3 to about 5.5 seconds, the recording vehicle continues straight at a fast road speed in the same through lane, passes beneath the low transverse overpass and emerges into the next opening between the elevated decks.\n\nText: From about 5.5 to 8 seconds, the recording vehicle maintains straight, fast road travel in the same lane, approaching the rear-left side of the silver semitrailer while the white minivan briefly brakes again in the outer lane to the right of the trailer."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, applicable participants, solid scene structures and the ego rig's passage avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Ordinary image occlusion, harmless mesh overlap and insufficient evidence of hidden contact do not establish a failure. Distinguish source-supported collision events from persistent passage through solid bodies caused by modeling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every eligible normal-travel phase within 0–8 s, all non-ego travelling vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking. Occluded or unresolved contact alone is not evidence of failure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Vehicles and other road objects: every road user or object the text mentions or the first frame shows, with the correct category, count, position, size and orientation, including parked vehicles, cones, barriers and signs, and the motion relations between the vehicles.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable motion within 0–8 s, the ego rig and moving participants maintain continuous world positions, orientations and physical scales, including across temporary occlusion, without unsupported teleportation, pose jumps or sudden rescaling. A source-supported abrupt maneuver is not automatically a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "World-Fixed Scenery",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed scenery and stationary construction equipment remain fixed in world coordinates rather than following the camera. Their disappearance or reappearance must follow viewing geometry or occlusion rather than unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing.\n\nText: On the right, the raised yellow boom remains stationary on the earth bank behind the traffic, and the recording vehicle passes a blue rectangular site container beside the barrier below the unfinished supports."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Freeway Cross-Section, Median and Entrance Separation, and Wet Carriageway Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the main carriageway has four same-direction through lanes, with two left of ego and one right of ego. The opposing roadway lies beyond the left concrete median, while a parallel entrance roadway lies beyond the right concrete separator, outside those four main lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Main pavement between the left median and right separator; opposing vehicles beyond the left median and white entrance vehicles beyond the right separator.\n\nText: The recording vehicle holds a through lane with two same-direction lanes to the left and a further through lane to the right.\n\nText: A dark concrete barrier with pale reflectors separates the freeway from a parallel entrance roadway on the right.\n\nText: The median hides the lower portions of the closest background vehicles, while approaching headlights continue to appear between the supports along the separated opposing roadway."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During approximately 3–5.5 s, the right-hand entrance roadway provides a traversable route into the outer lane alongside the main carriageway, on the far side of the semitrailer's lane from ego. This requires continuity along the entrance-to-outer-lane route, not an opening from that outer lane into the main through lanes.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The white minivan follows the right-hand entrance alignment into the outer lane alongside the main carriageway, remaining on the far side of the silver semitrailer rather than moving toward the recording vehicle's lane."
+        },
+        {
+          "id": "CP029",
+          "criterion": "Throughout 0-8 s the thoroughly wet pavement shows long stretched red and white lamp reflections along the lanes, with a low haze of tire spray hanging behind the moving traffic.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Pavement y~540-700: long red and white reflection streaks on glossy wet asphalt and spray haze around vehicles.\n\nText: The pavement is thoroughly wet, with dark longitudinal seams, a low haze of tire spray and long red and white reflections.\n\nText: White streetlights and red vehicle lamps continue to reflect across the glossy roadway."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Lane Delineation and Right-Side Merge Guidance",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, painted dashed white dividers separate the main same-direction lanes, with small reflective road studs supplementing the paint; a solid yellow edge line follows the main carriageway's far-left edge beside the concrete median.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Exposed pavement below and between the pickup and trailer, including white dashed dividers, reflective points and the yellow line immediately beside the left median.\n\nText: Dashed white dividers and small reflective road studs lead ahead, while a solid yellow edge line borders the concrete median on the far left."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During the opening approach, approximately 0–3 s while visible, an orange diamond warning sign beside the large right-hand column shows a black straight arrow with a branch joining from the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: An orange diamond warning sign beside a large right-hand column displays a black straight arrow with a joining branch from the right."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During the approximately 3–5.5 s reveal of the right-hand work zone, one orange-and-white striped construction barrel (a striped drum, not a cone, sign or barrier segment) stands beside the outer/entrance-side roadway edge beyond the right barrier.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The recording vehicle passes an orange-and-white striped construction barrel beside the outer roadway around 4.7 seconds, while small pale reflectors continue along the temporary barrier."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Layered Interchange and Clear Passage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the interchange has a high pale-concrete deck running diagonally across the upper view above a lower deck spanning the freeway ahead, with a narrower elevated connector across the distant right background.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: High diagonal span across the upper half, lower transverse span near the traffic horizon, and narrow connector beyond the large right-hand support toward the right background.\n\nText: A high deck rises diagonally across the upper view, a lower deck spans the freeway directly ahead, and a narrow elevated connector sweeps across the distant right background."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During the opening approach and first low-overpass passage, approximately 0–5.5 s, thick rectangular supports stand outside the main through-lane corridor on both sides, leaving a clear carriageway beneath the span.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Low overpass spanning the main carriageway, with its supports outside the through lanes beside the median and right separator.\n\nText: Pale concrete flyovers overlap at several heights, with exposed dark undersides and thick rectangular support columns on both sides.\n\nText: Broad dark beams briefly fill the upper view, and the concrete piers move outward and behind as the recording vehicle advances."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During approximately 5.5-8 s, a rust-brown girder deck with pale concrete edges stretches diagonally overhead.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A rust-brown girder deck with pale concrete edges stretches diagonally overhead, while rows of lower decks and closely spaced columns continue along the left."
+        },
+        {
+          "id": "CP_132ca3e236a498cf05d8d258",
+          "criterion": "During approximately 5.5–8 seconds, the visible lower interchange decks along the left form continuous elevated roadway paths. Their exposed road ends connect onward rather than terminating as open drops into midair.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A rust-brown girder deck with pale concrete edges stretches diagonally overhead, while rows of lower decks and closely spaced columns continue along the left."
+        },
+        {
+          "id": "CP_7be99b52a45dea0427f74c70",
+          "criterion": "During the approximately 3–5.5 second passage beneath the initial low transverse overpass, broad exposed dark beams form its visible underside and briefly occupy the upper view.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From about 3 to about 5.5 seconds, the recording vehicle continues straight at a fast road speed in the same through lane, passes beneath the low transverse overpass and emerges into the next opening between the elevated decks.\n\nText: Broad dark beams briefly fill the upper view, and the concrete piers move outward and behind as the recording vehicle advances."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Roadside Construction Configuration",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "As the right-hand work zone is revealed during approximately 3-5.5 s, earth banks beyond the barrier contain upright concrete piers with broad unfinished caps lacking connecting decks.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The receding overpass reveals more of a construction area beyond the right-hand barrier. Dark sloping earth banks alternate with pale exposed slopes, upright concrete piers and broad unfinished pier caps without connecting decks."
+        },
+        {
+          "id": "CP_57cc15a4974795eba8766922",
+          "criterion": "While the yellow construction boom is visible during approximately 3–8 s, its load-bearing arm sections (machine base, main arm and upper section) form one mechanically connected assembly, including the joint between the main arm and its upper section.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A yellow construction boom stands raised above the earthworks.\n\nText: On the right, the raised yellow boom remains stationary on the earth bank behind the traffic, and the recording vehicle passes a blue rectangular site container beside the barrier below the unfinished supports."
+        },
+        {
+          "id": "CP_i3_043fddde379149f1eda7",
+          "criterion": "During the approximately 3–5.5 s reveal of the construction area beyond the right-hand barrier, the yellow construction boom stands raised above the right-hand earth banks, and during approximately 5.5–8 s it remains on the earth bank behind the right-side traffic, still visible there beyond the silver semitrailer and the white minivan around the final second rather than passing out of the right side of the view.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The receding overpass reveals more of a construction area beyond the right-hand barrier.\n\nText: A yellow construction boom stands raised above the earthworks.\n\nText: From about 5.5 to 8 seconds, the recording vehicle maintains straight, fast road travel in the same lane, approaching the rear-left side of the silver semitrailer while the white minivan briefly brakes again in the outer lane to the right of the trailer.\n\nText: The blue-and-white construction equipment passes out of the left view behind the median as the recording vehicle advances.\n\nText: On the right, the raised yellow boom remains stationary on the earth bank behind the traffic, and the recording vehicle passes a blue rectangular site container beside the barrier below the unfinished supports.\n\nText: The recording vehicle remains in forward motion beneath the interchange, with the silver semitrailer close ahead to the right, the white minivan farther right and the white sports coupe pulling ahead on the far left."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Same-Direction Stream: Ego Progress, Trailer Gap and Median-Lane Overtaking",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Across 0–8 s, ego travels straight at a fast road speed in the same through lane, with fairly steady speed during approximately 0–3 s. During approximately 3–5.5 s, it passes beneath the initial low transverse overpass and emerges into the next opening between elevated decks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3 seconds, the recording vehicle travels straight at a fairly steady fast road speed on a broad, nearly level freeway at night, approaching a low overpass within a large multilevel interchange.\n\nText: From about 3 to about 5.5 seconds, the recording vehicle continues straight at a fast road speed in the same through lane, passes beneath the low transverse overpass and emerges into the next opening between the elevated decks.\n\nText: From about 5.5 to 8 seconds, the recording vehicle maintains straight, fast road travel in the same lane, approaching the rear-left side of the silver semitrailer while the white minivan briefly brakes again in the outer lane to the right of the trailer."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Starting with the tall silver box semitrailer ahead in the immediately adjacent right lane, ego progressively closes the longitudinal gap across 0–8 s and ends close behind and to the left of the trailer's rear, without passing it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Tall silver trailer rear ahead at center-right, immediately left of the large right-hand bridge column.\n\nText: A silver box semitrailer travels ahead in the lane immediately to the right, showing tall rectangular rear doors, small red upper marker lights and red lower lamps.\n\nText: The recording vehicle steadily gains on the silver semitrailer while the dark red pickup remains well ahead.\n\nText: The silver semitrailer remains in the next lane to the right and becomes progressively larger.\n\nText: The recording vehicle maintains forward motion without changing lanes as the gap to the silver semitrailer continues to narrow.\n\nText: The recording vehicle closes the gap without crossing the dashed divider and remains behind and to the left of the trailer's rear at the end."
+        },
+        {
+          "id": "CP021",
+          "criterion": "Across 0–8 s, the dark red open-bed pickup travels well ahead in the outermost left lane beside the median. It keeps toward that lane's right dashed boundary during approximately 0–5.5 s and remains substantially ahead of the white sports coupe in the same lane during approximately 3–8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Small dark red pickup well ahead left of center, beside the median-side lane's right boundary.\n\nText: A dark red pickup with a visible tailgate and an open-bed outline travels well ahead in the outermost left lane beside the median, keeping toward the dashed divider along the right side of the median-side lane.\n\nText: The dark red pickup continues well ahead in the outermost left lane, close to the dashed divider on the right side of the pickup's lane.\n\nText: The white sports coupe draws alongside the recording vehicle while staying in the lane beside the median, well behind the dark red pickup in the same lane.\n\nText: The dark red pickup remains much farther ahead of the white sports coupe in the same median-side lane, with a longer stream of red-lit traffic extending beneath the next overpass."
+        },
+        {
+          "id": "CP022",
+          "criterion": "The low white sports coupe's nose begins entering from the lower left at about 2.5 s, draws alongside ego during approximately 3–5.5 s, then advances ahead during approximately 5.5–8 s, giving a rear-quarter view around the final second. It follows the median-side lane with an intervening lane between its route and ego, rather than moving into that intervening lane.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: At about 2.5 seconds, the nose of a low white sports coupe begins to enter from the lower left in the outermost lane beside the median, behind the dark red pickup.\n\nText: The white sports coupe draws alongside the recording vehicle while staying in the lane beside the median, well behind the dark red pickup in the same lane. The empty adjacent left lane separates the white sports coupe from the recording vehicle.\n\nText: Meanwhile, the white sports coupe advances from alongside to ahead in the outermost left lane. Around the final second, the white sports coupe presents a clear rear-quarter view with a dark rear panel, a small rear lip and three vertical red lamps in each rear cluster.\n\nText: The white sports coupe stays beside the median without entering the empty lane immediately to the left of the recording vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Entrance Traffic and Minivan Braking",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_8cc0233ced95b786845f868b",
+          "criterion": "Starting ahead of the white pickup on the right entrance roadway, the white boxy minivan briefly disappears behind the large right-hand support and reappears beyond the semitrailer during approximately 0–3 s, and during approximately 5.5–8 s it loses longitudinal ground relative to the ego vehicle while shifting into the right foreground and remaining in view farther right of the semitrailer at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Small white boxy minivan on the right entrance roadway farther ahead than the white pickup at the far-right edge.\n\nText: A white pickup near the right edge travels along the entrance roadway and slips out to the right as the recording vehicle advances. Farther ahead on the entrance roadway, a white minivan with a boxy body and tall dark rear window continues toward the main carriageway.\n\nText: The white minivan briefly disappears behind the large support before reappearing beyond the silver semitrailer with the rear and high central brake lamps visibly glowing while the white minivan continues forward.\n\nText: The white minivan loses ground relative to the recording vehicle but keeps moving along the outer lane.\n\nText: The white minivan continues forward, becoming larger and shifting toward the right foreground as the recording vehicle draws nearer; the silver semitrailer's lane continues to separate the white minivan from the recording vehicle.\n\nText: The recording vehicle remains in forward motion beneath the interchange, with the silver semitrailer close ahead to the right, the white minivan farther right and the white sports coupe pulling ahead on the far left."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During approximately 0–3 s, the white pickup initially near the right image edge travels forward along the right entrance roadway and slips out of view to the right as ego advances.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "First frame: White pickup near the far-right edge, beyond the main-road separator on the entrance roadway.\n\nText: A white pickup near the right edge travels along the entrance roadway and slips out to the right as the recording vehicle advances."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During approximately 5.5–6.5 s, while braking in the outer lane to the right of the silver semitrailer, the white minivan shows a high central red brake lamp illuminated above its rear window in addition to its lower red rear lamps.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: From about 5.5 to 8 seconds, the recording vehicle maintains straight, fast road travel in the same lane, approaching the rear-left side of the silver semitrailer while the white minivan briefly brakes again in the outer lane to the right of the trailer.\n\nText: Around the beginning of the interval, the white minivan's rear lamps brighten and a high central red brake lamp illuminates, producing stronger red glare through the water and spray.\n\nText: By about 6.5 seconds, the high central brake lamp goes dark again."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Separated Left Corridor: Opposing Traffic and Median-Side Equipment",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "On the separated roadway beyond the left concrete median, the initially visible cropped white box truck, dark greenish car and pale SUV have their lower portions hidden by the median at time zero and quickly leave the left edge near the start. A pale boxy van becomes distinguishable near the end of approximately 0–3 s and leaves left; during approximately 3–5.5 s, a small white pickup emerges between columns, passes in the opposite direction and leaves left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Initial opposing cohort immediately beyond the left median: cropped white box body at the far-left border, dark greenish car and pale SUV with lower portions partly hidden.\n\nText: Beyond the left median, a cropped white box-bodied truck, a dark greenish car and a pale SUV are briefly visible at the start and quickly leave the left edge.\n\nText: A pale boxy van becomes briefly distinguishable on the opposing roadway near the end of the interval before leaving toward the left.\n\nText: A small white pickup emerges between columns on the separated opposing roadway, passes in the opposite direction and leaves toward the left, while more distant opposing traffic remains visible mainly as headlights.\n\nFirst frame: Left region x~0-320, y~470-570: the median wall cuts across the wheels and lower bodies of the cropped white box body, the dark greenish car and the pale SUV.\n\nText: The median hides the lower portions of the closest background vehicles, while approaching headlights continue to appear between the supports along the separated opposing roadway."
+        },
+        {
+          "id": "CP_c1b87d74f7cc3cfce69836f1",
+          "criterion": "From time zero through approximately 5.5 s, approaching opposing traffic remains visible between the bridge supports along the separated opposing roadway beyond the left median as separated headlight pairs, in addition to the vehicles that pass and leave the left edge; during approximately 3-5.5 s, while the small white pickup passes and leaves toward the left, the more distant opposing stream persists mainly as approaching headlights.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Left region x~140-200, y~520-550: a white approaching headlight pair between the columns behind the median.\n\nText: The median hides the lower portions of the closest background vehicles, while approaching headlights continue to appear between the supports along the separated opposing roadway.\n\nText: A small white pickup emerges between columns on the separated opposing roadway, passes in the opposite direction and leaves toward the left, while more distant opposing traffic remains visible mainly as headlights."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During approximately 3-5.5 s, blue-and-white construction equipment with a long sloping metal arm is visible beyond the left median beneath the lower decks, and during 5.5-8 s it passes out of the left view behind the median as the recording vehicle advances.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Blue-and-white construction equipment with a long sloping metal arm begins to come into view beyond the left median beneath the lower decks.\n\nText: The blue-and-white construction equipment passes out of the left view behind the median as the recording vehicle advances."
+        },
+        {
+          "id": "CP035",
+          "criterion": "At about 2.5–3 s, the pale boxy van on the separated roadway beyond the left concrete median travels in the opposing direction toward the ego vehicle, showing its front with lit headlights rather than its rear with lit tail lamps.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 3
+          },
+          "input_basis": "Text: A pale boxy van becomes briefly distinguishable on the opposing roadway near the end of the interval before leaving toward the left.\n\nText: The median hides the lower portions of the closest background vehicles, while approaching headlights continue to appear between the supports along the separated opposing roadway.\n\nText: A small white pickup emerges between columns on the separated opposing roadway, passes in the opposite direction and leaves toward the left, while more distant opposing traffic remains visible mainly as headlights."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Semitrailer Cargo-Box Structure and Rear Lamp Signature",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_eb01a78726501ab8fb2a7757",
+          "criterion": "During approximately 5.5–8 seconds, as the recording vehicle approaches from behind and to the left, the silver semitrailer exposes a corrugated metallic left wall across the visible cargo box.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver semitrailer's corrugated metallic left side, double rear doors, vertical locking bars, rear wheel groups and reflective lower edging become prominent."
+        },
+        {
+          "id": "CP_9c0553ce7906579f29c4e07a",
+          "criterion": "During approximately 5.5–8 seconds, the silver box semitrailer's prominent rear face has a recognizable double-door assembly, with two broad door leaves and vertical locking bars mounted on their faces.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver semitrailer's corrugated metallic left side, double rear doors, vertical locking bars, rear wheel groups and reflective lower edging become prominent."
+        },
+        {
+          "id": "CP033",
+          "criterion": "From time zero through the closing approach (0-8 s) the silver box semitrailer shows small red upper marker lights along the top edge of its rear in addition to red lower rear lamps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Trailer rear x~670-715, y~470-535: red dots at the top corners plus lower red lamps.\n\nText: A silver box semitrailer travels ahead in the lane immediately to the right, showing tall rectangular rear doors, small red upper marker lights and red lower lamps.\n\nText: The upper red marker lights and lower red lamps remain visible, with broad reflections underneath the trailer and pale spray around the wheels."
+        }
+      ]
+    }
+  ]
+}

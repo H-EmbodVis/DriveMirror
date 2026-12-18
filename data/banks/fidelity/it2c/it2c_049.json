@@ -1,0 +1,359 @@
+{
+  "case_id": "it2c_049",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During about 1–8 seconds, the travelling ego rig maintains its calibrated rear-axle road-projection origin and a supported attitude relative to the local road, without unsupported floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From about 1 to about 4.5 seconds, the recording vehicle eases forward from rest, initially creeping and then gradually gaining a slow speed while staying centred between the raised islands.\n\nText: From about 4.5 to about 6.7 seconds, the recording vehicle continues straight at a slow speed, gently accelerating as the booth walls clear and the view opens across the roadway beyond the checkpoint.\n\nText: From about 6.7 to 8 seconds, the recording vehicle continues straight at a slow speed onto the open roadway, leaving the blue canopy support behind and passing the last ends of the blue handrails."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and environmental structures avoid unintended solid-body penetration. Legitimate support, attachment, connections within one entity and projected occlusion are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every eligible normal-travel phase, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding road surfaces, including inclines, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A light silver minivan approaches along the left-hand side of the distant roadway, with bright headlights reflected on the wet surface. A smaller light-coloured car is farther to the right near the distant junction and moves rightward towards the branch beside the green signs.\n\nText: The leading dark car and the smaller-looking dark car continue approaching much farther back.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their supported appearances and movements, all applicable participants, including the ego rig, maintain continuous world position, orientation and physical scale across visible and occluded phases, without unsupported numerical jumps, teleportation or sudden resizing. Source-supported abrupt maneuvers are not numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery retains stable world placement and geometry. Changes in image position or visibility follow camera motion and occlusion, not camera-following scenery, unexplained drift or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Checkpoint Passage Opening, Downstream Junction Connections and Roadside Signage",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the ego passage lies between two raised concrete islands and opens forward onto the wider roadway, with a separate neighboring checkpoint passage to its left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central roadway between the two foreground island kerbs, its opening beyond the island ends, and the partly exposed neighboring passage left of the left island."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 4.5–6.7 seconds, the downstream junction includes a barriered splitter beyond which a guardrailed branch rises and bends right away from the continuing main roadway.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: A guardrailed branch rises and bends right beyond a barriered splitter, with what appear to be black-and-white right-pointing chevrons along the bend."
+        },
+        {
+          "id": "CP_ba00464e920077df82f9ee91",
+          "criterion": "During about 4.5–6.7 seconds, two small green direction boards stand above the distant junction. This requirement concerns the board pair and its junction placement, without prescribing unreadable destination lettering.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: The two green direction boards remain above the junction.\n\nText: Two small green direction boards stand above the distant junction, although the lettering is not legible."
+        },
+        {
+          "id": "CP036",
+          "criterion": "From the opening through the open-roadway interval, a round blue sign with a red border and red cross stands on the right beside the low divider, on the branch side of the carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A round blue sign with a red border and red cross stands on the right beside the divider, while smaller circular restriction signs cluster near the branch entrance.\n\nFirst frame: Round blue-and-red disc on the right of the junction, beside the divider line, at about (780, 505)."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Carriageway Markings, Lane Ownership and Usability, and Wet Pavement Condition",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, both islands bordering the ego passage extend into white triangular taper areas whose converging boundaries enclose diagonal hatching, outside the continuations of the passage kerbs, and during about 4.5-6.7 seconds the same white hatched wedges lie on and follow the road surface as pavement markings as the lanes open out.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.7
+          },
+          "input_basis": "First frame: White taper regions immediately beyond the left and right islands bordering the central passage; their enclosing edges converge ahead and contain diagonal white strokes.\n\nText: Long white hatched wedges extend from the islands into the wider road, separating the checkpoint channels as the lanes open out."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 4.5–6.7 seconds, broken white dividers bound both sides of the ego-aligned outbound lane, with adjoining outbound lanes to its left and right; the opposing approach lies farther left.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: Broken white dividers continue on both sides of the recording vehicle's aligned path, with adjoining lanes to the left and right. A metal crash barrier separates the near left-side channels, and the opposing approach continues farther left."
+        },
+        {
+          "id": "CP034",
+          "criterion": "The road surface stays wet along the route: from time zero the ribbed paving beneath the checkpoint canopy and the asphalt ahead of the exit are wet with shallow reflective patches, from about 4.5 seconds the paving gives way to wet asphalt, and the broad roadway remains wet under the dark overcast sky, showing scattered puddles and patches of reflected light through 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The ribbed paving beneath the canopy and the asphalt ahead are wet, with shallow reflective patches along the markings.\n\nText: The canopy still shades the wet ribbed paving.\n\nText: the ribbed paving gives way to wet asphalt\n\nText: The broad road remains wet under the dark overcast sky, with scattered puddles and patches of reflected light.\n\nFirst frame: Ribbed wet paving with reflective patches in the passage floor under the canopy (approx x430-830, y600-720)."
+        },
+        {
+          "id": "CP_ae5eb6f42c94cd1d0eac00dd",
+          "criterion": "During the visibly open roadway interval, about 6.7–8 seconds, the right-hand adjoining outbound lane provides a usable traffic path between its broken white divider and the roadside boundary, with fixed poles situated outside that path.",
+          "time_scope": {
+            "start_s": 6.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: Broken white dividers continue on both sides of the recording vehicle's aligned path, with adjoining lanes to the left and right.\n\nText: From about 6.7 to 8 seconds, the recording vehicle continues straight at a slow speed onto the open roadway, leaving the blue canopy support behind and passing the last ends of the blue handrails."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Checkpoint Enclosure, Island Furniture and Mounted Passage Devices",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "At time zero, close grey booths flank the passage beneath a broad spanning canopy, with a substantial inclined blue support connecting the right-hand island to that canopy.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Grey booth masses at both image edges, canopy spanning the upper frame, and large inclined blue support rising from the right island to the canopy."
+        },
+        {
+          "id": "CP_3c45892c393d5039ce262a47",
+          "criterion": "At time zero, the grey overhead equipment arm forms a connected structure from its left-side upright mast through the angled member to the horizontal section carrying the downward-facing device above the passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: An angular grey overhead arm carries a small downward-facing device above the passage, and additional small cameras are attached to the left booth and the roadside poles.\n\nFirst frame: Native 1280 by 720 I0: grey mast-to-angled-arm junction and the overhead member carrying the downward-facing device."
+        },
+        {
+          "id": "CP031",
+          "criterion": "From time zero until the ego reaches the island ends (about 6.7 seconds), the raised concrete islands bordering the ego passage carry blue metal handrails along their edges, separating the passage from the equipment beside the booths, and the handrails remain alongside the exit throughout that interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.7
+          },
+          "input_basis": "First frame: Blue metal handrail runs along both island edges bordering the central passage (left approx x500-560,y540-640; right approx x760-970,y540-680).\n\nText: Raised concrete islands and blue metal handrails border the passage, separating the recording vehicle from the equipment beside the booths.\n\nText: The blue handrails remain alongside the exit until the recording vehicle reaches the ends of the concrete islands."
+        },
+        {
+          "id": "CP032",
+          "criterion": "At time zero a blue square pedestrian-crossing sign with a white triangle and walking figure stands just ahead on the left of the passage, with a small camera mounted above it on the same pole; during about 4.5-6.7 seconds the sign and the camera pass towards the far left as the ego advances.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.7
+          },
+          "input_basis": "First frame: Blue square pedestrian-crossing sign on the left-of-centre pole (approx x497,y473) with a small box camera above it on the same pole (approx x510,y437).\n\nText: A blue square pedestrian-crossing sign with a white triangle and a walking figure stands just ahead on the left.\n\nText: The blue pedestrian-crossing sign and the small camera above the sign pass towards the far left."
+        },
+        {
+          "id": "CP037",
+          "criterion": "At the opening, grey equipment cabinets, curved-top barrier mechanisms and smaller stacked black device boxes cluster beside the barrier and signal poles on both islands bordering the ego passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Grey equipment cabinets, curved-top barrier mechanisms, and smaller stacked black devices cluster beside the poles.\n\nFirst frame: Left and right island edges beside the barrier and signal poles, about (330-520, 480-680) and (840-980, 480-680)."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Checkpoint Passage Barrier and Signal Control States",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "From the opening through about 4.5 seconds, the red-and-white barrier arms bordering the ego passage are upright, permitting exit. During about 1–4.5 seconds, the uncovered neighboring left passage instead has a horizontal red-and-white barrier across it behind its blue railings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Red-and-white striped barrier arms are already raised upright beside the exit, leaving the passage open.\n\nText: A red-and-white barrier lies horizontally across the neighboring passage, behind the blue railings, while the barrier arms bordering the recording vehicle's passage remain upright."
+        },
+        {
+          "id": "CP021",
+          "criterion": "At time zero, two separate hooded circular signal heads are mounted on poles on opposite islands bordering the ego passage, with their faces directed toward the checkpoint approach occupied by the ego vehicle; from the opening until about 4.5 seconds, as the nearest hooded units move out towards the sides, their faces remain dark and unlit beneath the hoods, without any discernible change of indication.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "First frame: The two large hooded circular heads on foreground poles, one beside each booth on the opposite islands bordering the central passage.\n\nText: Hooded circular signal units stand on both sides. The nearest signal faces look dark reddish beneath the deep black hoods, without a clearly illuminated indication.\n\nText: The nearest hooded signal units move out towards the sides without any discernible change of indication."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During about 1–4.5 seconds, a separate brightly illuminated red signal becomes exposed beside the neighboring left passage as the booth recedes, and remains red as the ego passes.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A brightly illuminated red signal becomes exposed beside the neighboring passage on the left.\n\nText: The neighboring red signal stays red as the recording vehicle passes."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Opposing Queue Composition and Minivan Headlight State",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "From about 3 seconds to the end, the opposing queue behind the minivan keeps its composition: a leading dark car approaches from near the distant junction and a smaller-looking dark car follows farther back near the splitter; unresolved body colours and headlight states are not prescribed.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small dark car becomes distinguishable farther back on the opposing approach near the distant junction.\n\nText: Behind the minivan, the leading dark car approaches from near the junction, and a smaller-looking dark car follows farther back near the splitter.\n\nText: The leading dark car and the smaller-looking dark car continue approaching much farther back."
+        },
+        {
+          "id": "CP035",
+          "criterion": "From time zero through 8 seconds the light silver minivan approaching on the left-hand distant roadway has its headlights illuminated, casting pale headlight streaks and reflections on the wet asphalt as it grows larger.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A light silver minivan approaches along the left-hand side of the distant roadway, with bright headlights reflected on the wet surface.\n\nText: the light silver minivan continues approaching on the left-hand roadway, growing larger and casting two pale headlight streaks across the wet asphalt\n\nText: The silver minivan's headlights remain on, with reflections beneath the front.\n\nFirst frame: Lit headlight dots of the distant left vehicle on the wet roadway (approx x632,y524)."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Ego Departure, Participant Approach Routes and Passage Clearance",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "The ego vehicle is stationary from 0 to about 1 second, then eases forward from rest, initially creeping and gradually gaining a slow speed through about 4.5 seconds. It gently accelerates during about 4.5–6.7 seconds and continues slowly without stopping during about 6.7–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1 second, the recording vehicle remains stationary, facing straight ahead in a narrow barrier-controlled passage between grey booths beneath a broad checkpoint canopy.\n\nText: From about 1 to about 4.5 seconds, the recording vehicle eases forward from rest, initially creeping and then gradually gaining a slow speed while staying centred between the raised islands.\n\nText: From about 4.5 to about 6.7 seconds, the recording vehicle continues straight at a slow speed, gently accelerating as the booth walls clear and the view opens across the roadway beyond the checkpoint.\n\nText: From about 6.7 to 8 seconds, the recording vehicle continues straight at a slow speed onto the open roadway, leaving the blue canopy support behind and passing the last ends of the blue handrails.\n\nText: The white taper wedges slide down towards the hood, and the recording vehicle stays between the broken white lane divisions without stopping or changing lanes."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 1–8 seconds, the ego follows a straight route centred between the checkpoint islands and then within the aligned outbound lane, without turning or changing lanes. It clears the booth enclosure and passes the raised exit arms and overhead equipment arm during about 4.5–6.7 seconds; during about 6.7–8 seconds it passes the last blue handrail ends onto the clear roadway but remains short of the distant split.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 1 to about 4.5 seconds, the recording vehicle eases forward from rest, initially creeping and then gradually gaining a slow speed while staying centred between the raised islands. The recording vehicle continues straight through the open passage without turning.\n\nText: From about 4.5 to about 6.7 seconds, the recording vehicle continues straight at a slow speed, gently accelerating as the booth walls clear and the view opens across the roadway beyond the checkpoint. The recording vehicle passes the raised striped arms and the angular overhead equipment arm.\n\nText: From about 6.7 to 8 seconds, the recording vehicle continues straight at a slow speed onto the open roadway, leaving the blue canopy support behind and passing the last ends of the blue handrails. The white taper wedges slide down towards the hood, and the recording vehicle stays between the broken white lane divisions without stopping or changing lanes.\n\nText: The distant green signs and apparent right-pointing chevrons stay ahead; the recording vehicle has not yet reached the distant split.\n\nText: The approaching vehicles remain to the left of the recording vehicle's course, and the recording vehicle continues forward with a clear lane ahead."
+        },
+        {
+          "id": "CP027",
+          "criterion": "The light silver minivan approaches from the distant left roadway through the clip. During about 4.5-6.7 seconds it remains on the opposing carriageway left of the ego vehicle's outbound lanes. During about 6.7-8 seconds it advances toward the near left and becomes more side-on; near the end its lower portion is partly hidden by the left guardrail, but the minivan remains visible rather than completing a pass out of view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Small front-facing light vehicle on the distant roadway left of the aligned outbound path, seen through the checkpoint opening.\n\nText: A light silver minivan approaches along the left-hand side of the distant roadway, with bright headlights reflected on the wet surface.\n\nText: Meanwhile, the light silver minivan continues approaching on the left-hand roadway, growing larger and casting two pale headlight streaks across the wet asphalt.\n\nText: The light silver minivan continues towards the recording vehicle along the opposing side, now showing a long passenger body and dark side windows.\n\nText: The light silver minivan advances towards the near left side along the opposing roadway, becoming more side-on and showing the long band of dark passenger windows.\n\nText: Near the end, the left-side guardrail partly hides the lower portion of the minivan, but the silver minivan remains visible on the left rather than completing a pass out of view."
+        },
+        {
+          "id": "CP030",
+          "criterion": "From the opening until about 3 seconds, the separate smaller light-coloured car, initially to the right of the minivan near the junction, moves rightward toward the rising branch beside the green signs. By about 3 seconds it is difficult to distinguish among the splitter barrier and signposts; its subsequent hidden route is not prescribed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "First frame: Small light-coloured vehicle near the distant junction, to the right of the approaching light vehicle and near the green direction boards.\n\nText: A smaller light-coloured car is farther to the right near the distant junction and moves rightward towards the branch beside the green signs.\n\nText: The smaller light-coloured car continues rightward across the distant junction towards the rising branch. By about 3 seconds, the smaller light-coloured car is difficult to distinguish among the splitter barrier and signposts, and the subsequent route is obscured."
+        },
+        {
+          "id": "CP038",
+          "criterion": "From 0 to 8 seconds no pedestrian or rider enters between the booths or crosses the checkpoint exit, and the ego vehicle's immediate passage stays clear of people throughout.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle's immediate passage remains unobstructed, with no pedestrian entering between the booths or crossing the exit."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Open Roadway Side Framing and Far-Right Background Structures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_8712634044005198a01409ed",
+          "criterion": "During about 4.5-8 seconds, the road corridor is framed on the left by a barrier and high wire fence bordering pale low buildings, and on the right by a low concrete divider topped with metal railing separating the outbound lanes from the grassy branch side.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the left barrier, a high wire fence borders a pale greenish building and a longer cream building with a large dark blue opening.\n\nText: On the right, the low concrete divider is topped by metal railing, with grass and scattered low vegetation beyond.\n\nText: The pale buildings, high fence, and metal guardrail continue along the left, while the low concrete barrier and the grassy, guardrailed branch remain to the right."
+        },
+        {
+          "id": "CP_i3_f34ae02bedfb6493cd62",
+          "criterion": "During about 4.5–6.7 seconds, an elevated roadway with a visible dark opening underneath stands farther right beyond the roadside divider, retaining the vertical separation of the deck and the space beneath it. The deck is separate from the nearby low tan structure and stands clear above that dark open space, rather than forming a flat roof slab lying directly on top of the tan structure.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: A low tan structure, an elevated roadway with a dark opening underneath, and an electricity pylon are visible farther right."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,558 @@
+{
+  "case_id": "v2c_067",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the intersection, corner buildings and traffic participants must have clear, dry natural daytime illumination under a clear or partly cloudy blue sky, with unobstructed atmospheric visibility up the opposite hill and no precipitation or fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s–7.958333s, implement the supplied f-theta fisheye model with fw_polynomial_ascending=[0.0,616.6737416562374,26.093075436554578,-51.003825149641216,15.396383981105494], bw_polynomial_ascending=[0.0,0.001622829752272964,-1.1994832521567605e-07,3.6414016087818797e-10,-1.6617859589266378e-13], and principal point (cx=639.88505, cy=501.03813) on the 1280x720 reference grid, uniformly scaled if resolution differs. Apply the supplied 4x4 camera_to_ego mounting transform, with translation approximately [2.1300,-0.0418,1.6472] m, relative to the ego rear-axle road-surface origin with +X forward, +Y left and +Z up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s–7.958333s, the ego rig must maintain consistent vertical support on the local intersection road surface and smooth, upright roll and pitch conforming to the local grade, without levitating, sinking below the pavement or tilting erratically.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s–7.958333s, modeled vehicles, transit cars including the cable car, pedestrians and dogs must not visibly interpenetrate one another or solid environment structures, including tree trunks, curbs, poles, barriers, the dining canopy and building facades. Normal tire, shoe, paw and rail support contact is permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Road and Rail Vehicle Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Non-ego vehicles must maintain flush wheel support without hovering or sinking. During 0.0s–5.25s, vehicles on the intersection and right cross street—including the orange SUV, parked dark hatchback/minivan and departing dark crossover when present—must conform in elevation and lateral roll to the local cross-sloped pavement. During 0.0s–7.958333s, the stopped red sedan, stationary cable car and uphill curbside vehicles must match the rising road/rail grade in longitudinal pitch, with both front and rear wheels supported.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving-Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During forward travel in 0.0s–3.5s, the orange SUV and departing dark crossover when present must have their tires, rims and spokes rotate forward about the lateral wheel axles relative to the chassis in correspondence with travel, rather than remaining locked or rotating about a non-axle axis.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Actor Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0s–7.958333s, all modeled vehicles and pedestrians must maintain continuous world positions, orientations and scales without teleportation, instantaneous heading flips or sudden scale jumps. Pedestrian elevation changes when stepping onto or off sidewalks must be smooth rather than abrupt single-frame vertical jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0s–7.958333s, static road surfaces, sidewalks, curbs, corner buildings and roadside facilities must remain fixed in world coordinates without camera-following drift or unexplained visibility popping. Facilities include signal poles, regulatory and street-name signs, trees, orange barriers, sidewalk delineators, the hydrant and dining canopy, without unexplained visibility toggles while inside the camera frustum.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road, Rail and Curbside Parking Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, an unobstructed at-grade four-way intersection must connect the ego approach, perpendicular left and right cross streets, and the opposite Hyde Street branch rising noticeably uphill away from the intersection. On Beach Street during 7.0s–7.958333s, the lanes on both sides of the double yellow centerline must share a continuous, smoothly aligned transverse road surface without an artificial cliff, trough or drop-off between the two street halves.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "The embedded cable-car rail-and-slot network must connect the opposite uphill trackbed to both observed routes: curved rails and center slot grooves crossing the intersection into the right cross street during 0.0s–7.958333s, and straight longitudinal rails/grooves from the near approach through the right half of the near zebra crossing and straight across the intersection to the uphill trackbed during 0.0s–6.0s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S6",
+          "criterion": "Along the right curb of the opposite uphill street, a group of parked vehicles must retain its curbside distribution and lengthwise alignment. During 0.0s–6.5s, the nearest dark compact/MPV, closest to the opposite crosswalk, must show its rear toward the intersection and face uphill. During 0.0s–7.125s, a visibly unoccupied curb interval must separate this near-corner vehicle from the vehicles farther uphill. The visible farther cars must form a spaced, broadly curb-parallel row along the uphill street, rather than a perpendicular row projecting across the curbside roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.125
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Crosswalk Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, continuous solid white longitudinal lines must border both edges of the right-hand uphill cable-car corridor. The downhill roadway between the cable-car-occupied trackbed and the left red curb beside the red sedan must remain one undivided asphalt lane without a longitudinal lane-dividing line, such as a dashed white divider, between the trackbed and curb. This does not exclude the local white pavement arrow visible uphill of the red sedan.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During 0.0s–2.5s, a high-visibility crosswalk with wide white longitudinal zebra bars must span the near approach immediately ahead of ego. Throughout 0.0s–7.958333s, the near, left and right crosswalks must each have continuous transverse solid white border lines along both the intersection-side and outer edges, spanning curb to curb. The left Beach Street crosswalk must also contain wide white longitudinal zebra bars within its borders. The opposite uphill crosswalk in front of the stopped red sedan and cable car must have wide white longitudinal zebra bars, without adding continuous transverse border lines along the ends of those bars. The right cross-street crossing must retain its paired white borders without a zebra-bar interior. These are fixed marking layouts; crossings need not remain in view after ego turns past them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "The left Beach Street branch must have a continuous double yellow centerline separating opposing travel directions throughout 0.0s–7.958333s. In the exit segment visible during 7.125s–7.958333s, a white longitudinal pavement marking must also be present on the opposing half of Beach Street, image-left of the double yellow as ego turns. The receiving lane beside the brown corner building is on the other side of that centerline; the white marking must not be reassigned as a divider within that receiving lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs and Sign Assemblies",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S4",
+          "criterion": "During 6.666667s–7.958333s, a yellow diamond warning sign must be present and visible facing outbound traffic on the right roadside of Beach Street beyond the brown brick corner building.",
+          "time_scope": {
+            "start_s": 6.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S4",
+          "criterion": "During 0.0s–4.0s, the near-left streetlight/signal pole must carry an approach-facing white rectangular regulatory sign legibly reading 'LEFT LANE MUST TURN LEFT' in black lettering.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "During 0.0s–3.75s, the near-left corner must have an approach-facing white rectangular No U-Turn sign showing a black 180-degree U-turn arrow inside a red prohibition circle and slash. Vertical ground signposts on the sidewalk left of the main streetlight/signal pole must rise from the sidewalk to physically support the sidewalk regulatory plates, including the No U-Turn sign, rather than leaving plates floating unattached.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "During 0.0s–1.25s, the near-right signal pole must carry an approach-facing white rectangular No Right Turn on Red sign, with a black right-turn arrow inside a red prohibition circle and slash above legible 'ON RED' text.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "During 6.0s–7.958333s, the far-left pole in front of the brown brick building must carry an ordered upper sign stack: a green sign reading 'Hyde' in white, becoming increasingly front-on and clearly readable during the left turn; directly beneath it, a circular emblem above a blue field carrying a white right-pointing arrow; and below these, above the vehicle heads, an approach-facing white rectangular turn-prohibition plate showing a black right-turn arrow inside a red prohibition circle and slash, with a small lower text strip. Preserve the emblem and arrow as distinct, vertically ordered graphic components; their separate physical backing-plate count and the exact lettering within the emblem and lower text strip are not specified.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "During 0.0s–6.75s, the far-right corner pole in front of the light-colored building must carry an approach-facing sign pair: a green street-name sign reading 'Beach' and, directly beneath it, a white No U-Turn sign showing a black U-turn arrow inside a red prohibition circle and slash.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signal Assemblies and Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S3",
+          "criterion": "During 0.0s–4.25s, the near-left streetlight/signal pole must carry two vertically separated three-section vehicle heads. The upper head must lie immediately below the lane-use sign and above the small white street-name plaque; the lower vehicle head must be below that plaque. These relationships describe only the vehicle heads; the lower pedestrian display is outside this requirement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "D2",
+          "criterion": "During 0.0s–4.0s, a pedestrian signal housing on the lower near-left pole must face across the near crosswalk toward the near-right corner/approaching camera. During 3.5s–4.0s, it must display an illuminated orange/red Don't Walk hand.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S3",
+          "criterion": "During 0.0s–1.5s, a vertical traffic-signal pole assembly carrying signal housings must stand on the near-right corner sidewalk in the right foreground of the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, the far-left pole identified by the Hyde signs in front of the brown corner building must have a taller vehicle-signal column facing the ego approach. During 6.625s–7.958333s, the visible vehicle assembly must comprise this four-section column on image-left and a separate three-section column on image-right. During 6.0s–7.958333s, the image-right column must be mounted lower and face the cross-street approach, obliquely to the taller ego-facing column.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, the separate uphill-base pole right of the brown building's apex, beside the street trees and white hydrant, must carry a vertical vehicle head facing the ego approach. Its left-side pedestrian head must face sideways across the far crosswalk spanning the uphill approach, seen in profile rather than aimed directly toward the ego approach road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S3",
+          "criterion": "During 0.0s–6.75s, the far-right vehicle head beneath the Beach and No U-Turn signs must face the ego approach and contain three circular lamp sections, without a fourth green left-turn-arrow section.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "D2",
+          "criterion": "The following head-specific indication sequences apply to signal heads when present at three installations: the far-left pole bearing the Hyde sign in front of the brown corner building; the separate uphill-base pole right of that building's apex beside the trees and white hydrant; and the far-right pole bearing the Beach sign in front of the light-colored building. Assembly absence is excluded from this indication requirement. At the Hyde pole, the taller ego-approach-facing column must show a green circle and green left arrow during 0.0s–2.75s and no illuminated green during 3.0s–7.958333s. During 6.625s–7.958333s, its top red lamp and the top red lamp of the separate lower image-right cross-street head must both be illuminated, giving two adjacent red lamps at different heights. The uphill-base head must show both a green circle and a green left arrow in sampled frames during 0.0s–2.75s and amber in sampled frames during 3.0s–6.25s, transition from yellow to red around 6.42s, and show its illuminated red top lamp in sampled frames during 6.5s–7.958333s. The Beach head must show green in sampled frames during 0.0s–2.75s, amber in sampled frames during 3.0s–6.25s, and, following the yellow-to-red transition, red in sampled frames during 6.5s–6.75s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "D2",
+          "criterion": "During 0.0s–1.25s, the pedestrian signal serving the right cross-street crosswalk, visible near or behind the near-right signal assembly, must display an illuminated white walking-person Walk symbol.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Streetscape Boundaries and Roadside Facilities",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a multi-story corner building mass (corresponding to the brown-brick-and-glass building in the reference) must occupy the far-left corner, bordering both the left cross street and the opposite uphill street. A continuous row of street trees must line the left uphill sidewalk along its side facade.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "The near-left approach boundary and its continuation around the corner onto the left side of outbound Beach Street must form a bounded streetscape. During 0.0s–3.5s, the red-brick facade must border the near-left sidewalk at the left image edge. During 6.5s–7.958333s, beyond that corner and opposite the brown brick building, continuous curb, sidewalk, street trees and building frontage must bound the outgoing roadway rather than an open void.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–7.0s, a multi-story bay-windowed building mass (corresponding to the light-colored Buena Vista building in the reference) must occupy the far-right corner, bordering the uphill and right cross streets. During 0.0s–6.5s, the large dark tree on the right uphill sidewalk must stand back behind the cafe corner and far-right signal pole so its crown does not swallow the upper pole or occlude the building's front bay windows.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–6.0s, a long roadside dining canopy tent must stand along the right cross-street curb in front of the far-right corner building, with orange protective barriers at its intersection-facing left end. The barriers must not protrude into the right crosswalk or travel lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–1.5s, a row of dark vertical bollards/posts must line the near-right sidewalk edge to the right of the near-right traffic signal pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "During 4.0s–7.958333s, a row of short orange-and-white vertical delineator posts must stand along the outer curb edge of the far-left sidewalk in front of the brown brick corner building.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a white fire hydrant must stand on the uphill side of the far-left corner sidewalk beside the uphill-base signal pole and street trees.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Ego Left-Turn Progression",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0s–7.958333s, ego must advance slowly across the near crosswalk into the intersection and turn left toward Beach Street. The first part of the clip is a slow intersection entry with modest heading changes; the leftward rotation becomes much more pronounced in the final approximately three seconds. Ego must end partway through the turn, still oblique to the receiving street, rather than complete the turn or drive straight uphill. Forward progress must continue across the observed amber interval around 3.0s–6.25s and the red interval at 6.5s–7.958333s, without an extended stop inside the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Road and Rail Vehicle States and Maneuvers",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "During 6.5s–7.958333s, the visible receiving lane on the left Beach Street branch, immediately beyond the left crosswalk, must remain free of obstructing vehicles. This is the lane between the double yellow centerline and the sidewalk beside the brown corner building: the right-hand side when looking along outbound Beach Street. Road users on the opposite side of the centerline are outside this clearance requirement.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "An SUV/passenger vehicle representing the orange SUV must be present ahead-right in the right half of the intersection during 0.0s–1.5s. It must complete a right turn across the right crosswalk, continue rightward along the right cross street beside the white dining canopy, and exit the right image edge during 3.25s–3.75s. Within 0.0s–4.0s, it must cross the right crosswalk into that branch before ego crosses the near crosswalk into the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "During 0.0s–1.0s, the departing dark crossover ahead of the orange SUV must already be beyond the right crosswalk in front of the white dining canopy and aligned with the outgoing right cross street, rather than turning diagonally across the crossing from the intersection. It must drive straight rightward away from the intersection and exit the right image edge during 1.75s–2.25s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "A separate dark compact hatchback/MPV must be parked along the curb in front of the white dining canopy, with its front facing left toward the intersection. As the departing crossover and orange SUV pass, it must remain fixed relative to the canopy and curb throughout its visible interval from about 1.5s. Its image moves toward the right edge with ego's turn: part is still visible at 5.25s and it is outside the view by about 5.5s, without driving away.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0s–7.958333s, a recognizable cable car with a compact boxed transit body must remain continuously present and completely stationary on the center rails of the opposite uphill approach behind the far crosswalk, without advancing onto the curved intersection tracks or reversing uphill. Its single circular central front headlight must remain continuously illuminated.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0s–7.958333s, the red passenger sedan must remain continuously present and stationary behind the far crosswalk in the opposite approach's downhill lane, between the tree-lined left curb and the cable car, image-left of the cable car. It must face downhill toward the intersection without entering the intersection or reversing uphill.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S6",
+          "criterion": "During 7.625s–7.958333s, a separate dark vehicle must be visible farther uphill on the left side of the opposite street, behind the stopped red sedan in depth, with visible open roadway between them. Preserve this distant presence without requiring an exact upper-hill location, a total count of all distant vehicles, a moving/stopped state, or a precise assignment to the downhill travel lane versus curbside parking.",
+          "time_scope": {
+            "start_s": 7.625,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Pedestrians, Dog Handler and Crossing Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "D3",
+          "criterion": "Throughout 0.0s–7.958333s, a pedestrian accompanied by a small light-colored dog must wait at the far-left corner curb in front of the brown building, remaining on the sidewalk without stepping into the roadway. During 4.0s–7.958333s, when the pale-clothed pedestrians walking along the brown building's frontage are present, this handler must remain closer to the corner apex than they are and image-right of them. This comparison does not assess those pedestrians' presence or walking motion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D3",
+          "criterion": "During 4.0s–7.958333s, the two pale-clothed pedestrians at the far-left brown building must walk rightward toward the corner along the inner sidewalk corridor between the street-tree line and building facade, rather than along the outer curb line through the trees.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "At 0.0s, a pedestrian wearing a blue vest over pale sleeves must be on the near-left foreground sidewalk left of the near crosswalk, remain entirely on the sidewalk and exit the left image edge by approximately 0.65s without entering the roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.65
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D3",
+          "criterion": "Throughout 0.0s–7.958333s, the visible opposite uphill crosswalk in front of the stopped red sedan and cable car must remain completely free of crossing pedestrians.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During 0.0s–2.5s, three pedestrians must occupy the right cross-street crossing and its near-right sidewalk landing, progressing rightward toward that sidewalk and out of view as ego approaches. At the opening, the dark-clothed walker farther image-left must be distinguished from the two people nearer the right edge, one wearing a red/pink upper garment and one dark upper clothing. Preserve their staggered crossing/landing positions rather than placing all three abreast in the roadway. The orange SUV continues into the right branch behind the crossing area; no exact pedestrian position within a longitudinal gap between the orange SUV and the dark crossover departing rightward along the right cross street is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S1",
+          "criterion": "During approximately 1.5s–6.5s, the far-right sidewalk around the Buena Vista corner doorway must contain a small pedestrian group, including at least two distinguishable people in unobscured views. Preserve their sidewalk presence without placing them in the adjoining crosswalks. Allow mutual occlusion as the camera turns; do not require exactly two visible silhouettes in every frame or exclude an additional partly obscured person.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 6.5
+          }
+        }
+      ]
+    }
+  ]
+}

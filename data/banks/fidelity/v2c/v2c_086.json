@@ -1,0 +1,532 @@
+{
+  "case_id": "v2c_086",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Lighting",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, show clear, sunny daytime conditions: bright sky to the right of the overhead viaduct, distinct sunlight and shadow on the right building facade and beneath the overpass, and dry pavement without rain, snow or dense fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, conform to the supplied drivemirror-camera-calibration/1 f-theta fisheye model for 1280×720 pixels, or uniform resolution scaling, including principal point (638.568615051975, 358.0170286715867) and the supplied forward/backward distortion polynomials. Use the supplied full 4×4 camera_to_ego transform, with translation (1.696904, -0.010188, 1.445701) m in the rear-axle ground-projected ego frame (+X forward, +Y left, +Z up).",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the recording vehicle and camera rig must maintain consistent road-supported height and stable pitch and roll relative to the local pavement, without levitating, sinking into the road or overturning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Level Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, traffic participants and environmental structures must occupy distinct physical volumes without unintended visible solid-body interpenetration. This includes both cyclists, the lead motorcyclist, parked vehicles, the moving left-roadway white vehicle and distant cross-street van, as well as viaduct decks, girders and piers, buildings, fences, trees, curbs, islands and cones. Normal wheel-ground and rider-vehicle contact is exempt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "All visible two-wheelers and four-wheeled vehicles must remain supported on their local road surfaces, without floating or sinking. Apply this to the lead motorcyclist throughout, both moving cyclists during their visible intervals within 0.0–2.0s, and all parked or moving four-wheeled vehicles throughout. At 7.0–7.958333s, an unattended stationary two-wheeler must also be present beside the downstream right splitter island and rest on the local surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rolling Kinematics",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During forward travel, visible wheels must rotate forward about their axles relative to their vehicle frames/bodies, consistently with translation. This applies to both wheels of each cyclist during visible travel within 0.0–2.0s, both wheels of the lead motorcycle/scooter throughout, and every moving four-wheeled vehicle, including the left-roadway white vehicle at 4.25s–end and the translating distant cross-street van.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Traffic Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout visible intervals, the ego vehicle, lead motorcyclist, both cyclists within 0.0–2.5s, and secondary-corridor four-wheeled vehicles must maintain continuous world positions, smooth orientations and constant physical scales. No unsupported teleportation, position jumps, abrupt orientation or single-frame yaw snaps, or sudden scaling is allowed; include the right-buffer vehicle and vehicles on the parallel left roadway and distant cross street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, viaduct spans and piers, the raised left median and curbs, roadside buildings, fences, cones, flexible delineator posts and traffic signs must remain fixed in world coordinates, without camera-following drift or unexplained appearance/disappearance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Topology, Parking and Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "In the 1.5–3.25s views, retain the open parking bay within the right painted buffer at the compact car. The visible exposed bay pavement must be unhatched, with diagonal buffer markings interrupted around the bay and present in the adjoining buffer sections.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "At 6.5s–end, channelization must divide around a raised curbed splitter island carrying an upright rectangular cabinet/kiosk with black-and-yellow hazard stripes. The main motor lane must pass to its left, and the post-delineated bicycle corridor must continue to its right.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "At 6.0s–end, the raised median separating the ego road from the parallel left roadway must taper laterally to a pointed downstream nose near their yield-line convergence. Beyond that nose, the left roadway must continue openly into the signalized intersection approach, with no building, wall or barrier blocking or encroaching across the drivable corridor.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road Marking Systems",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the ego roadway to the right of the raised median must have one forward motor-vehicle lane, bounded by a solid yellow line along the median curb on the left and a solid white line separating it from the painted buffer and bicycle corridor on the right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "At the downstream convergence, show a readable white 'YIELD' pavement legend across the main lane at 7.0s–end. At 7.125s–end it must be upright in the road plane and read normally left-to-right to approaching traffic. At 7.5s–end, a transverse row of four closely spaced white yield triangles must span the full lane width immediately downstream of the word.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout, the right buffer's white boundaries, diagonal hatching and curved bulb-out markings must be flat paint flush with the road, not raised bars, pipes or curbs; separate upright cones and posts are exempt. At 3.333333–6.0s downstream of the parked compact car, the buffer must widen into broad rounded islands outlined by elongated white loops with open, unhatched asphalt interiors. At 6.666667s–end, its boundary and hatch markings must taper and diverge around the splitter-island gore rather than continue at constant width into the island footprint.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "The right bicycle corridor must retain green-painted stretches, including the opening foreground at 0.0–0.3s. In the 0.333333–5.5s views, retain the local unpainted gray-asphalt break with dashed white boundaries through the fenced driveway/access conflict zone; this is a spatial interruption, not a requirement that the entire visible bicycle corridor be gray throughout that interval. Green stretches remain visible elsewhere along the corridor. At 5.5s–end, green paint must continue on the splitter-island approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "On the parallel left roadway between the white industrial building and raised median, broken white longitudinal lines must separate curbside parking from the active travel lane at 7.125s–end. A white directional pavement arrow must also appear in that active lane at 7.375s–end.",
+          "time_scope": {
+            "start_s": 7.125,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Downstream Intersection Signals",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S3",
+          "criterion": "At 6.5s–end, the far-left intersection signal just beyond the white multi-story building must be unobstructed in view, face the approaching corridor and display steady red.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S3",
+          "criterion": "At 6.75s–end, a distinct signal head must appear immediately beside or above the triangular YIELD sign near the right splitter island in the camera view, presenting its lens-bearing front toward the camera-side approach and displaying red. It must remain separate from the far-left signal head at the white building's downstream end, the lower red-facing head farther image-right, and the elevated gray/dark signal housing above and to the image-right of that lower head.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S3",
+          "criterion": "At 6.5s–end, retain the elevated right-side intersection signal assembly beyond the splitter island, on its curved support and showing an oblique gray/dark housing profile to the camera. Retain the separate lower signal head below and to its image-left, farther image-right than the head immediately adjacent to the triangular YIELD sign. This lower head's visible lens-bearing front must face toward the camera-side approach and display steady red. The elevated housing and lower red-facing head must remain distinguishable rather than being replaced by one red-facing head.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs and Access Restrictions",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "At 3.5–5.125s, a post-mounted diamond warning sign with a downward-pointing yield-ahead triangle symbol must stand on the raised left median downstream of the second concrete pier, with its symbol-bearing face toward the approaching lane.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.125
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S4",
+          "criterion": "At 6.75s–end, a downward-pointing triangular red-and-white regulatory YIELD sign must stand beside the right splitter island, with its red-bordered white face toward approaching traffic.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S4",
+          "criterion": "The first right-side utility/streetlight pole must carry a readable white rectangular 'SPEED LIMIT 25' sign at 0.0–0.5s and a smaller white rectangular supplementary regulatory plate directly below it at 0.0–0.625s. Both faces must point toward the approaching travel lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.625
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S4",
+          "criterion": "At 0.0–1.5s, at least one recognizable red-and-white no-entry sign of the 'DO NOT ENTER' type must be mounted on the fenced enclosure gate at the outer edge of the right sidewalk near the black roadside banner. Its sign face must be visible toward the street-side approach to that gate; retain the no-entry sign as a gate-access restriction, not a restriction closing the through motor lane. The installation visible around 1.0–1.291667s must also retain the smaller rectangular plate directly beneath the no-entry sign, bearing a dark arrow pointing left across its visible face.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "At 4.75–5.75s, retain an actual entrance opening in the right-side perimeter enclosure under the viaduct, beside the mid-corridor right crossing pier and along the outer edge of the right sidewalk. A recognizable red-and-white no-entry sign of the 'DO NOT ENTER' type must stand beside this opening, with its sign face visible from the street-side approach to the entrance. This is a separate entrance and sign from the fenced-gate installation near the black roadside banner at the outer edge of the right sidewalk in the opening views.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 5.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Viaduct Spans and Support Geometry",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "Retain the two elevated highway spans extending over and along the right side of the corridor, with large concrete piers under the main span and vertical supports under the right span. Around 3.3s onward, a sky gap separates the spans. As the ground road bends left and the viaduct continues to its right, the downstream intersection approach opens to the sky; in the later views, the far-left white industrial building’s upper window bays and roofline are visible beside the deck. Preserve this progressive separation rather than extending the deck across the downstream approach. The whole visible ego lane need not already be uncovered or sunlit at 5.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Retain the sequence of two large concrete piers on the raised median left of the ego lane, followed by the prominent crossing pier on the right. The right pier must stand on the sidewalk side of the bicycle corridor: around 5.5s, the corridor passes between that pier and the motor lane, outside the pier footprint. Keep this road-level bicycle passage and its downstream continuation toward the splitter island clear of support-pier footprints; columns farther right behind the perimeter fence are separate structures.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Left-Side Shelter and Industrial Building",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "At 0.0–0.75s, a framed rectangular transit shelter must stand in the left median/sidewalk area between the ego lane and parallel roadway. At 0.0–1.666667s, a gray concrete sidewalk apron within the median curb must support the shelter, then transition to brown unpaved dirt/mulch near the first viaduct pier.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.666667
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "At 2.0s–end, retain the continuous white multi-story industrial building along the far-left sidewalk of the parallel roadway, with repeated tall multi-pane window bays and the form of its upper facade and roofline. This checkpoint concerns the building's presence and form; viaduct deck placement and the resulting visibility or occlusion of the building are outside this checkpoint’s scope.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Roadside Boundaries and Delineators",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "Retain the raised curb and paved sidewalk along the outside of the road-level right bicycle corridor, with the perimeter enclosure at the sidewalk’s outer edge. Opening scaffold/enclosure structures give way to runs of vertical metal fencing between access openings. In the late views, low scrub and vines border sections of the construction fence without filling the sidewalk or bicycle passage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "At 0.0–0.5s, one upright yellow flexible delineator must stand at the left median edge. Throughout the clip, an upright longitudinal series of white flexible delineators must mark the boundary between the right painted buffer and bicycle corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Opening Cone Channelization",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "S1",
+          "criterion": "At the opening, retain six upright orange cones with white reflective bands in the right buffer/bicycle-access area, together with the sidewalk access barricade. Two cones lie along the motor-lane-side buffer boundary and four lie farther right toward the bicycle/access side, including a cone beside the barricade. Preserve their fixed spatial arrangement as ego passes it during roughly the first 1.4s; the visible subset diminishes as cones leave the camera view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.375
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Secondary Motor Vehicles and Rear Lamps",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "During its visible interval from the opening until ego passes it at about 3.2s, retain one dark compact microcar in the right parking bay outside the motor lane, downstream of the opening cyclists. It faces downstream with its rear toward the approaching camera and remains stationary relative to the bay, nearby posts and pier, without pulling into the motor lane while visible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "Preserve the far-left curbside parking distribution beside the white industrial building. The curb stretch at the transition from the dark workshop to the start of the white building is substantially open in the 1.5–3.375s views, before the downstream parked row near the second left pier. Around 4.5–5.0s, that row contains five parked vehicles in single file along the building-side curb, facing downstream with rears toward the camera. Their positions remain fixed relative to the curb and facade as ego advances; after the nearest vehicle leaves view, four remain visible in the late approach. The far end includes a white SUV/pickup-shaped vehicle near the building corner. Keep the active travel lane to their right clear of the parked row; the white vehicle moving downstream in the active lane to the right of the parked row is outside this parked count.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "Show the opening white compact vehicle progressing downstream on the parallel left roadway past the parked dark car, with its rear and right side visible before the first pier occludes it. Preserve white-vehicle forward travel beside the white building in the visible intervals around 1.6–2.7s and 4.1s–end. In the late interval it travels in the active lane to the right of the curbside parked row and stays left of the raised median until reaching its downstream end. At 6.5s–end, it is farther downstream than the lead motorcyclist and does not cut across the median into the ego lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "During the middle and late approach, approximately 3.75–7.25s, retain a distant light-colored van or box-bodied vehicle moving from left to right across the far cross street behind the splitter island. Its changing position relative to the island and far roadside structures must show cross-street travel, distinct from the downstream-moving white car on the parallel left roadway.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D2",
+          "criterion": "Throughout visible rear views, the lead motorized two-wheeler and four-wheeled corridor vehicles, including the right-buffer compact car and parallel-left-roadway vehicles, must retain their rear tail/brake-lamp assemblies and red lens areas. Preserve the lead two-wheeler's visible illuminated red rear indication and the red rear indications visible on the moving white parallel-roadway vehicle in the late approach, including 7.5s–end. The parked right-buffer car around 2.1s and the far-left parked row around 4.7s must retain their comparatively dark, unlit-looking rear lenses rather than all being forced to glow. This requirement concerns observable lamp appearance, not a prescribed emissive material or an inferred braking event.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Right-Corridor Cyclists",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S1",
+          "criterion": "At 0.0–1.0s, exactly two cyclists must be simultaneously present in the right bicycle/striped-buffer corridor. The nearer rider, identified by dark clothing, a backpack and a small-wheeled bicycle, must be longitudinally behind and closer to the camera than the farther rider in a blue top.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D3",
+          "criterion": "During the visible travel of the nearer cyclist on the small-wheeled bicycle in roughly the first 1.3s, retain alternating leg pedaling and forward progress relative to the fixed cones and pavement. The rider stays wholly to the right of the solid white motor-lane boundary, initially near the cone taper and then along the buffer on the motor-lane side of the green bicycle strip. While the wheel contacts remain visible, they stay on the buffer side of that strip boundary; do not require a completed lateral crossing after they leave view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.333333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D3",
+          "criterion": "Throughout the farther blue-top cyclist’s visible travel in approximately the first 2.1s, retain steady forward progress relative to fixed cones, posts and pavement within the right buffer/bicycle corridor. The rider remains entirely right of the solid white motor-lane boundary and does not enter the main motor lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.125
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Ego Route and Lead Motorcyclist",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "Throughout, ego must move continuously forward within the single main lane, following the left bend around the first two piers and then the straighter approach beside the far-left white industrial building to the YIELD pavement word, without stopping, reversing or leaving the lane. Ego passes the cyclists in the right buffer/bicycle corridor on their left in order: the nearer rider on the small-wheeled bicycle leaves the right image edge around 1.3–1.4s, followed by the farther rider in a blue top around 2.1s. Ego then passes the parked right-buffer compact car, which leaves the right image edge around 3.2–3.3s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D1",
+          "criterion": "Throughout, exactly one motorcyclist must remain ahead of ego in the main lane, with no other motor vehicle, cyclist or pedestrian in the visibly observed lane space between them. The rider advances continuously, follows the left bend around the piers and then the straighter downstream approach, without stopping, reversing or departing the lane. At 7.5s–end, the rider is downstream of the white YIELD pavement word.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Roadside People",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "S6",
+          "criterion": "During the visible passage around 1.3–2.1s, retain a standing person in dark clothing beside a compact cluster of carts, belongings and low tent-like fabric on the raised left median immediately downstream of the first large concrete pier. Keep the person and belongings within that median area, outside the ego travel lane, with their observed modest scale relative to the person and pier.",
+          "time_scope": {
+            "start_s": 1.291667,
+            "end_s": 2.125
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "At 6.666667s–end, a distant pedestrian must be present on the right sidewalk downstream of the splitter island and make walking progress along it, rather than be omitted or remain a frozen mannequin.",
+          "time_scope": {
+            "start_s": 6.666667,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

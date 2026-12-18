@@ -1,0 +1,402 @@
+{
+  "case_id": "it2c_029",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the ego vehicle's described travel during 0–8 s, its rig has road-supported height and attitude relative to the local roadway, consistent with the rear-axle road-projection origin, without unsupported floating, sinking or overturning; no fixed world-Z value is prescribed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: The recording vehicle is already moving at the beginning and continues forward without a visible stop.\n\nText: From about 2.9 to about 5.2 seconds, the recording vehicle continues the slow right turn into the narrow street, gradually reducing the rightward steering and aligning behind the dark grey compact van.\n\nText: From about 5.2 to 8 seconds, the recording vehicle travels straight at a slow speed between the parked rows, maintaining a short following gap behind the dark grey compact van without stopping or changing lanes."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, applicable participants and structures have no unintended solid-body interpenetration; ordinary occlusion, ground support, holding, riding and legitimate contact between parts of one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 s, all applicable non-ego vehicles and two-wheelers remain wheel-supported on their corresponding local road or paved route, including any slope, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark grey compact van turns right into the side street and continues away, leading the recording vehicle around the corner.\n\nText: The dark grey compact van continues ahead through the open central passage, without turning into the parking spaces.\n\nText: The dark grey compact van remains ahead and continues straight, and the recording vehicle is still moving along the street at the end.\n\nText: The cyclist rides away along the building side of the barrier, with a small red rear reflector or light visible beneath the rider.\n\nText: The dark-clothed cyclist continues away beside the barriers and is left behind as the view turns down the street."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable moving phases within 0–8 s, participants maintain continuous position, heading, physical scale and articulated pose without unsupported jumps or resets, including across occlusion; described walking uses stepping rather than frozen-pose sliding. Real abrupt maneuvers are not automatically numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed scenery stays fixed in world coordinates; image motion and visibility changes arise from camera motion and occlusion rather than independent sliding, camera-following or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Worksite Closure and Street Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At 0 s, red-and-white barriers close the road straight ahead and turn around the opposite work area, while the right-hand roadway connection remains open between the tan building's paved corner and the near-right mesh-fenced excavation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central red-and-white closure behind the ambulance, its turning continuation toward the tan building, and open right-hand asphalt bounded by the paved corner and near-right mesh fence enclosing exposed earth."
+        },
+        {
+          "id": "CP_7dac43180e59c75952f4400d",
+          "criterion": "During about 0–2.9 s, the bicycle-marked crossing strip leads across the junction opening to the opposite corner on the right of the red-and-white barrier closure, with a usable far-end connection rather than barriers cutting across the crossing end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.9
+          },
+          "input_basis": "First frame: Dashed bicycle crossing strip leading across the junction opening toward the opposite corner on the right of the ambulance and barrier closure.\n\nText: Short white dashes outline a bicycle-marked strip leading across the opening towards the opposite corner.\n\nText: Continuous red-and-white barriers block the road straight ahead and curve around the work area beside the opposite pavement."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 2.9-5.2 s, the entered side street extends straight beyond its entrance, with raised pavements and kerbside parking on both sides leaving a usable central driving passage; the carriageway carries no painted centre line, so the usable driving space is a single undivided passage between the two kerbside parked rows.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.2
+          },
+          "input_basis": "Text: The new route is straight beyond the entrance, with raised pavements, kerbside parking on both sides and no painted centre line separating the usable driving space.\n\nText: The dark grey compact van continues ahead through the open central passage, without turning into the parking spaces."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Roadway Markings and Repairs",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At 0 s, two parallel boundaries of short white dashes outline the bicycle strip across the junction opening, with a recognizable white bicycle pavement symbol between them.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-centre/right asphalt showing two dashed crossing boundaries and the white bicycle symbol between them above the hood-occluded region."
+        },
+        {
+          "id": "CP_b5ca9239c5f8d43f0a1c7cc6",
+          "criterion": "At the initial frame, a separate line of elongated broken white road markings runs along the approach roadway between the parked truck and dark red car on the left and the bicycle-marked strip on the right, leading towards the closure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left approach roadway, with elongated white dash segments extending from the lower foreground towards the closed branch, distinct from the short bicycle-crossing dashes at right."
+        },
+        {
+          "id": "CP_b23127196b63df2f98b2824c",
+          "criterion": "During approximately 5.2–8 seconds, broad rectangular asphalt repair patches are visible on the side street’s roadway between the parked rows. These are substantial repaired surface areas along the travelled passage.",
+          "time_scope": {
+            "start_s": 5.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.2 to 8 seconds, the recording vehicle travels straight at a slow speed between the parked rows, maintaining a short following gap behind the dark grey compact van without stopping or changing lanes.\n\nText: The dry roadway has irregular seams and broad rectangular patches rather than a centre line."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Worksite Warnings and Regulatory Signs Along the Route",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At 0 s, the small raised island left of the ego route carries a low red-and-white chevron marker; two taller red-and-white striped warning panels stand on separate weighted bases on the asphalt immediately left of the island, each topped by an amber warning lamp.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central foreground warning group: two tall striped panel bodies on separate asphalt-level bases to the left of the raised island, with the distinct shorter chevron on the island to their right. Count panel bodies and supports, not amber highlights.\n\nText: A small, cobbled raised island lies to the left of the recording vehicle's route, carrying a lower red-and-white chevron marker. A pair of tall red-and-white striped panels topped by amber warning lamps stands on separate weighted bases on the asphalt immediately to the left of the island."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During about 2.9–5.2 s, a blue rectangular sign with a white right-pointing arrow stands at the corner above a smaller plaque; no particular plaque wording is required.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.2
+          },
+          "input_basis": "Text: A blue rectangular sign with a white right-pointing arrow stands at the corner above a smaller unreadable plaque."
+        },
+        {
+          "id": "CP_32d5a0fd911a848aa8c1f350",
+          "criterion": "At 0 s, the near-right corner has a separate pole-mounted sign beside the mesh fencing, distinct from the farther-right 30-zone sign.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-right entrance: an obliquely presented dark sign plate on its own pole is in the foreground beside the mesh fence; the white 30-zone sign is farther right."
+        },
+        {
+          "id": "CP_1a44fe9fd08831085c374b8d",
+          "criterion": "During about 0–5.2 s, a white zone sign displaying a red-ringed 30 stands at the right-hand street entrance beside the mesh fence enclosing the right-hand excavation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.2
+          },
+          "input_basis": "First frame: Right-edge street entrance beside the mesh fence showing the white zone sign with a red-ringed 30.\n\nText: Temporary mesh fencing on heavy feet borders exposed earth and excavation along the near right pavement.\n\nText: A white zone sign containing a red-ringed thirty restriction stands at the right-hand entrance beside the remaining mesh fence."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During about 5.2-8 s, a temporary circular restriction sign of the same type as the right-hand no-stopping sign stands beside the left kerb farther ahead; where its mounting is exposed to view, it is a portable weighted base on the pavement rather than a fixed planted pole.",
+          "time_scope": {
+            "start_s": 5.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A similar temporary restriction sign on a weighted base stands beside the left kerb farther ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Tan Corner Building and Its Glazed Frontage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "At 0 s, the tan building on the right and far side of the junction has a substantive upper-storey corner section rising above its adjoining lower wing, with a broad projecting white band above the glazed ground floor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper-right tan building: higher corner mass, lower wing extending toward the right edge, and broad white projection above the glazed ground floor."
+        },
+        {
+          "id": "CP_8caa018c5e045e9b4b87eac4",
+          "criterion": "During about 0–5.2 s, the dark crossover stands parked in the white-outlined bay beside the tan building's recessed doorway and remains stationary while the ego vehicle passes it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.2
+          },
+          "input_basis": "First frame: Dark crossover visible behind the right-hand mesh fence, parked with its rear window, tail lamps and rear license plate facing toward the junction corner and its front pointing down the side street.\n\nText: A person in a dark top and blue-grey trousers stands by a recessed doorway, partly screened by a dark crossover parked in a white-outlined bay.\n\nText: The recording vehicle draws past the dark crossover, with a dark sedan and a silver sedan parked beyond along the left kerb. The crossover and sedans remain fixed rather than joining the moving traffic."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 2.9-5.2 s, a red rectangular container stands against the glazed ground-floor frontage of the tan corner building, farther back along the pavement than the dark wheeled refuse bins with blue lids near the corner.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.2
+          },
+          "input_basis": "Text: large dark wheeled refuse bins with blue lids and a red rectangular container sit farther back against the glazed frontage"
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Residential Frontage and Pavement-Side Setting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_b4f8b6b55d668d9ab89a1932",
+          "criterion": "During approximately 5.2–8 seconds, the lower brick residential frontage revealed on the left includes hedges beside its pavement. These belong to the left-side residential setting, separate from the long hedge along the right-hand buildings.",
+          "time_scope": {
+            "start_s": 5.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The tan block gives way to lower brick residential buildings on the left, with doorsteps, pale railings, bicycles, hedges and grey utility cabinets marked with graffiti."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During about 5.2-8 s, the left-side tan block gives way to lower brick residential buildings, while the right side remains enclosed by a long red-brick frontage whose repeated white-framed windows and small entrance doors stand at pavement level behind the continuous low pavement-side hedge; no per-door hedge gap or access path is required.",
+          "time_scope": {
+            "start_s": 5.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The tan block gives way to lower brick residential buildings on the left, with doorsteps, pale railings, bicycles, hedges and grey utility cabinets marked with graffiti. On the right, the long red-brick frontage continues behind the hedge.\n\nText: The orange-red buildings on the right have repeated rows of white-framed windows, small entrance doors and a continuous low hedge beside the narrow pavement."
+        },
+        {
+          "id": "CP_i3_4677cd02584c550912ad",
+          "criterion": "During about 2.9–5.2 s, the pale bicycle parked on the right-hand pavement in front of the orange-red buildings stands near a break in the low hedge: a visible gap interrupts the hedge close to the bicycle, with hedge sections on either side, rather than the hedge running unbroken behind the bicycle.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.2
+          },
+          "input_basis": "Text: The orange-red buildings on the right have repeated rows of white-framed windows, small entrance doors and a continuous low hedge beside the narrow pavement.\n\nText: A pale bicycle stands near a break in the hedge, and a green-stemmed, pale-bodied scooter stands upright farther along the pavement.\n\nText: The parked bicycle and the green-stemmed scooter pass along the right edge, followed by a blue circular no-stopping sign with a red border and cross."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Left Approach Parked Vehicles, Worksite Storage and Closed Work Area",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP_7bf3af6de9c9581371e0135c",
+          "criterion": "During the initial approach, approximately 0-2.9 seconds, the storage area between the left parked vehicles and the closure contains a broad burgundy skip; where its top is exposed to the camera it shows the open waste-container form rather than a closed box lid.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.9
+          },
+          "input_basis": "Text: A broad burgundy open skip and stacks of grey construction materials stand between the parked vehicles and the closure.\n\nFirst frame: Low broad burgundy skip with a dark open top left of the grey material stacks."
+        },
+        {
+          "id": "CP_4faec70c853f74228cff01cb",
+          "criterion": "During the initial approach, approximately 0–2.9 seconds, the grey construction-material stacks lie on the approach side of the red-and-white road closure, in the left storage area between the parked vehicles and the closure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.9
+          },
+          "input_basis": "Text: A broad burgundy open skip and stacks of grey construction materials stand between the parked vehicles and the closure.\n\nText: On the left, a partly cropped truck with a red cab and white box body is parked beside a dark red car.\n\nFirst frame: Left parked car, broad skip and grey stacks immediately left of the red-and-white closure; the stack bases occupy the approach-side storage area."
+        },
+        {
+          "id": "CP019",
+          "criterion": "At 0 s, a partly cropped red-cab, white-box truck is parked beside a dark red car on the left of the junction, with the car's rear facing the roadway and ego camera rather than its broad side.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Far-left cropped box truck and adjacent dark red car; the car's rear window, rear lamps and plate face the road and camera."
+        },
+        {
+          "id": "CP029",
+          "criterion": "At 0 s and during 0-2.9 s, construction machinery is partly visible inside the closed work area behind the red-and-white barriers left of the ambulance, with yellow machine elements rising above the barrier line, together with a red-bordered circular restriction sign on a post in the same work area; no plate wording is required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.9
+          },
+          "input_basis": "Text: Construction machinery is partly visible beyond the barriers, together with a red-bordered circular restriction sign.\n\nFirst frame: Dark machine body with yellow arm elements above the barrier line left of the ambulance, and a red-ringed circular plate on a post inside the same closed area."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Progression and Stationary-Vehicle Encounters",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "The ego vehicle moves slowly forward without a visible stop during 0–8 s: from 0 to about 2.9 s it progressively tightens a right turn across the bicycle markings into the open side street; during about 2.9–5.2 s it reduces rightward steering and finishes aligning with the street near that phase's end; during about 5.2–8 s it travels straight and is still moving at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.9 seconds, the recording vehicle advances at a slow speed through a roadworks-constricted urban junction and follows a progressively stronger rightward turn towards an open side street. The recording vehicle is already moving at the beginning and continues forward without a visible stop.\n\nText: The white ambulance and closure move towards the left edge as the recording vehicle crosses the bicycle markings and enters the right-hand opening.\n\nText: From about 2.9 to about 5.2 seconds, the recording vehicle continues the slow right turn into the narrow street, gradually reducing the rightward steering and aligning behind the dark grey compact van.\n\nText: The recording vehicle completes the cornering movement near the end of the interval, remaining behind the compact van as the buildings and parked rows settle into a straight-ahead view.\n\nText: From about 5.2 to 8 seconds, the recording vehicle travels straight at a slow speed between the parked rows, maintaining a short following gap behind the dark grey compact van without stopping or changing lanes.\n\nText: The dark grey compact van remains ahead and continues straight, and the recording vehicle is still moving along the street at the end."
+        },
+        {
+          "id": "CP023",
+          "criterion": "The dark grey compact van leads the ego vehicle around the right turn during 0 to about 2.9 s, continues through the side street's central passage during about 2.9–5.2 s, and remains ahead travelling straight during about 5.2–8 s with the ego vehicle following at a short longitudinal gap.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark grey compact van turns right into the side street and continues away, leading the recording vehicle around the corner.\n\nText: The dark grey compact van continues ahead through the open central passage, without turning into the parking spaces.\n\nText: From about 5.2 to 8 seconds, the recording vehicle travels straight at a slow speed between the parked rows, maintaining a short following gap behind the dark grey compact van without stopping or changing lanes.\n\nText: The dark grey compact van remains ahead and continues straight, and the recording vehicle is still moving along the street at the end."
+        },
+        {
+          "id": "CP026",
+          "criterion": "At the start, the white high-roof ambulance with its broad red side stripe, dark side windows, red cross near the rear and roof-mounted emergency-light housings stands broadside on the roadway in front of the closure, cab pointing image-left and rear beside the bicycle strip; during 0 to about 2.9 s it remains stationary with no visible flashing of its lights while the ego vehicle turns past the right side of its rear, leaving the left side of the view near the end of that interval because of ego travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.9
+          },
+          "input_basis": "First frame: Central white ambulance with left-pointing cab and rear adjacent to the cycle crossing; its body and wheels lie in front of the closure panels.\n\nText: A white high-roof ambulance stands broadside beside the closure, with the cab pointing left and the rear nearest the bicycle-marked strip.\n\nText: The ambulance remains beside the same barriers as the recording vehicle approaches and turns past the ambulance's rear on the right, rather than waiting for a moving crossing vehicle.\n\nText: The white ambulance and closure move towards the left edge as the recording vehicle crosses the bicycle markings and enters the right-hand opening. Near the end of the interval, the ambulance disappears from view and the street beyond the corner becomes much more exposed.\n\nText: The ambulance has a broad red side stripe, dark side windows, a red cross near the rear and roof-mounted emergency-light housings; no clear flashing light is visible."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 2.9–5.2 s, the ego vehicle draws past the parked dark crossover at the left kerb; during about 5.2–8 s it passes the parked dark sedan and then the silver sedan farther along that kerb.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle draws past the dark crossover, with a dark sedan and a silver sedan parked beyond along the left kerb. The crossover and sedans remain fixed rather than joining the moving traffic.\n\nText: The recording vehicle passes the dark sedan and then the silver sedan on the left, while the small black hatchback and white sedan on the right draw closer."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 5.2–8 s, the ego vehicle passes the parked small black hatchback on the right and draws alongside the white sedan, revealing a black compact car immediately beyond the sedan parked facing back toward the ego vehicle.",
+          "time_scope": {
+            "start_s": 5.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle passes the small black hatchback and draws alongside the white sedan, revealing a black compact car parked facing back towards the recording vehicle immediately beyond the sedan."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Cyclist and Pedestrian Encounters at the Corner and Along the Street",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "criterion": "During 0 to about 2.9 s, the dark-clothed cyclist is revealed as the leading van clears its initial partial occlusion and rides away on the paved route between the construction barriers and tan building, on the building side of the barriers. During about 2.9–5.2 s, the cyclist continues away beside the barriers and is left behind as the view turns down the street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.2
+          },
+          "input_basis": "Text: As the dark grey compact van moves away, a dark-clothed cyclist becomes visible on the paved route between the construction barrier and the tan building, initially partly hidden by the compact van. The cyclist rides away along the building side of the barrier, with a small red rear reflector or light visible beneath the rider.\n\nText: The dark-clothed cyclist continues away beside the barriers and is left behind as the view turns down the street."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During 0 to about 2.9 s, the light-haired striped-top pedestrian walks toward the junction on the broad corner pavement behind the kerb. During about 2.9–5.2 s, the pedestrian continues beside the frontage bins on the building side of the kerbside parked pale bicycle, before the pedestrian and bicycle leave the left edge of the view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.2
+          },
+          "input_basis": "Text: A separate light-haired pedestrian in an open dark jacket, a horizontally striped light-and-dark top, dark cropped trousers and light shoes walks across the broad corner pavement towards the junction. The striped-top pedestrian remains behind the kerb rather than stepping into the recording vehicle's route.\n\nText: A pale-framed bicycle stands unoccupied beside a signpost nearer the kerb; large dark wheeled refuse bins with blue lids and a red rectangular container sit farther back against the glazed frontage.\n\nText: The striped-top pedestrian continues towards the front of the corner pavement, still beside the bins and behind the parked pale bicycle, before the pedestrian and bicycle pass out of the left edge."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During about 5.2-8 s, a dark-haired pedestrian in a bright red top is visible on the right-hand pavement beyond the parked white sedan, with the parked row obscuring the pedestrian's lower body so that only the head and upper torso appear above the vehicle roofs, and the pedestrian remains separated from the moving traffic by the parked cars.",
+          "time_scope": {
+            "start_s": 5.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark-haired pedestrian in a bright red top becomes clearer on the right pavement beyond the white sedan. Parked cars obscure the pedestrian's lower body, leaving the head and upper torso visible above the vehicle roofs"
+        }
+      ]
+    }
+  ]
+}

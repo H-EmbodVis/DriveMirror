@@ -1,0 +1,543 @@
+{
+  "case_id": "nuscenes_v2c_006",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, show clear or lightly hazy daytime illumination with distinct directional shadows on dry asphalt and concrete apron surfaces, without rain, snow, heavy fog, or wet-pavement sheen.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, preserve the calibrated pinhole camera at 1280×720, fx=fy=1002.2505, cx=661.2705, cy=375.9877, allowing uniform scaling, and the supplied camera_to_ego 4×4 mounting transform relative to the rear-axle ground origin: translation [1.7220, 0.0048, 1.4949] m and the supplied Blender-camera-axis rotation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, keep the recording vehicle and camera rig ground-supported at a consistent elevation relative to the local road, with approximately 1.495 m camera height and the rear-axle ego origin at road z=0. Maintain an upright attitude, allowing only mild pitch and roll during travel and deceleration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, prevent unintended visible solid-body interpenetration among modeled motor vehicles, two-wheelers, and pedestrians, and between them and buildings, chain-link fences, curbs, raised sidewalks, utility cabinets, and poles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Vehicle and Two-Wheeler Ground Contact",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout visible intervals, all modeled motor vehicles and two-wheelers must rest correctly on their local asphalt, concrete, or curb support surfaces without floating or sinking. This includes the roadway and far-junction vehicles, left off-street vehicles and step-vans, right loading-apron tractors, trailers and sedans, and the island motorcycle and bicycles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Actor Continuity and Opening Gull Flight",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B07",
+          "criterion": "Throughout their visible intervals, all modeled motor vehicles, two-wheelers, and the three walking pedestrians must maintain continuous world-space positions and orientations and constant physical scale, without teleportation, heading snaps, abrupt scale changes, or unexplained mid-view disappearance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "During 0.0–0.25 s, show the low-flying white gull in the upper-right foreground moving continuously upward and rightward, with continuous wing articulation and consistent physical scale, until it exits through the top-right image edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Static Environment Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, keep all static roads, aprons, curbs, sidewalks, the left framed shelter, left gabled office, right warehouse, fences, poles, signs, banners, bollards, utility cabinets, and cones fixed in world coordinates, without camera-following drift, popping, or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Road Network, Apron Connections, and Curb Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "The approach is an undivided two-lane, two-way asphalt road, with the opposing lane on the left and ego lane on the right. During 4.5–7.958333 s, the road continues beyond the far crosswalk on a rightward curve beside the curved right sidewalk, rather than ending or continuing straight; beyond the left office and gray sedan, asphalt also opens leftward toward the far-left parked vehicles without a continuous raised curb, wall, or fence sealing that opening.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "During 0.0–4.5 s, the right asphalt edge connects flush to the wide concrete loading apron across both open spans: before the two-wheeler island in front of the visible tractor and sedans, and beyond the detached trailer toward the corner SUVs and cones. Within each open span, no raised curb or sidewalk separates the asphalt road from the concrete apron. A localized raised island supports the streetlight pole, motorcycle, and bicycles between the two spans; a separate raised sidewalk begins farther ahead near the cones and ferry-banner pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S5",
+          "criterion": "During 0.0–6.0 s, a continuous raised curb and adjoining concrete sidewalk bound the left road edge past the rectangular metal-framed enclosure behind the left sidewalk, the white box-bodied vehicle area, and the gabled office building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S5",
+          "criterion": "During 3.3–5.5 s, the ground beneath the right-corner black and maroon SUVs up to the corner fence is gray paved concrete or asphalt. Grass begins only beyond the corner along the outer edge of the curving sidewalk.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road and Apron Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "The approach has a single yellow centerline. On the initial straight section, distinct painted dashes alternate with unpainted gaps. Near the far junction, the yellow trace becomes worn and less clearly segmented as it bends right through the crosswalk. Preserve the visible wear and gaps rather than requiring a pristine, uninterrupted solid stripe at the junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "During 5.0–7.958333 s, a diagonal white bar/ladder pedestrian crosswalk spans both opposing lanes at the far junction, from near the front of the left-curb gray sedan, across the yellow centerline, to the right sidewalk corner where the two pedestrians enter.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During 0.0–2.5 s, the right loading apron is predominantly bare concrete with slab seams and a broad open roadward access area. Faint yellow parking-bay marks are visible locally near the parked sedans and pole-island parking area; retain these sparse marks without extending a dense parking grid across the open access apron.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Traffic, Parking, and Ferry Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "During 1.5–2.875 s, a white rectangular regulatory/parking plate is mounted midway up the right streetlight pole above the motorcycle and bicycles, with its printed front face obliquely directed upstream toward approaching ego traffic.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 2.875
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "During 3.0–5.5 s, the right-corner pole carries paired banners with their printed fronts facing approaching traffic: a blue panel on the image right with a white compass emblem and stacked white lettering, and a light/white companion panel on the image left. Require at least 'FERRY' to be legible in the clearest visible views; preserve the upper lettering's visible layout without requiring an unverified full transcription. During 3.3–5.3 s, retain the short horizontal top fitting projecting toward image left, with no additional overhanging streetlamp arm or cobra-head luminaire above the banners.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "During 6.0–7.958333 s, across the junction near the gray crossover and left of the central deciduous tree, show both the yellow rectangular directional board behind the crossover's rear and the separate tall dark post immediately to the crossover's image right carrying a small white rectangular traffic/parking plate. Both signs present their marked front faces toward the camera across the junction, rather than blank back faces. Preserve their visible marking layout without requiring unverified exact wording, numbers, units, or arrow directions.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Ego Approach and Travel-Corridor Clearance",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, ego advances toward the far crosswalk in the right-hand lane, to the right of the yellow centerline. The forward approach slows noticeably in the late part of the clip as the right-side pedestrians begin crossing. By 7.958333 s, ego is still approaching the crossing and has not completed the road's rightward bend; the gray curbside sedan is mostly passing out of the left image edge. Preserve this continuous approach and late slowing without prescribing an exact speed, full stop, or individual door/pillar visibility threshold.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S1",
+          "criterion": "During 1.25–7.958333 s, once the opening silver vehicle is out of view, retain the open driving corridor between the left-curb vehicles and the right road edge up to the far crosswalk. Do not add motor vehicles or fixed obstructions absent from the reference video in this corridor. The light-hatted, safety-vested pedestrian on the left and the mint-shirted and white-shirted pedestrians entering from the right sidewalk are permitted; this corridor assessment excludes displacement or orientation errors of the parked vehicles and orange cones visible in the reference video.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Right Warehouse Loading Dock and Parked Fleet",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "During 0.0–1.75 s, a tall multi-story beige industrial warehouse with upper windows and loading-bay doors bounds the far right of the concrete apron behind the visible tractor and refrigerated trailers, rather than standing roadward of the apron.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S1",
+          "criterion": "In the opening views, one identifiable white tractor cab and front stand before the warehouse loading bays. Three separate white refrigerated semitrailers are visible initially: two docked units with distinct refrigeration faces at the far right, and a long detached unit extending leftward across the lot behind the sedans and motorcycle. The docked refrigeration units are not additional tractor cabs. The detached trailer stays parked broadside while visible through approximately 3.5 s; allow the tractor and docked trailers to be cropped as ego passes. Do not require a second tractor front in the occluded area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S6",
+          "criterion": "During 0.0–1.5 s, the white sedan and adjacent dark sedan to its right are parked roadward of the detached trailer with an open concrete gap between them. The dark sedan is set back toward the trailer, leaving the visible tractor's grille and bumper unobstructed at 0.0 s. Both sedans have distinct front/rear features and are nose-in perpendicular to the trailer, with trunks, rear bumpers, and both taillights facing upstream/obliquely toward the camera, not side-on parallel to the trailer.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Right Pole-Island Two-Wheelers",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S1",
+          "criterion": "During 0.0–3.0 s, an unridden orange-and-black touring/cruiser motorcycle is parked beside the base of the right streetlight pole at the roadward edge of the concrete lot.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S6",
+          "criterion": "During 2.0–2.875 s, a compact bicycle-parking cluster with overlapping bicycle frames and wheels, a metal rack, and yellow protective bollards occupies the right pole island immediately beside/behind the cruiser motorcycle. Preserve this distinct bicycle-and-rack cluster; the partly occluded native views do not justify a mandatory exact bicycle count.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 2.875
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Left Roadside Buildings, Fence, and Off-Street Parking",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S1",
+          "criterion": "During 0.0–0.625 s, a parked white pickup with its rear cargo bed/tailgate visible and an adjacent dark/maroon SUV occupy the near-left parking area behind the curb and chain-link fence, left of the curbside silver wagon.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.625
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "During 0.0–2.75 s, a tall rectangular metal-framed enclosure with glazed/translucent panels stands behind the left sidewalk, nearer ego than the parked white box-bodied vehicles. Preserve its roadside placement and overall shape without requiring a particular shelter or industrial function.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "During 1.5–3.5 s, a chain-link fence follows the inner/back edge of the left sidewalk past the rectangular metal-framed enclosure behind the left sidewalk, directly in front of the white box-bodied vehicle area, separating the sidewalk from the parking apron.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S6",
+          "criterion": "During 1.5–3.667 s, a prominent white commercial step-van/motorhome-style box vehicle is parked on the left apron immediately beyond the rectangular metal-framed enclosure behind the left sidewalk. In the clearest views around 2.0–3.5 s, its front cab, hood, and windshield are distinguishable, with the body transverse to the road and the front facing roadward. Preserve the partly occluded white box-body/roof outlines behind the enclosure and alongside or behind this vehicle, without requiring a second independently resolved cab, hood, or windshield or an exact two-vehicle count.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.667
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "During 1.5–6.5 s, a single-story gray office with a pitched gabled roof, windows, and a covered porch entrance protected by bollards stands left of the road behind the off-street parking row and curbside black SUV.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S6",
+          "criterion": "During 2.5–5.0 s, the off-street bay behind the left sidewalk, between the white box-bodied vehicle area and office porch bollards, includes a leading dark/black sedan, a pale station wagon, and a dark pickup farther toward the office. These identifiable vehicles are parked side-by-side at an angle, nose-in toward the building, with their rears toward the sidewalk/road and visible rear windows, taillights, and the pickup's rear cargo bed and tailgate. As ego advances, especially around 3.5–4.5 s, a further partly occluded gray/dark car rear, including its trunk/rear-light area and bumper, is visible between the pale wagon and pickup. Preserve that visible partial rear in the same parking-row arrangement without requiring hidden body details or treating the three main vehicles as an exact total count.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Left-Side Vehicle Pass and Curbside Parking",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "D1",
+          "criterion": "At the opening, a silver five-door compact wagon/hatchback/minivan is close to the left curb, facing the approaching camera and entirely on the opposing side of the broken yellow centerline. During the ego-relative pass, it moves toward the left image boundary around 1.0 s and is fully out of view by 1.25 s, without crossing into ego's lane. The short view from the moving camera does not securely distinguish a stationary vehicle from slow opposing motion, so do not impose an exact zero world speed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S6",
+          "criterion": "During 2.5–7.958333 s, while in view, the left-curb parked group consists of a black SUV beside the gray office and a separate light-gray sedan farther along the approach near the crosswalk. The two vehicles are aligned along the curb, with their fronts facing approaching ego; preserve their order, spacing and positions relative to the curb as ego draws alongside and passes. Keep visible grille and front-lamp housings, without prescribing lamp power or flashing. This left-curb SUV is distinct from the right-corner SUV.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Right Corner Parking and Utility Enclosure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "During 3.3–6.25 s, stationary orange cones stand at the base of the right-corner ferry-banner pole and curb edge in front of the parked black SUV, without obstructing the active right-hand travel lane.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "During 2.5–5.75 s, while visible, the paved right-corner parking group has a black/dark SUV next to the banner pole and fence. During approximately 3.0–4.667 s, a maroon SUV is visible beside it on image right, and a white commercial box truck stands farther back behind the chain-link fence. The SUVs face roughly toward image left and the road, with their bodies extending across the apron, and remain in their parking positions as ego passes. Preserve this depth and side-by-side arrangement; the corner black SUV is separate from the left-curb black SUV.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "During 3.5–7.958333 s, a chain-link enclosure bounds the right roadside corner beyond the concrete parking lot, behind the corner black SUV, and continues along the curved right sidewalk.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "During 4.5–7.958333 s, large dark-green box utility cabinets on concrete plinths stand along the outer/right edge of the curving right sidewalk behind the crossing pedestrians.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S5",
+          "criterion": "During 5.5–7.958333 s, a vertical dark utility/sign pole carrying a reddish-brown vertical box or fixture stands on the right sidewalk/verge immediately left of the green utility cabinet behind the crossing pedestrians.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Far-Junction Parking, Boundary, and Background",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "S5",
+          "criterion": "During 3.5–7.958333 s, a large broad-crowned deciduous tree anchors the far side of the junction, with tall evergreen trees beyond the right-side fence. Parts of light-colored buildings remain visible above lower foliage and through gaps, especially between the central tree and the right evergreens. Preserve these broad spatial masses without requiring slender pointed tree silhouettes or claiming that separated building glimpses belong to one building.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S1",
+          "criterion": "During 5.0–7.958333 s, the visible far-left curbside group includes, from image left to right, a dark SUV, a light/two-tone pickup with a white rear canopy, and a gray crossover, all side-on or oblique along the far curb left of the large central tree. Their fronts point generally toward image left and their positions remain stable relative to the far curb as ego approaches. Preserve the gaps and order of these identifiable vehicles; partly overlapping light and dark bodywork beside the canopy pickup does not justify requiring a separate additional pickup.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S1",
+          "criterion": "During 6.0–7.958333 s, retain the dark pickup-like utility vehicle and adjacent low trailer/platform silhouette on the far-right side of the junction, behind the crossing pedestrians. Keep this far-side group separate from the far-left parked row and outside ego's approach corridor; the small, partly occluded views do not establish a precise hitch connection or trailer subtype.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "During 5.5–7.958333 s, short red boundary posts line the far angled junction curb/fence edge, while orange-and-white roadside barriers stand on the far right behind the crossing pedestrians.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Left-Side Hat-Wearing Pedestrian",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "D3",
+          "criterion": "During 3.0–7.5 s, the pedestrian in a light brimmed hat and yellow-green safety vest actively walks toward ego on the opposing/left side of the yellow centerline, never entering ego's lane or carrying an invented stop/slow paddle. Starting from behind the stationary gray sedan, the pedestrian passes its roadward side around 5.3–6.3 s, advances beyond its front bumper, and exits the left image edge during 7.3–7.75 s.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Right-Side Pedestrians Entering the Crosswalk",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "The leader in a white cap and mint-colored shirt approaches the curb on the raised right sidewalk during 5.0–6.0 s, reaches the edge around 6.25 s, and steps onto asphalt at approximately 6.25–7.0 s. The leader then walks leftward into ego's lane, away from the right curb and drain, through the end of the clip. Around 7.0–7.5 s, the head turns toward ego and the near hand/forearm briefly rises, then lowers, with no sign or paddle. Preserve the visible crossing and gesture without prescribing exact first-contact timing, intent, briskness, or a fixed torso/pelvis orientation during the turn.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D3",
+          "criterion": "During the visible portions of 4.5–7.958333 s, the taller pedestrian in a white shirt and dark trousers carries a brown/dark folder against the torso. This pedestrian follows the mint-shirted leader along the raised right sidewalk and remains at the sidewalk/curb through about 7.0 s. Preserve the stagger: the leader is on asphalt while the follower is still at the curb; the follower steps down later, during 7.0–7.958333 s, and walks leftward behind the leader. Assess this relation only as following order, without assessing the leader's absolute descent timing. Do not infer a completed crossing beyond the end of the clip.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

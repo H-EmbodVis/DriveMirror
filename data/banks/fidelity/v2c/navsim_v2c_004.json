@@ -1,0 +1,505 @@
+{
+  "case_id": "navsim_v2c_004",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00 s, bright, clear daytime sunlight illuminates the scene beneath a partly cloudy blue sky. Distinct directional shadows fall on the pale concrete approach beneath the dark gray sedan, reddish-brown hatchback, and left modular plastic barriers. There is no rain, snow, or visibility-reducing fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.00–7.96 s, the active render camera uses pinhole perspective projection with fx=1030.0, fy=1030.0, cx=640.0, and cy=373.3333333333333 at 1280×720, or exact proportional values for uniformly scaled output. It is rigidly mounted to the recording vehicle's rear-axle frame (+X forward, +Y left, +Z up) using the supplied 4×4 camera_to_ego transformation matrix.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Recording Vehicle Support and Upright Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.00–7.96 s, the recording rig maintains a road-supported rear-axle height of approximately 0.30 m above the local approach pavement, placing the calibrated optical center approximately 1.805 m above that surface. Its upright roll and pitch remain aligned with the local road, without sinking, levitating, or abnormal tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.00–7.96 s, no unintended 3D solid-body interpenetration occurs among the sedan, hatchback/MPV, van, cement mixer, motorcycles, riders, and corner pedestrians, or between moving participants and barriers, hedges, curbs, or raised corner sidewalk slabs. Normal tire-to-carriageway support, rider seating, held-object contact, and 2D projective occlusion are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Participant Support and Wheel Integrity",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.00–7.96 s, the sedan, hatchback/MPV, silver-white van, and cement mixer have tires supported on the local carriageway without floating or sinking into the supporting surface or raised sidewalk slabs. Their wheels retain circular 3D world-space geometry at road contact, without non-uniform root or hierarchy scaling into ellipses. During their visible intervals, both tires of the filtering motorcycle (3.42–7.96 s) and two-rider crossing motorcycle (4.83–7.96 s) remain supported on the carriageway. Throughout the clip, both corner pedestrians' shoes rest on their respective raised sidewalk slabs without sinking or hovering beyond unsupported slab edges.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rolling During Travel",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During active rolling travel, wheels rotate forward about their axles relative to the vehicle body or motorcycle frame: the silver-white van during 0.00–5.00 s, sedan during its departure and left turn during 4.67–7.96 s, filtering motorcycle's front and rear wheels during 3.50–6.25 s, and two-rider crossing motorcycle's front and rear wheels during 5.00–7.96 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Across 0.00–7.96 s, all visible multi-track vehicles, motorcycles and riders, distant far-side two-wheelers, and waiting corner pedestrians maintain continuous world positions and orientations and constant 3D object scale, without teleportation, sudden heading snaps, or scale jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.00–7.96 s, road surfaces, modular approach barriers, green construction screens, signal poles, signs, median trees and hedges, streetlights, and background buildings remain fixed in world coordinates, without drifting with the camera rig or unexplained visibility toggles. Natural occlusion and signal-lamp state changes are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Junction Road Network and Median Division",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.96 s, two parallel same-direction foreground approach lanes lead into an open transverse crossroad extending from the lateral left road opening across the junction to the wide right-hand arm. Beyond the stop line and near-left corner barriers, an open forward-left outbound corridor recedes left of a raised vegetated central divider with trees. A distinct oncoming carriageway lies to the divider's right, where the cement mixer stands.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road Markings and Pavement Cuts",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.96 s, a continuous solid white transverse stop line spans the ends of both foreground approach lanes at the intersection entrance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.96 s, dark rectangular pavement-cut outlines run longitudinally in the pale-concrete approach lanes, visible behind the sedan and beside or beneath the hatchback’s left side. Their visible shape and placement are required; their electrical or utility function is not established by the video.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.96 s, exposed asphalt immediately beyond the approach stop line has short broken white markings arranged in roughly transverse rows, with additional oblique marking segments farther into the junction. Preserve this visible arrangement without assigning every dash to a left-turn guide. No continuous double solid yellow centerline runs laterally across the approach mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.96 s, the near, unoccluded asphalt segment of the receding forward-left corridor, beyond the near-left waiting pedestrian and left of the planted median hedge, has no longitudinal white dashed lane divider.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signal Configuration and Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00–7.96 s, the near-left pole behind the barriers carries a vertical three-lamp main signal and an auxiliary arrow unit immediately to its left. These visible lamp faces are directed toward the recording approach. Dark signal hardware projects to the right of the same assembly, but a further approach-facing indication is not specified there.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.00–7.96 s, the near-left main signal's top circular aspect remains illuminated red. Its auxiliary left arrow remains dark through 2.75 s, illuminates as a green left-pointing arrow by approximately 2.79 s, and stays green through the end while the circular red remains lit.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S3",
+          "criterion": "From 0.00–7.50 s, an upright signal pole with a mounted housing stands visibly inside the right image margin beside the hatchback. Its dark side or rear shell faces the recording camera rather than exposing front signal lenses toward the approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00–7.96 s, three distinct secondary signal installations show steady red indications on signal faces visible from the recording camera: one on the far central divider immediately left of the cement mixer, one at the far-right corner to the mixer's right, and one along the distant forward-left corridor visible between the near-left signal head and central-divider trees.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Directional and Regulatory Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.96 s, a post-mounted green rectangular directional sign above the left roadside construction hoarding presents an obliquely visible front face with a white border and white left-pointing arrow. A separate nearby horizontal green street-name plate lies to its right. Exact destination and street-name lettering is not resolved in the native reference views and is not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.96 s, a blue square sign with a pale triangular center sits immediately above the far-right corner signal head on the same slender pole. The small internal pictogram is not resolved well enough to require precise graphic detail.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.96 s, a low blue circular keep-left sign with white backing/border and a white downward-left diagonal arrow stands at the far central-divider nose, left of the cement mixer.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Approach Worksite Boundaries and Screening",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, a connected row of orange and off-white modular plastic barriers follows the left approach edge to the near-left corner, leaving the sedan’s approach lane open to the stop line. The prominent modules alternate in color. A round amber reflector marks the terminal barrier, and a low pale corner barrier stands just beyond it in front of the waiting pedestrian’s lower body.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, tall vertical framed green mesh panels rise well above and immediately behind the left plastic barrier row, extending to the near-left signal pole. Corrugated hoarding topped with dark green sheeting/tarpaulin backs the outer-left worksite. A low lateral green mesh panel stands behind the transverse outer-left orange barrier and in front of the lower hoarding.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, a pair of tall vertical gray utility/support poles—a thick foreground mast and an adjacent thinner pole—rise in the left foreground behind the barrier row.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Far-Side Streetscape and Skyline",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, a large, prominent multi-story angular building rises behind the tree line across the upper center of the intersection. A tall apartment tower appears at the upper-left margin, with distant residential blocks and a low elevated horizontal structure on the right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, the far-right pedestrian waiting area has a paved surface separated from the carriageway by a visible curb, with gray metal railing sections near the crossing-signal pole and the person in a yellow/mustard top. Preserve this corner boundary without requiring an additional, separately identified median refuge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, a small orange-and-pale roadside barrier board is visible beside the planted far edge, to the cement mixer’s right and between the mixer and the far-right signal pole. Its fine stripe pattern and exact color shades are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, tall curved-arm streetlights are visible along the left avenue and on the right side of the junction, including a prominent curved pole immediately right of the large angular building. Their general placement and curved silhouettes are required, without an exact count of small distant fixtures.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Foreground Approach Occupancy and Car Behavior",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S1",
+          "criterion": "During 0.00–4.25 s, two lead passenger cars occupy adjacent approach lanes ahead of ego: a dark gray four-door sedan in the left lane directly ahead of ego, and a reddish-brown compact hatchback/MPV in the right lane. Both face the intersection with their rears toward the camera. This is the initial queue arrangement; the sedan’s departure and the hatchback’s continued wait are outside this criterion’s scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "D1",
+          "criterion": "The sedan waits at the left-lane stop line through approximately 4.25 s, departs between 4.25 and 5.00 s after the near-left green left arrow has appeared, and advances into a progressive left turn through 7.96 s. At 7.00 s it is still wholly image-right of the terminal barrier reflector. By the final frame it remains partly in the junction to the right of the near-left waiting pedestrian, with its lower front partly hidden by the low pale corner barrier; it has not completed its exit from view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.00–7.96 s, the reddish-brown hatchback/MPV remains stationary in world coordinates at the right-lane stop line, without advancing into the junction or reversing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Foreground Vehicle Rear-Light States",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "D2",
+          "criterion": "During the sedan’s opening wait, its left rear lamp cluster is visibly bright. This illumination becomes noticeably dimmer between approximately 3.50 and 4.00 s, before its forward departure. The native sequence does not resolve a separate periodic amber turn-indicator cycle, so no flashing cadence or exact lamp-function assignment is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "D2",
+          "criterion": "During 0.00–7.00 s, the waiting reddish-brown hatchback/MPV shows rear brake-light illumination, including the high-mounted central stop lamp at the upper tailgate and the visible portions of its rear side clusters. The filtering motorcycle can partly hide a side cluster; continuous simultaneous visibility or an exaggerated brightness level is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Filtering Motorcycle Movement and Rider Actions",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "Around 3.33–3.67 s, a motorcycle with a rear top box and one helmeted rider in a checked/plaid shirt enters at the bottom-right behind the hatchback. It advances forward-left into the gap between the left-lane sedan and right-lane hatchback, reaching the sedan’s right-rear region as the sedan departs around 4.67–5.67 s. It continues slowly toward the stop line during 6.33–7.96 s, ending beside the hatchback’s front-left area with its visible rear-tire contact close to the approach side of the white line. The sequence does not establish a sustained halt throughout that late interval. Its obscured starting lane outside the frame and its front-tire contact relative to the line are not specified.",
+          "time_scope": {
+            "start_s": 3.333333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D3",
+          "criterion": "As the top-box motorcycle filters forward, the rider holds the handlebars and extends the left leg low toward the pavement, clearly visible by about 4.33 s. Around 6.00–6.67 s the right leg is also lowered. Both legs remain low on opposite sides of the motorcycle through the end while it inches toward the stop line; a continuously planted two-foot stance is not required.",
+          "time_scope": {
+            "start_s": 3.833333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Recording Vehicle Wait and Creep",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "The recording vehicle remains approximately stationary in its left approach lane through 5.50 s. Between about 5.67 and 6.50 s it begins creeping forward, then continues slowly toward the stop line through 7.96 s while remaining behind it. Fixed pavement cuts and the stop line move nearer in view; no exact travel distance in meters is specified from this video alone.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Corner Pedestrian Occupancy and Waiting State",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00–7.96 s, a person in a light-colored top with a dark shoulder bag waits behind the terminal barriers beside the near-left signal pole, remaining outside the active roadway with head lowered and hands near the front of the torso. Any small handheld item is not resolved. A separate person in a yellow/mustard top remains in the far-right paved waiting area to the right of the far-right signal pole. Neither person starts crossing during the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Opposite-Road Occupancy and Cross-Street Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00–7.96 s, a cement mixer waits at the opposite road opening just right of the tree-lined central divider, with its dark front cab and windshield facing the junction and recording approach. A pale sloping cylindrical drum with dark bands rises behind the cab. As the sedan moves left late in the clip, a separate small motorcycle/rider becomes visible in front of and image-right of the mixer cab, clearly exposed by about 7.25 s and at the end. This small opposing actor is distinct from the two-occupant motorcycle crossing the junction; its earlier position is partly hidden by the sedan.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D1",
+          "criterion": "From the opening through the end of the clip, the silver-white van moves from the far junction leftward into the receding forward-left corridor, left of the planted central divider. Its view changes from side/rear-quarter to a smaller rear view as it travels away. It remains visible as a small distant vehicle at the end of the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D1",
+          "criterion": "Around 5.00–5.67 s, a motorcycle carrying two helmeted occupants seated in tandem emerges from the lateral left road opening beside the near-left corner. It travels left-to-right on the cross street toward the right-hand arm. It is visible left of the turning sedan at 6.33 s, passes on the sedan’s far side and is hidden around 7.00–7.25 s, then reappears to its right by 7.50 s and continues rightward through 7.96 s. At the end it remains on the cross street, image-left of the foreground filtering rider, without turning into the foreground approach gap.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D1",
+          "criterion": "During approximately 0.67–3.33 s, a small distant two-wheeler with a rider silhouette progresses left-to-right past the mixer area along the opposite cross-street edge near the curb and planted verge. It remains at that far-side depth rather than entering the foreground approach. Exact occupant count, clothing and wheel contact with a particular sidewalk slab are not resolved at this distance.",
+          "time_scope": {
+            "start_s": 0.666667,
+            "end_s": 3.333333
+          }
+        }
+      ]
+    }
+  ]
+}

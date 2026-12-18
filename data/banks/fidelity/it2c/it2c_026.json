@@ -1,0 +1,393 @@
+{
+  "case_id": "it2c_026",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8 second travel, maintain the ego rig's road-supported height and upright attitude relative to the local road, using the supplied rear-axle road-projection origin convention without levitation or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.6 seconds, the recording vehicle travels forward at a moderate city speed in the right-hand through lane of a broad, straight divided urban road, approaching stationary emergency vehicles without stopping.\n\nText: From about 2.6 to about 6.4 seconds, the recording vehicle gradually moves to the right while passing the stationary police SUVs, maintaining a moderate city speed with some gentle slowing during the earlier part of the passage.\n\nText: From about 6.4 to 8 seconds, the recording vehicle proceeds straight at a moderate city speed in the left part of the right-turn lane, passing the stationary civilian vehicles on the left and the parked ambulance on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of one entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. The described pre-existing SUV-to-sedan crash contact is not itself an error and must be distinguished from modelling errors in which solids persistently pass through one another. Harmless mesh overlap, hidden contact or insufficient evidence alone does not establish penetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nText: The dark grey civilian SUV's nose is against the black sedan's crumpled near side."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every eligible normal-travel phase, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the emergency scene, a small boxy white vehicle continues away along the road. A silver crossover approaches on the opposite carriageway, alternately visible between the median tree trunks.\n\nText: A dark oncoming car approaches beyond the median.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable motion phases, the ego rig and moving participants maintain continuous world positions, orientations and physical scales, including across occlusion, without unsupported teleportation or numerical jumps. A genuine abrupt manoeuvre is not by itself a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery and roadside objects remain fixed in world coordinates rather than following the camera or toggling unexplainedly; their visibility changes are consistent with camera passage and occlusion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Divided-Corridor Structure: Lanes, Median Boundaries and the Late Median Opening",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the broad straight road has two forward through lanes, separated from a parallel opposite carriageway by a raised median on their left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Exposed forward carriageway from the foreground toward the police SUVs, raised tree-planted median on image left, and parallel road beyond it."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At time zero, a dashed white divider separates the two forward through lanes, and a yellow boundary line follows the raised median on their left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: White lane-divider dashes on the exposed forward road and the yellow line beside the median kerb on image left."
+        },
+        {
+          "id": "CP_8277b172da93dc8425231412",
+          "criterion": "At time zero, a dashed white lane divider separates the two travel lanes on the opposite carriageway beyond the raised median. This is the internal divider of the far carriageway, separate from the divider between the ego vehicle's through lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Opposite-carriageway asphalt beyond the raised median; white broken lane marking is visible between the far sidewalk and the median.\n\nText: Beyond the median, the opposite carriageway runs parallel to the recording vehicle's route."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 6.4–8 seconds, a break in the raised median is revealed beyond the civilian crash vehicles, with raised median continuing on the far side and three additional orange cones on that far side.",
+          "time_scope": {
+            "start_s": 6.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Three additional orange cones become visible beyond the civilian vehicles, on the far side of a break in the raised median.\n\nText: The raised median, dashed through-lane markings and parallel opposite carriageway continue ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Buffer, Driveway Kerb and Right-Turn-Lane Painted Transition",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, a broad white-outlined, diagonally hatched buffer separates the right through lane from the narrow kerbside strip. Its foreground outline closes in a curve, with a separate white kerbside-boundary dash immediately upstream on the exposed lower-right asphalt.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Broad hatched buffer on image right, curved foreground termination above the hood, and separate white dash on exposed lower-right asphalt around native x=1130–1270, y=550–612."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During about 2.6–6.4 seconds, the broad buffer ends in a rounded downstream nose. Short white dashes continue its kerbside boundary across the driveway opening to the narrower hatching beside the ambulance, separately from the dashed divider of the developing right-turn lane.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 6.4
+          },
+          "input_basis": "Text: The buffer ends in a rounded nose ahead of the hood.\n\nText: Short white dashes bridge the gap from the buffer's rounded end to a narrower hatched strip beside the ambulance, continuing the kerbside boundary past the driveway opening. Farther ahead, a separate short-dashed line divides the developing right-turn lane from the right-hand through lane, while the narrower hatching separates the right-turn lane from the narrow kerbside strip."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 6.4–8 seconds, the right-turn lane is marked by short white dashes on its left and a solid white line adjoining a long narrow hatched strip on its right beside the ambulance. A large white right-turn arrow lies within that lane, slightly right of ego's centre and still ahead at the ending.",
+          "time_scope": {
+            "start_s": 6.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The short white dashes separate the right-turn lane from the right-hand through lane, while a solid white line and a long narrow hatched strip bound the right side beside the ambulance. A large white right-turn arrow becomes prominent ahead, slightly right of the recording vehicle's centre.\n\nText: The recording vehicle ends the passage still travelling straight, with the short-dashed boundary just to the left and the large right-turn arrow still ahead of the hood, without stopping."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Roadside Regulatory Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_74752aebeef27c44fc3df7a7",
+          "criterion": "At time zero, a white rectangular speed-limit sign stands beside the right sidewalk near the foreground streetlight, with its face unobstructed by its own post, and its regulatory message is recognizable as in the first frame (\"SPEED LIMIT 45\"). The requirement concerns the sign's mounting, message and roadside location, not fine-print legibility.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A white sign reads \"SPEED LIMIT 45\", and a yellow hydrant and a dark cylindrical litter bin stand nearby.\n\nFirst frame: White SPEED LIMIT 45 sign beside the right sidewalk at the foreground streetlight."
+        },
+        {
+          "id": "CP017",
+          "criterion": "At time zero, a sign with a recognizable crossed-out pedestrian symbol stands beside the raised median on the left of ego's carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left foreground sign and post beside the median, with the crossed-out pedestrian pictogram."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Incident Configuration, Hazard Cones and Crash Damage",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "During the opening 0–about 2.6 seconds, orange cones stand near the police SUVs. During their passage from about 2.6 to 5.7 seconds, three orange cones with pale bands form a short staggered barrier near the through-lane divider, around the space between the SUVs and behind the farther SUV.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.7
+          },
+          "input_basis": "Text: Small orange cones stand near the police SUVs.\n\nText: Three orange cones with pale reflective bands form a short staggered barrier around the space between the police SUVs and the rear of the farther police SUV, close to the dashed through-lane divider.\n\nText: The striped-rear police SUV leaves the left edge at about 5.7 seconds."
+        },
+        {
+          "id": "CP019",
+          "criterion": "As the civilian crash is exposed from about 2.6 seconds through passage around 7.3 seconds, a large dark grey SUV faces along ego travel in the left through lane, its nose against the near side of a black sedan just beyond it. The sedan is almost crosswise to the road, with its rear concealed behind the SUV toward the median and its front directed toward the open roadway on the right.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: A large dark grey civilian SUV stands roughly centred in the left-hand through lane near the median, facing away from the recording vehicle in the same direction as the recording vehicle travels.\n\nText: Just beyond the dark grey civilian SUV, a black sedan stands diagonally, almost crosswise, across the left-hand through lane. The black sedan's rear remains hidden behind the dark grey civilian SUV toward the median, while the sedan's front points toward the open roadway on the right. The dark grey civilian SUV's nose is against the black sedan's crumpled near side.\n\nText: The dark grey civilian SUV remains in the left-hand through lane with the rear toward the recording vehicle and the nose against the black sedan's damaged near side.\n\nText: The dark grey civilian SUV leaves the left edge first, followed by the black sedan's front at about 7.3 seconds."
+        },
+        {
+          "id": "CP034",
+          "criterion": "As the crashed black sedan is exposed from about 6.4 seconds until around 7.3 seconds, it shows collision damage: pale inflated-looking fabric across much of the side-window area, and small dark fragments plus an elongated loose panel lying on the asphalt beside its damaged side.",
+          "time_scope": {
+            "start_s": 6.4,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: Dented doors and damaged lower side panels become clearly visible, along with silver wheels and pale inflated-looking fabric across much of the side-window area. Small dark fragments and an elongated loose panel lie on the asphalt beside the damaged side."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Roadside Enclosure and Frontage Transition",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "During the opening 0–about 2.6 seconds, pale grey multi-storey buildings stand behind the left sidewalk and trees. On the right, hedges partly screen a low tan, reddish-roofed building with a taller square tower and arched entrance; parked cars behind the hedges expose roofs and upper bodywork above the vegetation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.6
+          },
+          "input_basis": "Text: Pale grey multi-storey buildings with white window trim stand behind the left sidewalk and trees. On the right, clipped hedges and red flowering shrubs partly screen a low tan building with a reddish tiled roof, a taller square tower and an arched entrance. Several white, silver and dark cars are parked behind the hedges, with roofs and upper bodywork visible above the vegetation."
+        },
+        {
+          "id": "CP_21fb904a218a72f9ce2be0e9",
+          "criterion": "During the late passage around 6.4–8 seconds, the pale grey buildings behind the left-side trees retain visibly gabled roof forms. The exposed roofline includes pitched triangular gables associated with the roadside building frontage.",
+          "time_scope": {
+            "start_s": 6.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Pale grey gabled buildings remain behind the left-side trees, with white-trimmed projecting window bays, low planting beds and a yellow hydrant beside the far sidewalk."
+        },
+        {
+          "id": "CP_262662f690a51fb31a702e19",
+          "criterion": "During about 6.4–8 seconds, as the parked ambulance falls behind, the right roadside opens to unobstructed dry tan ground with short pruned trees supported by wooden stakes and a yellow hydrant near the kerb, rather than continuing with a building facade or continuous hedge.",
+          "time_scope": {
+            "start_s": 6.4,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: As the civilian vehicles and ambulance fall behind, the roadway immediately ahead becomes unobstructed.\n\nText: The right side opens to dry tan ground, short pruned trees with wooden supports, a sidewalk and a yellow hydrant near the kerb."
+        },
+        {
+          "id": "CP_i3_48cee899b02eb982fd0d",
+          "criterion": "During about 2.6–6.4 seconds, as the ego vehicle passes the tan building's frontage on the right, a flag extends from a tall pole at that property, and the flag visibly shows all three colours: red, white and blue.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 6.4
+          },
+          "input_basis": "Text: A red, white and blue flag extends from a tall pole.\n\nText: The tan building becomes clearer above flower beds and low shrubs. Black metal handrails follow a sloping access walkway, a red-painted kerb borders the driveway, and blue-green and red patio umbrellas stand near the arched entrance. The square tower has tall dark glazing and a small golden arch-shaped emblem high on the wall.\n\nText: From about 2.6 to about 6.4 seconds, the recording vehicle gradually moves to the right while passing the stationary police SUVs, maintaining a moderate city speed with some gentle slowing during the earlier part of the passage."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Traversal Past Stopped Incident Vehicles and Opposing Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "Ego approaches in the right through lane during 0–about 2.6 seconds and continues forward at a moderate city speed throughout the 0–8 second clip without stopping, easing speed slightly during the opening approach and earlier police-SUV passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.6 seconds, the recording vehicle travels forward at a moderate city speed in the right-hand through lane of a broad, straight divided urban road, approaching stationary emergency vehicles without stopping. The recording vehicle eases speed slightly during the approach but continues making steady forward progress.\n\nText: From about 2.6 to about 6.4 seconds, the recording vehicle gradually moves to the right while passing the stationary police SUVs, maintaining a moderate city speed with some gentle slowing during the earlier part of the passage.\n\nText: From about 6.4 to 8 seconds, the recording vehicle proceeds straight at a moderate city speed in the left part of the right-turn lane, passing the stationary civilian vehicles on the left and the parked ambulance on the right.\n\nText: The recording vehicle ends the passage still travelling straight, with the short-dashed boundary just to the left and the large right-turn arrow still ahead of the hood, without stopping."
+        },
+        {
+          "id": "CP_0047ca6dc87cacee25d8db1a",
+          "criterion": "During about 2.6–6.4 seconds, ego shifts gradually to the right, straddling the buffer's left outline around 4.5 seconds, reaching roughly one-third-lane offset around 5.5 while angled slightly right, exceeding half a lane around 6, and straightening near 6.4 in the developing right-turn lane's left part, apart from the ambulance's kerbside strip. During about 6.4–8 seconds, ego continues straight with only a slight late drift toward the dashed left boundary, without beginning the indicated turn.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 2.6 to about 6.4 seconds, the recording vehicle gradually moves to the right while passing the stationary police SUVs, maintaining a moderate city speed with some gentle slowing during the earlier part of the passage.\n\nText: By about 4.5 seconds, the recording vehicle straddles the buffer's left white outline, with the right side of the recording vehicle travelling across the diagonal hatching.\n\nText: At about 5.5 seconds, the recording vehicle has moved roughly a third of a lane to the right of the original path and remains angled slightly right, with roughly half of the recording vehicle beyond the old course of the buffer's left outline. The gradual shift continues beyond half a lane around 6 seconds. Only near the end of the interval does the recording vehicle straighten in the left part of the developing right-turn lane, a little more than half a lane to the right of the original course.\n\nText: From about 6.4 to 8 seconds, the recording vehicle proceeds straight at a moderate city speed in the left part of the right-turn lane, passing the stationary civilian vehicles on the left and the parked ambulance on the right. The earlier rightward movement has ended, and only a very slight drift toward the short-dashed left boundary is visible late in the passage.\n\nText: The recording vehicle does not begin the indicated turn.\n\nText: The ambulance remains stationary in the narrow kerbside strip beyond the white hatching, facing the same direction as the recording vehicle.\n\nText: As the civilian vehicles and ambulance fall behind, the roadway immediately ahead becomes unobstructed."
+        },
+        {
+          "id": "CP030",
+          "criterion": "A silver crossover approaches on the opposite carriageway during the opening, intermittently screened by median tree trunks, and leaves the left side around 3 seconds, shortly before ego draws alongside the nearer median-side police SUV.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: A silver crossover approaches on the opposite carriageway, alternately visible between the median tree trunks.\n\nText: The silver crossover passes in the opposite direction beyond the median and leaves the left side at about 3 seconds, shortly before the recording vehicle draws alongside the median-side police SUV."
+        },
+        {
+          "id": "CP025",
+          "criterion": "From the opening approach through their passage, two police SUVs remain stationary, facing along ego travel in the left through lane, with the nearer SUV close to the median and the farther SUV offset toward the lane divider. Ego passes on their right; the nearer SUV falls behind around 4.1 seconds, followed by the farther SUV leaving the left edge around 5.7 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.7
+          },
+          "input_basis": "First frame: Two dark rear-facing SUVs ahead in the left through lane, staggered between the median and white divider.\n\nText: Two dark police SUVs are stationary farther ahead in the left-hand lane, facing away from the recording vehicle with flashing roof lights above dark rear windows. The nearer police SUV is close to the median, while the farther police SUV is offset toward the dashed lane divider.\n\nText: The rightward adjustment takes the recording vehicle out of the original through-lane position and partly across the broad hatched buffer, increasing clearance from the police SUVs and cones on the left.\n\nText: The median-side police SUV fills the left foreground and falls behind at about 4.1 seconds.\n\nText: The striped-rear police SUV leaves the left edge at about 5.7 seconds."
+        },
+        {
+          "id": "CP027",
+          "criterion": "From about 2.6 seconds through passage around 7.3 seconds, the civilian SUV and sedan remain stationary. Only the sedan's front corner intrudes slightly over the through-lane divider, so ego passes to its right with most of the right through lane forming a broad open gap, rather than squeezing directly alongside it. The SUV leaves the left edge first, followed by the sedan's front around 7.3 seconds.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: Only the black sedan's front corner projects slightly across the dashed through-lane divider into the right-hand through lane, leaving most of the right-hand through lane open. Neither civilian vehicle changes position as the recording vehicle approaches.\n\nText: The contact area becomes less obscured as the recording vehicle passes, but neither civilian vehicle moves. The recording vehicle passes to the right of the black sedan's projecting front with a broad gap of open asphalt, comprising most of the right-hand through lane, rather than squeezing directly alongside the sedan. The dark grey civilian SUV leaves the left edge first, followed by the black sedan's front at about 7.3 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Parked Ambulance: Station, Warning Lamps and Rear Marking",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "criterion": "During the opening 0–about 2.6 seconds, a tall white emergency vehicle is already ahead against the right kerb, rear facing ego. During about 2.6–7.8 seconds it is the parked ambulance beyond the sidewalk pair; it remains in the narrow kerbside strip beyond the hatching, facing along ego travel as ego approaches its rear and passes on its left. Its white cab leaves the right edge around 7.8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.8
+          },
+          "input_basis": "First frame: Tall white rear-facing vehicle ahead near image centre-right, against the right kerb beyond the broad hatched buffer.\n\nText: A tall white emergency vehicle is already visible farther ahead against the right kerb, with rear doors facing the recording vehicle.\n\nText: The white emergency vehicle ahead is now recognisable as an ambulance, parked beyond the sidewalk pair with rear warning lamps flashing.\n\nText: The ambulance remains stationary in the narrow kerbside strip beyond the white hatching, facing the same direction as the recording vehicle.\n\nText: Red lamps around the upper rear corners and side flash on and off as the recording vehicle approaches the rear and draws alongside the ambulance's left side.\n\nText: The white ambulance cab slips out at the right edge at about 7.8 seconds."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During about 2.6–6.4 seconds, the parked ambulance shows flashing rear warning lamps. During the late passage from about 6.4 seconds until its cab leaves around 7.8 seconds, red warning lamps around the upper rear corners and side flash on and off while those lamp regions are exposed.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 7.8
+          },
+          "input_basis": "Text: The white emergency vehicle ahead is now recognisable as an ambulance, parked beyond the sidewalk pair with rear warning lamps flashing.\n\nText: Red lamps around the upper rear corners and side flash on and off as the recording vehicle approaches the rear and draws alongside the ambulance's left side.\n\nText: The white ambulance cab slips out at the right edge at about 7.8 seconds."
+        },
+        {
+          "id": "CP_0486b002c782281fefbabb19",
+          "criterion": "When the ambulance's rear is exposed during the late passage around 6.4–7.8 seconds, its rear doors carry diagonal blue-and-yellow bands that slope down from both sides and meet at the centre in repeated V shapes.",
+          "time_scope": {
+            "start_s": 6.4,
+            "end_s": 7.8
+          },
+          "input_basis": "Text: The ambulance has a white cab and tall rectangular body, blue-and-yellow rear chevrons, closed rear doors with dark windows, a large blue medical-star graphic on the side and a yellow band along the lower body.\n\nText: The white ambulance cab slips out at the right edge at about 7.8 seconds."
+        },
+        {
+          "id": "CP_i3_676271355ee942c21c9d",
+          "criterion": "When the ambulance's rear is exposed during about 6.4–7.3 seconds, large lettering on the rear reads \"EMS\" with \"PARAMEDICS\" below it, each word appearing once as legible lettering rather than as doubled, ghosted text or text partly overprinted by other rear markings.",
+          "time_scope": {
+            "start_s": 6.4,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: Large lettering on the rear reads \"EMS\", with \"PARAMEDICS\" below.\n\nText: The ambulance has a white cab and tall rectangular body, blue-and-yellow rear chevrons, closed rear doors with dark windows, a large blue medical-star graphic on the side and a yellow band along the lower body.\n\nText: From about 6.4 to 8 seconds, the recording vehicle proceeds straight at a moderate city speed in the left part of the right-turn lane, passing the stationary civilian vehicles on the left and the parked ambulance on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Recessed Right Frontage: Sidewalk Pair, Planting Support and Right-Edge Exit Order",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_e589c2f5872d81077b5a1b4e",
+          "criterion": "Along the right frontage during about 2.6–6.8 seconds, the recessed arched entrance and entrance figures lie upstream of the square tower and sidewalk pair so they pass out at the right edge first, and the blue accessibility sign and access rail extend downstream of the sidewalk pair so they pass out after the pair around 6.5 seconds.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: Near the end of the interval, the arched entrance and the partly obscured entrance figures disappear beyond the right edge, while the square tower and the sidewalk pair remain visible longer.\n\nText: The shorter adult in black clothing and the taller capped adult remain together on the sidewalk until the sidewalk pair passes out at the right edge around 6.5 seconds, followed by the accessibility sign and access rail. The square tower also passes beyond the right edge."
+        },
+        {
+          "id": "CP_7d6b325ac5a01064018c2e30",
+          "criterion": "In exposed views around 6.25–6.75 seconds, the low shrubs beside the tan building have physically supported placement on their planting surface. Their visible whole-plant form connects to the ground or a supporting planter.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 6.75
+          },
+          "input_basis": "Text: The tan building becomes clearer above flower beds and low shrubs.\n\nText: The ambulance stands beside pruned shrubs and a large leafy tree, without any visible door opening."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During 0–about 2.6 seconds, a pair of adults becomes distinguishable beside the right-side access rail. During about 2.6–6.4 seconds, they wait at the streetward foot of the ramp beside a blue accessibility sign and dark litter bin: the shorter black-clothed adult faces the taller light-capped adult, with only minor arm-position changes in the pair, and neither gives a clear traffic-directing gesture or steps into the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A pair of adults becomes distinguishable on the right sidewalk beside an access rail, while small figures remain partly hidden around the building's entrance farther back from the street.\n\nText: Closer to the street, the sidewalk pair remains at the foot of the access ramp, beside a blue accessibility sign and a dark litter bin. A shorter adult in black clothing faces a taller capped adult in a grey-and-dark upper garment, dark trousers and pale shoes.\n\nText: The taller adult wears a light cap and a long-sleeved top. Minor changes in arm position are visible, but neither adult gives a clear traffic-directing gesture or steps into the road."
+        }
+      ]
+    }
+  ]
+}

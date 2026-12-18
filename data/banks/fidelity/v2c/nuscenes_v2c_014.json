@@ -1,0 +1,534 @@
+{
+  "case_id": "nuscenes_v2c_014",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Weather, Daylight, and Road Condition",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, depict clear daytime illumination, unobstructed visibility to distant urban buildings, and dry asphalt, without falling rain or snow, heavy fog, standing water, or snow cover.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Intrinsics and Fixed Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333s, use the supplied pinhole intrinsics: fx=1002.2505, fy=1002.2505, cx=661.2705, cy=375.9877 at 1280×720 base resolution, or an exact uniform scaling. Preserve the supplied fixed 4×4 camera_to_ego mounting matrix relative to the recording vehicle's rear-axle road-surface frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude Stability",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333s, the recording vehicle and camera rig must maintain a stable, source-consistent support height above the local road, with smooth, level pitch and roll relative to the local road plane during the right turn and subsequent straight travel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Physical Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333s, moving, queued, and parked vehicles and pedestrians must not interpenetrate one another or solid roadside infrastructure, including curbs, poles, signs, walls, railings, and buildings. Normal ground contact and seated trolley passengers are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Participant Support on Local Ground",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333s, the lead tourist trolley and all secondary moving, queued, and parked vehicles must remain supported with tires flush on their local road surfaces, including the sloped straight-ahead avenue. All visible pedestrians, including the distant avenue-crossing pedestrian and sidewalk or raised-plaza pedestrians, must remain supported on their local ground without floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B06",
+          "criterion": "During forward travel, wheels must rotate forward about their axles relative to their vehicle bodies: the lead trolley throughout 0.0–7.958333s, particularly its visible right-side wheels at 0.0–0.625s, and the distant dark passenger car and white box truck on the straight-ahead avenue at 0.0–1.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Trajectory, Pose, and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333s, all vehicles and pedestrians must maintain continuous world-space positions, orientations, and 3D scales, with continuous pedestrian poses. This includes the trolley, distant traffic, queued and parked vehicles, waiting corner pedestrians, the avenue-crossing pedestrian, and plaza/promenade pedestrians; no teleportation, heading or pose snaps, or scale jumps are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Road and Infrastructure World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333s, source-static road surfaces, curbs, median islands, pavement markings, signal and light poles, signposts and signs, railings, planter walls, and buildings must remain fixed in world coordinates without drifting or rotating with the camera. Vertical infrastructure must also maintain consistent visibility wherever unoccluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Intersection Road Connectivity and Median Geometry",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "At 0.0–1.5s, the approach road must connect both to an open multi-lane straight-ahead continuation and to an open street branching to the right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "At 0.0–1.0s, preserve the raised, curbed median on the left of the straight-ahead forward carriageway, separating it from the far-left parallel roadway corridor. Retain its visible relationship to the far-side crossing and the open forward carriageway to its right; the video does not resolve a separate pedestrian cut-through between two median sections.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane Lines, Crosswalks, and Other Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "At 0.0–1.25s, one broken white lane-divider line must separate the two forward lanes of the straight-ahead continuation between the left median and right curb; do not add a second parallel dashed white line in the middle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "At 0.0–1.25s, the entrance to the straight-ahead exit road just beyond the intersection box must have an asymmetric crossing/limit marking layout: longitudinal white bars on the left half and transverse white lines with a T-shaped stub on the right half.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "The right-hand street mouth must have a white ladder crosswalk with repeated longitudinal bars at 0.25–2.5s, enclosed by two continuous parallel transverse white border lines at 0.75–2.875s. At 0.625–2.5s, there must be no separate transverse white stop line upstream of its inner border on the opposing approach.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 2.875
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "On the entered street, a continuous double solid yellow centerline must separate the ego's outbound lane from opposing lanes at 1.5–7.958333s. At 2.0–7.958333s, the asphalt beside the raised stone curb on the right must remain unmarked, without a separate continuous yellow edge line.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Intersection Vehicle and Pedestrian Signal Assemblies",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S3",
+          "criterion": "On the far-right corner pole beside the waiting pedestrians, the upper vertical three-lamp vehicle signal must present its lens face toward the initial ego approach and show a steady bottom green light at 0.0–1.5s. A dark rectangular pedestrian-signal housing assembly must be mounted below the upper head at 0.0–1.25s. Preserve that lower assembly's visible housing and mounting; no lower display state or controlled-approach assignment is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S3",
+          "criterion": "At 0.0–0.5s, the illuminated top red lens initially visible beside the trolley's upper-left roof corner must belong to the vertical three-lens vehicle head on the right-corner apex pole above the 'NO TURN ON RED' sign, rather than a separately counted signal. At 0.25–2.0s, that head must show a steady top red light. Preserve its intersection-side lens face, seen obliquely during the turn, rather than substituting a back housing for that exposed face. At 0.125–2.0s, the rectangular pedestrian head must be bracketed to the right of the shaft, between the vehicle head and sign, with its face angled toward the right-branch crosswalk. At 0.25–2.0s, it must display a steady illuminated orange raised-hand 'DON'T WALK' symbol.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Street Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S3",
+          "criterion": "At 0.0–0.25s, the left-median pole assembly must include a vehicle signal facing the initial ego approach and showing steady illuminated green. Below it, a white rectangular keep-right sign must also present its printed front toward that approach, depicting a black arrow curving right around a divider symbol.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.25
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S4",
+          "criterion": "At 0.25–2.0s, a white vertical rectangular sign bearing black 'NO TURN ON RED' text must be mounted below the signal heads on the right-corner apex pole. Preserve its sign-plane orientation relative to that pole and the rounded corner curb, with the lettered front exposed toward the intersection and readable in the clearer views during the turn.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S4",
+          "criterion": "At 0.5–2.25s, a green horizontal street-name blade must be mounted on a separate pole on the right-corner plaza behind the 'NO TURN ON RED' signal pole, with its lettered front visible from the intersection during the turn. Its readable text must be 'DORCHESTER' or 'DORCHESTER AVE'; an independently legible 'AVE' suffix is not required.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S4",
+          "criterion": "At 2.75–6.0s, a signpost on the right sidewalk beside the first parked reddish-brown car must carry vertically stacked rectangular parking-regulation signs, with a recognizable red circle-and-slash prohibition symbol on the lower panel.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S4",
+          "criterion": "At 6.0–7.958333s, a signpost with two vertically spaced rectangular regulatory signs must stand farther along the entered street on the right sidewalk alongside the parked dark SUVs.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Corner and Left-Plaza Pedestrian Setting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333s, preserve the raised curb and broad paved sidewalk/plaza on the corner initially ahead-right of the ego, which becomes the left side of the entered street as the ego turns. At 0.5–1.833333s, the pavement around the waiting group and grey utility cabinet must form a continuous pedestrian surface, with the rounded stone curb continuing along that left side and no open void or disconnected pavement at the visible corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S5",
+          "criterion": "At 0.0–1.333333s, immediately behind the waiting corner pedestrians, a row of dark bollards/posts joined by a horizontal rail or chain must border the sidewalk's inner edge, alongside a dark trash receptacle next to the grey utility cabinet.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.333333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S5",
+          "criterion": "At 0.75–6.0s, a white low-rise building must occupy the raised plaza on the left of the entered street, behind the oncoming queue and below the distant high-rise skyline.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333s, high-rise urban buildings must occupy the background skyline behind the intersection and beyond the left-side plaza.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Right-Side Pedestrian Promenade",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "At 2.75–7.958333s, behind the right-side parallel-parked cars, the entered street must be bounded by a raised curb and wide paved pedestrian promenade, with an open dark post-and-rail railing along the visibly observed outer right edge.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Lead Trolley and Ego Turn-and-Follow Event",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333s, a recognizable tourist trolley bus must remain continuously ahead of the recording vehicle, and the visibly exposed travel-lane passage directly between the ego and the trolley's rear must contain no intervening vehicle, cyclist, or pedestrian.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S6",
+          "criterion": "At 0.0s, the lead trolley must occlude the stopped vehicles at the right-branch crosswalk; those vehicles must be progressively revealed to the trolley's left at 0.333333–1.0s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "D1",
+          "criterion": "The trolley and ego must execute the shared right-turn-and-follow event: the trolley's world yaw rotates clockwise into alignment with the entered street at 0.0–2.0s; within 0.0–3.5s it traverses and clears the right-branch ladder crosswalk before the ego crosses it while turning right. The trolley then travels continuously forward in the outbound lane between the double yellow line and right-side parked cars at 3.0–7.958333s, while the ego proceeds continuously straight in its lane at 3.5–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "D2",
+          "criterion": "During the trolley’s forward travel at 0.0–7.958333s, the outboard amber lamps in its recessed lower rear corner clusters must show repeated bright/dark cycles when exposed. Clear bilateral examples occur at 2.25s (bright), 2.5s (dark) and 2.75s (bright); preserve the recurring behavior without requiring an exact flash schedule or identical left/right brightness in every frame. In the clear rear views around 1.75–3.0s, the red lamp immediately inward of the amber unit in each corner cluster must be visibly lit. Distinguish these corner lamps from the ringed circular fittings nearer the center panel and from the printed emblems below the rear windows; those features must not become extra illuminated red lamps. Continuous red emission in every later frame and roof-lamp emission are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Oncoming Queue and Left-Plaza Vehicles",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP059",
+          "quota_group": "S6",
+          "criterion": "Across 0.5–7.958333s, preserve the oncoming traffic arrangement as it is progressively exposed. Beside the double yellow centerline, the inner queue is ordered from the intersection backward as grey SUV, white passenger van, dark sedan, silver pickup and dark passenger car. At 0.5–2.25s the outer dark compact is abreast of the grey SUV, between it and the left plaza curb; at 1.625–3.5s a light-blue sedan is visible behind that compact and to the viewer’s left of the white van. The queued vehicles face the intersection. At 0.625–2.5s the grey SUV’s front tires are at/on the ladder crosswalk’s queue-side border and bars. At 6.0–7.958333s the silver pickup lies approximately parallel to, and close beside, the double yellow lines with its vehicle-left tires nearest them. Vehicles need only be visible when not occluded; this is one inventory-and-placement requirement for the two opposing corridors.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP060",
+          "quota_group": "D1",
+          "criterion": "The specified oncoming-queue vehicles must remain stationary in world coordinates during their respective intervals: lead grey SUV at the ladder crosswalk, 0.5–3.25s; outer-curb-lane dark compact car, 0.5–2.25s; second-in-line white passenger van, 2.0–5.75s; and fourth-in-line silver pickup, 3.75–7.958333s.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP069",
+          "quota_group": "D2",
+          "criterion": "As the ego passes the inner oncoming queue during 3.5–7.958333s, preserve illuminated white front lights on its third vehicle, the dark sedan, and its fifth vehicle, the dark sedan behind the silver pickup, whenever their fronts are clearly exposed. The third sedan’s lights are clear around 5.0–6.0s and the fifth sedan’s in the late 6.5–7.958333s views; continuous visibility through intervening vehicles or after leaving the image is not required.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "S1",
+          "criterion": "At 5.125–7.5s, a separate stationary white van must be present in the left background plaza/driveway behind the low stone wall and oncoming queue, oriented sideways with its front toward the viewer's left.",
+          "time_scope": {
+            "start_s": 5.125,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Right-Curb Parked Vehicle Row",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP071",
+          "quota_group": "S1",
+          "criterion": "During 2.5–7.958333s, preserve the observed four-car row parallel to the right curb, with the cars on the road side of the raised promenade curb and facing away from the intersection in the ego’s travel direction. Number them from the intersection as 1: reddish-brown car, 2: first dark SUV, 3: black crossover, and 4: farther dark SUV/crossover. Vehicles 1 and 2 form a close pair; a noticeably larger open curb gap separates vehicle 2 from vehicle 3, followed by the closer-spaced vehicles 3 and 4. The row remains parked while ego passes, including vehicle 1 through its 2.5–6.5s observation window. At 7.958333s vehicle 2 is only partly visible in the lower-right foreground, with vehicle 3 farther ahead. Count only this observed row; no distance in car lengths or claim about vehicles hidden farther along the street is required.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Distant Vehicles on the Two Street Branches",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP075",
+          "quota_group": "S1",
+          "criterion": "At 0.0–0.75s, a continuous row of at least seven distinct passenger cars must be parked parallel to the far-left curb along the left side of the straight-ahead road beyond the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "At 0.0–1.25s, the distant white box-bodied vehicle beyond the intersection must remain in the right-hand forward lane of the straight-ahead avenue, oriented away from the ego. Preserve its route on that branch during the opening view rather than assigning it a turn into the street entered by the ego; no minimum world displacement or speed is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "S1",
+          "criterion": "At 2.25–2.75s, a distant box-bodied vehicle or truck must be present ahead of and to the right of the lead trolley in the entered street's downstream travel corridor.",
+          "time_scope": {
+            "start_s": 2.25,
+            "end_s": 2.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Pedestrian Waiting, Walking, and Visibility",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP078",
+          "quota_group": "D3",
+          "criterion": "At 0.0–1.5s, at least three pedestrians must wait on the right-corner sidewalk near the crosswalk, all remaining behind the curb without stepping into or standing in the roadway or crosswalk. At 0.5–2.5s, as the trolley clears the crossing, no walking or moving pedestrian or cyclist may traverse the visibly exposed bars of the right-branch ladder crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "D3",
+          "criterion": "At 0.0–0.75s, a distant pedestrian beyond the intersection must walk right-to-left across the straight-ahead roadway's forward lanes near the distant dark passenger car.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "D3",
+          "criterion": "At 0.5–2.0s, a pedestrian carrying a light-colored umbrella must walk leftward on the raised corner-plaza sidewalk behind the stopped dark compact car and grey SUV, toward the 'NO TURN ON RED' pole. At least two pedestrians must be present on that plaza sidewalk at 1.375–2.0s.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP082",
+          "quota_group": "D3",
+          "criterion": "During 2.666667–3.75s, at least one pedestrian wearing a dark top and light shorts must be visible walking alongside the low stone planter wall on the entered street’s left sidewalk, behind the oncoming queue. Keep this pedestrian activity on the sidewalk as the ego passes; no exact group count, fixed facing or stationary pose is required.",
+          "time_scope": {
+            "start_s": 2.666667,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP083",
+          "quota_group": "S1",
+          "criterion": "During the 4.0–5.5s views, at least one pedestrian must be discernible on the paved right promenade on the sidewalk side of the near pair parked along the right curb: the reddish-brown car and the dark SUV immediately farther along the curb. Preserve this sidewalk presence without requiring the person to stay unoccluded behind both cars throughout the interval.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP084",
+          "quota_group": "S6",
+          "criterion": "In the clearer late views at 7.0–7.958333s, at least one pedestrian’s head and part of the upper body must be visible on the right promenade through the sightline on the near side of the black crossover parked along the right curb. This is the open gap between the nearer dark SUV and the black crossover, beside the crossover’s rear; the pedestrian remains on the sidewalk side of the curb. Partial occlusion by the crossover or a tree is consistent with the reference; an unobstructed whole torso is not required.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

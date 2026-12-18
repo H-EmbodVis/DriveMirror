@@ -1,0 +1,386 @@
+{
+  "case_id": "navsim_it2c_020",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support During Travel",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the ego's creeping travel from about 2.2 seconds to the end, its rear-axle origin remains about 0.3 m above the corresponding local road surface, with road-consistent attitude rather than unsupported floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"\n\nText: From about 2.2 to about 5.5 seconds, the recording vehicle begins creeping forward at walking pace toward the stop line, keeping a nearly straight course rather than following the black sedan's right turn.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues creeping nearly straight toward the near crossing at walking pace, without entering the reddish crossover's path or making a visible turn."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid-body Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image-space occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration, but intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid bodies caused by modeling errors; do not infer an error from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers maintain wheel support on their corresponding local road surfaces, including any slope, without evident floating or sinking. Ego support is assessed only by B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The black sedan rolls forward slowly, with an amber right rear indicator flashing as the gap ahead of the recording vehicle opens.\n\nText: The white box truck with the orange stripe continues slowly toward the junction with front lamps lit, remaining on the opposing approach."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable moving phases, participants maintain continuous world position, heading and physical scale, including across occlusion, without unsupported teleportation, pose jumps or sudden scaling. Genuine abrupt maneuvers are not themselves numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery remains fixed in world coordinates; image changes arise from camera motion, ordinary occlusion or framing rather than independent drift, warping or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Connectivity and Pedestrian Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At t=0, the ego's right-hand approach lane and the opposing lane on its left open into a junction connected to both left and right cross-street branches and to a narrower straight continuation beyond the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Full road layout: foreground two-way approach, cross-street openings on both image sides, and narrower continuation between the far-side corners."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At t=0, the two near crossing corners have rounded concrete curb ramps descending to the roadway, with a yellow tactile panel on each concrete ramp surface.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-left and near-right rounded concrete corners at the foreground crossing; the yellow tactile areas lie within their concrete curb boundaries.\n\nText: Rounded concrete corners have lowered curb ramps with yellow tactile panels."
+        },
+        {
+          "id": "CP_f581c3be870bd916627f5858",
+          "criterion": "At t=0, the hedge-lined right side of the narrower straight continuation provides a recognizable pedestrian sidewalk beside the roadway. This footway connects to the far-right utility-pole corner as pedestrian space distinct from the vehicle carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The narrower continuation straight ahead passes between the beige building and a hedge-lined sidewalk, with wooden utility poles, transformers, and many overhead cables receding along the road.\n\nFirst frame: Right edge of the straight continuation, roadside hedge and utility-pole corner."
+        },
+        {
+          "id": "CP_e4072fdff53e0a936c3d067c",
+          "criterion": "At t=0, the orange crossover beside the beige building leaves the marked left crossing's curb entrance open, with its parked body beside the pedestrian corridor rather than extending across that entrance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: An orange crossover stands facing left beside the beige building, with a silver sedan immediately farther left along the curb.\n\nText: The four pedestrians move together to the crossing entrance between the silver sedan and the orange crossover and begin walking toward the near-left corner.\n\nFirst frame: The left crossing approaches the beige-building curb through the gap left of the orange crossover; its thin white boundaries establish the pedestrian corridor."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Lane and Crossing Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At t=0, the near approach's double solid yellow divider separates the ego lane from opposing traffic and ends beside the broad white stop line before the near crossing. The exposed narrower continuation between the two box trucks is gray pavement, not another yellow-centreline segment.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground double-yellow endpoint beside the broad stop line, and exposed continuation pavement between the front-facing U-HAUL and rear-facing white-and-yellow truck."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At t=0, paired thin white boundary lines outline the crossing ahead of the ego vehicle and the crossing between the two left corners, connecting each crossing to its corresponding curb entrances; as the black sedan clears the approach during about 2.2-8 seconds, the crossing ahead keeps both of its boundary lines spanning the ego vehicle's road mouth out to the corner ramps on both sides.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Thin transverse crossing boundaries beyond the broad foreground stop line and diagonal crossing boundaries between the near-left corner and beige-building corner.\n\nText: Paired thinner white lines outline the pedestrian crossings, including the crossing ahead and the crossing between the two left corners.\n\nText: White crossing boundaries are increasingly exposed as the black sedan clears the approach.\n\nText: The broad white stop line and double-yellow endpoint drop below the lower edge as the recording vehicle moves closer, while the thinner crossing lines spread across the foreground."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Junction Signal Heads and Roadside Signs",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At t=0, the black far-side span above the opposing-road mouth supports two distinct yellow-housed vehicle signal heads with their lamp faces directed toward the ego approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central far-side black span above the narrower road, carrying two yellow heads whose three-lamp faces are presented toward the camera."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At t=0, the near-right overhead assembly has three distinct vertical heads to the left of its blue street sign: an inner dark head and two yellow-housed heads farther toward the supporting pole. The yellow heads present side/rear housings rather than frontal lamp faces toward the ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper-right assembly: separate dark inner head, two yellow heads to its right, and blue street sign nearer the right supporting pole."
+        },
+        {
+          "id": "CP_df05a4efd09680483ee97462",
+          "criterion": "At t=0, the signal assemblies on the left side of the intersection, including the upper-left overhead span and the left-side pole-mounted heads, face along the left cross street, presenting side and rear housings toward the ego approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A small pedestrian signal at the far-right corner shows a white walking figure; the other faces of several signal assemblies are turned away.\n\nFirst frame: Upper-left foreground overhead signal span and far-left corner pole signal assembly with their lamp faces turned away from the camera."
+        },
+        {
+          "id": "CP032",
+          "criterion": "At t=0, the small pedestrian signal head at the far-right corner of the junction displays a lit white walking figure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A small pedestrian signal at the far-right corner shows a white walking figure; the other faces of several signal assemblies are turned away.\n\nFirst frame: Far-right corner pole carrying the small yellow-housed pedestrian signal head with its lit white walk glyph."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At t=0, the white restriction sign reading \"NO TURN ON RED\" and the blue street-name sign reading \"E Carson St\" stand beside the ego-facing signal span above the continuing road, and both remain beside the utility poles through about 5.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Two yellow-housed signals facing the recording vehicle show green, beside a blue sign that reads \"E Carson St\" and a white sign that reads \"NO TURN ON RED\".\n\nText: The vehicle signals remain green above the straight road, and the white restriction sign and blue street-name sign stay beside the utility poles.\n\nFirst frame: White NO TURN ON RED restriction sign and blue E Carson St street-name sign mounted beside the far-side signal span above the continuing road."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Curbside Parked Vehicle Lines",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_f14b24401ac56a92be73864a",
+          "criterion": "At t=0, the large silver pickup truck along the far-right curb faces left along the cross street, with its front directed toward the white sedan beside the green-fronted storefront.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A large silver pickup truck and a white SUV stand farther right along the same curb.\n\nFirst frame: The silver pickup beside the green storefront has its hood and front wheel on the image-left side and its cab and bed extending rightward."
+        },
+        {
+          "id": "CP_ad6c4d2233ae1c31136be53e",
+          "criterion": "At t=0, the compact white van along the left curb faces right toward the nearby silver sedan. Its front is at the silver-sedan end of the van, and its rear is toward the partly cropped dark sedan.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A compact white van and a partly cropped dark sedan continue the line of vehicles farther left.\n\nFirst frame: Compact white van left of the silver sedan; the short bonnet and front end are on the right, partially screened by the walking pedestrian."
+        },
+        {
+          "id": "CP029",
+          "criterion": "At t=0, a partly cropped dark sedan stands at the left frame edge immediately outboard of the compact white van along the left cross-street curb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A compact white van and a partly cropped dark sedan continue the line of vehicles farther left.\n\nFirst frame: Left frame edge: rear of a dark sedan cropped by the image border, outboard of the compact white van."
+        },
+        {
+          "id": "CP030",
+          "criterion": "At t=0 the crossover parked beside the beige corner building has an orange body, clearly brighter and more orange than the darker reddish crossover that later turns across the junction, and it stays parked at the same curb spot through the clip instead of joining traffic.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: An orange crossover stands facing left beside the beige building\n\nText: The orange crossover stays stationary beside the beige corner\n\nFirst frame: Parked crossover beside the beige corner building, orange body."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Approach, Lead-Sedan Departure and Continuing Green Control",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "The ego waits in the right-hand approach until about 2.2 seconds, then creeps nearly straight toward the near crossing at walking pace through the end. It stays short of the reddish crossover's path and is still edging forward at the end, rather than following a right turn or making a sustained final stop.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.2 seconds, the recording vehicle waits stationary in the right-hand approach lane of a signal-controlled urban intersection, a short distance behind a black sedan near the white stop line.\n\nText: From about 2.2 to about 5.5 seconds, the recording vehicle begins creeping forward at walking pace toward the stop line, keeping a nearly straight course rather than following the black sedan's right turn.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues creeping nearly straight toward the near crossing at walking pace, without entering the reddish crossover's path or making a visible turn.\n\nText: The recording vehicle is still edging forward at the end, short of the crossing traffic, with no completed turn or sustained final stop."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The two ego-facing vehicle signals start green and remain green through the middle and final phases to the end of the clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two yellow-housed signals facing the recording vehicle show green, beside a blue sign that reads \"E Carson St\" and a white sign that reads \"NO TURN ON RED\".\n\nText: The vehicle signals remain green above the straight road, and the white restriction sign and blue street-name sign stay beside the utility poles.\n\nText: The overhead vehicle signals remain green; the small far-right pedestrian display is less distinct from the closer, more oblique viewpoint."
+        },
+        {
+          "id": "CP019",
+          "criterion": "The black sedan starts as the close leading vehicle in the ego's right-hand approach near the stop line, rolls slowly forward during 0–about 2.2 seconds, then turns right around the near-right corner. During about 2.2–5.5 seconds it passes in front of the stationary white sedan across the road and leaves view along the right-hand cross street near that interval's end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Rear of the close black sedan in the foreground approach, right of the double-yellow divider; white sedan across the junction at the right curb.\n\nText: The black sedan rolls forward slowly, with an amber right rear indicator flashing as the gap ahead of the recording vehicle opens.\n\nText: The black sedan curves around the near-right corner, changing from a rear view to a rear-quarter and side view while the right indicator continues blinking. The black sedan passes in front of the stationary white sedan across the road and proceeds out of view to the right near the end of the interval."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During the black sedan's opening departure phase, its high central brake lamp is briefly illuminated and then goes out, while amber rear indication is intermittent. During its right turn in about 2.2–5.5 seconds, the right rear indicator continues blinking until the sedan leaves view. The initial indicator side and flash phase are not prescribed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The black sedan's high central brake lamp is illuminated briefly at the beginning and then goes out.\n\nText: The black sedan rolls forward slowly, with an amber right rear indicator flashing as the gap ahead of the recording vehicle opens.\n\nText: The black sedan curves around the near-right corner, changing from a rear view to a rear-quarter and side view while the right indicator continues blinking.\n\nFirst frame: Black sedan's rear: bright amber patch at the image-left lamp and lit high central brake lamp."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Opposing Turn, Following Truck and Cross-Street Departure",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "The dark reddish crossover advances slowly on the opposing approach during 0–about 2.2 seconds, begins a left turn toward the ego's right during about 2.2–5.5 seconds, and crosses the junction left to right in front of the ego during about 5.5–8 seconds. It remains partly visible at the right edge at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the opposing approach, a dark reddish crossover with illuminated front lamps and an intermittent amber front indicator advances slowly toward the junction.\n\nText: At the same time, the reddish crossover comes forward from the opposing approach and begins a left turn toward the cross street on the recording vehicle's right.\n\nText: The reddish crossover continues the left turn from the opposing road, moving diagonally across the center of the junction and then left to right in front of the recording vehicle.\n\nText: The crossover continues toward the right-hand cross street and remains partly visible at the right edge at the end."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During the opening 0–about 2.2-second approach, the dark reddish crossover has illuminated front lamps and intermittent amber front indication.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.2
+          },
+          "input_basis": "Text: On the opposing approach, a dark reddish crossover with illuminated front lamps and an intermittent amber front indicator advances slowly toward the junction."
+        },
+        {
+          "id": "CP_833b9ac35b94ad6650507b75",
+          "criterion": "When its side and rear become visible during about 5.5–8 seconds, the reddish crossover has an enclosed crossover body, with a roofed rear passenger and cargo compartment continuing to the rear hatch.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the opposing approach, a dark reddish crossover with illuminated front lamps and an intermittent amber front indicator advances slowly toward the junction.\n\nText: The crossover changes to a broad side view, with dark rear windows and an open near-side front window; an occupant and a forearm near the window opening are briefly visible."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The white orange-striped U-HAUL initially follows the reddish crossover toward the ego on the opposing approach, distinct from the separate white-and-yellow box truck standing farther up the right curb facing away. As the crossover turns away, the U-HAUL continues slowly toward the junction and remains on the opposing approach through the end rather than following the turn.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white box truck with an orange stripe and large \"U-HAUL\" lettering above the cab follows behind the reddish crossover. A separate white box truck with a yellow panel and blue rear graphic stands farther up the right curb, facing away.\n\nText: The crossover's front rotates toward the right while the white box truck continues approaching behind.\n\nText: The white box truck with the orange stripe continues slowly toward the junction with front lamps lit, remaining on the opposing approach."
+        },
+        {
+          "id": "CP031",
+          "criterion": "The silver sedan parked along the left cross-street curb beside the orange crossover starts rolling left during about 2.2-5.5 seconds, clears its curb slot by about 5.5-6 seconds and is out of view by the end, while the compact white van and the orange crossover keep their curb positions.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver sedan starts rolling left along the cross street, opening space beside the orange crossover.\n\nText: The silver sedan proceeds left and leaves the view, while the white van is increasingly cropped at the far-left edge."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Pedestrian Crossings, Responses and Waiting",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "Initially, the storefront group is partly screened by the orange crossover, with a blue shirt visible above it. During about 2.2–5.5 seconds, four distinct pedestrians emerge and enter the left crossing through the gap beside the silver sedan. They walk toward the near-left corner within the marked crossing, separate from the ego lane, and are still crossing at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Partly visible upper bodies behind the orange crossover at the beige storefront, including the blue-shirted portion.\n\nText: Several pedestrians near the beige storefront are partly hidden by the orange crossover, with a blue shirt particularly visible above the vehicle.\n\nText: The partly hidden group becomes clearly distinguishable as four pedestrians: a pedestrian in a blue T-shirt and tan shorts, a pedestrian in a gray-and-dark horizontally striped top and dark shorts, a pedestrian in a light top with a dark open outer layer and dark bottoms carrying a dark shoulder bag, and a pedestrian in a black sleeveless dress.\n\nText: The four pedestrians move together to the crossing entrance between the silver sedan and the orange crossover and begin walking toward the near-left corner.\n\nText: On the left, the four pedestrians continue across the marked crossing toward the near-left corner, separate from the recording vehicle's lane.\n\nText: The four pedestrians are still crossing at the end."
+        },
+        {
+          "id": "CP027",
+          "criterion": "The lone pedestrian in a dark shirt and light knee-length shorts walks from the near-left corner through the left crossing toward the beige building. During about 2.2–5.5 seconds the pedestrian passes the oncoming storefront group and reaches the far sidewalk, then remains partly screened behind the orange crossover during about 5.5–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian wearing a dark short-sleeved shirt and light knee-length shorts walks away from the near-left corner through the marked crossing toward the beige building, carrying a small dark item low at one side.\n\nText: The dark-shirted pedestrian continues toward the far-left sidewalk and passes the pedestrians coming from beside the orange crossover.\n\nText: The dark-shirted pedestrian reaches the beige-building sidewalk and becomes partly hidden beside the orange crossover.\n\nText: The dark-shirted pedestrian remains on the far sidewalk behind the orange crossover, with only the upper body clearly visible."
+        },
+        {
+          "id": "CP028",
+          "criterion": "The gray-top pedestrian initially walks along the far-right sidewalk toward the utility-pole corner, partly screened by the white sedan and shrubbery, then steps into the opposing-road crossing during about 2.2–5.5 seconds. Around 5 seconds, as the reddish crossover turns in front, the pedestrian slows, briefly extends an arm toward it and begins retreating. After occlusion, the pedestrian reappears around 7 seconds, returns to the original far-right corner and pauses facing the roadway rather than completing the crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A separate pedestrian in a light gray long-sleeved top and dark trousers walks left along the far-right sidewalk toward the corner by the utility poles, initially partly hidden beside the white sedan and shrubbery.\n\nText: Across the far side of the junction, the gray-top pedestrian reaches the utility-pole corner and steps left into the crossing across the mouth of the opposing road.\n\nText: Around 5 seconds, the gray-top pedestrian slows, briefly extends an arm in front of the torso toward the approaching crossover, and begins stepping back toward the right corner. The reddish crossover passes in front of the gray-top pedestrian and starts obscuring the pedestrian near the end of the interval.\n\nText: Around 7 seconds, the gray-top pedestrian reappears beyond the crossover's rear, walking back to the far-right curb rather than continuing across the opposing road. The gray-top pedestrian reaches the utility-pole corner and pauses facing the roadway near the end. The intervening steps are obscured by the crossover, but the return to the original sidewalk side is visible."
+        },
+        {
+          "id": "CP_7bd3f12e449cc2cecf9bd5d1",
+          "criterion": "The pale-shirted pedestrian in blue trousers remains standing on the near-right sidewalk beside the black pole through the opening wait and early ego approach. During about 2.2–5.5 seconds, camera approach carries the pedestrian out of view to the right without a walking departure into the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: On the near-right sidewalk, a pedestrian in a pale short-sleeved shirt and blue trousers stands beside a black pole and a cylindrical slatted bin, with hands held near the waist.\n\nText: The pale-shirted pedestrian stays on the near-right sidewalk; the camera's approach carries the standing pedestrian and slatted bin beyond the right edge rather than showing a departure into the road.\n\nFirst frame: Near-right sidewalk: standing pale-shirted pedestrian beside the black pole and bin."
+        }
+      ]
+    }
+  ]
+}

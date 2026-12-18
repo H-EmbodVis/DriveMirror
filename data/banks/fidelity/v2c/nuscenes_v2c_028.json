@@ -1,0 +1,552 @@
+{
+  "case_id": "nuscenes_v2c_028",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Nighttime Weather and Lighting",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00s, show a dry nighttime scene with a dark sky, no falling rain or snow, and active streetlights and roadside fixtures illuminating the foreground crossing and roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied perspective-pinhole calibration: at 1280×720, fx=fy=1013.1338, cx=653.0136 and cy=393.2057, scaled proportionally for other resolutions. Preserve the supplied full 4×4 camera_to_ego transform, whose translation is approximately 1.7008 m forward, 0.0159 m left and 1.5110 m up from the rear-axle road-surface origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, keep the ego rear-axle rig and camera supported consistently relative to the local road, with camera elevation approximately 1.51 m and stable road-relative pitch and roll; do not levitate, sink or tilt erratically.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, vehicles, pedestrians and the parked bicycle must not interpenetrate one another or static structures, including stairs, sidewalks, curbs, guard-wall blocks, shelter pillars, signposts and hedges. Allow normal tire/foot contact, shelter-bench seating and the bicycle leaning against the left hedge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Traffic Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Maintain road-surface tire contact without floating or sinking for the first oncoming red hatchback during 0.00–1.541667s, the second red sedan during 0.666667–6.333333s, and the lead car, oncoming bus and any visible upstream car behind the bus over their visible intervals within 0.00–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Axle-Relative Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During forward travel throughout the clip, all moving main-corridor vehicles, including both red oncoming cars, the lead car and the bus, have wheels rotating forward about their axles relative to their bodies. Apply this during each vehicle's visible moving interval.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Traffic Participant Motion and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout each visible interval, preserve continuous world-space position, orientation and scale for the ego rig, lead car, both red oncoming cars, bus, distant pale car, left-access-road car, crossing and sidewalk pedestrians, and stationary orange bicycle. Do not introduce teleportation, orientation snaps or scale pops.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Infrastructure World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, anchor road surfaces, curbs, sidewalks, all painted markings, the footbridge and stairs, shelter, signs, beacons, lamps, walls/fences, trees and hedges at fixed world coordinates. Prevent camera-following drift, unexplained visibility popping and marking flicker from coplanar Z-fighting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Topology, Lane Envelope and Side Entrance",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the main road is an undivided left-hand-traffic carriageway with one forward lane on the left and one opposing lane on the right, divided by paint rather than a raised median or barrier. During 5.00–7.958333s, preserve the single opposing-lane envelope between the centreline and right curb/edge line along the approach to and across the distant overpass zebra crossing; do not widen it into a broad, multi-lane-like expanse.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, keep the ego's left through-lane between the foreground raised crossing and the overpass crossing free of stationary vehicles, cones, barriers, bollards and other fixed obstacles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "During 2.25–4.75s, an open paved side road joins from the left between the near hedge and bus shelter, with an unobstructed at-grade throat and a break in the curb and sidewalk across the entrance.",
+          "time_scope": {
+            "start_s": 2.25,
+            "end_s": 4.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road and Crossing Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "During 0.00–1.25s, the foreground raised zebra crossing spans both lanes with longitudinal white stripes and pale-yellow checkerboard borders. During 0.00–1.125s, a solid white transverse line spans the opposing lane at the crossing's far edge and meets the near end of the centre zig-zag line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "Preserve the connected longitudinal marking scheme: centre and left-edge white zig-zags beyond the near crossing during 0.00–2.67s; right-edge zig-zags there during 0.00–2.00s; centre and right-edge zig-zags approaching the far crossing during 5.00–7.958333s; and, during 2.00–6.00s, a continuous solid white centre line immediately beside the yellow box's right border connecting the near and far zig-zag zones.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "At the left-side junction, retain white transverse give-way and centre-dividing paint across the side-road mouth during 2.25–4.75s. During 1.00–6.25s, place the rectangular yellow keep-clear box with crossed diagonal X lines in the left through-lane between the near and far zig-zag zones.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "Preserve the opposing-lane warning sequence, oriented for oncoming drivers and therefore upside-down to the ego camera. From near to far: AHEAD beyond the near zig-zags and before the yellow box (0.00–4.00s); X-ING, not another SLOW, beside the box (4.00–5.875s); SLOW beyond the box and before the far crossing (5.50–7.958333s); and an arrow between SLOW and the far crossing, pointing toward the ego (5.875–7.958333s). Retain these fixed markings over their indicated viewing windows, allowing the reference's traffic occlusion, glare and partial cropping rather than requiring every word or arrow to be fully visible at every instant.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S2",
+          "criterion": "During 5.00–7.958333s, the second zebra crossing spans both lanes beneath the footbridge with longitudinal white stripes. In the closer views from about 6.00s, retain the pale transverse approach-border marking immediately before the stripes. Reproduce its visible road-surface appearance without requiring a measured ramp height.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S2",
+          "criterion": "During 4.50–7.958333s, retain the yellow bus-stop boundary along the left shelter frontage between the yellow box and the far crossing. Distinguish it from the two orange L-shaped/angular road marks encountered in the ego lane: an earlier mark overlaps the yellow box’s left border in the 4.50–5.00s views, and a later L is visible beyond the box, toward the centre-line side of the ego lane, around 6.75–7.50s. They are separate road marks, not two yellow corners of the bus-stop boundary; simultaneous full visibility is not required.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "S2",
+          "criterion": "Throughout the visible intervals of the road markings, keep all crossing stripes and checkerboard borders, zig-zags, centre/edge and junction lines, yellow keep-clear/bus-stop paint, opposing-lane words and arrow, and orange angular marks flush to their local road or crossing-table surface, following that surface’s profile. They are painted surface features, without a visible air gap or raised curb-like thickness. This is one shared road-contact requirement for the marking set.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333333333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs, Crossing Control and Roadside Information Fixtures",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S3",
+          "criterion": "During 3.50–7.958333s, retain the curbside crossing-light and warning-sign assembly at both ends of the zebra beneath the footbridge. On the left, a round light tops a slender pole; the lower pedestrian-warning panel faces the ego and stands on a separate adjacent support, slightly image-left of the light in the late views. Preserve its light triangular pedestrian motif and visible darker backing without prescribing a uniform border colour. At the right crossing end, the round light and nearby warning panel are beneath the bridge span, roadward of the illuminated information fixtures; the right panel’s small glyph and exact facing are not prescribed. Keep these low round fixtures distinct from the higher bridge/street lighting. In the 5.50s, 6.00s and 7.958333s views, the left round crossing light is visibly illuminated. These sampled states do not prescribe an exact flash cycle or continuous illumination between samples. No red-amber-green multi-aspect signal heads face the ego on these crossing supports or the bridge span.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333333333333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S4",
+          "criterion": "During 3.00–7.958333s, a square white clearance plaque is mounted centrally on the bridge's front span facing the ego. In the late views around 7.00–7.958333s, retain its dark central height legend and upper/lower vertical-clearance markers at the level of detail visible in the native reference. The exact numerals and unit are not prescribed because they are not reliably legible in those views.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S4",
+          "criterion": "During 4.50–7.958333s, a vertical bus-stop sign pole with a white rectangular timetable/notice panel stands on the left sidewalk at the shelter's downstream end.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S5",
+          "criterion": "During 3.50–7.958333s, a tall illuminated rectangular information panel/box and an adjacent smaller sign or panel on a post stand on the right sidewalk near the right end of the overpass crossing. Preserve their separate curbside positions without requiring unreadable information text or a specific timetable function.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S4",
+          "criterion": "During 0.00–2.50s, a white rectangular roadside sign is mounted at mid-height on or immediately beside the near-left streetlamp pole before the side-road entrance, with its broad face toward the ego approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Covered Footbridge and Access Stairway",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, an illuminated, roofed pedestrian bridge spans both lanes directly above the far zebra crossing. During 2.00–7.958333s, its roofed access stairway rises diagonally from the left sidewalk beside the bus shelter to the left bridge landing, with handrails and overhead strip lighting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Near-Left Verge Landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S5",
+          "criterion": "During 0.00–3.50s, a clipped green hedge and adjoining grass-verge strip border the left carriageway between the foreground crossing and the side-road opening.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S1",
+          "criterion": "During 0.75–3.00s, a stationary, riderless orange bicycle is present on the left grass verge beside the hedge before the side-road opening.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S5",
+          "criterion": "During 0.00–3.00s, a tall streetlamp with an overhanging luminaire arm and active light stands on the left verge near the hedge's far end, just before the side-road entrance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Left Bus Shelter and Sidewalk Frontage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "During 1.00–7.958333s, the left sidewalk between the side-road mouth and footbridge stairs contains a roofed bus shelter with pillars, seating and active interior overhead lighting. During 3.50–7.958333s, the left sidewalk from the side-road mouth past the bus shelter sits a single low curb step above the carriageway and is flush with the shelter floor. Between the side-road mouth and the shelter, low dark posts with white reflective bands line the frontage, rather than a clipped green hedge in front of a tall raised-platform step-wall.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Right-Side Curb and Open Sidewalk",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, the right sidewalk between the crossings is an open paved walkway backed by dark building walls and spaced trees/posts, without a continuous clipped hedge. During 3.00–7.958333s, retain its raised road-edge curb with alternating light and dark blocks beside the opposing lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Waiting Passengers and Sidewalk Pedestrians",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP051",
+          "quota_group": "S1",
+          "criterion": "Keep the left shelter population in the curbside shelter and sidewalk corridor, upstream/in front of the diagonal bridge stairs. During 3.333333–5.666667s the visible figures occupy the paved frontage beside the road. In the closer 5.50–7.00s views, retain at least five distinguishable people across the shelter/frontage, including seated and standing figures; some frontage pedestrians also walk past. Allow mutual and pillar occlusion rather than requiring all five to be unobscured simultaneously. During 6.208333–7.958333s, the two standing people immediately beside the white notice board are on its shelter/upstream side, image-left of the board. This pair is part of the same population, not two additional required people. Preserve the group’s open frontage placement rather than moving it behind the hedge or behind/inside the stairs.",
+          "time_scope": {
+            "start_s": 3.333333,
+            "end_s": 7.958333333333333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "D3",
+          "criterion": "During 4.50–7.958333s, visible waiting and sidewalk pedestrians along the left shelter frontage stay on the sidewalk/platform or within the yellow-lined bus-bay curb edge and do not enter the ego through-lane.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D3",
+          "criterion": "During 2.75–5.25s, a right-sidewalk pedestrian walks toward the ego, progressing from beside the fixed signpost and illuminated box to their camera-side position while staying off the carriageway. Do not omit this person, leave them stationary or substitute a staked tree.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "S1",
+          "criterion": "During 7.50–7.958333s, at least one pedestrian is present on the right sidewalk beside the illuminated sign box near the far crossing's right end, distinct from the pedestrian on the crosswalk stripes.",
+          "time_scope": {
+            "start_s": 7.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Main-Corridor Vehicle Routes, Ordering and Lighting",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP058",
+          "quota_group": "S6",
+          "criterion": "During 0.00–1.25s, the right-lane opposing vehicles are ordered near-to-far as the first red hatchback at the foreground crossing, the second red sedan, then the city bus near the overpass.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "S1",
+          "criterion": "During 6.50–7.958333s, retain the additional pale opposing passenger car beyond/behind the bus, following the opposing lane through the bend. It is partly occluded, with white headlamp light visible to the bus’s inner, image-left side beside the receding lead car in the late views. Preserve this single car’s presence, lane ownership and partial visibility together; it is not in the ego lane and need not be fully hidden by the bus.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333333333333
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, the ego proceeds continuously forward in the left lane, across the foreground crossing and yellow box toward the overpass, without stopping, reversing, turning into the side road or drifting into the opposing lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "D1",
+          "criterion": "During 0.00–1.666667s, the first red hatchback approaches in the right opposing lane beside the foreground crossing and passes the ego on its right. It remains partly visible at approximately 1.33s, then exits the right image edge between approximately 1.33s and 1.46s; it is outside the image in the 1.46s and 1.67s views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.666667
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "D2",
+          "criterion": "During the first red hatchback's approach within 0.00–1.00s, show its two bright white front headlights, both visible in the opening view. As the car passes and is cropped by the right image edge, its vehicle-right front headlight—the image-left lamp in the opening frontal view—remains partly visible and bright at 1.00s. The other lamp need not remain in frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP064",
+          "quota_group": "D1",
+          "criterion": "The second red sedan approaches in the right opposing lane from the overpass corridor, remaining separate from the earlier red hatchback and the left-lane lead car. It passes to the ego’s right beside the yellow-box area in the approximately 5.50–6.25s views. A small part of its body is still at the right image edge at 6.25s and it is absent at 6.50s; keep this observed exit bracket without requiring a precise intervening exit instant.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "D2",
+          "criterion": "During 4.00–6.00s, the approaching second red sedan shows two bright white front headlights casting light onto the opposing-lane surface in the frontal approach views. Preserve the paired lamps and their visible road illumination, allowing the reference's right-edge cropping as the car passes rather than requiring both headlights to remain visible through 6.00s.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, the dark red lead car continues forward within the left through-lane, following the road’s gentle right bend, passing beneath the footbridge and continuing beyond it. It does not start from the left shoulder/bus-stop area and make a pronounced cut-in, stop, reverse or turn into the side road. Its rear is already beyond the far zebra in the 5.00s view. Preserve the observed order: the lead car clears the crossing before the dark-clothed pedestrian steps onto it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D2",
+          "criterion": "Over the lead car’s visible interval within 0.00–7.958333s, retain its illuminated red rear lamps. Their apparent brightness varies, with a more prominent appearance in the 5.00–6.50s views than around 3.00–4.00s. Preserve the visible red-lamp appearance without prescribing exact photometric ratios, a separately timed braking event, or a continuously visible forward headlight beam attributable to this receding car.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "D1",
+          "criterion": "During 5.50–7.958333s, the oncoming bus stays on the far/upstream side of the overpass crossing in the opposing lane, without encroaching on its stripes while the pedestrian crosses in front of it.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D2",
+          "criterion": "During 5.00–7.958333s, the oncoming city bus beyond the far crossing displays two bright white front headlights facing the ego approach.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Yielding Vehicle at the Left Side-Road Mouth",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP056",
+          "quota_group": "D1",
+          "criterion": "During its visible interval around 2.75–4.25s, a dark passenger vehicle with a lit front headlamp waits at the left side-road mouth beside the yellow box, with its nose pointing rightward/outward toward the main road. As the ego passes the opening, this vehicle remains outside the yellow box and the ego through-lane; no completed entry into the main road is shown. Keep it distinct from the red lead car already travelling ahead.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 4.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Pedestrian Crossing Beneath the Overpass",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP071",
+          "quota_group": "D3",
+          "criterion": "In the visible lead-in around 5.00–5.50s, the dark-clothed crossing pedestrian comes from the immediate left-curb area beside the shelter/stairs' far end and begins crossing at the left end of the overpass zebra crossing. By the 5.50s view, the pedestrian is walking on the crossing's left portion. Preserve this visible curb-to-crossing route rather than substituting a long traverse across the raised shelter platform from far to the left. The pedestrian continues left-to-right with alternating steps across the ego lane, reaching the opposing lane by 7.958333s. No exact earlier starting position or route is prescribed while the pedestrian is not distinguishable in the reference.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333333333333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "case_id": "navsim_it2c_033",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the ego's 0–8-second slow turn, maintain its rear-axle-origin relationship with the local road about 0.3 m below that origin, and a road-consistent upright attitude without unsupported floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nText: From 0 to about 3.5 seconds, the recording vehicle advances slowly through a right turn at a broad urban intersection, gradually swinging the view away from the road continuing ahead on the left and toward the street branching to the right.\n\nText: From about 3.5 to about 5.6 seconds, the recording vehicle continues creeping through the right turn while the pedestrian in the rust-colored top crosses the lane ahead of the recording vehicle.\n\nText: From about 5.6 to 8 seconds, the recording vehicle continues advancing slowly through the right turn after the pedestrian in the rust-colored top has passed out of view."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants, carried objects and solid structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary projected occlusion, normal support, sitting, holding, carrying, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solids, and do not infer an error from harmless mesh overlap, hidden contact or insufficient evidence. Vehicle support-height defects belong to B03 or B05.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During source-supported normal travel in 0–about 3.5 seconds, every applicable non-ego vehicle or two-wheeler remains supported by its corresponding local road surface, including slopes, without evident floating or sinking. Do not apply this checkpoint to ego support.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: A dark gray sedan with silver wheels enters from the right and travels steadily leftward through the junction along the opposing side of the destination street.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across supported moving appearances and occlusions within 0–8 seconds, applicable participants maintain continuous world position, orientation and physical scale, without unsupported teleportation, numerical pose jumps or resizing. A genuine abrupt maneuver is not itself a continuity defect.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed environmental structures remain fixed in world coordinates and move through the view consistently with the camera, rather than following it or appearing and disappearing without an occlusion or field-of-view explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB_M06",
+      "title": "Junction Network, Access Branch and Destination-street Lane Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the broad junction connects the road continuing toward the left background with the street branching right around the paneled building's corner.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Open left-background road, broad foreground junction and right-hand street around the central paneled corner building."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During the parking-corner reveal (about 1.5–4.5 seconds), a distinct narrower access road opens onto the right-hand street beside the paneled building's right end, with the parking area lying beside the access corridor rather than across its mouth.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: As the view opens farther to the right, a narrower access road becomes visible between the paneled building and a tall cream-and-brown building with a regular grid of windows.\n\nText: Yellow centerlines extend away between the buildings, with parking beside the taller building rather than a barrier across the access road."
+        },
+        {
+          "id": "CP040",
+          "criterion": "During the access-road reveal from time zero through about 5.6 seconds, the access road between the paneled corner building and the tall cream-and-brown building carries a single solid yellow centerline running from its mouth inward between the buildings, not a double solid yellow centerline.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.6
+          },
+          "input_basis": "First frame: Right of the paneled corner building: one continuous solid yellow band runs up the access road between the buildings, with the inverted STOP lettering on its paneled-building side (3x crop scratch/mg_firstframe_access.png).\n\nText: Yellow centerlines extend away between the buildings, with parking beside the taller building rather than a barrier across the access road."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 5.6–8 seconds, the revealed destination street carries one travel lane in each opposing direction: on each side of the yellow central divider the carriageway between divider and kerb stays a single lane, with no added lane lines splitting either side into parallel lanes and no side opened into a broad multi-lane carriageway.",
+          "time_scope": {
+            "start_s": 5.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The road ahead has a lane in each direction, divided by double solid yellow centerlines.\n\nTask instructions: Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 5.6–8 seconds, double solid yellow centerlines divide the destination street, and a recognizable white bicycle symbol topped by paired chevrons lies in the right-hand general travel lane ahead of the ego, not in a separate bicycle lane. Complete exposure in every frame is not required.",
+          "time_scope": {
+            "start_s": 5.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The road ahead has a lane in each direction, divided by double solid yellow centerlines. A white bicycle symbol topped by paired chevrons is painted in the right-hand travel lane, not in a separate bicycle lane.\n\nText: The recording vehicle continues moving slowly toward the right-hand lane, with the yellow lines to the left of the intended path and the bicycle marking ahead, still turning right at the end."
+        }
+      ]
+    },
+    {
+      "id": "RB_M07",
+      "title": "Junction Crossing Markings and Access-mouth Stop Control",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, a broad white ladder crossing spans the right-hand street mouth diagonally across the foreground and connects to the paneled building's corner curb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Large diagonal ladder crossing from the corner curb toward the lower-right frame boundary."
+        },
+        {
+          "id": "CP016",
+          "criterion": "At time zero, a transverse row of separated short white pavement blocks crosses the left-continuing road near the small raised island, distinct from the diagonal foreground ladder crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left-background roadway in front of the silver and darker cars: transverse separated short white blocks near the raised island."
+        },
+        {
+          "id": "CP014",
+          "criterion": "From the access-road reveal (about 1.5 seconds) through about 5.6 seconds, the access mouth carries its own ladder crossing, a transverse stop line just inside it and large white STOP lettering in the outgoing lane on the paneled-building side of the yellow centerline, inverted to the camera, with the yellow centerline ending at the stop-line area before the crossing; the stop line and STOP lettering stay confined to that outgoing lane instead of spanning both lanes, and the marking system remains clearly visible on the access road through about 5.6 seconds.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.6
+          },
+          "input_basis": "First frame: Right access mouth: separate ladder crossing, interior transverse stop bar, inverted STOP between the building-side curb and yellow lines, and yellow-line termination behind the crossing.\n\nText: The access road lies to the left of the new direction of travel, with the white STOP lettering, the stop line, the ladder crossing, and the yellow centerlines still clearly visible.\n\nText: A separate white ladder crossing runs across the mouth of the access road, with a transverse stop line and large white STOP lettering just inside the access road.\n\nText: Yellow centerlines extend away between the buildings, with parking beside the taller building rather than a barrier across the access road."
+        },
+        {
+          "id": "CP_bcce49633a2b9bb8b3a8eb8a",
+          "criterion": "During the access-road reveal through about 5.6 seconds, the ladder crossing provides a continuous marked route across the access mouth to the parking-side pedestrian edge. Its parking-side end aligns with that edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.6
+          },
+          "input_basis": "Text: A separate white ladder crossing runs across the mouth of the access road, with a transverse stop line and large white STOP lettering just inside the access road.\n\nText: The access road lies to the left of the new direction of travel, with the white STOP lettering, the stop line, the ladder crossing, and the yellow centerlines still clearly visible.\n\nText: The pedestrian in the dark short-sleeved top takes a few steps beside the parked SUVs and stays near the parked vehicle fronts, becoming increasingly obscured by the posts and foliage rather than entering the road."
+        }
+      ]
+    },
+    {
+      "id": "RB_M08",
+      "title": "Bench-corner Controls and Sidewalk Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "During the opening 0–about 3.5 seconds, the far-side approach arriving from the right in front of the corner benches has a transverse white stop line and white STOP lettering facing that approaching traffic.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: White STOP lettering and a stop line mark the approach from the right, on the far side of the street from the recording vehicle.\n\nTask instructions: Traffic-control meaning: signs, signals, hand-held paddles, gestures, cones and markings must carry the meaning the text and the first frame give."
+        },
+        {
+          "id": "CP017",
+          "criterion": "At time zero, the bench-side post carries a red octagonal stop sign above an upright yellow pedestrian-warning diamond. The stop-sign face is strongly oblique to the camera rather than frontal; initially readable STOP lettering is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Bench-side post near image center: narrow oblique red octagon over an upright yellow diamond.\n\nText: A red octagonal stop sign stands above a yellow pedestrian-warning diamond beside the corner benches."
+        },
+        {
+          "id": "CP_2b11b4271cfd5d050f54d4d2",
+          "criterion": "During the opening turn through about 3.5 seconds, the yellow tactile curb ramps provide continuous sloped transitions between the paneled building's corner sidewalk and the adjoining crossings. Their walking surfaces connect sidewalk level to roadway level across the curb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: A paved sidewalk wraps around the corner, with yellow tactile curb ramps, young trees, long low benches, two silver inverted-U cycle stands, and slender dark lamp posts with small pale lights.\n\nFirst frame: Corner sidewalk edges and yellow tactile crossing connections in the 1280 by 720 source frame."
+        }
+      ]
+    },
+    {
+      "id": "RB_M11",
+      "title": "Major Frontages Framing the Turn",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_i3_adf80628596e9d4999ef",
+          "criterion": "At time zero, the dominant corner building has tall pale panels above a dark glazed ground floor and stands behind a paved sidewalk wrapping its corner. A row of small, evenly spaced white lights lines the lower edge of the pale panels, just above the dark band over the glazed ground floor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Dominant paneled building, dark glazed ground floor, and wrapping paved corner sidewalk in the native 1280 by 720 first frame.\n\nFirst frame: Front face of the dominant paneled corner building, at the bottom edge of the pale panels directly above the dark band over the glazed ground floor (about x 665-955, y 225-240): a row of about nine small bright white lights at even spacing, clearly brighter than the surrounding panels."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During about 3.5–5.6 seconds, the tall cream-and-brown building with long regular rows of windows fills much of the forward background above the parking area.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.6
+          },
+          "input_basis": "Text: The tall cream-and-brown building now fills much of the forward background, with long rows of windows, a shallow projecting canopy supported by diagonal braces, and recessed ground-floor entrances above the parking area."
+        },
+        {
+          "id": "CP021",
+          "criterion": "During about 5.6–8 seconds, a narrower sidewalk follows the right side of the destination street between the roadway and a pale modern building with broad windows, regularly spaced young trees, tall dark lamps and short black bollards near the building.",
+          "time_scope": {
+            "start_s": 5.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: Utility poles with crossbars and overhead cables recede along the left side toward distant trees and fencing. A narrower sidewalk follows the right side beside a pale modern building with broad windows, regularly spaced young trees, tall dark lamps, and short black bollards near the building."
+        }
+      ]
+    },
+    {
+      "id": "RB_M12",
+      "title": "Destination-street Left Side: Utility-pole Corridor and Outward-facing Delivery Row",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_88ff04f10311e073143140d9",
+          "criterion": "During about 5.6–8 seconds, a row of utility poles with crossbars and overhead cables recedes along the left roadside of the destination street, with the pole bases on the roadside clear of both travel lanes so that the drivable corridor beside the double yellow centerlines stays preserved.",
+          "time_scope": {
+            "start_s": 5.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: Utility poles with crossbars and overhead cables recede along the left side toward distant trees and fencing.\n\nText: The road ahead has a lane in each direction, divided by double solid yellow centerlines."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During about 5.6–8 seconds, along the left frontage beyond the parking corner, a dark crossover is parked beside the taller building, followed by a boxy white delivery truck carrying purple-and-orange lettering and then a short line of white vans / light commercial vehicles; these delivery vehicles are parked (no self-motion) and face outward toward the street.",
+          "time_scope": {
+            "start_s": 5.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark crossover is parked beside the taller building farther along the left frontage, followed by a boxy white delivery truck with purple-and-orange lettering and a short line of white vans and light commercial vehicles. The parked delivery vehicles face outward toward the street."
+        }
+      ]
+    },
+    {
+      "id": "RB_M13",
+      "title": "Parking-corner Layout: Near-corner Sedan, Post Boundary and Sidewalk Space",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "criterion": "From the parking-corner reveal (about 1.5 seconds) through 8 seconds, a dense row of orange posts with white reflective bands and connecting pale yellow-green strands borders the planted strip (dark soil, low plants, sparse trees) wrapping the parking corner immediately beside the access-mouth crossing, with a dark sedan parked at that near corner on the parking side of the access-road curb; the post row separates the closely parked vehicles from the destination roadway and stays on the parking side without blocking the travel lane or the access-road mouth.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dense row of orange posts with white reflective bands and connecting pale yellow-green strands borders a planted strip at the parking corner beside a dark sedan.\n\nText: The orange posts border a narrow strip of dark soil, low plants, and sparse trees beside closely parked vehicles.\n\nFirst frame: Extreme right parking frontage: clipped dark near-corner car below/in front of the orange cab; the deeper orange cab stands right of the pale red-diamond pylon."
+        }
+      ]
+    },
+    {
+      "id": "RB_M14",
+      "title": "Parked Vehicle Reveals and Stationary Roles",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "The parking-area reveal during 0–about 3.5 seconds includes recognizable pickups with rear cargo beds. During about 3.5–5.6 seconds, a pale green SUV, black SUVs and a separate white-fronted car become distinguishable behind the orange posts, and that group remains present through 5.6–8 seconds. Allow source-consistent partial occlusion, not substitution of the required reveal.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Dark sedans, pickups, and SUVs stand in the parking area, with an orange truck cab and a long white box trailer aligned beside the taller building farther back.\n\nText: A pale green SUV, black SUVs, and the white front of a car become distinguishable behind the posts, while the dark sedan stays at the near corner.\n\nText: The orange posts, pale green SUV, white-fronted car, and black SUVs shift left and enlarge because of the recording vehicle's approach."
+        },
+        {
+          "id": "CP_eb94295f60ee844b18bd415e",
+          "criterion": "During the parking-area reveal and subsequent approach through 8 seconds, the parked vehicle groups of the parking area — the pale green SUV, the black SUVs, the white-fronted car, and the orange truck cab with its long white box trailer — remain parked relative to the parking frontage; their changing screen positions follow only the recording vehicle's turn and approach, and none of them moves under its own power or leaves the parking area.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Dark sedans, pickups, and SUVs stand in the parking area, with an orange truck cab and a long white box trailer aligned beside the taller building farther back.\n\nText: A pale green SUV, black SUVs, and the white front of a car become distinguishable behind the posts, while the dark sedan stays at the near corner.\n\nText: The orange posts, pale green SUV, white-fronted car, and black SUVs shift left and enlarge because of the recording vehicle's approach.\n\nText: The white trailer and orange truck cab remain stationary deeper in the parking area."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Junction Vehicle Routes and Opening Holding",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "Across 0–8 seconds, the ego advances slowly on a rightward arc across the broad crossing toward the destination street. During about 5.6–8 seconds, after the crossing pedestrian has left view, it continues through the now-clear near roadway toward the right-hand lane, with the centerlines left of its intended path, and is still turning at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.5 seconds, the recording vehicle advances slowly through a right turn at a broad urban intersection, gradually swinging the view away from the road continuing ahead on the left and toward the street branching to the right.\n\nText: A broad white ladder-style pedestrian crossing spans the mouth of the right-hand street and stretches diagonally across the foreground as the recording vehicle approaches and turns across the crossing.\n\nText: From about 3.5 to about 5.6 seconds, the recording vehicle continues creeping through the right turn while the pedestrian in the rust-colored top crosses the lane ahead of the recording vehicle.\n\nText: From about 5.6 to 8 seconds, the recording vehicle continues advancing slowly through the right turn after the pedestrian in the rust-colored top has passed out of view.\n\nText: The near roadway is clear of crossing traffic.\n\nText: The recording vehicle continues moving slowly toward the right-hand lane, with the yellow lines to the left of the intended path and the bicycle marking ahead, still turning right at the end."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During 0–about 3.5 seconds, the dark gray sedan enters from the right and travels steadily front-first leftward ahead of the ego along the opposing side of the destination street, passing the bench-side STOP markings and broad crossing; its rear clears the left image edge near the end of that interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: A dark gray sedan with silver wheels enters from the right and travels steadily leftward through the junction along the opposing side of the destination street. The gray sedan passes in front of the benches, over the approach's painted STOP lettering, and across the broad white pedestrian crossing. The recording vehicle continues a slow rightward arc while the gray sedan passes ahead, showing a broad side profile before the rear of the gray sedan clears the left edge near the end of the interval."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During the opening (0–about 2 seconds, while the left-continuing road is still in view), the silver car facing the junction and the darker car with bright front lamps beside the small raised island remain on the left-continuing road: they hold their positions relative to that road, shift leftward only as the camera turns, and neither enters the junction or the recording vehicle's path.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "First frame: Left road: silver car facing the junction, darker car with lit headlamps farther back beside the small raised island.\n\nText: A silver car faces the junction on the road to the left, with a darker car showing bright front lamps farther back beside a small raised island. The distant cars and the two sidewalk pedestrians move toward the left edge of the view as the camera turns; the cars' independent motion is difficult to separate from the changing viewpoint."
+        }
+      ]
+    },
+    {
+      "id": "RB_M16",
+      "title": "Pedestrian Movements and Roadside Presence around the Junction",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "Around 0.7 seconds, the rust-top, jeans-clad pedestrian with white trainers and a large black backpack appears from the right parking corner, briefly lower-body-occluded by the passing gray sedan. The pedestrian walks diagonally away from that corner, beyond the end of the access-road ladder crossing and across the destination street toward the right sidewalk, exiting the right image edge near 5.6 seconds. Arrival at the curb need not be visible.",
+          "time_scope": {
+            "start_s": 0.7,
+            "end_s": 5.6
+          },
+          "input_basis": "Text: Around 0.7 seconds, a pedestrian in a rust-colored short-sleeved top, blue jeans, white trainers, and a large black backpack comes into view from the right near the parking corner, with the lower body briefly hidden behind the passing gray sedan. The pedestrian in the rust-colored top is walking away from the parking-side corner beside the access crossing and diagonally across the destination street toward the sidewalk on the right.\n\nText: The crossing route leads beyond the end of the ladder crossing across the access road and across the part of the destination street into which the recording vehicle is turning.\n\nText: Near the end of the interval, the rust-colored top, black backpack, and trailing white shoe disappear through the right edge. The pedestrian's actual arrival at the right curb is out of view."
+        },
+        {
+          "id": "CP032",
+          "criterion": "The green-top, dark-trousered pedestrian and the pale-clothed pedestrian make walking progress along the paneled building's left-side sidewalk during their opening appearances in 0–about 3.5 seconds, staying out of the road. At time zero, the green-top pedestrian is on the curb side of the pale-clothed pedestrian, who is nearer the building.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "First frame: Two walkers on the left frontage: green top toward the curb, pale clothing nearer the dark glass facade.\n\nText: Farther along the sidewalk on the left side of the paneled building, a pedestrian in a green top and dark trousers and a pedestrian in pale clothing continue along the frontage, remaining out of the road."
+        },
+        {
+          "id": "CP034",
+          "criterion": "The separate dark-shirted, dark-trousered pedestrian is visible beside the parked SUVs by about 3.5 seconds, takes a few steps near their fronts on the parking-side sidewalk during about 3.5–5.6 seconds without entering the road, and remains partly visible beside the white-fronted car until about 6.5 seconds before becoming indistinguishable behind vehicles and posts.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: By the end of the interval, a separate pedestrian in a dark short-sleeved top and dark trousers is also visible beside the parked SUVs beyond the orange posts, remaining on the parking-side sidewalk.\n\nText: The pedestrian in the dark short-sleeved top takes a few steps beside the parked SUVs and stays near the parked vehicle fronts, becoming increasingly obscured by the posts and foliage rather than entering the road.\n\nText: The dark-clothed pedestrian remains partly visible beside the white-fronted car near the parked SUVs until about 6.5 seconds, then becomes indistinguishable behind the parked vehicles and posts."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During 0–about 5.6 seconds, the two seated pedestrians stay seated on the corner benches off the roadway: the person in the pale sleeveless top and bright orange trousers sits leaning forward on the bench near the middle of the paneled frontage, and the person in the light blue top sits on the bench farther right with their back largely toward the roadway; neither stands up or enters the road while the recording vehicle turns, and the light-blue seated person recedes toward the left edge with the corner by about 5.6 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.6
+          },
+          "input_basis": "First frame: Centre-right of frame: orange-trousered person seated on the long bench in front of the paneled building; second seated person in light blue on the bench farther right.\n\nText: A person in a pale sleeveless top and bright orange trousers sits leaning forward on the bench near the middle of the paneled frontage. A person in a light blue top sits on the bench farther to the right, with the person's back largely toward the roadway. Both seated people stay at the benches as the recording vehicle turns.\n\nText: The paneled corner building and the seated person in the light blue top recede toward the left edge as the recording vehicle turns."
+        }
+      ]
+    }
+  ]
+}

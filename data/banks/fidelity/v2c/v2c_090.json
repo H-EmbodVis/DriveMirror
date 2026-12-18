@@ -1,0 +1,529 @@
+{
+  "case_id": "v2c_090",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Nighttime Winter Conditions",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP101",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, depict dark, overcast nighttime illumination with extensive visible cloud cover, wet pavement, snow/slush on roadside verges and islands, and no falling rain or snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Fisheye Calibration and Camera Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP102",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, implement the supplied 1280×720 f-theta fisheye model with principal point (636.6123046666667, 502.6123453333333), correct lens-shift signs, and supplied forward/backward polynomial coefficients, scaled consistently for any uniform resize. Preserve the exact supplied camera_to_ego transform, including translation (2.14359188079834, -0.08943792432546616, 1.6271625757217407) m, using ego +X forward/+Y left/+Z up and Blender camera -Z forward/+Y up/+X right, without axis flips.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP103",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the ego vehicle and camera rig maintain road-supported height, with the camera approximately 1.63 m above the local road-projected rear-axle datum, and stable upright roll and pitch relative to the local approach surface, without levitation, sinking, or erratic tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP104",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, the ego vehicle, lead white hatchback, cyclist and bicycle, turning silver station wagon, and right-branch cross-traffic car do not unintentionally interpenetrate one another or static structures, including raised islands, curbs, signposts, streetlight poles, the far embankment, and buildings. Normal tire/surface contact and the seated rider's contact with the bicycle are permitted; projected 2D occlusion is not 3D interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP105",
+          "quota_group": "B05",
+          "criterion": "During their visible intervals, the lead hatchback, turning station wagon, and right-branch car remain supported on their respective paved travel surfaces, without wheels floating or sinking. Throughout the clip, the bicycle with its seated rider likewise remains supported along the left path, marked crossing, splitter refuge, and right path.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Axle-Relative Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP106",
+          "quota_group": "B06",
+          "criterion": "During active forward travel, non-ego motor-vehicle wheels rotate forward about their axles relative to their bodies: the lead hatchback before approximately 2.0s and after approximately 4.25s, excluding its stationary wait; the station wagon during its visible travel within 0.0–7.333333s; and the right-branch car within 2.666667–7.958333s. Both bicycle wheels rotate forward relative to the bicycle frame throughout the cyclist's continuous ride.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Participant Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP107",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, the ego rig, lead hatchback, turning station wagon, dark right-branch passenger car, and cyclist with bicycle maintain continuous world position, orientation, and physical scale, without teleportation, heading snaps, or abrupt scale changes. Cyclist continuity also holds through partial occlusion by the splitter signpost and lead hatchback.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World-Space Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP108",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, roads, curbs, splitter and central islands, traffic signposts, streetlights, roadside buildings, and terrain—including the right foreground commercial building, opposite snow embankment, and dark building behind it—remain fixed in world coordinates, without drift, camera-locked motion, or unexplained visibility toggling or popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road and Path Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP109",
+          "quota_group": "S2",
+          "criterion": "The two-way approach terminates at a continuous left–right cross road as a three-way T-junction, with no straight-ahead fourth branch. Beyond the bicycle crossing, an elongated raised curbed central channelizing island extends leftward well beyond the base of its right-end turn-control post, ahead and left of the stopped hatchback, rather than forming only a small post pad. An open outgoing right-turn connection passes to its right into the right cross-road branch, and an open incoming left-turn connection passes to its left into the opposing access lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP110",
+          "quota_group": "S2",
+          "criterion": "Before the pedestrian/bicycle crossing near the junction mouth, a raised curbed splitter island separates the forward approach lane on its right from the opposing access lane on its left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP111",
+          "quota_group": "S5",
+          "criterion": "During 0.0–7.0s, a distinct paved/cleared off-carriageway pedestrian/bicycle path approaches the crossing along the left side of the access road from the tanka pylon area. It curves around a curbed snow/grass verge island separating it from the opposing motor-vehicle lane and meets the crossing's left end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP112",
+          "quota_group": "S5",
+          "criterion": "A separate paved pedestrian/bicycle path connects to the right end of the crossing and bends around the corner along the near side of the right cross-road branch. A curbed sidewalk/snow-verge boundary follows the approach lane right edge. Keep an open, usable connection through the crossing exit onto the path; the snow-covered edge does not establish an exact ramp or curb-height profile.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Crossing Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP113",
+          "quota_group": "S2",
+          "criterion": "In the opening approach views, a white diagonally hatched taper leads to the splitter-island nose, with a solid white left boundary and a broken white boundary beside the ego lane on its right. Do not add a separate parallel broken centerline next to this taper; no exact visible hatch count or diagonal slope angle is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP114",
+          "quota_group": "S2",
+          "criterion": "During 0.0–0.5s, a white right-turn directional arrow is painted on the foreground asphalt of the ego approach lane, pointing right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        },
+        {
+          "id": "CP115",
+          "quota_group": "S2",
+          "criterion": "During 3.5–7.958333s, the cross-road surface across the T-junction opening, in front of the access road and beside the central refuge, has no longitudinal white dashed centerline continuing straight across the opening.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP116",
+          "quota_group": "S2",
+          "criterion": "White pedestrian zebra stripes span both opposing and forward approach lanes through the splitter-refuge crossing area. Immediately on their cross-road side, two distinct parallel transverse rows of white square blocks bound the two edges of the adjacent bicycle crossing across the road mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs and Unsignalized Control",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP117",
+          "quota_group": "S3",
+          "criterion": "No vehicle, pedestrian, or cyclist signal heads or signal mast arms are present in the observed junction area: approach mouth, splitter and central islands, pedestrian/bicycle crossing, and near cross-road corners.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP118",
+          "quota_group": "S4",
+          "criterion": "During 0.0–7.25s, the post on the approach splitter's nose, left of the approach lane before the crossing, faces approaching traffic and carries a square blue-and-white pedestrian crossing sign with a white triangle and walking-person pictogram above a circular blue keep-right sign with a white diagonally down-right arrow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP119",
+          "quota_group": "S4",
+          "criterion": "At the right end of the central refuge beyond the crossing, ahead and slightly left of the approach lane, one post faces the approach and carries, from top to bottom: a circular blue mandatory right-turn sign with a white turning arrow; a yellow-ground, red-bordered circular no-left-turn sign with a dark left arrow crossed by a red diagonal slash; and a vertical blue-and-white striped marker.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP120",
+          "quota_group": "S4",
+          "criterion": "Just before the crossing at the right curb, one post carries an obliquely mounted rectangular blue street-name plate with a white border and lettering above a downward yellow-and-red yield triangle, with a blue circular mandatory-right-turn sign below. The yield and turn faces address approaching traffic. This nearer assembly moves out of the upper-right camera view during the final ego advance and is out of view at 7.958333s. No exact street-name or number transcription is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP121",
+          "quota_group": "S4",
+          "criterion": "Beyond the yield post beside the crossing's right end, a separate pole carries a square blue-and-white pedestrian crossing sign that remains fully within the right foreground view through 7.958333s. Its pictogram face is directed toward the approaching ego lane, with the same approach-facing orientation as the splitter crossing sign, rather than turned left away from that approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP122",
+          "quota_group": "S4",
+          "criterion": "Beyond the right crossing exit along the shared path, a post carries a circular blue shared pedestrian/bicycle path sign above a rectangular blue supplementary plate with opposed white vertical arrows indicating two-way path travel; it is visible across the clip and especially clear after 1.6s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP123",
+          "quota_group": "S4",
+          "criterion": "From approximately 1.6s through the end, a yellow-and-white diamond priority-road sign is visible on a separate post on the right cross-road branch beyond the shared-path sign, once the right foreground building no longer blocks the sightline to that sign. The building need not yet have completely left the camera view.",
+          "time_scope": {
+            "start_s": 1.6,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP124",
+          "quota_group": "S4",
+          "criterion": "A post near the left approach to the pedestrian/bicycle crossing carries a square blue-and-white pedestrian crossing sign throughout the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP125",
+          "quota_group": "S4",
+          "criterion": "On the left side of the junction, horizontal rectangular blue street-name/cycle-route direction plates with white borders and lettering are mounted near the left cycle-path streetlight and as a stacked pair on a post at the snow-embankment base between the left crossing sign and splitter sign.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP126",
+          "quota_group": "S4",
+          "criterion": "The distant keep-right marker on the right cross-street refuge presents a visible circular blue sign face rather than an edge-on orientation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Roadside Structures, Lighting, and Background",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP127",
+          "quota_group": "S5",
+          "criterion": "A thin wire fence with vertical posts is set back on the sloping right snow verge beyond the near-side path, between the pale foreground building and the cross-road corner, visible in the middle and closing views. The exposed near path edge and corner beside the yield/right-turn post have no continuous low tubular guardrail in the views from about 4.0s to the end. Keep the fence separate from this open foreground path boundary.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP128",
+          "quota_group": "S5",
+          "criterion": "During 0.0–3.0s, a static pale rectangular utility cabinet stands on the right sidewalk/verge beside the approach road, just ahead of the white commercial showroom.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP129",
+          "quota_group": "S5",
+          "criterion": "During 0.0–1.25s, a tall illuminated fuel-station pylon stands outside the left roadside and left path, displaying white tanka lettering and red price numerals.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP130",
+          "quota_group": "S5",
+          "criterion": "Tall curved streetlight poles with illuminated luminaires line the left approach roadside and both cross-road branches. Their curved arms extend inward across their respective local road edges over the adjacent roadway/path, rather than all arms sharing one fixed world yaw.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP131",
+          "quota_group": "S5",
+          "criterion": "A large pale/white commercial-frontage building occupies the right approach foreground in the opening views, with rectangular glazing and broad pale facade panels. Its near facade passes out of view as the ego advances: a narrow building portion remains at the right edge at 2.333333s and is absent by 2.5s. Do not prescribe hidden undercroft depth, support-column geometry or decorative window lighting that is not resolved in the video.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP132",
+          "quota_group": "S5",
+          "criterion": "A continuous raised snow-covered embankment slopes upward along the far side of the cross road opposite the approach mouth; it is neither flat ground nor a scalloped row of separate spherical domes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP133",
+          "quota_group": "S5",
+          "criterion": "A large dark multi-storey building stands across the T-junction behind the far-side snow embankment, roughly opposite the ego approach. Its precise commercial use is not established by the visible facade.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Lead Hatchback State and Yielding Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP134",
+          "quota_group": "S1",
+          "criterion": "One compact passenger hatchback with a pale/white body and dark roof is directly ahead of the ego vehicle throughout the clip. It stays in the right-hand approach lane, aligned toward the junction with its rear facing the recording camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP136",
+          "quota_group": "D1",
+          "criterion": "The lead hatchback waits just short of the pedestrian/bicycle crossing during approximately 2.0–4.0s while the cyclist crosses from left to right. Around 4.25–4.5s it begins a slow forward creep while the cyclist is still proceeding toward the right exit, then continues advancing slowly. At 7.5s and 7.958333s its rear remains over the zebra-crossing area, with stripes beneath/behind the rear bumper rather than the whole car having cleared the crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP137",
+          "quota_group": "D2",
+          "criterion": "The lead hatchback high-mounted center stop lamp follows an on–off–on–off sequence: on in the opening and at 1.416667s; off in the 1.458333s, 1.666667s and 1.916667s observations; on again by 1.958333s and during the waiting phase including 4.125s; off by 4.166667s and in the later advance views. Both outer rear lamps remain visibly red, with brighter/larger luminous regions in the center-lamp-on phases and dimmer/smaller regions in the intervening and final off phases. These observations do not require calibrated brightness or an exact electrical flash model.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Cyclist Identity, Crossing Ride, and Occlusion",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP138",
+          "quota_group": "S1",
+          "criterion": "One visible cyclist rides seated on a two-wheeled bicycle, wearing a pale helmet and high-visibility upper clothing with orange-toned sleeves; a dark bag is carried beside/over the rear wheel. No additional cyclist or pedestrian is visible in the observed crossing and connected path area. Bicycle motor assistance and hidden hand details are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP140",
+          "quota_group": "D3",
+          "criterion": "The cyclist rides continuously from the separate left path, crosses the opposing access lane, splitter refuge and ego approach lane from left to right, then follows the separate right path away. Around 2.8–3.25s the splitter pole briefly occludes the rider/bicycle. Around 3.75–4.75s the cyclist passes farther from the camera than the lead hatchback: its body hides the bicycle and lower rider, while the pale helmet is visible above the roof in the middle of this interval. After emerging on the hatchback right, the cyclist passes farther from the camera than the separate right pedestrian-crossing pole around 5.5–5.75s, with its stem briefly in front of bicycle/rider detail, then continues on that post image-right side along the right path through the end. Do not require a precise arm gesture or continuously exposed upper clothing during occlusion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP141",
+          "quota_group": "D2",
+          "criterion": "From 5.75s through the end, an illuminated red rear lamp is visible on the bicycle as the cyclist rides away along the right off-carriageway path.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Station Wagon Turn and Opposing-Lane Occupancy",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP142",
+          "quota_group": "S1",
+          "criterion": "During 0.0–4.5s, the visible opposing-lane segment left of the approach splitter, from the ego vehicle up to the pedestrian/bicycle crossing, contains no motor vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP144",
+          "quota_group": "S6",
+          "criterion": "The cross-road vehicle that turns into the opposing access lane is one silver passenger station wagon/estate, distinct from the lead hatchback and the later right-branch car. In the opening approximately 0.0–0.4s it is partly visible in the gap between the hatchback right side and the right-curb yield post. Its front/headlamp region is visible to the hatchback left by 1.25s; during approximately 2.0–3.5s the visible estate there has its front and white headlights oriented leftward toward the junction turn. This identity/placement item does not prescribe a separate exit-time envelope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP145",
+          "quota_group": "D1",
+          "criterion": "During 0.0–2.0s, the silver station wagon moves continuously forward and leftward along the cross road toward the access-road mouth, without reversing or moving away from that mouth. It then turns left on the left side of both central and splitter islands, crosses the opposing-lane pedestrian/bicycle crossing, and enters the opposing access lane. The cyclist clears that crossing half by approximately 3.5–3.75s before the wagon traverses it around 5.5–7.0s. The wagon departs through the lower-left edge: it is still partly visible at 7.0s and as a small edge fragment at 7.333333s, and has completely exited by 7.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP146",
+          "quota_group": "D2",
+          "criterion": "During the observed late left turn around 5.0–6.0s, the silver estate has an amber/orange flashing indicator at its visible left-front/left-side region, distinct from the white headlights. The lamp region is brighter at 5.125s, reduced at 5.375s and 5.625s, and brighter again at 5.875s and 6.0s. Do not prescribe the exact flash period, initial illumination time, or visibility through the foreground pole or other occlusion.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Right-Branch Cross-Traffic Arrival",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP149",
+          "quota_group": "D1",
+          "criterion": "A second passenger car, distinct from the silver estate, approaches leftward along the right cross-road branch. The exposed gap beyond the shared-path post is clear of approaching vehicles/headlights at 1.625s, 2.0s and 2.125s; the second car headlights are partly visible at the far-right edge by 2.5s, followed by a developing body silhouette and continued leftward travel relative to fixed roadside posts. In the closing views it remains much smaller in perspective than the foreground hatchback: its body spans the separate right pedestrian-crossing post sightline at 6.666667s, is image-left of that post by 7.0s, is still separated from the hatchback at 7.333333s and 7.5s, and is partially hidden behind the hatchback right side at 7.958333s. No completed passage into the left cross-road branch is visible by the end; a hidden stop, turn or lane change is not established.",
+          "time_scope": {
+            "start_s": 1.625,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Approach, Pause, and Resumed Advance",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP150",
+          "quota_group": "D1",
+          "criterion": "During 0.0–3.75s, the ego vehicle advances in the right-hand approach lane, passes over the painted right-turn arrow, and closes toward the lead hatchback and signs. Around 3.75–5.0s, it decelerates to a waiting pause or near-stop behind the hatchback. Around 5.25s it resumes slow forward travel, following the hatchback up to the pedestrian zebra crossing through 7.958333s, without reversing or completing a turn.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "question_policy": {
+    "mode": "scene_applicability_fixed_bank_v2",
+    "bank_id": "bev_compliance_fixed_v2_en",
+    "bank_sha256": "d2f5a63e82be3ec20d05ce8a008aefdf04c9b78cafd5d67cbd3ba96fa106eda9",
+    "case_id": "it2c_018",
+    "selected_question_ids": [
+      "C1",
+      "C2",
+      "C4",
+      "T1",
+      "T2",
+      "T3",
+      "M1",
+      "M2",
+      "M4",
+      "T4"
+    ]
+  },
+  "categories": [
+    {
+      "id": "collision",
+      "title": "Collisions and interpenetration",
+      "questions": [
+        {
+          "id": "C1",
+          "kind": "universal",
+          "features": [
+            "motor_collision"
+          ],
+          "question": "Have any motor vehicles collided with one another or had their bodies interpenetrate?"
+        },
+        {
+          "id": "C2",
+          "kind": "universal",
+          "features": [
+            "pedestrian_collision"
+          ],
+          "question": "Have any motor vehicles struck pedestrians or passed through their bodies?"
+        },
+        {
+          "id": "C4",
+          "kind": "universal",
+          "features": [
+            "static_collision"
+          ],
+          "question": "Have any motor vehicles struck or penetrated buildings, trees, guardrails, or other streetscape fixtures?"
+        }
+      ]
+    },
+    {
+      "id": "topology",
+      "title": "Road topology, markings, and streetscape",
+      "questions": [
+        {
+          "id": "T1",
+          "kind": "universal",
+          "features": [
+            "road_connectivity"
+          ],
+          "question": "Do road segments, lanes, and access points connect continuously, with clear arrangements for same-direction, opposing, or one-way traffic?"
+        },
+        {
+          "id": "T2",
+          "kind": "universal",
+          "features": [
+            "road_markings"
+          ],
+          "question": "Are lane lines, center dividers, road-edge markings, stop lines, and other road markings positioned appropriately and drawn with suitable line types?"
+        },
+        {
+          "id": "T3",
+          "kind": "universal",
+          "features": [
+            "streetscape"
+          ],
+          "question": "Are buildings, trees, landscaping, guardrails, and other streetscape elements placed appropriately, without encroaching on traffic lanes or blocking pedestrian routes?"
+        },
+        {
+          "id": "T4",
+          "kind": "conditional",
+          "trigger_feature": "junction",
+          "features": [
+            "junction_crossing"
+          ],
+          "question": "Are crosswalks and stop lines placed appropriately at junctions, and do both ends of each crosswalk connect to walkable routes?"
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "title": "Motion and parking",
+      "questions": [
+        {
+          "id": "M1",
+          "kind": "universal",
+          "features": [
+            "motor_motion"
+          ],
+          "question": "Are motor vehicles traveling in reasonable locations and directions with appropriate maneuvers, or do they leave traversable areas, travel against traffic, or run red lights?"
+        },
+        {
+          "id": "M2",
+          "kind": "universal",
+          "features": [
+            "pedestrian_motion"
+          ],
+          "question": "Are pedestrians walking in appropriate locations and moving sensibly, or do they enter motor-vehicle travel areas inappropriately or cross against a red signal?"
+        },
+        {
+          "id": "M4",
+          "kind": "universal",
+          "features": [
+            "stopping"
+          ],
+          "question": "Are vehicles parked, waiting, or temporarily stopped in appropriate locations, without blocking lanes or access points, crossing stop lines, or occupying crosswalks?"
+        }
+      ]
+    }
+  ]
+}

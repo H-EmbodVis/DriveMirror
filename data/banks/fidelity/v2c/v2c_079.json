@@ -1,0 +1,554 @@
+{
+  "case_id": "v2c_079",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather, Lighting and Wet Pavement",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP101",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene has overcast daytime illumination, a uniformly gray or white cloud-covered sky, soft shadowless diffuse lighting, and wet reflective asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP102",
+          "quota_group": "B02",
+          "criterion": "Throughout the sequence, reproduce the supplied f-theta fisheye polynomial projection, principal point (cx=640.047078, cy=504.794230 on the 1280×720 grid, with uniform scaling and effective image-grid shift agreement), and full supplied 4×4 camera_to_ego rotation and translation [2.0086, -0.0431, 1.3380] m within standard floating-point storage tolerance. Use the rear-axle road-projected ego frame (+X forward, +Y left, +Z up) and one consistent pixel-grid-to-Blender-camera axis convention.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Upright Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP103",
+          "quota_group": "B03",
+          "criterion": "Throughout the sequence, the ego rear-axle road-projected origin and camera rig maintain source-consistent local ground-supported height and stable upright roll and pitch relative to the approach and circulatory road surfaces, without levitation, pavement sinking or anomalous tipping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Clearance",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP104",
+          "quota_group": "B04",
+          "criterion": "Throughout the sequence, all modeled moving participants—including ego, the leading white rigid box truck and distant oncoming valley-road vehicles—remain free of unintended solid-body interpenetration with each other and fixed structures, including raised islands, the central sculpture, signs/posts, delineators, streetlights, guardrails, hedges and buildings. Normal tire-to-road support contact is permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Leading Truck Tire Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP105",
+          "quota_group": "B05",
+          "criterion": "Whenever the leading white rigid box truck is present, its front and rear tires remain supported by the local road throughout approach, entry and circulation. During 0.0–4.5s there is no visible hovering or sinking. During 4.5–7.958333s, the rear axle and front axle approximately 7.6 m ahead along the chassis conform to circulatory-road elevation, lateral cross-slope and uphill exit grade without hovering or sinking by more than 0.08 m.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Leading Truck Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP106",
+          "quota_group": "B06",
+          "criterion": "Throughout the sequence, whenever the leading white rigid box truck is present and advancing, its wheels rotate forward about their axles relative to the truck body rather than remaining fixed relative to the chassis.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Participant Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP107",
+          "quota_group": "B07",
+          "criterion": "Throughout the sequence, ego and its camera rig, the leading truck, and any visibly present distant oncoming valley-road vehicle evolve continuously in world position and orientation without teleportation, abrupt position jumps or orientation snaps. Visibly present non-ego vehicles also maintain constant physical 3D scale without time-varying rescaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Stability and Visibility Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP108",
+          "quota_group": "B08",
+          "criterion": "Throughout the sequence, all modeled static roads, islands, sculpture, signs, posts, streetlights, guardrails, barriers, vegetation, fences and buildings remain fixed in world coordinates and persist consistently when unoccluded within the camera view. They must not drift, slide, follow the camera or pop into/out of existence. Normal field-of-view entry/exit and occlusion are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Leading Truck Identity and Initial Lane Geometry",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP109",
+          "quota_group": "S1",
+          "criterion": "Throughout the sequence, a single large white rigid two-axle box truck leads ego. It has one rigid cab-and-box chassis and a white enclosed cargo body, rather than being a passenger car, van, bus, two-wheeler, three-axle truck or articulated tractor-semitrailer.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP110",
+          "quota_group": "S6",
+          "criterion": "During 0.0–3.0s, when present, the leading truck occupies ego's right-hand entry lane between the white centerline and right edge line. Its rear cargo doors and bumper face the camera while it heads away along the lane. The cargo body occupies a substantial part of the lane width at its depth, with visible lateral clearance; no precise width percentage is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Traffic Occupancy, Vulnerable Road Users and Valley Sightline",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP111",
+          "quota_group": "S1",
+          "criterion": "Other than ego and the leading truck, no vehicle occupies the visible, unoccluded opposing exit lane left of the approach road before its splitter during 0.0–4.5s, or the visible, unoccluded roundabout circulatory roadway during 3.0–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP112",
+          "quota_group": "S1",
+          "criterion": "During 1.0–3.5s, the visible near right-hand sidewalk and grass verge before the roundabout entry yield sign are free of pedestrians and cyclists.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP113",
+          "quota_group": "D3",
+          "criterion": "Throughout the sequence, no pedestrian or cyclist crosses or enters any visible, unoccluded carriageway of the two-lane approach, roundabout entry, circulatory roadway or near branch mouths.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP115",
+          "quota_group": "D1",
+          "criterion": "The distant oncoming traffic becomes discernible as the circulating truck shifts left in the camera view and the valley-road sightline opens. In the exposed corridor immediately right of the truck during approximately 1.25–5.125s, no oncoming vehicle or illuminated white headlights are discernible. By approximately 5.75–6.0s, at least one distant motor vehicle with white headlights is visible beyond the valley-mouth splitter. Through 7.958333s it approaches the roundabout on the incoming side of the valley road, left of the outgoing lane, and remains outside the circulatory roadway. Preserve this early-to-late visibility and approach sequence without imposing an exact first-visibility frame or a precise distant vehicle model or count.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Road Topology, Islands and Side Accesses",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP116",
+          "quota_group": "S2",
+          "criterion": "During 0.0–4.75s, the approach is a two-lane two-way road with one right-hand forward lane entering the roundabout and one left-hand opposing lane leaving it. A raised, curbed splitter at the approach mouth physically separates these entry and exit lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP117",
+          "quota_group": "S2",
+          "criterion": "During 0.0–1.875s, an unpaved/gravel pull-off and access apron on the left approach side, in front of the access barrier, directly adjoins the opposing lane's left white edge line in the foreground, without a continuous raised curb, wall or elevated grass strip obstructing the access opening.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.875
+          }
+        },
+        {
+          "id": "CP118",
+          "quota_group": "S2",
+          "criterion": "During 0.375–2.0s, the paved residential driveway in front of the right-side white house interrupts the grass verge and connects directly to the approach lane's right edge.",
+          "time_scope": {
+            "start_s": 0.375,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP119",
+          "quota_group": "S2",
+          "criterion": "During 3.0–7.25s, a raised circular central island with a curbed stone or paved perimeter apron is surrounded by one continuous, undivided asphalt circulatory lane. Between the branch openings, this ring remains paved and connected around the island, without unpaved gaps or angular grass/terrain notches intruding into its passage space.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP120",
+          "quota_group": "S2",
+          "criterion": "During 5.75–7.958333s, a two-lane two-way valley branch continues straight ahead from the roundabout. Its mouth splitter lies between the outgoing right-hand lane and incoming left-hand lane: outgoing traffic passes right of it, incoming traffic left of it, and its downstream taper converges into the opposing-lane division rather than placing both lanes to its right.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP121",
+          "quota_group": "S2",
+          "criterion": "During 3.958333–7.958333s, a paved branch connects on the roundabout's left side, beyond the straight-ahead valley branch in counterclockwise order, and ascends the wooded hillside along a smooth continuous curve without sharp polygonal zig-zags or an abrupt grade kink.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Lane, Edge and Junction Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP122",
+          "quota_group": "S2",
+          "criterion": "The approach-marking layout has an upstream broken white centerline visible during 0.0–2.5s. Approaching and alongside the splitter zone during 2.0–4.75s, this transitions into a continuous solid white line along the left edge of ego's right-hand entry lane, painted on exposed asphalt all the way to the transverse dashed white yield line. The solid line must not remain dashed, disappear or be buried/interrupted by a raised splitter curb. Within the 3.5–5.25s observation window, the terminating yield line crosses that entry lane where it meets the outer edge of the roundabout circulatory roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP124",
+          "quota_group": "S2",
+          "criterion": "During 0.75–2.0s, the approach's white right edge line becomes dashed across the residential driveway mouth in front of the white house.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP125",
+          "quota_group": "S2",
+          "criterion": "During 2.666667–4.75s, at the opposing exit throat of ego's two-way approach road, left of the entry splitter, the solid white outer-left edge line curves around the road boundary and a transverse dashed white boundary marks the throat.",
+          "time_scope": {
+            "start_s": 2.666667,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP126",
+          "quota_group": "S2",
+          "criterion": "When the valley branch is exposed during 5.75–7.958333s, its markings include a longitudinal dashed white centerline. During approximately 6.666667–7.958333s, a compact tapered white splitter outline encloses the direction-sign delineator posts, and a curved dashed white line crosses the incoming left-hand throat from the splitter toward the circulatory roadway. In the late views around 7.0–7.958333s, a separate curved row of white dashes crosses the outgoing right-hand mouth toward its outer right edge line. The oblique rightmost dash belongs to this outgoing-mouth row; it does not establish a separate downstream access or a new line branching off the road edge.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP128",
+          "quota_group": "S2",
+          "criterion": "During 7.333333–7.958333s, dashed white give-way markings and a painted white splitter boundary are visible on exposed far-left roundabout-throat asphalt to the left of the exiting white truck.",
+          "time_scope": {
+            "start_s": 7.333333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Traffic Signs and Unsignalized Control",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP129",
+          "quota_group": "S4",
+          "criterion": "During 3.0–6.75s, a circular blue mandatory-direction sign with a white rightward arrow stands on the central island's right outer perimeter facing ego's approach. During 3.958333–7.0s, there is no second forward-facing blue right-arrow disc on the far uphill exit verge to the right of the central island.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP130",
+          "quota_group": "S4",
+          "criterion": "During 6.5–7.958333s, the far-left uphill branch mouth above/beside the outer-left guardrail shows both a small rectangular green direction board with white arrow/lettering and the gray reverse of an inverted triangular give-way sign.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP131",
+          "quota_group": "S4",
+          "criterion": "During 1.0–4.75s, a red-bordered white inverted triangular give-way sign on a continuous vertical post stands on the right grass verge immediately before the roundabout entry, facing ego's approach.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP132",
+          "quota_group": "S4",
+          "criterion": "At the approach splitter, a yellow rectangular board with a red right-pointing chevron faces ego at the island nose during 0.0–4.5s. Immediately behind it during 2.0–4.958333s, a wide rectangular direction board stands on two vertical posts, angled away so its gray reverse face is visible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.958333
+          }
+        },
+        {
+          "id": "CP133",
+          "quota_group": "S4",
+          "criterion": "During 0.0–2.958333s, a vertical post on the left verge of the two-way approach carries circular and triangular sign plates facing opposing traffic, exposing their gray reverse faces to ego.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.958333
+          }
+        },
+        {
+          "id": "CP134",
+          "quota_group": "S4",
+          "criterion": "During 0.0–6.5s, where unoccluded, a fluorescent yellow rectangular restriction board faces the entry approach. It displays a red-bordered white circular restriction symbol with a dark goods-vehicle silhouette. The board stands beyond the central island near the far-side uphill-branch guardrail, behind the sculpture and the island's blue right-arrow sign in scene depth. In the changing camera view it lies left of the blue sign in the earlier views, nearly above it around 5.75s, then to its right around 6.0–6.25s, and becomes partly hidden by the truck around 6.5s. These changes are viewing parallax and occlusion of one fixed sign, not sign motion or a board mounted inside the sculpture.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP136",
+          "quota_group": "S4",
+          "criterion": "During 6.0–7.958333s, the valley-mouth splitter carries a low horizontal white direction board whose lettered face is visible from the roundabout, with dark destination lettering on two lines and a rightward arrow. During 6.666667–7.958333s, a separate pale rectangular plate on an upright post is visible obliquely immediately above the board's right portion. Preserve the relative mounting and visible orientation. Exact destination spelling and tiny surface details are not requirements, and the upper plate's front/back identity, specific symbol and traffic applicability remain unresolved.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP137",
+          "quota_group": "S3",
+          "criterion": "Throughout the sequence, no electronic vehicle or pedestrian traffic-signal heads appear at the approach entry, central island or visible branch mouths.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Right-Side Residential Frontage and Roadside Cross-Section",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP138",
+          "quota_group": "S5",
+          "criterion": "During 0.0–2.0s, a dark brown wooden boundary fence adjoins the far end of the tall foreground right-hand hedge along the property's side boundary, beside the residential driveway and forecourt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP139",
+          "quota_group": "S5",
+          "criterion": "During 0.0–4.5s, a two-story white-walled house with a dark pitched roof stands on the right of the approach, set back behind the driveway and hedge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP140",
+          "quota_group": "S5",
+          "criterion": "Throughout the sequence, excluding the residential driveway opening in front of the right-side white house, the right edge of the approach, roundabout entry curve and outgoing valley branch meets a low/flush shoulder and grass strip at the painted white edge line, without a parallel elevated bright-white or pale-gray curb strip. During 1.0–7.958333s, exposed stretches past the driveway and around the outer right curve toward the valley branch show a gray paved footpath between the narrow grass verge and a continuous trimmed green hedge set back from the carriageway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Roadside Guardrails, Delineators, Access Barrier and Fork Streetlight",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP141",
+          "quota_group": "S5",
+          "criterion": "During 0.0–4.75s, a low metal guardrail borders the outer-left edge of the approach road's opposing exit lane. It starts beyond the left red-and-white access barrier and curves around that exit throat while leaving the lane open.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP142",
+          "quota_group": "S5",
+          "criterion": "During 4.5–7.958333s, a low metal guardrail borders the far-left roundabout branch connection's outer-left edge without obstructing the roadway.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP143",
+          "quota_group": "S5",
+          "criterion": "During 1.5–4.75s, white delineator posts with black reflector bands and slender vertical orange snow-pole extensions flank the yellow rightward chevron board at the approach splitter nose, independently of whether its raised curb is present.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP144",
+          "quota_group": "S5",
+          "criterion": "During 3.5–7.0s, a row of white delineators with black reflector bands and vertical orange snow-pole extensions stands on the right grass verge around the entry curve and outer roundabout perimeter, outside and right of the painted white road-edge line.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP145",
+          "quota_group": "S5",
+          "criterion": "During 6.0–7.958333s, two white delineator posts with black reflector bands and vertical orange snow-pole extensions stand on the valley-mouth splitter, flanking the low horizontal white direction board.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP146",
+          "quota_group": "S5",
+          "criterion": "During 5.333333–7.958333s, a tall slender streetlight stands beyond the circulatory roadway on the fork wedge between the uphill and straight-ahead valley branches, in front of the bare deciduous tree. During 6.666667–7.958333s, it remains visibly exposed to the circulating truck's right.",
+          "time_scope": {
+            "start_s": 5.333333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP151",
+          "quota_group": "S5",
+          "criterion": "During 0.0–2.5s, a static red-and-white striped horizontal access barrier bar mounted on posts stands on the left side of the approach road, set back behind the left pull-off area and before the left approach metal guardrail.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Central-Island Open Crown Sculpture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP147",
+          "quota_group": "S5",
+          "criterion": "During 0.0–7.0s while the central island is within view, an open three-pronged metallic arch/crown sculpture stands on it, enclosing a golden sphere or bulb near its upper center and preserving partial see-through sightlines across the island.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego and Leading Truck Roundabout Traversal",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP148",
+          "quota_group": "D1",
+          "criterion": "Throughout the sequence, ego advances continuously without stopping or reversing along the right-hand approach lane, passes right of the raised entry splitter, enters the roundabout and circulates counterclockwise with the central island on its left, aligning toward the valley branch's outgoing right-hand lane. The right-verge yield sign passes out of the right camera boundary around 4.65–4.95s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP149",
+          "quota_group": "D1",
+          "criterion": "Whenever present, the leading truck continues forward without a visible stop or reversal. Its rear bumper clears the entry yield line during approximately 2.75–4.0s, ahead of ego while ego is still behind that line. It then follows the counterclockwise circulatory lane with the central island on its left. During the later views it passes left of the valley-mouth splitter without entering the outgoing valley lane. By the final second its visible trajectory turns into the marked, guardrailed left uphill exit, following that exit's initial road corridor. Assess the visible road-relative path; the cab is partly obscured by the cargo body, and the clip ends during the departure.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Leading Truck Rear Lighting and Exit Indicator",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP150",
+          "quota_group": "D2",
+          "criterion": "Whenever the leading truck is present, red tail/marker lamps at both ends of its lower rear bumper remain visibly illuminated throughout. Its outer-right rear indicator performs an on–off–on sequence during 6.666667–7.958333s: lit in the first pulse around 6.7–7.1s, unlit in the intervening interval around 7.1–7.5s, and lit again from about 7.5–7.6s through the end. These phase boundaries are approximate and allow the visible dimming/brightening at transitions, rather than prescribing exact binary switching frames. Lit pulses are distinctly yellow-amber rather than red and produce a visible yellow-amber wet-road reflection beneath the right rear corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

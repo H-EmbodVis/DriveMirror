@@ -1,0 +1,541 @@
+{
+  "case_id": "nuscenes_v2c_007",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Frame-Zero Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00 s, depict diffuse overcast daytime illumination over the streetscape and wet reflective asphalt, without nighttime darkness, sharp direct-sun shadows, or snow cover.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied perspective pinhole intrinsics: 1280×720 base resolution, fx = fy = 1002.2504816948244, cx = 661.2704918251184, cy = 375.9877300979665, or exact uniform resolution scaling. Apply the supplied 4×4 camera_to_ego transform, including translation [1.7220056848, 0.0047545329, 1.494912919] m and its forward-looking orientation, relative to the ego rear-axle road-surface origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Upright Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, maintain source-consistent ego and camera support height relative to the local road: the rear-axle road-surface origin is at z = 0, the camera is approximately 1.495 m above the road, and pitch and roll remain stably upright relative to that surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, no moving or parked vehicle or sidewalk pedestrian may undergo unintended visible 3D solid-body interpenetration with another participant or static structure, including barriers and screening, the setback barrier return, site containers, the median and crash barrel, curbs, kiosks, and buildings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Moving-Vehicle Road Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During visible road travel throughout the clip, the lead dark SUV, other present same-direction moving vehicles, both oncoming dark sedans, and the approaching city bus must remain vertically supported by their local roadway surfaces without visibly floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving-Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During their visible forward rolling travel, the lead dark SUV, both oncoming dark sedans, and the approaching city bus must have wheels rotating forward about their wheel axles relative to their bodies rather than sliding with rigid, non-spinning wheels.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Temporal and Identity Stability",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, moving vehicles must change world position and yaw continuously without teleportation or abrupt trajectory/heading jumps. All visible participants, including parked vehicles and pedestrians, must retain consistent 3D scale and continuous presence whenever unoccluded, without abrupt rescaling or unexplained flicker.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Scene World-Coordinate Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, the roadway, curbs, barriers, fences, median island, commercial buildings, site containers, billboards, and traffic signs must remain fixed in world coordinates without camera-following drift or unexplained visibility popping. Normal field-of-view entry/exit and occlusion are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road and Lane Marking Systems",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "In the opening views during 0.00–2.00 s, a white ladder-style crosswalk spans the roadway, with longitudinal white bars between transverse boundary lines. Preserve the visible adjoining white strokes at its left end beside the paved entrance apron, without assigning an additional independently defined apron-transition line to the partly obscured paint.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "Where exposed during 1.50 s to the end, a double solid yellow centerline separates the two traffic directions. Toward the far junction, its two yellow boundaries diverge around the separator and yellow crash barrel, with the forward passage on their right and the opposing passage on their left. This is one fixed painted layout revealed by the advancing view.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "In the views around 2.00–3.60 s, a green rectangular pavement panel in the ego forward travel lane bears a white bicycle symbol and two forward-pointing chevrons.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 3.6
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "Where visible during 2.00–7.00 s, broken white longitudinal strokes mark the roadward edge of the left curbside parking strip, between the parked row and the opposing through lane. Retain the separate short local parking-end strokes where exposed, without turning them into repeated diagonal buffer hatching.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S2",
+          "criterion": "From 6.67 s to the end, a solid white longitudinal edge line runs along the right side of the forward lane across the recessed paved opening in the construction barriers.",
+          "time_scope": {
+            "start_s": 6.67,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S2",
+          "criterion": "From 7.00 s to the end, white transverse/channelizing pavement markings cross the far-junction approach beyond the yellow crash barrel, ahead of the lead SUV and near the yield sign.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road Topology, Median, and Access Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "From 1.50–4.25 s, the corridor between the left parking strip and right barrier has exactly one active forward lane on the right and one opposing lane on the left. From 4.50 s onward, an upright yellow cylindrical crash barrel marks the median nose. From 6.375 s onward, a pale, roughly rectangular base area is visible around the barrel's foot within the widened yellow-bounded median separator, between the right forward passage and left opposing approach. From 5.50 s onward, that left approach remains continuously open and unobstructed to the far junction and approaching bus.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "During 0.00–6.00 s, a continuous joined concrete jersey-barrier wall topped with continuous orange-red construction screening borders the forward lane from beyond the foreground crosswalk. During 6.00 s to the end, the view reveals this near wall ending at a recessed paved access gap opposite the median, with another screened barrier section continuing farther ahead at a setback on the right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "From 0.00–1.50 s, an open-view metal mesh work-site gate stands at the right foreground construction entrance, accompanied by stationary orange-and-white reflective channelizer posts/cones linked by orange warning tape.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S5",
+          "criterion": "In the opening view, a short orange barrier stands at the extreme foreground left beside the paved entrance apron adjoining the crosswalk, in front of the white dome and blue-framed pylon at the left entrance. Preserve its visible position while allowing normal field-of-view exit.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.67
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic, Construction, and Development Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S4",
+          "criterion": "From 6.50 s to the end, a post-mounted inverted-triangular yield sign with a red border and white interior stands in the far-junction island area beyond the yellow crash barrel, with its front face toward the approaching roadway.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S4",
+          "criterion": "During 0.00–1.50 s while visible, an orange rectangular warning panel with stacked dark lettering is mounted at the near leading end of the right construction fence, just beyond the crosswalk. Its lettered face is directed toward the approaching roadway; exact wording is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S4",
+          "criterion": "Across 0.00–7.75 s, the right construction enclosure carries two large elevated rectangular development boards, near 'PARCEL K' and far 'HYATT PLACE', above the fence/containers, plus a red rectangular 'SUFFOLK' contractor board on the fence face. In the closer views during 1.50–3.25 s for 'PARCEL K' and 5.50–7.75 s for 'HYATT PLACE', the prominent white identifying lettering runs vertically along blue face/spine strips beside the white-framed architectural rendering panels. Smaller horizontal captions coexist with these vertical identifiers; preserve that layout without requiring a transcription of unreadable small print.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.75
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S4",
+          "criterion": "From 0.00–2.67 s, a vertical post at the left sidewalk curb, between the pedestrian advertising kiosk and parked dark utility pickup, carries a rectangular white-and-red parking/traffic regulatory sign facing the roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.67
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S4",
+          "criterion": "From 3.95 s to the end, a small post-mounted diamond sign with a pale-yellow appearance stands at the far junction beyond the left parked row, to the right of the low amber warning unit and left of the bus approach as viewed from the camera. Preserve its diamond outline, supporting post, location, and obliquely visible plate arrangement. The available native views do not securely distinguish its front from its back or resolve its symbol/text and road applicability; those details are not prescribed.",
+          "time_scope": {
+            "start_s": 3.95,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Far-Junction Amber Warning Unit",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, a compact, low-standing amber warning unit is at the far-left junction beyond the parked postal van and silver driveway sedan. Retain its low, compact appearance relative to the nearby cars and storefronts rather than substituting a large elevated arrow board. Show intermittent amber illumination rather than continuously bright emission: it is bright around 5.00 s, dim in the views at approximately 5.83 s and 6.04 s, and bright again around 7.00 s. These observations do not prescribe an exact flash period or an absolute mounting height.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Right-Side Construction Interior",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "From 3.50–6.25 s, a row of white rectangular modular storage containers stands immediately behind the right construction fence, with upper walls and rooflines visible above the orange-red screening.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Left Commercial Streetscape",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S5",
+          "criterion": "From 0.00–1.50 s, a large white arch-supported tensile dome and a tall freestanding blue-framed commercial pylon with an illuminated cyan/white rectangular display stand on the left behind the entrance pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, continuous one-to-two-storey commercial buildings border the left sidewalk behind the parked row: a long single-storey dark storefront row followed by a two-storey white 'YANKEE LOBSTER' corner building with a red awning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S5",
+          "criterion": "In the later close views from about 6.50 s to the end, a low orange barrier segment is visible near the left curb immediately behind the parked postal van, in front of the white corner building. Preserve its exposed low, block-like form and location.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Parked Vehicles and Their Lighting",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "S6",
+          "criterion": "Across the clip, the left curbside parking strip lies between the raised sidewalk and the opposing through lane. The contiguous row between the foreground crosswalk and far corner driveway contains six vehicles in near-to-far order: a dark utility pickup, two dark sedans, a dark crossover/SUV, a white crossover/SUV, and a white postal step delivery van. They are parked approximately parallel to the curb with fronts toward the foreground crosswalk, and remain fixed relative to the curb and storefronts while visible. The separate crosswise driveway sedan is outside this row.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S6",
+          "criterion": "From 6.50 s to the end, a stationary silver/light-grey sedan sits crosswise in the left junction driveway beyond the postal van, beneath the corner building's red awning, approximately perpendicular to the main corridor with its front facing rightward toward the roadway.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "D2",
+          "criterion": "During 0.00–4.50 s while its front is visible, the parked dark utility pickup shows both front lamps visibly illuminated, with corresponding bright wet-road reflections where visible. While its cab roof is visible during 0.75–4.00 s, its row of amber cab-roof marker lights is illuminated. Match this visible lighting appearance without prescribing a high- or low-beam mode.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "D2",
+          "criterion": "While the parked postal van front is visible from 4.00 s to the end, its main round headlamp faces do not show conspicuous bright white emission. In the closer views from about 6.50 s onward, small lower amber front lamps are visibly lit. Match the observed lamp appearance without prescribing an electrical switch setting or beam mode.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Umbrella Pedestrians Beside the Kiosk",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP056",
+          "quota_group": "D3",
+          "criterion": "During 0.00–1.25 s while visible, two pedestrians under umbrellas are beside a freestanding rectangular advertising kiosk on the raised left sidewalk near the foreground crosswalk. The kiosk and pedestrians remain behind the curb, and the pedestrians stay in this sidewalk area without entering the roadway or crosswalk. Exact body immobility or a particular walking cycle is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Forward Route and Clear Following Space",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP059",
+          "quota_group": "D1",
+          "criterion": "The ego advances continuously forward in the right-hand lane, fully crossing the foreground ladder crosswalk during 0.00–2.50 s. During 2.50 s to the end, it continues right of the double yellow centerline and approaches along the right side of the median island and yellow crash barrel, without stopping, reversing, or crossing left of the yellow markings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, the visible forward-lane roadway between the camera and lead dark SUV remains entirely clear of additional vehicles and physical obstacles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Same-Direction Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP062",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, the lead dark SUV progresses forward toward the far junction without stopping or reversing. In the earlier corridor it follows the right-hand forward lane between the yellow centerlines and the construction barrier. In the later views it follows the gentle rightward bend of the channelized passage, passing to the right of the separator nose and yellow crash barrel while staying on the roadway rather than turning into the right-side access opening.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "D2",
+          "criterion": "Throughout the clip, both left and right red rear tail lights of the lead dark SUV remain continuously illuminated.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "D1",
+          "criterion": "In the opening 0.00–2.00 s views, another same-direction dark vehicle is ahead and slightly right of the immediate lead SUV, with a small white car farther ahead in the opening frame. The dark vehicle continues along the roadway toward its rightward continuation and is still partly visible ahead/right of the lead SUV around 5.50–6.00 s near the barrier end. Allow intervening overlap and subsequent occlusion; do not require visibility through 6.50 s or infer entry into the construction site.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Oncoming Sedan Passages",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP067",
+          "quota_group": "D1",
+          "criterion": "During the opening to about 2.25 s, the first dark sedan approaches front-first toward the crosswalk in the opposing lane, left of the yellow centerlines and roadward of the parked row. It passes the ego on the left around 1.75–2.25 s and exits the left view edge. Its trajectory does not impose a requirement that other distant traffic remain completely hidden during the opening.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D2",
+          "criterion": "While approaching during 0.00–2.00 s, the first oncoming dark sedan presents its front toward the camera with both white front headlights visibly illuminated.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D1",
+          "criterion": "The second dark sedan is already visible in the distant opposing approach by about 1.00 s and advances front-first toward the ego. It follows the opposing through lane between the yellow centerline and the white parking-strip boundary, roadward of the parked row. It draws alongside and passes the lead SUV around 4.00–4.75 s, then passes the ego on the left around 5.50–6.00 s and exits the left view edge. Keep this as a distinct second vehicle and passage.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D2",
+          "criterion": "Throughout its approach during 2.50–5.50 s, the second oncoming dark sedan presents its front toward the camera with both white front headlights illuminated.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Far-Junction Opposing Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP075",
+          "quota_group": "D1",
+          "criterion": "During 1.50–4.50 s, the large silver city bus enters the far junction from the far-right street and turns toward the opposing approach. From 4.50 s to the end, it remains visibly present beyond the median/crash barrel with illuminated front headlights and an amber destination header, continuing into the left opposing approach while progressively straightening. Its long side remains visible during the earlier part of this interval, and its front becomes increasingly directed toward the camera in the later views. This is one continuous turn-to-approach maneuver; the bus must not remain static, reverse, or enter the right forward passage.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "D1",
+          "criterion": "Around 6.50 s, a distant front-facing vehicle with illuminated front lamps is partly visible beyond the lead SUV near its roofline in the image. In the ordered later views to the end, more of that vehicle’s front becomes exposed to image-left of the lead SUV, in the roadway gap between the SUV and the bus/barrel area. Preserve this changing overlap and increasing visibility without prescribing a hidden route, lane-change maneuver, parked state, or exact complete-occlusion interval.",
+          "time_scope": {
+            "start_s": 6.45,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

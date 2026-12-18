@@ -1,0 +1,418 @@
+{
+  "case_id": "it2c_086",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support Relative to the Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described road travel, maintain the ego rig's road-projected rear-axle origin and road-consistent height and attitude relative to the local supporting surface, without floating or sinking. Do not substitute a fixed world Z coordinate for this local-road relationship.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: At the end, the recording vehicle is still moving slowly along the rightward entry curve and has not yet reached the row of small give-way triangles."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid-Body Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid bodies caused by modelling errors. Normal white-model assembly, harmless mesh overlap, hidden contact or insufficient evidence alone does not establish a violation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every established normal-travel phase, all applicable non-ego vehicles and two-wheelers remain wheel-supported by their corresponding local road surfaces, including slopes, without evident floating or sinking. Distant light points alone do not establish such a travel phase.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: Darkness and mist conceal the distant vehicle bodies, leaving the front-or-rear orientation and travel direction unclear."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable motion, the ego rig and all moving participants maintain continuous world position, heading and physical scale, including across ordinary occlusion when identity is established. Unsupported teleportation, numerical pose jumps and sudden scaling are excluded, without prohibiting genuine source-supported abrupt maneuvers.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery remains fixed in world coordinates. Rendered changes follow camera motion, ordinary occlusion and passage through the field of view, rather than scenery following the camera or toggling without explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Approach and Roundabout Connectivity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the approach is a two-way road with the ego vehicle's lane on the right and the opposing lane on the left. The left side of the carriageway is bounded by a low raised kerb with the narrow pavement behind it, and the right side by the narrow verge with the metal guardrail beyond it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower and middle road corridor, left kerb/pavement edge, and right verge with metal guardrail.\n\nText: From 0 to about 2.8 seconds, the recording vehicle travels straight ahead at a moderate city speed in the right-hand lane of a lightly developed two-way road.\n\nText: A low kerb and narrow pavement border the left side beside a dark beige multi-storey building with rectangular upper windows and shadowed ground-level openings.\n\nText: A broken white centre line separates the opposing lane on the left, while a continuous white edge line borders the narrow verge and metal guardrail on the right."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During approximately 2.8–4.1 seconds, the pointed splitter island separates a physically open left-hand road passage from the ego vehicle's single approach lane on its right. The left passage has a metal barrier along its outside, while the rightward entry curve remains ahead.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 4.1
+          },
+          "input_basis": "Text: The continuous centre marking sweeps left into the island taper, separating the left-hand passage from the recording vehicle's single approach lane on the right. The rightward entry curve remains ahead rather than being followed already.\n\nText: A metal barrier follows the outside of the left-hand passage, with small dark direction boards among the trees."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During approximately 5.5–8 seconds, the single approach lane connects openly to the outside of a broader, two-lane circulating carriageway running from the left across the entrance and curving away right. The right approach guardrail terminates at the entrance rather than closing this connection, and a low metal barrier bounds the circulating road's far edge.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the entrance, the broader circulating roadway runs from the left and curves away to the right in two visible lanes separated by a broken white divider, with a low metal barrier beyond the far edge. The single approach lane meets the outside of the circulating carriageway.\n\nText: The matching give-way and roundabout signs on the right grow more prominent above the approaching end of the guardrail."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Approach Carriageway Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, a white broken centre marking separates the opposing lane on the left from the ego lane, while a continuous white edge line bounds the ego lane on the right beside the verge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: White centre-line sections in the lower-middle approach and the continuous right edge line running inside the verge and guardrail.\n\nText: A broken white centre line separates the opposing lane on the left, while a continuous white edge line borders the narrow verge and metal guardrail on the right."
+        },
+        {
+          "id": "CP_8f9dca8240e96d49fb208c24",
+          "criterion": "During approximately 2.8–4.1 seconds, the continuous white centre marking sweeps left into the splitter-island taper, separating the left-hand passage from the single approach lane on the right.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 4.1
+          },
+          "input_basis": "Text: The continuous centre marking sweeps left into the island taper, separating the left-hand passage from the recording vehicle's single approach lane on the right."
+        },
+        {
+          "id": "CP_a4bd1fba11159b02aa0d575b",
+          "criterion": "During approximately 4.1–8 seconds, the painted taper beside the splitter island contains diagonal white hatching along the approach lane's left side, over the portions exposed to the approaching vehicle.",
+          "time_scope": {
+            "start_s": 4.1,
+            "end_s": 8
+          },
+          "input_basis": "Text: A broad white painted taper and diagonal hatching run beside the island on the left, and the solid right edge line continues beside the close metal guardrail.\n\nText: From about 5.5 to 8 seconds, the recording vehicle keeps rolling slowly forward and begins bearing gently right along the roundabout entry curve, remaining between the painted island taper on the left and the continuous edge line and guardrail on the right.\n\nText: The headlights sweep across the pale grass, sign faces, diagonal hatching and entrance markings."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During 0-approximately 4.1 seconds, several narrow pale transverse strips cross the ego vehicle's lane and pass toward the near-vehicle foreground near the end of the first interval, with the final strips passing beneath the ego vehicle during 2.8-4.1 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.1
+          },
+          "input_basis": "Text: Several narrow pale transverse strips cross the recording vehicle's lane and pass toward the hood near the end of the interval.\n\nText: The final pale transverse strips pass beneath the hood."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Entrance Yield and Circulating Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_82e2a7824cd0f5a81bfb69c2",
+          "criterion": "During approximately 4.1–8 seconds, while it remains ahead of the vehicle, the approach lane contains a large hollow white give-way triangle with a closed three-sided outline in the middle of the lane.",
+          "time_scope": {
+            "start_s": 4.1,
+            "end_s": 8
+          },
+          "input_basis": "Text: A large hollow white give-way triangle becomes clearly visible in the middle of the approach lane.\n\nText: The recording vehicle approaches and drives over the large hollow painted triangle, which reaches the hood around 7 seconds and then disappears beneath the hood."
+        },
+        {
+          "id": "CP_656666ec76b2c59bc106323f",
+          "criterion": "During approximately 5.5–8 seconds, a transverse row of small solid white give-way triangles spans the single approach lane near its junction with the circulating roadway.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle continues closing on a transverse row of small solid white give-way triangles nearer the circulating roadway, easing further near the end without becoming stationary.\n\nText: At the end, the recording vehicle is still moving slowly along the rightward entry curve and has not yet reached the row of small give-way triangles."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During approximately 5.5–8 seconds, a broken white divider separates the two circulating lanes across the entrance, belonging to the circulating carriageway rather than extending as an approach-lane divider.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the entrance, the broader circulating roadway runs from the left and curves away to the right in two visible lanes separated by a broken white divider, with a low metal barrier beyond the far edge."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Roadside Direction and Guidance Board Installations",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "During the opening 0-approximately 2.8-second approach before passage, the direction-board stack on the right has dark faces with right-pointing arrows and small blue panels. The lettering on the faces is not required to be legible or to appear as distinct pale glyphs; only the dark faces, the right-pointing arrows and the small blue panels are checked.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: A stack of dark direction boards with pale lettering, right-pointing arrows and small blue panels enlarges ahead on the right and passes along the right edge, with a small blue-and-white roadside marker below. The direction lettering is too indistinct to read confidently."
+        },
+        {
+          "id": "CP019",
+          "criterion": "During approximately 2.8–5.5 seconds, three black boards carrying large white right-pointing chevrons stand successively on the low grassy area beyond the splitter island, guiding the route around it rather than forming a barrier across the approach lane.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Three black boards carrying large white right-pointing chevrons stand successively across the low grassy area beyond the splitter island.\n\nText: The three right-pointing chevrons enlarge along the pale grassy area, indicating the route around the island rather than a barrier directly across the lane."
+        },
+        {
+          "id": "CP_020e86967edb74fcb3c88df6",
+          "criterion": "During approximately 2.8-4.1 seconds, beyond the left-hand passage stand the backs of tall roadside boards reverse-facing to the approaching ego, and small dark direction boards on posts among the trees along the outside of the passage; lettering on either installation is not required.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 4.1
+          },
+          "input_basis": "Text: A smaller yellow bollard and the backs of tall roadside boards stand beyond the left-hand passage.\n\nText: A metal barrier follows the outside of the left-hand passage, with small dark direction boards among the trees."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Splitter and Roundabout Controls",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "During approximately 2.8–4.1 seconds, a short rounded yellow bollard with a right-pointing reflective panel marks the splitter nose. Behind it, adjacent red no-entry and blue keep-right discs face the approaching ego: the horizontal white bar prohibits approach-side entry into the left passage, while the white downward-right arrow directs passage to the island's right.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 4.1
+          },
+          "input_basis": "Text: A short rounded yellow bollard with a bright right-pointing reflective panel marks the island nose. Behind the bollard, a red no-entry disc with a horizontal white bar stands beside a blue circular keep-right sign with a white downward-right arrow. Both sign faces are presented toward the approaching recording vehicle; the no-entry sign marks the left-hand passage as forbidden from the approach, while the blue sign directs traffic to the right of the island."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During approximately 4.1–5.5 seconds, matching sign assemblies flank both sides of the roundabout entrance, each comprising a red-bordered give-way triangle above a blue circular sign with white roundabout arrows.",
+          "time_scope": {
+            "start_s": 4.1,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Ahead, the circulating roadway of the roundabout opens across the approach, with matching red-bordered give-way signs on both sides of the entrance, each above a blue circular sign bearing white roundabout arrows."
+        },
+        {
+          "id": "CP_dd91418176944a1f8d55789b",
+          "criterion": "During approximately 5.5–8 seconds, the white arrows on the blue roundabout signs indicate a circulation direction consistent with the visible rightward entry around the island, which keeps the island on entering traffic’s left.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Ahead, the circulating roadway of the roundabout opens across the approach, with matching red-bordered give-way signs on both sides of the entrance, each above a blue circular sign bearing white roundabout arrows.\n\nText: The matching give-way and roundabout signs on the right grow more prominent above the approaching end of the guardrail.\n\nText: From about 5.5 to 8 seconds, the recording vehicle keeps rolling slowly forward and begins bearing gently right along the roundabout entry curve, remaining between the painted island taper on the left and the continuous edge line and guardrail on the right.\n\nText: The single approach lane meets the outside of the circulating carriageway."
+        },
+        {
+          "id": "CP_i3_776d97edff43f1e1bee9",
+          "criterion": "During approximately 5.5–8 seconds, while it remains in view, the left-hand give-way and roundabout signpost stands at the left corner of the entrance on the approach side of the circulating roadway, so both circulating lanes and their broken divider pass beyond it, rather than the signpost standing across those lanes beside the far-edge barrier.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Ahead, the circulating roadway of the roundabout opens across the approach, with matching red-bordered give-way signs on both sides of the entrance, each above a blue circular sign bearing white roundabout arrows.\n\nText: The successive chevron boards and the left-hand give-way and roundabout signpost move outward toward the left as the recording vehicle advances and turns.\n\nText: From about 5.5 to 8 seconds, the recording vehicle keeps rolling slowly forward and begins bearing gently right along the roundabout entry curve, remaining between the painted island taper on the left and the continuous edge line and guardrail on the right.\n\nText: Across the entrance, the broader circulating roadway runs from the left and curves away to the right in two visible lanes separated by a broken white divider, with a low metal barrier beyond the far edge. The single approach lane meets the outside of the circulating carriageway."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Roadside Corridor on Both Sides of the Approach",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "At time zero, a multi-storey frontage with substantial shadowed ground-level openings stands on the left, with a recessed paved parking bay beside it outside the travel carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left multi-storey building with large dark ground-floor openings and the paved recessed bay beside it, behind the roadside kerb and outside the main carriageway."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During approximately 2.8–5.5 seconds, a recessed straight-sided channel with pale banks lies immediately beyond the right guardrail, between the approach road and the farther roadway. Its banks remain partly visible in the later 4.1–5.5-second phase; the dark channel surface need not be identified as water.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: As the recording vehicle advances, a recessed, straight-sided channel with pale concrete-looking banks becomes clearer immediately beyond the right guardrail, between the near road and the farther roadway.\n\nText: Pale banks and localized reddish reflections remain visible in the recessed channel beyond the right guardrail, below the farther roadway.\n\nText: The pale bank structures beside the recessed channel remain partly visible beyond the right guardrail, while darkness obscures details of the channel surface.\n\nText: Small amber and reddish light reflections show on the dark surface in the recess, but the surface is too indistinct to identify confidently as water."
+        },
+        {
+          "id": "CP034",
+          "criterion": "As the ego vehicle advances from 0 to about 5.5 seconds, the left roadside succession is preserved: the dark beige multi-storey building with its narrow pavement gives way to a metal barrier with dense roadside vegetation as the building recedes, and by the splitter-island and entry phase of about 4.1-5.5 seconds the left side beyond the left-hand passage is open ground with trees and low vegetation, with no building frontage remaining on the left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: As the building and pavement recede, a metal barrier and dense roadside vegetation become more prominent on the left.\n\nText: The dark building frontage has given way to open ground, trees and low vegetation."
+        },
+        {
+          "id": "CP_i3_b9709fa6b505c5ca2a3f",
+          "criterion": "During approximately 5.5–8 seconds, including the closing moments, clearly discernible dark tree silhouettes remain behind the low metal barrier that bounds the circulating roadway's far edge, rising above it through the mist, rather than that barrier being backed mainly by empty haze.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.5 to 8 seconds, the recording vehicle keeps rolling slowly forward and begins bearing gently right along the roundabout entry curve, remaining between the painted island taper on the left and the continuous edge line and guardrail on the right.\n\nText: Across the entrance, the broader circulating roadway runs from the left and curves away to the right in two visible lanes separated by a broken white divider, with a low metal barrier beyond the far edge.\n\nText: Dark trees and low building silhouettes remain behind the barrier, while regularly spaced white wall lights and small distant pale and reddish vehicle-like lights remain visible toward the right through the mist."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Opening Approach and Splitter Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "From 0 to approximately 4.1 seconds, the ego proceeds straight or nearly straight in the right-hand approach lane without changing lanes: at a fairly steady moderate city pace until about 2.8 seconds, then with only slight easing. It does not yet follow the rightward entry curve.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.1
+          },
+          "input_basis": "First frame: Forward road view with ego aligned in the lane to the right of the centre marking and the splitter still distant ahead.\n\nText: From 0 to about 2.8 seconds, the recording vehicle travels straight ahead at a moderate city speed in the right-hand lane of a lightly developed two-way road. The pace remains fairly steady as the recording vehicle approaches a distant traffic island.\n\nText: The lane ahead remains clear, and the recording vehicle continues without changing lanes.\n\nText: From about 2.8 to about 4.1 seconds, the recording vehicle continues nearly straight toward the pointed nose of the splitter island, maintaining a moderate city speed with only slight easing before the more pronounced slowdown.\n\nText: The rightward entry curve remains ahead rather than being followed already."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During 0-approximately 4.1 seconds, the right-side sign landmarks appear and pass in the depth order the input gives: at time zero the red-bordered inverted-triangle give-way sign with a small white plate above stands nearest beyond the right guardrail, the grey back of a circular sign is partly cut off at the extreme right, and the white place-name board crossed by a red diagonal stripe remains farther ahead beside the same guardrail; the nearby give-way assembly and the circular sign back pass early in the approach, the dark direction-board stack enlarges and passes along the right edge within 0-2.8 seconds, and the crossed-out place-name board grows above the guardrail and passes out along the right side by about 4.1 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.1
+          },
+          "input_basis": "First frame: Right half: give-way triangle with small plate above beyond the guardrail, grey circular sign back cut at the extreme right edge, crossed-out white place-name board farther ahead.\n\nText: A red-bordered inverted triangular give-way sign with a small white plate above stands just beyond the right guardrail, while the grey back of a circular sign is partly cut off at the extreme right.\n\nText: The recording vehicle passes both nearby signs early in the approach.\n\nText: A stack of dark direction boards with pale lettering, right-pointing arrows and small blue panels enlarges ahead on the right and passes along the right edge, with a small blue-and-white roadside marker below.\n\nText: A white place-name board crossed by a red diagonal stripe remains farther ahead beside the same guardrail.\n\nText: The crossed-out white place-name board grows larger above the right guardrail and passes out along the right side."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During approximately 4.1–5.5 seconds, the ego brakes from moderate road speed to a slow roll without stopping while proceeding to the splitter island's right. It passes the nose bollard at about 4.4 seconds, followed by the paired no-entry and keep-right signs.",
+          "time_scope": {
+            "start_s": 4.1,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From about 4.1 to about 5.5 seconds, the recording vehicle brakes from a moderate road speed to a slow roll while continuing forward to the right of the splitter island. The recording vehicle passes the yellow bollard at about 4.4 seconds, then passes the paired no-entry and keep-right signs.\n\nText: The recording vehicle does not stop."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During the opening 0–approximately 2.8-second passage, at least one car remains parked in the recessed bay beside the left building, with its dark front and pair of pale front-lamp spots facing toward the road. Preserve the stationary parked outlines as the ego passes; an exact count above one is not established.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "First frame: Dark car front and two pale lamp spots in the left recessed parking bay beside the building and vegetation; adjoining upper outlines overlap.\n\nText: At least one car is parked in the bay, with a dark front and a pale pair of front lamps facing toward the road. An adjoining upper body outline immediately to the right appears yellow under the streetlight and could be part of the dark-fronted car or a second parked car; darkness and overlapping outlines leave the parked-car count and relative heights unclear. The visible parked-car outlines remain stationary as the recording vehicle passes the bay and the building falls behind on the left."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During the opening 0 to approximately 4.1 seconds, the opposing lane on the left remains free of oncoming traffic, and no vehicle enters or approaches the ego vehicle's lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.1
+          },
+          "input_basis": "Text: No vehicle approaches the recording vehicle's lane.\n\nText: The lane ahead remains clear, and the recording vehicle continues without changing lanes.\n\nText: From 0 to about 2.8 seconds, the recording vehicle travels straight ahead at a moderate city speed in the right-hand lane of a lightly developed two-way road."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Final Entry and Entrance Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "During approximately 5.5–8 seconds, the ego rolls slowly forward and bears gently right between the island taper on its left and the edge line and guardrail on its right. The large hollow triangle reaches the near-vehicle foreground around 7 seconds and is then passed before clip end. The ego eases further but remains moving, ending short of the transverse small-triangle row.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.5 to 8 seconds, the recording vehicle keeps rolling slowly forward and begins bearing gently right along the roundabout entry curve, remaining between the painted island taper on the left and the continuous edge line and guardrail on the right. The recording vehicle approaches and drives over the large hollow painted triangle, which reaches the hood around 7 seconds and then disappears beneath the hood. The recording vehicle continues closing on a transverse row of small solid white give-way triangles nearer the circulating roadway, easing further near the end without becoming stationary.\n\nText: At the end, the recording vehicle is still moving slowly along the rightward entry curve and has not yet reached the row of small give-way triangles.\n\nTask instructions: Do not model or render the ego vehicle's hood, bonnet, dashboard or any other part of the ego car: where the hood covers the first frame, your render shows the road and scene instead."
+        },
+        {
+          "id": "CP_639ce5f80e9f6f873fa11bcb",
+          "criterion": "During approximately 5.5–8 seconds, no discernible pedestrian, cyclist or nearby circulating vehicle crosses the roundabout entrance in front of the approaching ego vehicle.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: No discernible pedestrian, cyclist or nearby circulating vehicle crosses the entrance."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Misty-Night Look and Right-Side Distant Background",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "Throughout 0-8 seconds the scene keeps its misty-night character: visibility is reduced beyond the nearby road, the streetlights carry enormous diffuse whitish and yellow halos, no falling precipitation is clearly visible at any time, and the headlight-lit grey asphalt stays largely dry and matte with soft yellow light pools (notably 2.8-4.1 seconds) instead of mirror-like reflections of the lamps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The scene is a misty night, with reduced visibility beyond the nearby road and enormous diffuse halos around the whitish and yellow streetlights.\n\nText: No falling precipitation is clearly visible.\n\nText: The headlights illuminate grey asphalt with a largely dry, matte appearance rather than clear reflections of the lamps.\n\nText: The road remains matte under the headlights, and the mist continues to spread the light from the tall yellow streetlights.\n\nFirst frame: Whole frame: huge white halo around the left-centre lamp head, yellow halos on mid-distance lamps, background fading into mist."
+        },
+        {
+          "id": "CP030",
+          "criterion": "At time zero and throughout the clip, beyond the right guardrail lies a low strip of dark open ground with scattered bare trees, backed by low distant buildings carrying regularly spaced white exterior lights; this right-side dark strip with its row of white wall lights persists beside the approach through the mist until the end, and two faint pairs of distant vehicle-like lights remain along the separate roadway toward those illuminated buildings, far beyond the open ground and the right guardrail.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the right guardrail lies a low strip of dark open ground, scattered bare trees and low distant buildings with regularly spaced white exterior lights.\n\nText: Dark trees and low building silhouettes remain behind the barrier, while regularly spaced white wall lights and small distant pale and reddish vehicle-like lights remain visible toward the right through the mist.\n\nFirst frame: Right band beyond the guardrail: bare tree silhouettes and an evenly spaced row of white exterior lights on low distant buildings."
+        }
+      ]
+    }
+  ]
+}

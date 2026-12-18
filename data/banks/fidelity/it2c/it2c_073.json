@@ -1,0 +1,400 @@
+{
+  "case_id": "it2c_073",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described ego travel over 0-8 seconds, the ego rig stays supported by the local road surface with a road-consistent height and attitude, without unsupported floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 1.2 seconds, the recording vehicle moves slowly forward along the right-hand part of a broad, unmarked residential street and decelerates while a pedestrian and a white dog stand in the left half of the roadway ahead.\n\nText: From about 1.2 to about 2.5 seconds, the recording vehicle continues forward along the same unmarked street, slowing further toward a crawl while staying behind the crossing route.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle creeps along the right-hand portion of the same street, holding a nearly steady heading and remaining behind the pedestrian and the white dog as the crossing moves directly ahead.\n\nText: From about 5.5 to 8 seconds, the recording vehicle increases the forward roll slightly from the crawl but remains slow, continuing along the unmarked street with a gentle leftward adjustment and keeping behind the crossing dog."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and structures are free of unintended solid-body interpenetration. Legitimate support, held-prop contact, ordinary occlusion and contact between parts of one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During any source-supported normal travel within 0–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking. Parked participants are not required to move.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The near-right dark vehicles shift toward the edge because the recording vehicle approaches and passes the frontage, not because the parked vehicles drive away."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable intervals within 0–8 seconds, moving participants, including the ego rig, maintain continuous world positions, headings and physical scales without unsupported teleportation, numerical jumps or sudden resizing, including across occlusion. A source-supported abrupt maneuver is not itself a continuity defect.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates; apparent movement or visibility changes follow camera motion, occlusion or cropping rather than scenery following the camera or toggling unexplainedly.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Residential Street Connections, Corner and Enclosure",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the broad asphalt main street continues ahead between kerbed pavements, while an open side road joins from the left around a rounded grassy corner bearing a pale fire hydrant.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Asphalt corridor ahead of the standing pair; left branch opening between the rounded foreground grass-and-kerb corner and houses across the branch; the pale fire hydrant standing on that grassy corner at approx (118,552).\n\nText: The side-road mouth has a rounded grassy corner with a pale fire hydrant, and the main roadway continues ahead between leafy trees and parked cars."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero, an open paved vehicle entrance connects the right side of the main street to the building-front parking/driveway space containing the black vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right-side paved approach between the main asphalt, low pale wall and black vehicle in front of the large building."
+        },
+        {
+          "id": "CP013",
+          "criterion": "At time zero, leafy tree masses frame a residential street with low pitched-roof houses across the left branch and a larger sloping-roof building behind the right driveway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Full-frame streetscape: low houses across the left opening, larger building behind the right driveway, and substantial tree canopies along both sides."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Right-Side Kerb and Driveway Vehicles",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, the silver sedan is parked beside the right kerb, with the bright blue compact car farther along that same kerb; both face down the main street with their rears toward ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Rear-facing silver sedan beneath the right streetlamp and smaller blue compact farther ahead along the same road edge.\n\nText: A silver sedan is parked along the right kerb facing down the street, with the rear toward the recording vehicle. A bright blue compact car is parked farther ahead on the same side with the rear also facing the recording vehicle, followed by gray and taller dark parked vehicles beneath the trees."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At time zero, the partly cropped near-right dark car sits immediately to ego's right on the roadway side of the kerb, presenting its front end toward ego, distinct from the rear-facing black vehicle in the right driveway whose red rear-lamp band and pale plate face the street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-right crop: cropped dark car in front of the pale kerb/sidewalk edge with a bright front-lamp corner at its left end; separate black car with red rear-lamp band and pale plate farther back on the driveway pad.\n\nText: A separate dark car is partly cut off at the near right edge. A black vehicle stands in a right-side driveway with the rear, including a red rear-lamp band and a pale plate, toward the street."
+        },
+        {
+          "id": "CP027",
+          "criterion": "At time zero, gray and taller dark parked vehicles stand beyond the bright blue compact car on the right kerb beneath the trees.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right kerb beyond the blue compact car: gray sedan shape and a taller dark parked shape beneath the trees at approx (545-590,500-515).\n\nText: A bright blue compact car is parked farther ahead on the same side with the rear also facing the recording vehicle, followed by gray and taller dark parked vehicles beneath the trees."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Crossing Surface, Right-Frontage Boundary Structures and Control Absence",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP_42bad95d5260d60be9233254",
+          "criterion": "Throughout the crossing encounter, the roadway used by the pedestrian and dog remains unmarked asphalt. No painted centreline, stop line or pedestrian-crossing stripes divide or control that crossing area.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: No centreline, stop line, or painted pedestrian crossing is visible in the crossing area.\n\nText: The yellow diamond sign remains ahead beside the parked cars; the pedestrian and dog cross without a marked crosswalk or visible signal.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle creeps along the right-hand portion of the same street, holding a nearly steady heading and remaining behind the pedestrian and the white dog as the crossing moves directly ahead.\n\nText: From about 5.5 to 8 seconds, the recording vehicle increases the forward roll slightly from the crawl but remains slow, continuing along the unmarked street with a gentle leftward adjustment and keeping behind the crossing dog.\n\nFirst frame: Exposed asphalt across and ahead of the standing pedestrian and dog, bounded by kerbs and the parked silver sedan."
+        },
+        {
+          "id": "CP_2217f063cd6a5b6c68e796c4",
+          "criterion": "During about 2.5–8 seconds, sections of red-painted kerb are visible along the right-pavement frontage beyond the front of the parked silver sedan, on the kerb geometry at that frontage rather than represented by vehicle rear lamps.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pale sloped apron and sections of red-painted kerb beyond the sedan's front become more apparent.\n\nText: The right pavement, pale sloped apron, red kerb sections, bushes, and small yellow sign remain behind the pedestrian, while the nearer part of the brown-and-tan building becomes increasingly cropped."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During 0-8 s no traffic light or pedestrian signal head is visible anywhere at the crossing area; the pedestrian and dog cross an uncontrolled, unmarked roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: No traffic light is visible at the crossing.\n\nText: The yellow diamond sign remains ahead beside the parked cars; the pedestrian and dog cross without a marked crosswalk or visible signal."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During 0-6 s, a low pale wall runs behind the grass verge and bushes along the right roadside, separating parts of the building frontage from the pavement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "Text: A low pale wall, grass, bushes, and trees separate parts of the frontage from the pavement.\n\nFirst frame: Right frontage between the grass verge and the driveway pad holding the black vehicle: pale low retaining wall."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Roadside Guidance Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "During 0 to about 1.2 seconds, small green street-name boards stand on a slim pole near the left branch; their lettering need not be readable.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.2
+          },
+          "input_basis": "Text: Small green street-name boards stand on a slim pole near the left branch, but the lettering is too small to read."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During 0 to about 1.2 seconds, a yellow diamond sign bearing a small black arrow-like symbol stands farther ahead on the right side of the street; no particular bend or arrow direction is required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.2
+          },
+          "input_basis": "Text: A yellow diamond sign bearing a small black arrow-like symbol stands farther ahead on the right, although the exact bend and direction are unclear."
+        },
+        {
+          "id": "CP_i3_31a1b15d29ca03c1ba6e",
+          "criterion": "During about 2.5–8 seconds, a small yellow rectangular sign stands beside the bushes on the right-pavement frontage, separate from the yellow diamond sign farther ahead; its lettering need not be readable.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small yellow rectangular sign stands beside the bushes near the red kerb, although the lettering cannot be read.\n\nText: The right pavement, pale sloped apron, red kerb sections, bushes, and small yellow sign remain behind the pedestrian, while the nearer part of the brown-and-tan building becomes increasingly cropped.\n\nText: A yellow diamond sign bearing a small black arrow-like symbol stands farther ahead on the right, although the exact bend and direction are unclear."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego Approach Route and Longitudinal Speed",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Over 0–8 seconds, ego continues along the main street behind the adult and dog rather than turning into the left branch or passing the pair. It travels in the right-hand part with a slight leftward heading adjustment during 0 to about 1.2 seconds, holds a nearly steady heading in the right-hand portion during about 2.5–5.5 seconds, and makes a gentle leftward adjustment during about 5.5–8 seconds, finishing without overtaking or contact.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.2 seconds, the recording vehicle moves slowly forward along the right-hand part of a broad, unmarked residential street and decelerates while a pedestrian and a white dog stand in the left half of the roadway ahead. The recording vehicle makes a slight leftward heading adjustment but continues along the street rather than turning into the side road opening on the left.\n\nText: The recording vehicle continues slowing without reaching the standing pair.\n\nText: From about 1.2 to about 2.5 seconds, the recording vehicle continues forward along the same unmarked street, slowing further toward a crawl while staying behind the crossing route.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle creeps along the right-hand portion of the same street, holding a nearly steady heading and remaining behind the pedestrian and the white dog as the crossing moves directly ahead.\n\nText: From about 5.5 to 8 seconds, the recording vehicle increases the forward roll slightly from the crawl but remains slow, continuing along the unmarked street with a gentle leftward adjustment and keeping behind the crossing dog.\n\nText: The recording vehicle finishes moving slowly forward, with the pedestrian and the leashed dog ahead toward the right kerb and no overtaking or contact."
+        },
+        {
+          "id": "CP018",
+          "criterion": "Ego decelerates from slow forward travel toward a crawl over 0 to about 2.5 seconds, continues crawling rather than making a sustained stop during about 2.5–5.5 seconds, and increases its forward roll slightly while remaining slow during about 5.5–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.2 seconds, the recording vehicle moves slowly forward along the right-hand part of a broad, unmarked residential street and decelerates while a pedestrian and a white dog stand in the left half of the roadway ahead.\n\nText: From about 1.2 to about 2.5 seconds, the recording vehicle continues forward along the same unmarked street, slowing further toward a crawl while staying behind the crossing route.\n\nText: The recording vehicle maintains a crawl rather than coming to a sustained stop or passing the pedestrian.\n\nText: From about 5.5 to 8 seconds, the recording vehicle increases the forward roll slightly from the crawl but remains slow, continuing along the unmarked street with a gentle leftward adjustment and keeping behind the crossing dog."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Crossing Encounter: Adult Progression and Moving-Road-User Set",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "During 0 to about 1.2 seconds, one adult in a black top and light blue jeans waits with planted feet in the left half of the roadway near the left branch mouth, facing across toward the right. Near the end of the pause the adult raises one hand toward the face, begins walking rightward at about 1.2 seconds, and lowers the arm by about 2 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "First frame: Single adult beside the pale dog in the left half of the roadway near the left branch mouth.\n\nText: From 0 to about 1.2 seconds, the recording vehicle moves slowly forward along the right-hand part of a broad, unmarked residential street and decelerates while a pedestrian and a white dog stand in the left half of the roadway ahead.\n\nText: The bareheaded adult in a black short-sleeved top, light blue jeans, and pale shoes stands near the mouth of the left side road, facing toward the right side of the street with the feet close together.\n\nText: The pedestrian and the white dog remain in place during the initial approach rather than already walking across the recording vehicle's route. Near the end of the pause, the pedestrian begins raising one hand toward the face.\n\nText: The pedestrian in the black top and light blue jeans starts walking rightward from the standing position at about 1.2 seconds. While setting off, the pedestrian briefly holds one hand near the face, then lowers the arm by about 2 seconds and continues with the leash hand down.\n\nTask instructions: planted support when standing"
+        },
+        {
+          "id": "CP_b631e4759866f657b633d3bf",
+          "criterion": "From about 1.2 to 5.5 seconds, the adult crosses from the left half of the roadway into the right half using alternating, road-supported steps rather than rigid sliding, swinging the free arm during about 2.5–5.5 seconds without stopping the rightward walk.",
+          "time_scope": {
+            "start_s": 1.2,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The pedestrian in the black top and light blue jeans starts walking rightward from the standing position at about 1.2 seconds.\n\nText: The pedestrian in the black top and light blue jeans walks from left of the road centre toward the right half, swinging the free arm while keeping the leash in a lowered hand.\n\nText: During the middle of the crossing, the pedestrian briefly turns the head toward the recording vehicle without stopping the rightward walk."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During about 2.5-5.5 s, in the middle of the crossing, the pedestrian in the black top briefly turns the head toward the ego vehicle without stopping the rightward walk.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: During the middle of the crossing, the pedestrian briefly turns the head toward the recording vehicle without stopping the rightward walk."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During about 5.5–8 seconds, the adult continues diagonally toward the open right-kerb area beyond the front of the parked silver sedan, facing the right pavement so more of the back is visible. At the last visible moment, both adult and dog are still on the asphalt approaching the pavement; neither has stepped onto it.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pedestrian in the black top and light blue jeans continues diagonally toward the open kerb area beyond the front of the parked silver sedan. More of the pedestrian's back becomes visible as the pedestrian faces toward the right pavement.\n\nText: The pedestrian and the dog approach the red-edged pavement but remain on the asphalt at the last visible moment; no step onto the pavement is shown."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During 0-8 seconds no background or parked vehicle moves under its own power or enters the crossing route; the crossing pedestrian and the leashed dog are the only moving road users ahead.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: No background vehicle enters the crossing route.\n\nText: Across the left branch, the low houses, garage frontage, white crossover, and dark SUV remain stationary under the trees."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Leashed Dog Following",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_8f0608a2739ba270393a4a35",
+          "criterion": "One cream-white dog initially waits beside the adult facing right, follows after a brief delay, and trails behind and left by about 2–2.5 seconds. It takes road-supported steps with an upward-curled tail during about 2.5–5.5 seconds, then follows from near the road centre into the right half during about 5.5–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beside the pedestrian's legs, a medium-to-large cream-white dog stands side-on facing right, with the body partly hidden behind the jeans and the pale head extending just beyond the legs.\n\nText: The white dog remains beside the initial standing position for a moment longer, then starts following as the pedestrian's steps become established. By about 2 to 2.5 seconds, the white dog has dropped behind and to the left of the walking pedestrian, making the pale body, curled tail, and darker neck-and-shoulder detail easier to distinguish.\n\nText: The white dog follows behind and to the left, taking continuous steps with the tail curled upward.\n\nText: The white dog follows on the extended leash from near the road centre into the right half, still behind and to the left of the pedestrian, with the cream-white coat and raised curled tail visible in the headlights."
+        },
+        {
+          "id": "CP_c6f22358cb43d0f91d518e34",
+          "criterion": "From about 2 to 8 seconds during the crossing, a thin leash connects the walking adult's lowered hand to the trailing white dog, extending diagonally back across the roadway as the separation between the adult and the dog grows.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The thin leash runs back from the pedestrian's lowered hand to the dog.\n\nText: The separation between the pedestrian and the dog grows, extending the leash diagonally back across the roadway.\n\nText: The white dog follows on the extended leash from near the road centre into the right half, still behind and to the left of the pedestrian, with the cream-white coat and raised curled tail visible in the headlights."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Left-Branch and Main-Street Parking",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_05aa34d250819d596f5fb832",
+          "criterion": "At time zero, a parked white crossover occupies the residential garage frontage across the left branch and stands broadly side-on with its front directed toward the viewer's left along that frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Across the left branch, low pitched-roof houses and garages have illuminated windows; a white crossover and a dark SUV are parked near a garage, with pale vehicles partly visible farther left.\n\nFirst frame: White crossover parked near the garage across the left branch, seen broadly side-on with its front bonnet directed toward the viewer's left."
+        },
+        {
+          "id": "CP_0c01b61e9c1123074e1f7535",
+          "criterion": "At time zero, a dark SUV is parked near the garage frontage across the left branch, occupying the residential frontage on the far side of the branch distinct from the cars along the main-street kerbs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Across the left branch, low pitched-roof houses and garages have illuminated windows; a white crossover and a dark SUV are parked near a garage, with pale vehicles partly visible farther left.\n\nFirst frame: Dark SUV parked near the garage frontage across the left branch, immediately left of the white crossover."
+        },
+        {
+          "id": "CP_a290cbbe7d98b965b7b4ed10",
+          "criterion": "At time zero, dark parked cars form a row along the left side farther down the main street, beyond the side-road mouth. This row occupies the main-street margin, separately from the vehicles at the garage frontage across the branch.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Dark cars line the left side farther along the main street, with smaller pale cars visible in the distance."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Night Lighting: Ego Headlights and Streetlamp Illumination",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_086ed3ece8e6b3196961662d",
+          "criterion": "Throughout 0–8 seconds, the ego headlights illuminate the roadway ahead, brightening the crossing pedestrian and white dog during about 1.2–5.5 seconds and continuing to illuminate the white dog during about 5.5–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The headlights light the dry-looking roadway, leaving the lawns and spaces beneath the trees much darker.\n\nText: Warm streetlamp light continues to illuminate the right-side tree canopy, while the headlights brighten the pedestrian's jeans and the white dog's coat against the dark tree-lined background.\n\nText: The headlights make the pale shoes, jeans, and white coat stand out and cast elongated shadows onto the asphalt beyond the crossing pair.\n\nText: The headlights still illuminate the dry-looking road and the white dog."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During about 1.2-5.5 s the particularly bright streetlamp above the right pavement shows a yellowish halo and a long horizontal glare streak, and its light keeps the right-side tree canopy visibly illuminated.",
+          "time_scope": {
+            "start_s": 1.2,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Bright lamp head at approx (705,292) with a horizontal glare streak and warm-lit foliage to its right.\n\nText: House windows and streetlamps are illuminated, with a particularly bright lamp above the right pavement producing a yellowish halo and a long horizontal streak of glare.\n\nText: Warm streetlamp light continues to illuminate the right-side tree canopy, while the headlights brighten the pedestrian's jeans and the white dog's coat against the dark tree-lined background."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During the initial approach over 0-2 s, the streetlamp above the houses on the left side of the street is illuminated like the other streetlamps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "Text: House windows and streetlamps are illuminated, with a particularly bright lamp above the right pavement producing a yellowish halo and a long horizontal streak of glare.\n\nFirst frame: Far-left sky above the left houses: lit streetlamp head with glow on a slim pole."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "case_id": "it2c_036",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8 s travel, the ego rig maintains height and attitude consistent with the local road and the calibrated rear-axle ground-projection origin, without unsupported floating, sinking or overturning. A sloping road does not require world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.4 seconds, the recording vehicle is already creeping forward at roughly walking pace into a broad signal-controlled crossroads while a large articulated bus approaches and passes close along the left.\n\nText: From about 2.4 to about 6.5 seconds, the recording vehicle keeps rolling, gently gains pace from the initial creep, and follows a broad left-turn arc at a slow speed through the wet intersection into the road beside the long cream-colored corner building.\n\nText: From about 6.5 to 8 seconds, the recording vehicle continues forward at a slow speed while still turning left, gradually easing out of the turn and becoming aligned with the right-hand lane only near the end."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "During 0–8 s, all applicable participants and structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid bodies caused by modeling errors. Harmless mesh overlap, hidden contact or insufficient evidence alone does not establish a penetration error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-road-travel phases within 0–8 s, all applicable non-ego vehicles and two-wheelers keep their wheels supported by the corresponding local road surface, including slopes, without evident floating or sinking. This does not prescribe motion for parked vehicles or for vehicles whose independent movement is unresolved.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.4 seconds, the recording vehicle is already creeping forward at roughly walking pace into a broad signal-controlled crossroads while a large articulated bus approaches and passes close along the left.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, all applicable moving participants, including the ego rig, maintain continuous world position, heading and physical scale through motion and occlusion transitions, without unsupported teleportation, jumps or sudden resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed scenery remains fixed in world coordinates rather than drifting, following the camera or toggling without a geometric explanation. Supported light-state changes are not geometry instability.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: 4. Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Road Connections and Initial Crossing Markings at Time Zero",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the broad at-grade crossroads connects the original approach and opposing road with both left-hand and right-hand cross-street branches.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground approach, road continuing beyond the bus, left branch beside the cream building and right branch in front of the shops."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At time zero, white guidance markings lead into or through the junction, while the exposed central junction asphalt directly ahead remains undivided by a straight longitudinal dashed white line.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Exposed central asphalt between the bus and the original right corner, below the distant approach markings and above the hood; peripheral white guidance remains visible."
+        },
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the exposed crossing at the left-hand road entrance beside the cream building consists of white transverse boundary lines enclosing open asphalt, rather than a ladder or zebra treatment.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left entrance crossing below the cream frontage and left of the bus, where white boundary lines enclose unstriped asphalt."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At time zero, the exposed bottom-right portion of the near pedestrian crossing uses parallel longitudinal white bars without connecting transverse ladder rails.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-crossing bars immediately above and to the right of the hood in the bottom-right image."
+        },
+        {
+          "id": "CP_b11aae8d740d85b42ae67dd6",
+          "criterion": "At time zero, white pedestrian-crossing markings extend across the right-hand cross-street branch between the right corner shop pavement and the opposing curb, distinct from the near approach crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: White pedestrian-crossing markings extending across the right-hand branch road in front of the right-corner shops.\n\nText: White lane markings lead through the intersection, and white pedestrian-crossing markings also extend across the road on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Cross-street Signal Support Attachment and Left-turn Yield Placard",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP_cefc5a890695f1727ff99ea6",
+          "criterion": "During the left turn, the exposed overhead signal heads facing the cross street have a physical connection to their supporting installation. Their housings are carried by the pole, mast arm or suspension hardware rather than hanging detached in open air.",
+          "time_scope": {
+            "start_s": 2.4,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The visible signals facing across the intersection remain red, and the small pedestrian signal on the right corner shows an orange raised hand.\n\nText: The red signals facing the cross street move across the upper view without changing color."
+        },
+        {
+          "id": "CP_177f4363dbfd8512f7ad4579",
+          "criterion": "During about 2.4–6.5 s, a white rectangular placard mounted beside the overhead red signal heads legibly conveys that left-turning traffic must yield on a flashing yellow arrow, with any depicted arrow symbol on the placard pointing left rather than right. No additional lamp below the placard is required.",
+          "time_scope": {
+            "start_s": 2.4,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A white rectangular placard beside the overhead red signal heads instructs left-turning traffic to yield on a flashing yellow arrow.\n\nFirst frame: Overhead red signal heads and adjacent white rectangular left-turn yield placard on the left cross-street mast arm."
+        },
+        {
+          "id": "CP_i3_d6a841e5862884e54d3c",
+          "criterion": "At time zero, the upper-right cross-street signal arm extends past its right-hand red head toward the top-right corner, and on that outer section it carries a green street-name sign with white lettering mounted along the arm, beyond both red heads and the white placard between them.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper-right cross-street signal arm (approx. x 1040-1280, y 180-310): red heads near (1044-1068, 256-306) and (1131-1160, 234-295) with a white rectangular placard between them; beyond the right-hand head the arm continues toward the top-right corner and carries a green street-name sign with white lettering at about (1172-1248, 182-241)."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Destination Road Space and Lane Marking Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "As it is revealed during about 2.4–6.5 s, the destination road is a narrower two-way branch extending left of the original direction, with the ego destination lane on the right and an opposing approach on the left that includes an additional turning pocket near the junction.",
+          "time_scope": {
+            "start_s": 2.4,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The turn progressively reveals a narrower two-way road extending away to the left of the original direction.\n\nText: Double yellow center lines become visible down the new road, separating the recording vehicle's destination lane on the right from the opposing approach on the left. A white lane divider and a painted turning arrow distinguish an additional turning pocket on the opposing approach near the junction."
+        },
+        {
+          "id": "CP015",
+          "criterion": "From the destination road's reveal during about 2.4–6.5 s through departure to 8 s, double yellow center lines separate the ego's right-hand destination lane from the opposing approach. Near the junction, a white divider and turning arrow identify the additional turning pocket within that opposing approach.",
+          "time_scope": {
+            "start_s": 2.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Double yellow center lines become visible down the new road, separating the recording vehicle's destination lane on the right from the opposing approach on the left. A white lane divider and a painted turning arrow distinguish an additional turning pocket on the opposing approach near the junction.\n\nText: The double yellow center lines settle along the recording vehicle's left.\n\nText: The opposing turning pocket, white dividing line, and painted arrow move toward the lower left as the recording vehicle leaves the junction."
+        },
+        {
+          "id": "CP_8839883f8770f2eb5d6fbd1b",
+          "criterion": "During about 2.4–6.5 s as the entrance to the new road is revealed, the double yellow center lines and the white lane divider on the new road terminate outside the pedestrian crossing at the road entrance rather than extending across the pedestrian crossing toward the junction.",
+          "time_scope": {
+            "start_s": 2.4,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Yellow, green, and white reflections stretch across the dark pavement as the recording vehicle crosses the open junction toward the pedestrian crossing at the entrance to the new road.\n\nText: Double yellow center lines become visible down the new road, separating the recording vehicle's destination lane on the right from the opposing approach on the left. A white lane divider and a painted turning arrow distinguish an additional turning pocket on the opposing approach near the junction."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Roadside Enclosure, Corner Curb and Utility Spans",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "During the road reveal in about 2.4–6.5 s, the cream corner building extends into a long, mostly blank side wall along the new road's right pavement; its short pale posts stand beside the corner frontage. Across the road on the left are low pale buildings, a light-colored fence and a line of wooden utility poles along the left pavement.",
+          "time_scope": {
+            "start_s": 2.4,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The long cream-colored corner building shifts from the far-left side of the junction to the right side of the newly revealed road.\n\nText: A wide, mostly blank cream side wall extends down the new road beyond the corner. The kerb wraps around beside the crossing, with a yellow tactile panel at the lowered corner pavement and short pale posts alongside the frontage.\n\nText: Narrow pavements border the road, and wooden utility poles with overhead wires continue along the left. Low pale buildings, a light-colored fence, freestanding roadside boards with red panels, and a small parking area become visible beyond the left corner."
+        },
+        {
+          "id": "CP019",
+          "criterion": "During corner passage in about 2.4–6.5 s, the curb wraps around beside the destination-road entrance crossing, with a yellow tactile panel occupying the lowered corner pavement beside that crossing.",
+          "time_scope": {
+            "start_s": 2.4,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The kerb wraps around beside the crossing, with a yellow tactile panel at the lowered corner pavement and short pale posts alongside the frontage."
+        },
+        {
+          "id": "CP_6541a31e2952fd2854aeb734",
+          "criterion": "During the final passage along the destination road, the overhead wires form physically supported suspended spans. Their visibly exposed span endpoints connect to supporting structures rather than ending unsupported in open air.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the left, utility poles and parallel overhead wires follow the road past low pale buildings and a light-colored fence."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Left Turn and the Opposing-side Participants' Motion and Stated Lighting",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "The ego stays in motion through 0–8 s: it creeps along the original approach over the near crossing during 0–about 2.4 s, then gently gains pace while following a broad, slow left-turn arc. Around 6.5 s it is entering the new road's right-hand lane but still points to the right of that road's direction; it continues turning left and aligns on the right of the double yellow lines only near the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle initially points along the original road, advances over the near pedestrian crossing, and edges farther into the junction without stopping.\n\nText: From about 2.4 to about 6.5 seconds, the recording vehicle keeps rolling, gently gains pace from the initial creep, and follows a broad left-turn arc at a slow speed through the wet intersection into the road beside the long cream-colored corner building.\n\nText: By the end of the interval, the recording vehicle is entering the right-hand lane but remains visibly angled across the new road's direction, with more of the left turn still to complete.\n\nText: From about 6.5 to 8 seconds, the recording vehicle continues forward at a slow speed while still turning left, gradually easing out of the turn and becoming aligned with the right-hand lane only near the end. The recording vehicle initially points to the right of the road's direction, and the distant roadway moves progressively toward the center of the view as the recording vehicle straightens.\n\nText: The recording vehicle stays in motion, completing the gradual straightening on the right of the double yellow lines as the view ends."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The red-and-yellow articulated bus with a flexible middle joint starts on the opposing-side roadway to the ego's left, its front nearer than its rear and clear of the left entrance crossing at time zero. During 0–about 2.4 s it approaches and passes close along the ego's left while the ego creeps forward, leaving view front first, then sides, joint and rear. The rear clears the left edge around the start of the ego's left turn near 2.4 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.4
+          },
+          "input_basis": "First frame: Red-and-yellow articulated bus in the left-central junction, front at its nearer lower-left end, flexible joint behind it, and the exposed left entrance crossing farther left beside the cream frontage.\n\nText: The long articulated city bus has a red upper body, yellow lower panels, black window bands, and a gray flexible middle joint.\n\nText: The bus advances from the opposing side of the junction toward the recording vehicle's left, with the front leaving the view first, followed by the long windowed sides, the flexible joint, and the rear section.\n\nText: The bus's pass and the recording vehicle's forward creep happen together; the recording vehicle begins turning left just as the rear of the bus clears the left edge near the end of the interval.\n\nText: From 0 to about 2.4 seconds, the recording vehicle is already creeping forward at roughly walking pace into a broad signal-controlled crossroads while a large articulated bus approaches and passes close along the left."
+        },
+        {
+          "id": "CP023",
+          "criterion": "As the bus uncovers the original opposing approach during 0–about 2.4 s, the boxy light-fronted vehicle is revealed near the red-supported shelter beside the cream building. It remains near that shelter rather than immediately following the bus through the junction. During the about 2.4–6.5 s turn, before it leaves through the right edge, it lies to the right of the ego's turning path without a close encounter; exact vehicle subtype and slight local movement are not prescribed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A glass-sided roadside shelter with red vertical supports stands beyond the right corner, and matching red shelter supports become exposed beside the cream-colored building as the bus passes.\n\nText: Behind the departing bus, a boxy, light-fronted vehicle becomes visible on the opposing approach near the shelter beside the cream-colored building.\n\nText: The light-fronted vehicle remains close to the shelter rather than immediately following the passing bus through the junction.\n\nText: The light-fronted vehicle remains near the shelter on the original opposing approach, with the twin headlights and intermittent amber light becoming positioned to the right of the recording vehicle's turning path.\n\nText: Glare continues to obscure the vehicle body, and any slight movement beside the shelter is difficult to distinguish from the recording vehicle's changing viewpoint.\n\nText: The recording vehicle follows the turn without stopping or having a close encounter with the light-fronted vehicle.\n\nText: The light-fronted vehicle and the original right-hand shops eventually disappear through the right edge as the recording vehicle turns away."
+        },
+        {
+          "id": "CP032",
+          "criterion": "While the boxy light-fronted vehicle waits near the shelter beside the cream building (about 1–3.5 s), it shows two steady bright white headlights together with an intermittently strong amber glow that is on in some views and off in others.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: Two bright white headlights, small upper marker lights, and an intermittently strong amber glow stand out against the dark body"
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Route Occupancy by Parked and Stationary Vehicles",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "The boxy white SUV remains parked in the left-side lot from its reveal during about 2.4–6.5 s through the final passage to 8 s. During 6.5–8 s, the dark car partly visible beside it also remains fixed in that lot; their movement toward the left image edge is caused by the ego passing.",
+          "time_scope": {
+            "start_s": 2.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A boxy white SUV remains parked in the left-side lot.\n\nText: A dark car is partly visible beside the parked boxy white SUV at the left edge of the small lot. The boxy white SUV, dark car, and tall roadside boards with red panels remain fixed in the parking area and move toward the left edge of the view as the recording vehicle passes the lot entrance."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During about 6.5–8 s, a light-colored car stands farther ahead near the right kerb of the destination road without showing clear independent movement of its own; its apparent image motion comes from the ego's advance. It must not be animated as a clearly driving participant and must not be omitted.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A light-colored car is visible farther ahead near the right kerb; the short remaining view does not establish clear independent movement of the light-colored car."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 6.5–8 s, the roadway ahead of the ego vehicle along the destination road remains clear of moving traffic, with no vehicle or pedestrian entering the ego vehicle's path.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The road ahead remains clear and wet beneath the dark cloud cover, with long yellow reflections below the streetlamps and darker patched strips in the asphalt.\n\nText: No pedestrian enters the recording vehicle's path."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Traffic-control Indications During the Turn and the Junction Streetlight",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_2a8dadd200384d39e4be99ff",
+          "criterion": "From the opening through about 6.5 s, the two original-forward through indications remain green and the visible overhead cross-street indications remain red for their described periods in view. At time zero only, the visible cross-street heads display red through their upper lens, with the lower lenses dark.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Two overhead signals facing the original forward direction show green, and a separate turn head beside the green signals flashes an amber left arrow. The visible signals facing across the intersection remain red, and the small pedestrian signal on the right corner shows an orange raised hand.\n\nText: The two forward green signals and the shop row on the original right side shift toward the right as the recording vehicle rotates left, while the amber left-turn indication continues flashing beside the green signals. The red signals facing the cross street move across the upper view without changing color.\n\nFirst frame: Native upper-right cross-street signal pair: illuminated upper red lenses and dark lower aspects."
+        },
+        {
+          "id": "CP028",
+          "criterion": "From the opening pass through the turn to about 6.5 s, the separate turn head beside the original forward through signals flashes an amber left arrow while the assembly remains in the source-described view. No exact flash period or starting phase is prescribed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Two overhead signals facing the original forward direction show green, and a separate turn head beside the green signals flashes an amber left arrow.\n\nText: The two forward green signals and the shop row on the original right side shift toward the right as the recording vehicle rotates left, while the amber left-turn indication continues flashing beside the green signals."
+        },
+        {
+          "id": "CP_cea80f4c249fd3c05eb2d5f7",
+          "criterion": "As the ego passes the cream-building corner during about 2.4–6.5 s, the corner signal pole carries an illuminated amber left-arrow indication pointing left rather than right, together with a small orange pedestrian indication. Either pole-shaft or pole-supported-arm mounting is acceptable.",
+          "time_scope": {
+            "start_s": 2.4,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The corner signal pole carries an amber left arrow and a small orange pedestrian indication as the recording vehicle passes the corner."
+        },
+        {
+          "id": "CP031",
+          "criterion": "At time zero an ordinary streetlight on a tall pole arm overhangs the junction above and behind the two original-forward green signal heads and casts a strong yellow glow over the junction; it remains a lighting fixture and is not merged with, replaced by or counted among the traffic signal heads.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A streetlight above the forward signals casts a strong yellow glow over the junction.\n\nFirst frame: junction centre, approx (700-900,230-400): bright yellow streetlight glow on a pole arm above and behind the two forward green heads"
+        },
+        {
+          "id": "CP_i3_b4d4e440fb023f9579ac",
+          "criterion": "At time zero, a second streetlight reaches into the top-right corner of the view: a long dark arm carries a dark lamp head hanging in the upper-right sky, above and to the left of the right-hand cross-street signal arm. It is a separate fixture from the glowing streetlight above the two forward green signals.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Top-right sky (approx. x 1085-1185, y 0-95): a long dark streetlight arm runs diagonally down from the top edge to a lamp head at about (1090-1110, 72-92), above and left of the upper-right red signal heads; it is distinct from the bright yellow streetlight at about (772, 268) above the forward green heads."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Scene-wide Surface and Light Appearance of the Render",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "criterion": "Throughout 0–8 s the scene keeps its dark overcast dusk appearance with thoroughly wet asphalt: the sky stays dark blue-gray rather than daylight, and the pavement carries visible colored reflections (green, red and warm yellow) of the signals, streetlamps and shop windows beneath the moving participants.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The sky is dark blue-gray and overcast, and the thoroughly wet asphalt reflects green traffic lights, red signals, warm streetlights, and bright shop windows.\n\nFirst frame: whole frame: dark blue-gray dusk sky and mirror-like wet asphalt carrying green, red and warm-yellow light reflections"
+        },
+        {
+          "id": "CP_81cd037d60d3b44ee663b934",
+          "criterion": "During the junction passage and entry onto the new road, the white road markings and double yellow center lines remain surface markings on the pavement, rather than raised solid slabs occupying the traversable roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: White lane markings lead through the intersection, and white pedestrian-crossing markings also extend across the road on the right.\n\nText: Double yellow center lines become visible down the new road, separating the recording vehicle's destination lane on the right from the opposing approach on the left.\n\nText: The opposing turning pocket, white dividing line, and painted arrow move toward the lower left as the recording vehicle leaves the junction.\n\nFirst frame: Exposed lane and crossing paint across the junction pavement, beside the bus and across the near and right approaches."
+        }
+      ]
+    }
+  ]
+}

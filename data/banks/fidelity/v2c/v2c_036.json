@@ -1,0 +1,507 @@
+{
+  "case_id": "v2c_036",
+  "rubrics": [
+    {
+      "id": "R101",
+      "title": "Opening Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP101",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s only, the sky is overcast and cloud-covered in daytime or dusk, with diffuse, shadowless illumination across the roadway, parked vehicles, and structures, and no falling rain or snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R102",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP102",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the render camera matches the supplied f-theta polynomial fisheye model, principal point cx=634.798 and cy=507.502 at 1280×720, and aspect ratio, allowing uniform resolution scaling. It also matches the supplied 4×4 camera-to-ego mounting matrix, including translation x=2.127 m, y=-0.039 m, z=1.599 m and the specified forward-looking orientation in Blender camera axes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R103",
+      "title": "Recording Vehicle Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP103",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle maintains a physically supported height and stable roll and pitch aligned with the local sloped and curved road, without floating, sinking, or unphysical tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R104",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP104",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, all moving and stationary traffic participants—including parked cars, both coupled tram cars, the yellow car, lead dark car, utility truck, following light-colored vehicle, and pedestrians—remain free of unintended solid-body interpenetration with one another and with curbs, sidewalks, buildings, retaining walls, railings, bollards, and poles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R105",
+      "title": "Moving Traffic Surface Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP105",
+          "quota_group": "B05",
+          "criterion": "Both coupled tram cars remain vertically supported on the embedded rails along the local road surface during 0.0–3.75 s. During 3.0–7.958333 s, all present moving motor vehicles—the yellow car, utility truck, following light-colored vehicle, and lead dark car when present—remain supported on the local asphalt. None float above or sink below their supporting surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R106",
+      "title": "Moving Vehicle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP106",
+          "quota_group": "B06",
+          "criterion": "The yellow car's visible wheels rotate forward about their axles relative to its body during its approach and pass at 3.5–5.75 s. During 3.0–7.958333 s, the utility truck, following light-colored vehicle, and lead dark car, when present and moving forward, likewise have forward axle rotation relative to their bodies.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R107",
+      "title": "Participant Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP107",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, all moving and stationary participants, including the recording vehicle, tram, moving and parked motor vehicles, and pedestrians, maintain continuous world-space positions and headings and consistent physical scales. There is no teleportation, positional jump, abrupt orientation flip, yaw jitter, sudden scale change, or unexplained disappearance/reappearance; ordinary occlusion and field-of-view exit remain allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R108",
+      "title": "Static Environment World-Space Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP108",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, all present static infrastructure remains fixed in world coordinates without drift or unexplained visibility toggling: road surface, embedded tram rails, curbs, sidewalks, refuge island, right retaining wall, curved-facade and commercial buildings, taller buildings beyond, utility/streetlamp poles, bollards/posts, and signposts.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R109",
+      "title": "Curbside Parked Vehicle Groups",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP109",
+          "quota_group": "S1",
+          "criterion": "At 0.0–0.333333 s, approximately ten distinguishable passenger cars (9–11 including the partly clipped foreground car) form a single-file row on the asphalt alongside the curved right curb, outside the travel passage. The opening near end contains a clipped dark car followed by two distinct dark SUVs, with mixed light and dark cars farther ahead. While visible through 5.0 s, these cars remain parked parallel to the curb, facing the recording vehicle's travel direction and presenting their rears; none pulls into the travel lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP110",
+          "quota_group": "S1",
+          "criterion": "In the initial left-curb bay beside the curved multi-story building, three distinguishable passenger cars, led by the SUV nearest the camera, are present in single file outside the opposing tram track during 0.5–1.5 s before tram occlusion. During 0.0–1.5 s, the visible cars remain stationary and face the opposing direction toward the recording vehicle's approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP111",
+          "quota_group": "S6",
+          "criterion": "During 3.75–5.5 s, two cars remain parked in single file in the left-curb bay near the upstream end of the low commercial building, farther along the street than the initial bay beside the curved apartment building. Both face the recording vehicle's approach; the nearer car has a visibly snow-covered windshield/hood, and the second stands immediately beyond it. They remain beside the curb outside the opposing travel corridor while the yellow car approaches and passes.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP112",
+          "quota_group": "S1",
+          "criterion": "During 5.5–7.958333 s, at least two stationary road vehicles form a curbside row along the far-left curb beyond the low commercial building and past the sidewalk bollards, to the left of the oncoming lane.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R110",
+      "title": "Road, Tram Infrastructure, and Refuge Separation",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP113",
+          "quota_group": "S6",
+          "criterion": "During 0.0–3.0 s, the curved two-way street has embedded tram rails in its traffic corridors and raised curbs/sidewalks along both sides, beyond the curbside parked cars. During 0.0–1.75 s, the lateral order from left to right is the left parking bay, the opposing tram corridor, the recording vehicle's right-hand travel corridor, and the right parked row. The right-hand foreground passage between the passing tram and right parked cars stays wide enough for ego to proceed and remains free of blocking vehicles, pedestrians or other obstacles during 0.0–3.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP114",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.666667 s, raised paved sidewalk bulb-outs with angled curb transitions project into the left side of the street and enclose the recessed parking-bay ends, including in front of the initial burgundy SUV and around the BILLA-side bay; the curb is not one uniform smooth line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.666667
+          }
+        },
+        {
+          "id": "CP115",
+          "quota_group": "S2",
+          "criterion": "During 3.75–7.958333 s, the same-direction embedded tram track bends left through the painted approach taper and continues to the left of the raised refuge island, while the recording vehicle's motor lane continues on the island's right. Visible rails cross the painted hatched approach, not the raised island. During 4.5–7.958333 s, the curbed island separates the tram/traffic corridor on its left from the right motor lane. In the closer views at 6.75–7.958333 s, a metal guard railing stands on the island behind the nose board, with a near transverse section and a longitudinal section extending toward the pedestrian's position farther along the island.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP143",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the traveled roadway is predominantly exposed dark asphalt rather than a snow-covered surface. Its damp-looking surface shows visible reflections from approaching vehicle headlights, especially during the tram and yellow-car approaches.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP144",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, overhead tram contact wires follow the embedded-track corridor through the initial curve and onward along the street. Longitudinal wires and transverse suspension spans form a connected network above the road, supported from roadside poles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R111",
+      "title": "Road Channelization and Crosswalk Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP118",
+          "quota_group": "S2",
+          "criterion": "During 3.75–6.0 s, the solid white inter-track centerline joins the pointed upstream apex of the refuge-island approach gore continuously, without lateral offset, jump, or longitudinal gap. During 3.75–7.958333 s, continuous solid white lines bound both sides of the triangular gore from that apex to the island nose, enclosing closely spaced parallel white diagonal hatch bars.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP119",
+          "quota_group": "S2",
+          "criterion": "During 5.5–7.958333 s, white longitudinal zebra stripes form a pedestrian crosswalk across the recording vehicle's right-hand lane between the raised refuge island and the right sidewalk.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R112",
+      "title": "Traffic Signs and Unsignalized Crossing Control",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP120",
+          "quota_group": "S4",
+          "criterion": "During 3.0–7.958333 s, a post-mounted pedestrian crossing sign stands on the right sidewalk upstream of the crosswalk, facing the recording vehicle's approach. Its face is a blue square with a white triangle and black walking figure, surrounded by a square fluorescent yellow-green border.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP121",
+          "quota_group": "S3",
+          "criterion": "During 4.75–7.958333 s, no traffic signal head is mounted on the right-side pedestrian-crossing signpost before the crosswalk or at the approaching nose of the refuge island.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP122",
+          "quota_group": "S4",
+          "criterion": "During 4.75–7.958333 s, a vertical red-and-white hazard board is mounted at the approaching refuge-island nose with its patterned front face toward the recording vehicle. During 7.0–7.958333 s, the red-and-white diagonal sections form a right-pointing chevron pattern as seen by the approaching camera, rather than parallel stripes all running at one slope.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP123",
+          "quota_group": "S4",
+          "criterion": "During 0.0–0.333333 s, a slender post-mounted sign assembly with an upper plate and a smaller lower panel stands at the left-curb parking-bay end immediately in front of the first parked burgundy SUV, farther along the sidewalk than the walking pedestrian beside the curved building. The camera sees the oblique grey back/edge of the plate assembly; front-face parking graphics and wording are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.333333
+          }
+        },
+        {
+          "id": "CP124",
+          "quota_group": "S4",
+          "criterion": "During 3.958333–6.0 s, while in view, a slender signpost at the left sidewalk curb near the upstream end of the low commercial building stands behind the snow-covered compact car as seen from the recording vehicle's approach. It carries an upper sign plate and a lower rectangular panel, seen obliquely with grey backs/edges exposed toward the camera. Preserve this curbside mounting and plate arrangement; front-face colors, wording and traffic applicability are not specified.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP125",
+          "quota_group": "S5",
+          "criterion": "During 6.0–7.958333 s, two vertical traffic signposts with elevated rectangular plates stand along the left sidewalk curb in front of the low one-story commercial building, clearly taller than the short curbside bollards.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R113",
+      "title": "Left-Side Architecture and Streetscape",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP126",
+          "quota_group": "S5",
+          "criterion": "During 0.0–2.0 s, a multi-story building with a rounded curved facade borders the outer edge of the left sidewalk at the entrance to the leftward curve. During 0.0–0.75 s, a dark metal handrail borders raised entrance steps/ramp at its recessed entrance, behind the walking pedestrian.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP127",
+          "quota_group": "S5",
+          "criterion": "In the opening view, while visible during 0.0–0.5 s, a dark vertical roadside pole stands in the immediate left foreground beside the curved multi-story building and its sidewalk, partly clipped by the image edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        },
+        {
+          "id": "CP128",
+          "quota_group": "S5",
+          "criterion": "During 3.75–7.958333 s, beyond the initial curve the left sidewalk is bordered first by a long, low one-story commercial building with illuminated yellow BILLA signage, followed immediately beyond its far end by a taller multi-story building.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP129",
+          "quota_group": "S5",
+          "criterion": "During 4.5–7.958333 s, a longitudinal row of short vertical bollards/posts runs along the road-facing curb edge of the left sidewalk in front of the low one-story commercial building.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP130",
+          "quota_group": "S5",
+          "criterion": "During 3.958333–7.958333 s, utility and lamp poles along the low commercial building follow the curbside alignment, including a pole with a short-bracket luminaire near the far end of the shop roof. The paved pedestrian forecourt directly before the windows remains free of tall highway-style bent-arm streetlamp poles.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R114",
+      "title": "Right Hillside and Retaining-Wall Boundary",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP131",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, beyond the right curb, parked cars, and sidewalk, an upward-sloping snow-dusted hillside populated with deciduous trees borders the street corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP132",
+          "quota_group": "S5",
+          "criterion": "During 4.0–7.958333 s, a low solid stone retaining wall follows the hillside-side edge of the right sidewalk, separating the walking surface from the slope without blocking the sidewalk or roadway. In the closer views during 5.5–7.958333 s, the visible wall run breaks or returns beside the small dark-roofed shelter beyond the crossing, leaving the shelter frontage accessible from the sidewalk.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R115",
+      "title": "Crossing Approach Streetlamp",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP133",
+          "quota_group": "D2",
+          "criterion": "During 6.666667–7.958333 s, a tall cantilever streetlamp on the hillside side of the right sidewalk overhangs the crossing approach and has an illuminated warm-white head. Its supporting pole is separate from the slender pedestrian-crossing signpost nearer the curb.",
+          "time_scope": {
+            "start_s": 6.666667,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R116",
+      "title": "Recording Vehicle Route and Final Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP134",
+          "quota_group": "D1",
+          "criterion": "During 0.0–3.75 s, the recording vehicle moves continuously forward in the right lane around the left curve between the opposing tram track and right parked cars. During 3.75–7.958333 s, it continues straight without stopping or entering the opposing lane, staying right of the hatched gore toward the crossing on the island's right. During 7.0–7.958333 s, it advances alongside the hatched approach toward the island nose. At 7.958333 s, the nose and zebra crossing remain ahead of the camera, with diagonal approach bars still visible in the lower-left foreground on the camera side of the nose. The BILLA entrance has passed out of view at the left edge, while part of the shop facade and its curbside bollard row remain visible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R117",
+      "title": "Coupled Two-Car Tram Approach and Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP135",
+          "quota_group": "D1",
+          "criterion": "During 0.0–3.75 s, an oncoming tram with two distinct coupled car bodies approaches on the opposing left track and passes on the recording vehicle's left. The readable leading front display around 1.5 s shows route '11' and the destination letter sequence 'SPOJOVACI'; finer diacritic detail is not specified. The leading car has illuminated front headlights during 0.0–1.75 s, travels past during 0.0–2.333333 s, and its front cab passes the camera around 1.75–2.0 s. The second car follows immediately during 2.0–3.75 s. During 2.375–2.875 s, its lower main front headlight on the red skirt is dark while visible, whereas the visible small outer front marker is illuminated as that front corner passes. The second car clears the view around 3.5–3.85 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.85
+          }
+        }
+      ]
+    },
+    {
+      "id": "R118",
+      "title": "Motor-Vehicle Traffic Events",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP136",
+          "quota_group": "D1",
+          "criterion": "The oncoming yellow passenger car is occluded by the tram at 3.0 s and emerges behind the clearing tram in the opposing left lane during 3.25–3.75 s. It approaches continuously and passes on the recording vehicle's left during 3.5–5.75 s, with the pass occurring approximately at 5.25–5.75 s and without entering the recording vehicle's lane. Its two front headlights are illuminated during 3.5–5.25 s.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP137",
+          "quota_group": "D1",
+          "criterion": "During 3.0–7.958333 s, a dark passenger car travels ahead of the recording vehicle in the same direction in the right-hand corridor, continuing to the right of the refuge island and across the zebra crossing without a visible stop. Paired illuminated red rear lights are visible in its unobscured rear views. It is already ahead when revealed beyond the tram and does not pull out of the right parked row or cut across from the opposing corridor in the visible sequence.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP138",
+          "quota_group": "D1",
+          "criterion": "During 6.0–7.958333 s, an oncoming boxy utility vehicle or small flatbed truck advances in the traffic corridor left of the refuge island with two front headlights illuminated when its front is visible, and it has not passed ego by the end. It stays in the opposing track/traffic corridor between the island and the far-left curbside parked vehicles. During 6.5–7.958333 s, a separate light-colored vehicle follows it in that same opposing corridor.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R119",
+      "title": "Pedestrian Placement, Waiting, and Crossing Occupancy",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP139",
+          "quota_group": "D3",
+          "criterion": "During 0.0–0.5 s, a pedestrian walks toward the recording vehicle's approach along the raised left sidewalk beside the curved building, inboard of the curb and clear of the roadway and tram track.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        },
+        {
+          "id": "CP140",
+          "quota_group": "S6",
+          "criterion": "During 5.25–7.25 s, a person is positioned on the left sidewalk beside the low commercial building's recessed illuminated entrance, clear of the opposing roadway and tram lane.",
+          "time_scope": {
+            "start_s": 5.25,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP141",
+          "quota_group": "D3",
+          "criterion": "During 6.0–7.958333 s, a pedestrian remains on the raised refuge island beside its guard railing near the crossing, behind the nose board as seen from the approaching camera, without stepping into either the right motor lane or the opposing tram/vehicle corridor. Over the same interval, the zebra-crosswalk segment between the island and the right sidewalk remains free of crossing pedestrians.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

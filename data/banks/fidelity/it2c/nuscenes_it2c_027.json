@@ -1,0 +1,400 @@
+{
+  "case_id": "nuscenes_it2c_027",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Approach",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described forecourt turn, approach creeps and stationary waits, the ego rig remains supported on the corresponding local paved surface with an upright road-relative attitude, without floating, sinking or overturning. The rear-axle road-surface origin is interpreted in the supplied ego frame, not as a fixed world-Z requirement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle on the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 4 seconds, the recording vehicle moves slowly across a building's unmarked brick-paved entrance forecourt, making a broad right turn through much of a right angle and progressively slowing to a creep before stopping near the foot of an access ramp.\n\nText: From about 4 to about 5.1 seconds, the recording vehicle remains stationary on the lower brick approach, angled toward the ramp with the drainage grille still ahead.\n\nText: From about 5.1 to about 6.3 seconds, the recording vehicle creeps forward again toward the ramp mouth, still angled to the right, and then slows to a stop at about 6.2 seconds.\n\nText: From about 6.3 to about 7.3 seconds, the recording vehicle waits stationary before the ramp, holding position with the pedestrian close ahead near the left side of the driveway.\n\nText: From about 7.3 to 8 seconds, the recording vehicle continues waiting stationary as the pedestrian in the white-and-blue polo shirt resumes walking from left to right across the driveway directly ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration. Intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid bodies caused by modeling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "All applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces during normal travel. In this scene, the supported travel includes the background car's passage beginning around 4.8 seconds and its continuation around 7 seconds; concealment does not establish either defective support or compliance. Ego support is excluded.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: Meanwhile, a dark gray car with a bright reflective roof appears at the far-right background road around 4.8 seconds, moving right to left behind the shrubs and palms.\n\nText: At the same time, the dark gray car continues right to left along the far road, passing behind palm trunks and the no-entry sign.\n\nText: The direct view of the dark gray car on the far road is lost behind the glass-building corner around 6.5 seconds, but a faint bright-roofed car image continues leftward within the lower glazing around 7 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across applicable motion phases and occlusion boundaries, the ego rig and moving participants maintain continuous world position, orientation and physical scale without unsupported teleportation, pose jumps or sudden rescaling. A genuine abrupt manoeuvre is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery remains fixed in world coordinates and projects consistently with camera motion, without independent drift, camera-following or unexplained visibility toggles. Ordinary occlusion, field-of-view changes and reflections are permitted.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Ramp Access Cross-Section, Drainage and Usable Passage",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "As the opening turn reveals the access, a broad brick ramp rises gently ahead-right alongside the glass building. Its left edge has a low pale concrete wall separating the slope from the level planter-side walkway, while a rounded curb and low shrub bed define the near-right edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: As the recording vehicle rounds the frontage, the broad reddish-brown brick ramp becomes visible ahead and to the right, rising gently away alongside the glass building.\n\nText: A low pale concrete wall borders the left side of the ramp and separates the sloping driveway from the level walkway beside the planters.\n\nText: A rounded curb and low shrubs border the near right side."
+        },
+        {
+          "id": "CP_ee471c715f1c88983c1203da",
+          "criterion": "Wherever the lower ramp is in view from about 2 seconds to the end of the clip, the drainage grille at the slope's base keeps an open grating structure that admits runoff, consistent with a functioning drain across the vehicle approach.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark drainage grille spans the base of the slope, and pale transverse paving bands cross the lower brick approach."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During approximately 5.1-6.3 seconds, the brick ramp offers an open, obstacle-free driving passage between the pale wall on its left and the low shrub bed on its right, and the sloping brick surface continues out of view behind the planting. The checkpoint judges only lateral obstruction and surface continuity within the visible passage; the ramp's far-end junction with the background road is not part of it.",
+          "time_scope": {
+            "start_s": 5.1,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: The sunlit ramp remains open to the right, bordered by the pale wall and the low shrub bed, while the dark glass and planted strip form the background behind the pedestrian."
+        },
+        {
+          "id": "CP_i3_1d00360eed6ec2960ccc",
+          "criterion": "During approximately 5.1-6.3 seconds, on the left side of the open ramp access, the tall glass frontage and its planted strip form the background directly behind the approaching white-and-blue polo-shirt pedestrian, rather than the pale building with dark rectangular windows that appears beyond the ramp.",
+          "time_scope": {
+            "start_s": 5.1,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: The sunlit ramp remains open to the right, bordered by the pale wall and the low shrub bed, while the dark glass and planted strip form the background behind the pedestrian.\n\nText: The pedestrian in the white-and-blue polo shirt continues walking diagonally toward the vehicle's path with the phone in the right hand and the face turned toward the recording vehicle. The pedestrian becomes very close ahead on the left, with the lower legs increasingly cut off by the bottom of the view, and is still finishing a step when the recording vehicle comes to rest.\n\nText: Initially, the tall glass frontage stands ahead, with the entrance to the right and the driveway running beside a low curb and a gray-tiled pedestrian walkway.\n\nText: As the recording vehicle rounds the frontage, the broad reddish-brown brick ramp becomes visible ahead and to the right, rising gently away alongside the glass building.\n\nText: Dense palms and foliage rise against the glass, while a pale building with dark rectangular windows appears beyond the ramp."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Frontage Planting, Planted Signs and Approach Paving Bands",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_0e2d4e45584adb3e056c2a89",
+          "criterion": "Along the frontage where the opening turn reveals the level walkway and palm planters, the palms and low foliage are contained within the rectangular planters rather than rooted directly on the paved walkway surface beside the ramp wall.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: A substantial rectangular planter faced with dark gray stone stands beside the doors, containing a palm and broad low leaves. Further palm planters continue along the frontage.\n\nText: A low pale concrete wall borders the left side of the ramp and separates the sloping driveway from the level walkway beside the planters."
+        },
+        {
+          "id": "CP025",
+          "criterion": "At time 0 and during the opening turn, small white no-smoking signs on short posts rise out of the planting inside the frontage planters, including one in the central rectangular palm planter beside the doors; they are distinct from the tilted information sign stands on the paving.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "First frame: Central rectangular palm planter beside the doors: white square no-smoking sign on a short white post rising from the planting; further small white signs on posts among the continuing frontage planters.\n\nText: Small white no-smoking signs rise from the planting, and reflections of vehicles, trees, and people overlap the entrance glazing."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Pale transverse bands cross the lower brick approach on the camera side of the dark drainage grille; they read as part of the paving (continuous pale bands across the brick), not as a zebra crossing or a painted stop line.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark drainage grille spans the base of the slope, and pale transverse paving bands cross the lower brick approach. The bands are part of the paving rather than a zebra crossing or a painted stop line."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Background Road View and Access Control Beyond the Ramp",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "During the opening ramp reveal, a narrow view of a transverse background road opens beyond the planting, with vegetation concealing its exact connection to the ramp.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: A narrow view of a road running across the background opens behind the planting.\n\nText: A red circular no-entry sign with a white horizontal bar stands beside the distant road, although vegetation hides the exact connection between the ramp and the road."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During the approximately 4–5.1 second hold, a recognizable red circular no-entry sign with a white horizontal bar is exposed between palm trunks beside the distant road beyond the pale ramp wall; it is not a barrier across the near driveway approach.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 5.1
+          },
+          "input_basis": "Text: A red circular no-entry sign with a white horizontal bar stands beside the distant road, although vegetation hides the exact connection between the ramp and the road.\n\nText: The red no-entry disc is clearly visible in a gap between palm trunks beyond the pale ramp wall; the distant sign does not mark a barrier across the near approach."
+        },
+        {
+          "id": "CP_036abc859782937a1e8fe458",
+          "criterion": "During the opening reveal of the ramp, the visible near ramp mouth has no traffic signal. This requirement concerns the local access entrance and does not infer controls on unseen portions of the distant road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: No traffic signal is visible at the near ramp mouth."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Initial Entrance Enclosure and Standing Pedestrian Poses",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time 0, the glass frontage has separate glazed doorway openings on opposite sides of a substantial central rectangular palm planter. The right-hand entrance lies beneath the broad overhead canopy and has a smaller projecting canopy immediately above its doors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left glazed doorway around native x=120–350, central large rectangular palm planter, and separate right-hand entrance with a small canopy below the broad overhead canopy."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At time 0, the standing pedestrian in a black short-sleeved top and blue jeans is close behind the pale-gray-trousered pedestrian and faces outward from the doorway, rather than presenting the back toward the driveway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Far-right standing cluster: the black-short-sleeved blue-jeans pedestrian immediately behind and image-left of the pale-gray-trousered member shows the face toward the forecourt.\n\nText: A pedestrian in a black short-sleeved top and blue jeans stands close behind the pedestrian in pale gray trousers and looks outward from the doorway."
+        },
+        {
+          "id": "CP_561cd095a2b714a9d5d8a045",
+          "criterion": "At time 0, the nearest standing pedestrian in the black short-sleeved top and pale gray trousers looks down toward the black shoulder bag being handled in front of the waist.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The nearest standing pedestrian wears a black short-sleeved top, pale gray trousers, and red sneakers, and looks down while handling a black shoulder bag in front of the waist.\n\nFirst frame: The nearest gray-trousered pedestrian and black waist-level bag within the far-right entrance group."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Vehicle Movement Around the Ramp Access",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "From 0 to about 4 seconds, the ego moves slowly across the brick forecourt in a broad right turn through much of a right angle, with the strongest heading change in the first couple of seconds and a progressively gentler, slower approach. It stops near the ramp foot around 3.9 seconds, then holds on the lower approach until about 5.1 seconds with the drainage grille ahead.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.1
+          },
+          "input_basis": "Text: From 0 to about 4 seconds, the recording vehicle moves slowly across a building's unmarked brick-paved entrance forecourt, making a broad right turn through much of a right angle and progressively slowing to a creep before stopping near the foot of an access ramp. The change in heading is strongest during the first couple of seconds, shifting from facing the entrance to looking along the frontage toward the ramp. The turn becomes much gentler as the recording vehicle slows, and the recording vehicle comes to rest at about 3.9 seconds.\n\nText: From about 4 to about 5.1 seconds, the recording vehicle remains stationary on the lower brick approach, angled toward the ramp with the drainage grille still ahead."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Starting around 5.1 seconds, the ego creeps forward toward the ramp mouth while still angled right, then stops around 6.2 seconds without passing the approaching pedestrian. From approximately 6.3 seconds to the end it holds position before the ramp, including during the pedestrian's pause and renewed crossing.",
+          "time_scope": {
+            "start_s": 5.1,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.1 to about 6.3 seconds, the recording vehicle creeps forward again toward the ramp mouth, still angled to the right, and then slows to a stop at about 6.2 seconds.\n\nText: The recording vehicle stops without passing the pedestrian.\n\nText: From about 6.3 to about 7.3 seconds, the recording vehicle waits stationary before the ramp, holding position with the pedestrian close ahead near the left side of the driveway.\n\nText: From about 7.3 to 8 seconds, the recording vehicle continues waiting stationary as the pedestrian in the white-and-blue polo shirt resumes walking from left to right across the driveway directly ahead."
+        },
+        {
+          "id": "CP024",
+          "criterion": "The dark gray, bright-roofed car first appears at the far-right road around 4.8 seconds and travels right to left beyond the planted boundary. During approximately 5.1-6.3 seconds it passes behind the palms and the no-entry sign, with shrubs and the ramp wall masking its wheels and most of its lower body, and direct view of it is lost behind the glass-building corner around 6.5 seconds.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Meanwhile, a dark gray car with a bright reflective roof appears at the far-right background road around 4.8 seconds, moving right to left behind the shrubs and palms.\n\nText: At the same time, the dark gray car continues right to left along the far road, passing behind palm trunks and the no-entry sign. Sunlight catches the car's roof and upper body, while the shrubs and ramp wall hide the wheels and most of the lower body. The background car remains beyond the planted boundary and does not enter the foreground driveway.\n\nText: The direct view of the dark gray car on the far road is lost behind the glass-building corner around 6.5 seconds, but a faint bright-roofed car image continues leftward within the lower glazing around 7 seconds."
+        },
+        {
+          "id": "CP031",
+          "criterion": "After the direct view of the dark gray background car is lost behind the glass-building corner around 6.5 seconds, a faint bright-roofed car image continues leftward within the lower entrance glazing around 7 seconds.",
+          "time_scope": {
+            "start_s": 6.4,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: The direct view of the dark gray car on the far road is lost behind the glass-building corner around 6.5 seconds, but a faint bright-roofed car image continues leftward within the lower glazing around 7 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Crossing Pedestrian Appearance, Emergence and Early Approach",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_c090156178a86c9f2d9eb398",
+          "criterion": "During the opening turn, the initially partly screened backpack wearer walks rightward between the entrance glazing and the standing trio, emerges to their right around 1 second as the white-and-blue polo-shirt pedestrian, and takes short diagonal steps along the gray walkway toward the curb before pausing around 3.2 seconds with the head lowered.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "First frame: Doorway-side edge of the far-right group: a black backpack and dark striding legs are partly exposed behind the standing pedestrians.\n\nText: Four pedestrians are initially clustered at the far right near the entrance curb, including a partly screened backpack wearer; three dark-clothed pedestrians stand together on the walkway.\n\nText: At the left end of the entrance group, closer to the doors than the standing pedestrians, the backpack-wearing pedestrian is already walking rightward.\n\nText: The backpack-wearing pedestrian walks between the glazing and the three standing pedestrians, becomes mostly screened behind the group, and shows brief glimpses of a white shirt between the standing bodies. At about 1 second, the backpack-wearing pedestrian steps out to the right of the pedestrian in the dark long-sleeved top, revealing short dark hair, dark-framed glasses, a white polo shirt with blue sleeve cuffs and blue side panels, dark trousers, and gray-dark shoes. The black backpack is worn over both shoulders.\n\nText: The pedestrian in the white-and-blue polo shirt continues diagonally along the gray paving toward the curb, with the head lowered and a phone held in both hands. Short steps bring the pedestrian closer to the driveway before a pause around 3.2 seconds, still looking down at the phone."
+        },
+        {
+          "id": "CP_85ad6f58a0569cdaf22ac6da",
+          "criterion": "During the early diagonal approach along the gray paving toward the curb, the white-and-blue polo-shirt pedestrian holds the phone in both hands in front of the body, continuing this two-handed handling through the pause around 3.2 seconds.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 3.2
+          },
+          "input_basis": "Text: The pedestrian in the white-and-blue polo shirt continues diagonally along the gray paving toward the curb, with the head lowered and a phone held in both hands.\n\nText: Short steps bring the pedestrian closer to the driveway before a pause around 3.2 seconds, still looking down at the phone."
+        },
+        {
+          "id": "CP029",
+          "criterion": "From the about-1-second reveal to the end of the clip, the crossing pedestrian wears a white polo shirt with blue sleeve cuffs and blue side panels, dark trousers, and a black backpack worn over both shoulders.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Text: At about 1 second, the backpack-wearing pedestrian steps out to the right of the pedestrian in the dark long-sleeved top, revealing short dark hair, dark-framed glasses, a white polo shirt with blue sleeve cuffs and blue side panels, dark trousers, and gray-dark shoes. The black backpack is worn over both shoulders."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Crossing Pedestrian Resumed Approach and Pause",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Around 4.2 seconds, the same polo-shirt pedestrian resumes a slow diagonal approach toward the driveway from the level gray walkway beside the near-left edge of the brick approach, where the pedestrian stood during the ego vehicle's first stop and not on the sloping ramp, lowering the left hand while keeping the phone in the right. Around 4.7 seconds the pedestrian raises the head toward the ego vehicle, then continues toward its path and becomes very close ahead-left during the 5.1-6.3 second creep.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: The pedestrian in the white-and-blue polo shirt lowers the left hand, keeps the phone in the right hand, and starts walking diagonally toward the driveway again around 4.2 seconds. After initially continuing to look at the phone, the pedestrian in the white-and-blue polo shirt raises the head around 4.7 seconds and looks toward the recording vehicle while taking slow steps closer to the near foreground. The approach comes from the level walkway on the left, not from the sloping ramp.\n\nText: The pedestrian in the white-and-blue polo shirt continues walking diagonally toward the vehicle's path with the phone in the right hand and the face turned toward the recording vehicle. The pedestrian becomes very close ahead on the left, with the lower legs increasingly cut off by the bottom of the view, and is still finishing a step when the recording vehicle comes to rest."
+        },
+        {
+          "id": "CP_7302a04215bb695f6ad9eaec",
+          "criterion": "When the white-and-blue polo-shirt pedestrian resumes the slow approach around 4.2 seconds, the change of body heading is coordinated with the supporting steps and direction of travel, forming a physically plausible walking turn toward the driveway.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 5.1
+          },
+          "input_basis": "Text: The pedestrian in the white-and-blue polo shirt lowers the left hand, keeps the phone in the right hand, and starts walking diagonally toward the driveway again around 4.2 seconds.\n\nText: After initially continuing to look at the phone, the pedestrian in the white-and-blue polo shirt raises the head around 4.7 seconds and looks toward the recording vehicle while taking slow steps closer to the near foreground."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During the approximately 6.3-7.3 second wait, the white-and-blue polo-shirt pedestrian stands almost facing the recording vehicle near the left side of the driveway, holding the phone in the right hand near the waist with the left arm lowered and the black backpack on the back.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: During the pause, the pedestrian in the white-and-blue polo shirt faces almost toward the recording vehicle, holding the phone in the right hand near the waist, with the left arm lowered and the black backpack against the back."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Foreground Crossing, Attention and Occlusion Order",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_fe04699f5cd1f1abf4118032",
+          "criterion": "The white-and-blue polo-shirt pedestrian finishes the approach step around 6.4 seconds and stops around 6.5 seconds, shortly after the recording vehicle, waiting near the driveway's left side. Around 7.3 seconds the pedestrian resumes left-to-right crossing directly ahead with longer strides and remains short of the opposite side at the clip's end.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.3 to about 7.3 seconds, the recording vehicle waits stationary before the ramp, holding position with the pedestrian close ahead near the left side of the driveway.\n\nText: The pedestrian in the white-and-blue polo shirt finishes the short approach step around 6.4 seconds and stops walking at about 6.5 seconds, just after the recording vehicle has come to rest.\n\nText: During the pause, the pedestrian in the white-and-blue polo shirt faces almost toward the recording vehicle, holding the phone in the right hand near the waist, with the left arm lowered and the black backpack against the back.\n\nText: From about 7.3 to 8 seconds, the recording vehicle continues waiting stationary as the pedestrian in the white-and-blue polo shirt resumes walking from left to right across the driveway directly ahead. The renewed movement has longer, more definite strides across the near approach, with the phone retained in the right hand and the left arm moving with the walk.\n\nText: At the end, the pedestrian in the white-and-blue polo shirt is still crossing ahead, not yet at the opposite side, and the recording vehicle has not pulled away."
+        },
+        {
+          "id": "CP_b1d92ca9e61388c420d9bbc4",
+          "criterion": "During the renewed crossing from about 7.3 seconds to the end, the white-and-blue polo-shirt pedestrian continues glancing toward the waiting recording vehicle while walking across the foreground.",
+          "time_scope": {
+            "start_s": 7.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pedestrian in the white-and-blue polo shirt continues glancing toward the recording vehicle while moving across the foreground in front of the pale ramp wall and drainage grille.\n\nText: From about 7.3 to 8 seconds, the recording vehicle continues waiting stationary as the pedestrian in the white-and-blue polo shirt resumes walking from left to right across the driveway directly ahead."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During the renewed crossing from about 7.3 seconds to the end, the white-and-blue polo-shirt pedestrian passes in front of the pale ramp wall and the drainage grille in the near foreground, occluding them, while the lower legs extend below the bottom of the view.",
+          "time_scope": {
+            "start_s": 7.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pedestrian in the white-and-blue polo shirt continues glancing toward the recording vehicle while moving across the foreground in front of the pale ramp wall and drainage grille.\n\nText: The black backpack moves with the pedestrian, and the lower legs extend below the visible foreground during the close passage."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Local Entrance Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "During the opening turn, the three dark-clothed standing entrance pedestrians remain on the walkway with only small hand or stance adjustments as the backpack wearer departs. Their disappearance to image-left results from the ego's right turn, not from the trio walking into the driveway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: The three standing pedestrians make small hand and stance adjustments but remain on the walkway.\n\nText: The entrance and the three dark-clothed pedestrians pass out of view to the left because of the recording vehicle's rightward turn; the standing group does not follow the pedestrian in the white-and-blue polo shirt into the driveway.\n\nFirst frame: Three standing dark-clothed pedestrians on the far-right walkway in front of the entrance glazing."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During the early turn, the dark-clothed pale-item holder in the left-hand entrance glazing moves left across the doorway with the rectangular item held in front of the body and the lower body partly screened by the planter and door frame.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: During the early part of the turn, a dark-clothed pedestrian visible in the left-hand entrance glazing moves left across the doorway while holding a pale rectangular item in front of the body. The planter and door frame partly screen the lower body."
+        }
+      ]
+    }
+  ]
+}

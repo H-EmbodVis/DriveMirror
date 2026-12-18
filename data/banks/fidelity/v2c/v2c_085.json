@@ -1,0 +1,568 @@
+{
+  "case_id": "v2c_085",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Opening Weather and Daylight",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, diffuse daytime ambient light illuminates the scene beneath a continuous overcast gray cloud deck, rather than nighttime darkness, twilight or a clear, directly sunlit blue sky.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied effective f-theta fisheye calibration on the 1280×720 reference grid: cx=638.0463053333333, cy=504.56278466666663, forward polynomial [0.0, 616.0841966522058, 26.542025236624106, -54.31235550562543, 17.80376967730072], or its equivalent backward polynomial with uniform pixel-grid scaling and panoramic principal-point shift. Apply the supplied 4×4 camera_to_ego transform and axis conventions, with mounting translation approximately 2.018 m forward, -0.051 m lateral and 1.343 m above the rear-axle road-surface origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Height and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, maintain source-consistent ego ground support and level roll/pitch: the rig origin lies on the local road at z=0 and the camera stays approximately 1.343 m above it. Allow the subtle smooth pitch change during the final creep, but no levitation, pavement sinking, overturning or unsupported vertical/tilt jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, present moving or stationary vehicles, bicycles and riders must not show clearly visible unintended solid-body interpenetration with one another or with curbed islands, signal posts or building walls.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Wheel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible intervals, all non-ego motor vehicles, moving or stationary, and all moving bicycles maintain vertical wheel/tyre support on their local road, asphalt crossing or red cycle-path surface, without floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Axle-Relative Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During visible normal forward travel, motor-vehicle wheels from 0.75 s onward and bicycle front and rear spoked wheels throughout the clip rotate forward about their lateral axles/hubs relative to the vehicle body or bicycle frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Participant Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "During visible camera-frustum travel, all moving motor vehicles, bicycles and riders retain continuous world-space position and heading/attitude, stable 3D geometric scale and consistent identity, without teleportation, underground pop-ups, orientation snaps, sudden scale changes or identity swaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, static road surfaces, curbed islands, overhead gantries, signal posts, streetlights, signs and buildings remain fixed in world coordinates and persist without unexplained appearance or disappearance. They must not drift or move with the camera; ordinary traffic occlusion and camera-frustum entry/exit are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Junction Layout, Surface and Crossing Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the road forms a four-way at-grade intersection connecting the ego approach to a straight-ahead continuation and open cross-street mouths on both the left and right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Beyond the intersection on the straight-ahead leg, a raised, curbed, grass-topped central median separates the forward exit carriageway on its right from a visibly exposed paved multi-lane opposing approach on its left. That opposing carriageway connects to the intersection and accommodates the laterally separated opposing queue.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S2",
+          "criterion": "At the right-hand side-road cycle crossing, in front of the right end of the long yellow building and the waiting side-road vehicles, a raised curbed splitter/refuge island divides the side-road carriageway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S2",
+          "criterion": "Raised curbed refuge islands border both ends of the foreground transverse cycle crossing: the left island separates the main approach from the left-side channel, and the right island lies between the main roadway and the right-hand cycle path. Openings in the curbs connect the crossing to the cycle paths and allow the observed bicycles to ride through without a raised barrier across their route.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "S2",
+          "criterion": "The visible approach and junction have dark wet asphalt with reflective patches and a local puddle along the near-left curb/island edge. Standing water is localized at the edge rather than covering the travel carriageway; no numerical water depth or friction value is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Cycle-Crossing Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "The forward exit carriageway beyond the intersection, to the right of the far central median, has two same-direction lanes separated by one internal longitudinal broken/dashed white divider, not a continuous solid divider.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "Before the foreground cycle crossing, broken/dashed white longitudinal dividers channelize the approach into at least three lanes, separating left-side, central straight-through and right-side approach channels; there are no continuous solid longitudinal lane dividers there.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "Directly ahead of the ego vehicle, a transverse cycle crossing spans the approach and is bounded along its near and far edges by parallel transverse rows of white broken block/dash markings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "Beyond the foreground crossing, the leftmost longitudinal dashed white guide line curves across the intersection from the left side of the straight-through approach toward the right curb of the far central median, aligning approximately with that curb at the median nose.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "To the right of the near-right refuge island, the foreground cycle crossing continues as a red-surfaced band extending transversely/diagonally toward the right frame margin across the side-road corridor. Its intersection-facing edge is directly bordered by a visible row of short white blocks/dashes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic-Signal Assemblies and Persistent Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S3",
+          "criterion": "The foreground overhead signal gantry extends from the left-side island across the ego approach and carries exactly three vertical signal heads on its horizontal arm, with their active faces directed toward the ego approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S3",
+          "criterion": "The distant overhead gantry spanning the opposing roadway beyond the intersection carries three separate hanging signal housings along its horizontal arm. From the ego viewpoint, these are seen primarily from their rear/side surfaces rather than as active front lamp faces; no indication colour is specified for these visible housings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S3",
+          "criterion": "At the left end of the foreground cycle crossing, a black-and-white striped post supports an ego-facing primary vertical signal head. Immediately beside it on the post's right side is a smaller secondary head whose front backboard and red lamp remain exposed toward the camera throughout the clip, including after the primary head turns green.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S3",
+          "criterion": "On the near-right refuge island between the main approach and right-hand cycle path, a black-and-white striped post carries an ego-facing primary vertical signal head and a smaller secondary housing protruding from its left, inward side.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S3",
+          "criterion": "At the right-hand side-road cycle crossing near the right end of the long yellow building, the black-and-white striped post beside the short striped crossing bollards supports a vertical signal head distinct from the near-right refuge-island right-arrow head. Its front lamp face is visible toward the camera in unobscured views, and it continuously displays red throughout the clip rather than becoming unlit or green. Temporary rain/windshield blur or foreground occlusion is allowed without requiring uninterrupted direct visibility of the lamp face.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Approach Signal Phase Sequence",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "D2",
+          "criterion": "The leftmost head on the foreground overhead gantry above the ego approach displays a red left-turn arrow, and the primary head on the post at the left end of the foreground cycle crossing displays red, from 0.0 s through at least 0.666667 s. Both transition to visible green left-turn arrows between 0.666667 s and 1.0 s, around 0.833333 s, and remain green left-turn arrows through the end. Assess each head’s indication and timing when that head is present; assembly presence is outside this criterion’s scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "D2",
+          "criterion": "The middle and rightmost heads on the foreground overhead gantry above the ego approach display red from 0.0 s through at least 2.0 s, transition to circular green between 2.0 s and 2.5 s, around 2.333333 s, and remain circular green through the end. A one-frame dark sample at 2.291667 s is allowed for the rightmost head. Assess each head’s indication and timing when that head is present; assembly presence is outside this criterion’s scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D2",
+          "criterion": "The near-right refuge-island primary signal displays a red right-turn arrow from 0.0 s through at least 2.666667 s, changes to a green right-turn arrow between 2.666667 s and 3.0 s, around 2.833333 s, and remains green through the end. A one-frame dark transition sample at 2.791667 s is allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Mandatory Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S4",
+          "criterion": "At the far-right near-side corner beside the cycle path, to the right of the near-right striped signal post near the image margin, a post carries a round blue path sign with a pale symbol. Its front face is visible from the ego viewpoint when unobscured, and it marks the adjoining path. The small native image does not require an exact bicycle pictogram or readable lettering.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S4",
+          "criterion": "Directly on the far central median's nose, between the forward exit and opposing approach lanes, a bollard or post carries a round blue mandatory keep-right arrow sign. Its symbol face is visible from the ego approach and directs approaching traffic to pass to the right of the median nose.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Right-Side Roadside Setting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "A long multi-story building with a yellow facade extends along the right side of the forward main road beyond the intersection throughout the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "Tall roadside trees stand on the right side of the intersection behind the right-hand cycle path and beside the right end of the long multi-story building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S5",
+          "criterion": "At least two short black-and-white striped bollards delineate the right-hand side-road cycle crossing in front of the right end of the long yellow building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Parked Vehicles and Stationary Traffic Queues",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, at least five parked passenger cars form a row along the recessed ground-floor frontage of the long forward-right building, outside the active travel lanes. They are distributed along the frontage with mainly side/oblique profiles visible toward the road and remain stationary, allowing transient foreground occlusion. The native view does not determine a uniform exact parking angle or the nose direction of every car.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, at least two passenger vehicles remain stationary on the right-hand cross street, beyond the cycle-crossing and short striped-bollard line to the right of the long yellow building. The visible group extends farther along the side road, with its vehicles facing generally image-left toward the junction. Keep the group behind the crossing rather than in the intersection, allowing transient bicycle occlusion and windshield blur.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, at least three opposing motor vehicles, including a white panel van and at least two passenger cars, wait on the far-side approach to the left of the central median. They face the intersection and ego vehicle in distinct side-by-side lateral positions across the opposing approach. The group remains stopped relative to the road and median and does not advance into the intersection; normal foreground occlusion and the late ego-induced change in image position are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Police-Car Arrival, Departure and Lighting",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP056",
+          "quota_group": "S1",
+          "criterion": "From 0.0 s to 0.75 s, before the police car arrives, the main-road intersection box and near straight-ahead receiving lanes between the foreground cycle crossing and far median nose contain no motor vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S1",
+          "criterion": "The vehicle seen in the right foreground around 1.0–2.0 s is a white police passenger car/MPV with broad red and blue police stripes, distinct from the stationary background cars and the later dark/silver left-approach pair.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP058",
+          "quota_group": "D1",
+          "criterion": "The police car enters the close right foreground around 0.75–1.0 s and steers diagonally forward-left across the right part of the foreground cycle crossing during approximately 1.0–3.0 s, with its rear clearing the crossing during the later 2.5–3.0 s stage. It starts moving toward the straight-ahead exit while the middle and rightmost heads on the foreground overhead gantry above the ego approach are still red through 2.0 s. During approximately 2.5–3.6 s it heads into and aligns with the RIGHT straight-through/exit channel, on the right side of the internal dashed lane divider; the guide line across the right-hand side-road mouth bounds this channel on its right. It then continues receding along the two-lane exit carriageway to the right of the central median as the road bends left, through the end. The small distant views do not establish a precise completed lane-change time or continuous occupancy of one named exit lane after this initial alignment; do not require it to occupy the median-adjacent left lane already at 2.5–3.6 s.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP060",
+          "quota_group": "D2",
+          "criterion": "The police car displays active flashing blue lights on its roof light bar during 1.25–3.0 s while crossing and entering the exit road. During 1.5–3.5 s, as its rear faces the camera while aligning and departing, its red rear lamps are illuminated.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Foreground Cyclist Cohort and Crossing Events",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP064",
+          "quota_group": "S1",
+          "criterion": "During 0.0–1.0 s, exactly three occupied bicycles are present in the foreground crossing corridor: one near the center and two on the left, excluding the distant far-left waiting group. Only the center-starting lead bicycle carries an adult rider with a seated rear child passenger; the other two foreground bicycles have solo riders. During 5.5–7.958333 s, no additional bicycle enters the foreground crossing or right-hand cycle path from the right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "D3",
+          "criterion": "The lead bicycle carrying the adult and rear child rides rightward from near the center of the foreground crossing at 0.0 s, passes the right refuge/cycle-path connection around 2.0 s, and continues rightward along the path through the later visible views toward the right image margin. It stays on this rightward route until leaving view late in the clip, without reversing across the foreground crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "S6",
+          "criterion": "During 1.0–2.25 s, the police car passes closer to the camera than the lead bicycle carrying the adult and rear child. Around 1.25 s, the rider/passenger group is still partly exposed beyond the entering car near the image-left side of its hood/windshield. During the turn, the car body crosses the camera's sightline to the bicycle and occludes it, including at 1.50 s. By about 1.875 s, the bicycle reappears on the receding car's image-right at the right cycle-path entry and remains exposed on that side through 2.25 s, allowing temporary rain/windshield blur.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D3",
+          "criterion": "The two left-starting foreground cyclists ride rightward across the main approach from 1.0 s onward and reach the right refuge/cycle-path entry by the end, without reversing across the foreground crossing. Clear views show mounted riding and pedaling with hands directed to the handlebars; do not require hand/foot detail through occlusion or windshield blur. The pair remains on the left as the police car clears the crossing ahead of them, then crosses the central through lanes around 4.5–6.5 s. The nearer rider in a light jacket starts behind the other rider, draws level and passes during approximately 4.75–6.25 s, and remains ahead through the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Far-Left Waiting Cyclists",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP071",
+          "quota_group": "S1",
+          "criterion": "A group of at least three people with bicycles waits at the far-left corner across the intersection, in front of the cream shop/house frontage and behind the left refuge island. The group is distinguishable in the unoccluded views through about 6.0 s and remains at the corner without entering the active intersection during the clip. Allow foreground occlusion and small natural posture changes; the native silhouettes do not require every person to remain seated on a bicycle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Ego Wait and Late Forward Creep",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP073",
+          "quota_group": "D1",
+          "criterion": "The ego vehicle stays stationary behind the foreground cycle crossing from 0.0 s through at least 6.25 s, continuing to wait after the circular signals on the foreground overhead gantry above the ego approach turn green around 2.333333 s while the two left-starting cyclists cross the central approach lanes. Between 6.25 s and 7.0 s it transitions to a slow forward creep toward the crossing, without entering the intersection box through 7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Late Left-Approach Vehicle Pair",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP074",
+          "quota_group": "S1",
+          "criterion": "The late left-approach traffic comprises two distinct passenger vehicles: a dark compact car and a nearer silver station wagon/compact MPV. Around 6.0 s the dark car and a small part of the nearer silver hood are visible at the lower-left edge; by about 6.5 s both vehicle identities are clear. Allow partial frame entry and later occlusion of the dark car by the silver vehicle rather than requiring both full bodies to be exposed from 6.0 s.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "S6",
+          "criterion": "During their visible late-clip passage, the two cars occupy adjacent marked approach lanes left of the ego straight-through corridor: the dark car is farther left, and the silver wagon/MPV is nearer the ego. Neither is observed cutting into the ego corridor. From roughly 6.5 s the nearer silver vehicle increasingly overlaps the dark car in view; part of the dark front remains exposed around 6.666667–7.0 s, and it is largely hidden behind the silver vehicle by about 7.5 s through the end.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "The dark compact car is visibly advancing in the lower-left foreground by 6.0 s and continues forward through at least the unobscured portions around 7.0 s; earlier partial visibility is allowed. The nearer silver wagon/MPV also advances continuously over its visible late-clip passage and ends with its front close to the near dashed boundary of the foreground cycle crossing. Judge motion only over visible portions, allowing the dark car to become occluded.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

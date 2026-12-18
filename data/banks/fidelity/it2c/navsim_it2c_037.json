@@ -1,0 +1,384 @@
+{
+  "case_id": "navsim_it2c_037",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8-second travel, the ego vehicle follows the local asphalt, apron and driveway surfaces without floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: A sloping paved apron with staggered yellow paving blocks connects the corner to the driveway.\n\nText: From 0 to about 1 second, the recording vehicle travels at a slow speed along a short asphalt approach toward a broad paved driveway beside a large modern building, maintaining almost the initial heading with a slight drift left.\n\nText: From about 1 to 4.3 seconds, the recording vehicle continues at a slow speed and sweeps right across the paved approach into the driveway running along the glass frontage.\n\nText: From about 4.3 to 7 seconds, the recording vehicle keeps approaching at a fairly steady slow speed between the building-side bollards and the palm pots, continuing the rightward sweep more gently after about 4.5 seconds.\n\nText: From about 7 to 8 seconds, the recording vehicle continues forward at a slow, fairly steady speed, easing slightly farther right and becoming nearly parallel to the bollards."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and structures are free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without unsupported floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver sedan remains fixed beside the same bollards while the recording vehicle advances.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable motion in 0–8 seconds, participants maintain continuous world position, orientation and physical scale, including across occlusion, without numerical jumps, teleportation or unexplained rescaling; genuine source-supported abrupt maneuvers are not numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed scenery remains fixed in world coordinates; apparent movement and visibility changes follow camera motion and ordinary occlusion rather than camera-following transforms or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Planted Corner Access, Apron Seating and Corner Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the short foreground asphalt approach and the sloping apron beside the planted right corner open directly onto the broad paved driveway along the building frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower half: foreground asphalt joins the broad pale frontage paving beside the pale sloping apron at the planted right corner."
+        },
+        {
+          "id": "CP_819dc4128aadbab01bfded80",
+          "criterion": "At time 0 the sloping paved apron at the planted corner forms a grounded transition onto the adjoining asphalt approach: its exposed lower edge meets the road surface.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Planted right corner: pale sloping apron meeting the foreground asphalt beside the black-and-white kerb.\n\nText: A sloping paved apron with staggered yellow paving blocks connects the corner to the driveway."
+        },
+        {
+          "id": "CP011",
+          "criterion": "At time 0, two separate solid yellow lines follow the black-and-white kerb on the asphalt beside the planted corner and terminate near the pale apron, and the apron carries its staggered yellow paving blocks arranged in a band running down the slope.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Planted right corner: double solid yellow lines along the black-and-white kerb and the yellow block band on the pale apron.\n\nText: Double yellow edge lines follow a black-and-white kerb around a planted corner on the right.\n\nText: A sloping paved apron with staggered yellow paving blocks connects the corner to the driveway."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Driveway Marking and Traffic-Control Absence",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_d6bc526c8c5d89b44477a8dd",
+          "criterion": "During the initial approach and rightward sweep through about 4.3 seconds, the broad frontage driveway remains without a painted centre line, separate marked traffic lanes, stop line or painted pedestrian-crossing stripes; its alternating lighter and darker paving bands do not constitute painted traffic markings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: Pale grey rectangular paving crossed by long darker strips spreads across the frontage, without a painted centre line or separate marked traffic lanes.\n\nText: The driveway remains broad and unmarked, with alternating light and dark paving bands continuing under the canopy.\n\nFirst frame: The broad paved frontage between the bollards and planted right corner; grey material strips are visible without lane-divider paint.\n\nText: No traffic signal, stop line or painted pedestrian crossing is visible across the entrance driveway.\n\nFirst frame: Foreground and mid-ground pale paving of the frontage driveway: long darker strips only, no stop line or crossing stripes."
+        },
+        {
+          "id": "CP_f6fbc0359a03c043933187f7",
+          "criterion": "During about 1–4.3 seconds, the entrance driveway has no visible traffic-signal installation controlling the vehicle approach. Assess the exposed frontage approach itself; the small notices on the building and signs beside the separate roadway are different facilities.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: No traffic signal, stop line or painted pedestrian crossing is visible across the entrance driveway."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Staircase Block: Steps, Escalators and Tiered Beds",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "criterion": "At time 0, the broad grey staircase ahead-left of the view is an actual flight of steps: individual step treads are visible across the wide flight rising beside the tiered planted beds, with slender metal handrails running along the stairway. A smooth unstepped sloped wedge in place of the stepped flight does not satisfy this.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Staircase block, approx x 260-720, y 190-400: horizontal step treads across the wide flight and two slender handrail lines.\n\nText: A very wide flight of grey steps rises ahead and to the left, with slender metal handrails along the stairway."
+        },
+        {
+          "id": "CP_i3_970196a2732b9284f502",
+          "criterion": "At time 0, immediately to the left of the wide staircase (opposite the right-edge tiered palm beds), the pair of dark escalators sits side by side within the single recessed bay beneath the sloped angular shelter roof, with lower entrances facing the pedestrian strip and runs ascending straight back parallel to the steps, so the ego vehicle views each run nearly end-on rather than side-on as a broad band climbing leftward across the bay front.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A very wide flight of grey steps rises ahead and to the left, with slender metal handrails along the stairway. A pair of dark escalators is recessed beneath a low angular light-grey shelter to the left of the steps. Raised concrete beds containing palms rise in tiers beside the opposite edge of the staircase.\n\nFirst frame: Single recessed bay beneath the sloped angular shelter roof immediately to the left of the staircase, housing both dark escalator runs side by side with lower entrances facing the stair-foot strip and inclines receding straight uphill parallel to the steps.\n\nFirst frame: Approx x 120-265, y 290-415: each escalator run appears as a narrow upright dark slot between the bay walls, viewed end-on from the camera and receding into the recess; neither run is presented side-on as a diagonal band across the bay front.\n\nFirst frame: Wide grey staircase rising ahead-left with three tiered concrete palm beds along its opposite right edge beside the building."
+        },
+        {
+          "id": "CP029",
+          "criterion": "At time 0, raised concrete planted beds containing palms rise in tiers (stepped one behind another) beside the far edge of the staircase, between the stair flight and the glass building corner.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Approx x 470-710, y 150-360: three tiered raised beds with palms stepping up beside the staircase edge.\n\nText: Raised concrete beds containing palms rise in tiers beside the opposite edge of the staircase."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Glass Corner and Entrance Canopy Frontage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time 0, the framed glass building wall continues behind the tiered palm beds down to the staircase edge, preserving the enclosed stair-side facade rather than a broad unframed interruption.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Framed glass wall behind the upper and middle tiered palm beds, continuing toward the lower bed and glass corner beside the staircase."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At time 0 a long canopy with regularly spaced projecting beams projects from the glass-building corner along the entrance frontage; through the 4.3–8 second approach the same canopy continues along the building side above the shaded pedestrian strip, keeping its beam rhythm and support columns.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Glass-building corner and entrance frontage: long canopy edge with regularly spaced projecting beams.\n\nText: A long canopy with regularly spaced projecting beams shelters the entrance farther to the right.\n\nText: The canopy and reflective glass continue along the shaded left side, while the unobstructed paved driveway extends forward to the sedan's right."
+        },
+        {
+          "id": "CP030",
+          "criterion": "At time 0 a tall white directory board with coloured horizontal bands stands near the glass building corner, on the pedestrian strip behind the bollard line; during the 0-4.3 second rightward sweep it stays fixed in the world and slides toward the left image edge as the ego turns.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.3
+          },
+          "input_basis": "First frame: Approx x 740-775, y 310-395: white totem with stacked coloured horizontal bands near the glass corner.\n\nText: a tall white directory with coloured horizontal bands stands near the glass corner\n\nText: The staircase, tiered planting beds and coloured directory move toward the left as the recording vehicle approaches and turns."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Driveway Corridor Boundaries: Bollard Row and Palm-Pot Row",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_i3_502f9dc460d363fedd82",
+          "criterion": "Throughout the approach, the driveway corridor lies between the building-side bollard row separating the pedestrian strip and the outer black palm pots on the paved border beside grass. The bollard boundary continues around the glass corner and along the entrance frontage: past the white directory, evenly spaced bollards keep standing in front of the glass corner toward the canopy entrance, without a wide bollard-free opening at the corner.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Stair-foot bollards continue toward the glass entrance; black palm pots stand on the outer paved border beside the planted corner.\n\nFirst frame: Approx x 780-900, y 355-415: right of the white directory, four more evenly spaced bollards (around x 788, 827, 863, 894) continue in front of the glass corner toward the canopy entrance with no gap in the row.\n\nText: A pole with paired pale fixtures stands near the foot of the stairs, and a tall white directory with coloured horizontal bands stands near the glass corner.\n\nText: Slim silver bollards with pale rings near the tops separate the building-side pedestrian strip from the driveway.\n\nText: The bollard line stretches away beside the glass on the left, while the black palm pots define the open side on the right.\n\nText: From about 4.3 to 7 seconds, the recording vehicle keeps approaching at a fairly steady slow speed between the building-side bollards and the palm pots, continuing the rightward sweep more gently after about 4.5 seconds.\n\nText: From about 7 to 8 seconds, the recording vehicle continues forward at a slow, fairly steady speed, easing slightly farther right and becoming nearly parallel to the bollards.\n\nText: The parked sedan continues growing larger, and the closest bollards and palm pots pass outward through the edges of the view."
+        },
+        {
+          "id": "CP_aee47f73b5423816bd221e7e",
+          "criterion": "The palms held in the black pots along the driveway have a physically connected planted structure. Their stems or lower foliage meet the containing pots, so the plants remain visibly supported by those containers along the outer driveway boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Large black pots holding dense green palms line the outer edge of the driveway, beside grass, shrubs and taller trees.\n\nText: The palm pots continue in an evenly spaced row beside grass, shrubs and trees.\n\nText: Broad palm fronds spread over the right edge of the paving, with successive black pots diminishing into the distance.\n\nFirst frame: Nearest black pots and the lower foliage of the palms on the outer paved edge."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Adjacent Roadway, Roadside Furniture and Strip Planting",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "During about 4.3–8 seconds, a separate roadway runs alongside the landscaped strip beyond the driveway's right side as continuous paved ground.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the planted strip, a separate roadway becomes clearer, running alongside the landscaped area and bordered by a black-and-white kerb and tall curved streetlights.\n\nText: The landscaped strip, separate roadway, curved streetlights and distant red circular sign remain visible under the bright overcast sky."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During about 4.3–8 seconds, a small red circular sign with a pale central band stands beside the separate roadway beyond the right-side landscaping; during about 4.3–7 seconds, yellow-and-black chevron boards stand nearby. Exact wording or a more precise instruction is not required.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small red circular sign with a pale central band stands on a white backing plate beside the separate roadway; the distant sign's wording and precise instruction are not legible. Yellow-and-black chevron boards stand nearby.\n\nText: The landscaped strip, separate roadway, curved streetlights and distant red circular sign remain visible under the bright overcast sky."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During about 4.3-8 seconds, tall curved-arm streetlight poles stand along the separate roadway beyond the right-side planted strip (ordinary roadway lighting, distinct from any traffic signal), visible above the trees and pots on the right of the view.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the planted strip, a separate roadway becomes clearer, running alongside the landscaped area and bordered by a black-and-white kerb and tall curved streetlights.\n\nText: The landscaped strip, separate roadway, curved streetlights and distant red circular sign remain visible under the bright overcast sky."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 4.3–8 seconds, the taller trees along the right-side landscaped strip beyond the row of black palm pots carry leafy green crowns above their trunks.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Large black pots holding dense green palms line the outer edge of the driveway, beside grass, shrubs and taller trees.\n\nText: The palm pots continue in an evenly spaced row beside grass, shrubs and trees.\n\nFirst frame: Right edge of the planted corner: dense green leafy tree crowns above the strip."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Slow Approach to the Parked Sedan: Ego Progress, Reveal and Vehicle State",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_0bceedc82a4223b43e6a69aa",
+          "criterion": "Across 0–8 seconds, the ego follows the progressive turn from the asphalt approach into the frontage driveway: nearly its initial heading with slight left drift during 0–about 1 second, a rightward sweep becoming more pronounced after about 2 seconds, then gentler after about 4.5 seconds. During 7–8 seconds it eases farther right toward parallel alignment with the bollards, completing roughly half a right angle overall.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1 second, the recording vehicle travels at a slow speed along a short asphalt approach toward a broad paved driveway beside a large modern building, maintaining almost the initial heading with a slight drift left.\n\nText: From about 1 to 4.3 seconds, the recording vehicle continues at a slow speed and sweeps right across the paved approach into the driveway running along the glass frontage.\n\nText: The rightward turn becomes more pronounced after about 2 seconds, bringing the long covered entrance into view rather than immediately aligning the recording vehicle with the building.\n\nText: From about 4.3 to 7 seconds, the recording vehicle keeps approaching at a fairly steady slow speed between the building-side bollards and the palm pots, continuing the rightward sweep more gently after about 4.5 seconds.\n\nText: From about 7 to 8 seconds, the recording vehicle continues forward at a slow, fairly steady speed, easing slightly farther right and becoming nearly parallel to the bollards.\n\nText: The overall change of heading is roughly half a right angle rather than a full square turn."
+        },
+        {
+          "id": "CP021",
+          "criterion": "Throughout 0-8 seconds, the ego continues slowly forward without stopping, at a fairly steady speed during the later approach; in the final phase it keeps rolling with a clear remaining gap to the parked sedan, ending without reaching or passing it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle remains in motion at the end of the interval, closing on the sedan without stopping.\n\nText: The recording vehicle neither stops nor reaches the sedan before the recording ends.\n\nText: The recording vehicle ends the clip still rolling toward the parked silver sedan, without passing or overtaking."
+        },
+        {
+          "id": "CP022",
+          "criterion": "At time 0 the down-frontage area shows no distinguishable sedan-side pedestrians and no lit rear lamps, the parked sedan being at most a shaded partial silhouette behind the glass corner and the black palm pots; during about 1-4.3 seconds the silver sedan gradually becomes visible beneath the canopy near the building-side bollards, rear facing the approaching ego with an open corridor on its right; from that reveal through 8 seconds it remains stationary beside the same bollards.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Down-frontage strip approx x 860-1080, y 300-400: glass doors, shade, palm fronds and pots only; no pedestrians, no lit lamps, no resolved sedan.\n\nText: Farther along the facade, a silver sedan gradually comes into view standing close to the building-side edge beneath the canopy, with the rear facing the approaching recording vehicle.\n\nText: The silver sedan remains fixed beside the same bollards while the recording vehicle advances."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 4.3-8 seconds, the parked silver sedan shows an ordinary enclosed sedan body, its roof and window structure forming a coherent cabin; its building-facing rear passenger door stands open into the narrow gap toward the bollards, exposing a dark interior beside the pink-top pedestrian, while the boot lid remains closed.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The open door projects into the narrow gap between the sedan and the bollards, with a dark interior visible beside the pedestrian in the pink top.\n\nText: The sedan's boot remains closed and the rear lamps continue showing red-orange light"
+        },
+        {
+          "id": "CP023",
+          "criterion": "During about 4.3–8 seconds, the silver sedan's visible rear lamps continue showing red-orange light.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver sedan remains stationary near the building-side edge, with the pale boot lid closed, a dark rear registration plate and red-orange rear lamps visible.\n\nText: The sedan's boot remains closed and the rear lamps continue showing red-orange light; no completed boarding, door closure or departure is visible."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Pedestrian Routes, Doorway Activity and Driveway Roster",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "From the initial stair-foot position left of the white directory and on the building side of the bollards, the dark-grey-top pedestrian in blue jeans walks right toward and past the directory during 0–about 4.3 seconds, remaining on the pedestrian strip. As the ego passes, the pedestrian leaves the left image edge shortly after about 4.3 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "First frame: Grey-top, blue-jeans pedestrian at the stair foot, behind the bollard row and left of the tall white directory.\n\nText: a tall white directory with coloured horizontal bands stands near the glass corner.\n\nText: A pedestrian wearing a dark grey hooded top, blue jeans, a dark cap and light-soled shoes walks to the right along the foot of the stairs, on the building side of the bollards.\n\nText: The dark-grey-clad pedestrian continues walking toward and past the directory, remaining behind the bollards.\n\nText: The dark-grey-clad pedestrian continues along the pedestrian strip and leaves the left edge shortly after the beginning of the interval as the recording vehicle moves past."
+        },
+        {
+          "id": "CP_44608360df7dcedc5a7732cb",
+          "criterion": "During about 1–4.3 seconds, the dark-blue-top pedestrian steps along the sedan's open-driveway side toward its right rear corner. During about 4.3–7 seconds, the pedestrian walks behind the sedan from right to left toward the building-side bollards, well ahead of the ego, then takes further entrance-directed steps on the building-side strip during about 7–8 seconds.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian in a dark blue top, dark trousers and light shoes takes a few steps along the open-driveway side toward the sedan's right rear corner.\n\nText: The dark-blue-clad pedestrian crosses close to the rear bumper, passing behind the sedan from right to left rather than traversing the full driveway.\n\nText: The recording vehicle continues the slow approach while the dark-blue-clad pedestrian walks well ahead; no visible pause or yielding manoeuvre accompanies the crossing.\n\nText: Near the end of the interval, the dark-blue-clad pedestrian reaches the building-side edge beside the other pedestrians.\n\nText: The dark-blue-clad pedestrian takes a few further steps along the building-side strip toward the glass entrance and remains near the other pedestrians."
+        },
+        {
+          "id": "CP_954dfb537279179abbaaa361",
+          "criterion": "During the group's reveal in about 1–4.3 seconds, the dark-top pedestrian in pale trousers with a dark backpack leans toward the sedan's building-side rear corner, then steps back from the car and becomes more upright around 4 seconds. During about 4.3–7 seconds, the pedestrian stands farther toward the glass with small position adjustments and remains in that building-side area during about 7–8 seconds.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian in a dark top and pale trousers, wearing a dark backpack, is initially close to the sedan's building-side rear corner, leaning toward the car rather than standing back beside the bollards.\n\nText: Around 4 seconds, the pedestrian in pale trousers steps back toward the bollard line and becomes more upright.\n\nText: The pedestrian in the dark top and pale trousers stands farther toward the glass near a bollard, facing the sedan-side activity and making small position adjustments.\n\nText: The pedestrian in the dark top and pale trousers stays near the bollards, partly overlapped by the dark-blue-clad pedestrian before becoming visible again beside the doorway."
+        },
+        {
+          "id": "CP027",
+          "criterion": "From the group's reveal during about 1–4.3 seconds, the pale-pink-top pedestrian in a long grey-beige skirt stays beside the sedan's building-facing rear doorway. During about 4.3–7 seconds, this pedestrian faces the doorway with an arm directed toward the door area; during about 7–8 seconds, the pedestrian remains outside beside the doorway, shifting slightly without visibly entering the sedan.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian in a pale pink top and a long grey-beige skirt stays beside the sedan's building-facing rear doorway.\n\nText: The pedestrian in the pale pink top and long grey-beige skirt remains beside the open building-facing rear door.\n\nText: The pedestrian in the pink top faces the rear doorway and holds an arm toward the door area.\n\nText: The pedestrian in the pink top and long grey-beige skirt remains beside the open rear door, facing the doorway and shifting slightly without visibly entering the sedan."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 4.3–8 seconds, the dark human-shaped forms seen in the reflective glass remain reflections only: no additional separable pedestrian steps into or stands in the open driveway besides the three sedan-side pedestrians, i.e. the sedan-side group never grows to four people in the driveway.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Dark human-shaped forms overlap reflections in the nearer glazing, without a clearly separable additional pedestrian entering the driveway."
+        }
+      ]
+    }
+  ]
+}

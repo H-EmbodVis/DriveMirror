@@ -1,0 +1,545 @@
+{
+  "case_id": "nuscenes_v2c_043",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, depict daytime overcast conditions with diffuse daylight over the road and trees, clear visibility, and no active falling rain, falling snow or dense fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use pinhole projection with fx=fy=1013.1338, cx=653.0136 and cy=393.2057 at 1280×720, or its exact uniformly scaled equivalent. Respect the supplied 4×4 camera_to_ego mounting matrix, including translation [1.7008, 0.0159, 1.5110] m from the rear-axle road origin, Blender camera −Z forward along ego +X, and camera +Y upward along ego +Z.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, maintain source-consistent ego and camera support relative to the local road, with the camera approximately 1.51 m above it and stable road-aligned pitch and roll. Allow the smooth speed-hump pitch transient around 0.6–3.6s, but no unsupported floating, pavement sinking, abrupt pitch/roll spikes or overturning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, all modeled vehicles and pedestrians maintain solid-body 3D clearance from one another and from raised curbs, footpaths, hedges, utility cabinets, signs and barrier posts. Exclude normal tire/road and foot/ground support contact and mere 2D perspective overlap from interpenetration failures.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Keep each listed vehicle supported by its tires on its own local paved surface, without floating or sinking, during its visible interval: foreground dark MPV, 0–3.75s; crossing shuttle bus, 0.25–5.5s; left-branch silver MPV, 0–5.0s; far-left gate red car, 5.5–7.958333s; and upper-right parked dark SUV/MPV plus lower-right grey/teal sedan, while visible within 0–6.0s. Respect the upper-right driveway's slope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving Vehicle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B06",
+          "criterion": "During active forward translation, the shuttle bus at 0.25–5.5s and the left-branch silver MPV at 0–5.0s have wheels rotating forward about their axles relative to their bodies.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all modeled vehicles and pedestrians maintain continuous world-space positions, smooth orientations/headings and constant 3D body scales. No teleportation, orientation snaps, scale jumps or unexplained disappearance/reappearance is allowed; normal occlusion and frame entry/exit remain valid.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, all source-static road geometry, roadside fixtures and vegetation structures remain fixed in world coordinates and relative to one another, without drifting with the camera or popping in/out unnaturally. This universal requirement includes, but is not limited to, road surfaces, painted curbs, sidewalks, driveway aprons, grass verges/islands, utility cabinets, signs and posts, convex mirrors, parking-barrier pedestals and arms, streetlamps, hedges, and tree trunks/canopies.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Markings and Speed Hump",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "At 0–1.5s, the foreground speed hump immediately behind the waiting dark MPV and before the left driveway spans both travel lanes from road edge to road edge. Its surface has diagonal yellow warning stripes alternating with dark/black bands, not a white zebra crossing or unmarked asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "The solid white center-divider system runs without a bare-asphalt gap from the far edge of the foreground hump to the near yellow-box border at 0–7.5s. At 6–7.958333s, a short solid white divider resumes immediately beyond the box's far border and separates the left turn-arrow lane from the right 'HUMP' lane up to the T-junction mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "At 0–6.5s, short perpendicular white parking-bay ticks and a continuous parallel white bay-edge line lie visibly on the asphalt beside the right black-and-white curb. They terminate before the nearer right branch mouth, remain above the road mesh and do not detach from the curb or angle across the travel lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "Preserve the white 'HUMP AHEAD' warning facing oncoming traffic in the right-hand lane, upside-down to ego: 'AHEAD' immediately before the near yellow-box border at 4–7s, and 'HUMP' immediately beyond its far border at 6–7.958333s. Keep the words recognizable where the reference shows them, allowing the visible paint wear, perspective foreshortening, image-edge cropping and pedestrian occlusion.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "At 6–7.958333s, a white transverse stop/give-way limit line spans the forward end of the left approach lane, immediately beyond the turn arrow at the terminal cross-street mouth.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "At 6–7.958333s, the left approach lane immediately beyond the yellow box contains a white bidirectional turn arrow with both left-pointing and right-pointing arrowheads.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "At 3.5–7.958333s, continuous parallel double yellow lines follow the left black-and-white curb toward and around the left corner of the T-junction.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "At 5.25–7.958333s, a yellow keep-clear box spans both main-road lanes, with a yellow perimeter and intersecting diagonal X lines and no white longitudinal lane or edge line through its interior. Its right boundary band crosses the paved nearer-right branch mouth between the sidewalk corner and splitter island at 4–7s.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road Network, Boundaries and Gated Entrances",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S2",
+          "criterion": "At 5.25–7.958333s, the main approach ends at a T-junction with open drivable cross-street asphalt continuing both left and right. A separate nearer right branch opens beside the yellow box before the splitter island at 4–7.958333s; its paved throat and corner remain unobstructed by a resumed main-road curb or projecting raised grass wedge.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S2",
+          "criterion": "At 0–1.625s, an open paved minor driveway connects the main road to the left access area between the striped hump and the vegetated island carrying a convex mirror. No continuous hedge, wall or curb seals this opening.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.625
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S2",
+          "criterion": "At 5.625–7.958333s, a raised curbed channelizing island immediately left of the red sedan's barrier-gated approach separates that lane from the paved connection curving away farther left.",
+          "time_scope": {
+            "start_s": 5.625,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "Preserve the raised left road-edge curb and adjacent gutter beside the dark MPV at 0–3.5s, with a lower paved connection at the foreground driveway opening. At 4–7.958333s, a continuous paved footpath follows the black-and-white curb toward the T-junction, with a raised vegetated bank on its outer side. Keep the curb, road, driveway and footpath at their visibly different levels.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "Across the far side of the terminal cross-street, a raised black-and-white curb and continuous low hedge block straight-through continuation of the approach at 5.5–7.958333s. A continuous low white post-and-rail guardrail stands visibly on the road side of that hedge between the far-left parking entrance and central tree/banner area at 4–7.958333s, not buried in or behind the hedge.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "At 0–6.5s, a raised alternating black-and-white curb separates the main road from a continuous paved right sidewalk, extending from the foreground to the nearer right branch mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S5",
+          "criterion": "At 4–7.958333s, a raised grass splitter island physically separates the nearer right branch at the yellow box from the farther right leg of the terminal cross-street.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S3",
+          "criterion": "Preserve parking-barrier equipment at three distinct entrances: the foreground left driveway at 0–1.5s, the upper-right driveway beyond the splitter island at 0–6.5s, and the far-left parking entrance beside the red car at 5.5–7.958333s. Depict the visible orange/brown control pedestals and barrier arms, including red-and-white striping where discernible, with source-consistent orientation and occlusion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Roadside Vegetation and Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S5",
+          "criterion": "At 0–4.75s, a large mature tree with a thick trunk and broad spreading canopy stands on the grass verge between the right sidewalk and parking area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "At 0–6.25s, a grey rectangular electrical utility cabinet and adjacent low dark service box stand on the right grass verge immediately beside the sidewalk, just before the nearer right branch mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "At 0–7s, preserve the tall streetlamp installations along the main-road verges, including the visible curved upper arms and luminaires extending toward the roadway. Match the visible pole and arm orientation, allowing lamp heads or arms that are cropped or hidden in the reference.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "At 5.5–7.958333s, a short vertical post with an edge-on orange/brown-hooded fixture stands on the left grass verge beside the footpath, just before the curb curves into the T-junction.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "Post-mounted circular convex mirrors, with orange/red rims or hoods where clearly discernible, appear at three locations: left vegetated island beside the foreground driveway at 0–2.5s; right grass verge beside the sidewalk at 0–3s; and in front of the far-side hedge across the T-junction at 4–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs and Unsignalized Control",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, no conventional multi-aspect red/amber/green road traffic signal heads appear in visible road-facing areas along the approach or terminal T-junction. Exclude small parking-barrier indicator lights and source-occluded areas from this absence claim.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S4",
+          "criterion": "At 0–7.958333s, a tall vertical multi-panel wayfinding board stands on the raised grass splitter island at the right branch corner, facing the main-road approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S4",
+          "criterion": "At 0–7.958333s, a post-mounted horizontal rectangular directional board stands in front of the far-side hedge across the T-junction, facing the main-road approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S4",
+          "criterion": "At 6.75–7.958333s, a post-mounted square/rectangular traffic-sign assembly is clearly visible on the raised island left of the red sedan on the left T-junction branch, unoccluded by foreground left-bank hedges.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S4",
+          "criterion": "At 5.5–7.3s, a post-mounted rectangular blue-and-orange notice/sign board stands on the left grass bank above the footpath, nearer ego than the separate orange/brown-hooded fixture beside the footpath near the left curve.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Ego Overtaking Maneuver and Opposing-Lane Clearance",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, the visible opposing right-hand main-road lane, right of the solid centerline and up to the near yellow-box edge, contains no other stationary or moving vehicle. The recording vehicle itself is excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "D1",
+          "criterion": "Execute one continuous passing maneuver: start at 0s in the left main-road lane behind the dark MPV with the centerline right of the lower image center; advance over the striped hump at about 0–1.5s; steer right across the centerline during roughly 0.5–2.25s, with the divider left of the lower image center by 2.166667s; and pass the MPV on its right using the opposing lane at about 2–4s. On the later approach, steer back toward the left lane around 6–7s. At 7.958333s, the camera view is aligned on the left side of the divider and the near yellow-box border remains ahead. Preserve these lane-relative phases without inferring an exact whole-vehicle lane-crossing instant from the image center alone.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Foreground Dark MPV Waiting State",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP067",
+          "quota_group": "D2",
+          "criterion": "The dark MPV is present in the left main-road lane beside the foreground left driveway from 0s until its left-frame exit around 3.75s. Its rear faces ego and its front points along the road at 0–2s; at 0–3.25s its body and wheels remain entirely on asphalt to the right of the left curb. It waits or creeps very slowly at 0–2.25s rather than accelerating toward the junction, with both vertical rear brake clusters and the high-mounted center stop lamp illuminated red at 0–2.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Silver MPV Leftward Departure",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP070",
+          "quota_group": "D1",
+          "criterion": "Track the silver compact MPV as a separate moving vehicle: it is visible ahead-left at the cross-street mouth at 0–1s, is temporarily hidden behind the foreground dark MPV, and reappears on the left branch by about 3.25s. Around 3.25–4.5s its front points left and its left side is visible. It gradually departs along the left branch while visible through roughly 5.5s, becoming partly hidden by the left-side foreground. Do not infer rightward road motion from its late screen displacement as ego turns left. Its exact brake-lamp state is not prescribed at this resolution.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Shuttle Passage and Junction Pedestrian Crossing",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP073",
+          "quota_group": "D1",
+          "criterion": "A white-and-green bus/minibus travels continuously left to right along the drivable cross-street in front of the far hedge and curves onto the upper-right branch behind the splitter island at 0.25–5.75s. It is present in the background road area at 0.25–5.5s and its upper body remains partly discernible behind central island trees/signage through 5.75s. It must not cut across the hedge alignment or through the uphill parked-MPV area.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D3",
+          "criterion": "At 3–7.958333s, three pedestrians cross the far end of the approach from left to right, beyond the yellow box and over the 'HUMP' marking, toward the grass splitter island. Preserve bus-first passage: the shuttle clears the central junction mouth around 3.5–5.25s before the trio traverses its middle/right portion around 5.25–7.958333s.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Peripheral Parked and Waiting Vehicle Arrangement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP050",
+          "quota_group": "S6",
+          "criterion": "Preserve the two distinct stationary vehicles in the right parking/access area while visible at 0–5.5s: a dark SUV/MPV farther from the main road on the upper-right gated driveway, beyond the barrier toward the side-road interior, with its hood/front pointing right and tailgate at the left; and a grey/teal sedan closer to the main road on the lower apron, with its front pointing left and rear to the right. Keep their near/far arrangement and separation from the main-road travel lanes. The sedan is partly screened by vegetation at the start and by the large trunk and foreground pedestrian around 3.625–4.666667s; preserve these changing sightlines rather than requiring an unobstructed full side profile.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "D2",
+          "criterion": "At 5.5–7.958333s, a red sedan/compact car waits or creeps within the far-left cross-street barrier entrance, with its rear toward ego and a clear sightline past the low left verge. It remains within that entrance area rather than entering the junction conflict zone or turning onto the main-road approach. Preserve the visible rear appearance without prescribing an exact brake-lamp on/off state.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Right-Sidewalk Pedestrian Arrangement and Movements",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "D3",
+          "criterion": "At 0–4s, multiple pedestrians, at least four at once, occupy the right sidewalk. Around 2–4s, the near-to-far order is the solo foreground woman, the three-person group near the utility cabinet, then two dark-clothed women nearer the branch corner. The cabinet group includes a red-top person, a person in light trousers and a dark-clothed person; they walk toward ego along the sidewalk, draw alongside the cabinet around 5–5.5s and pass to its ego-near side around 5.5–6s before leaving the right view. Keep this approaching trio distinct from the receding pair, the trio crossing the far junction and the coral-top woman approaching across the branch mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "D3",
+          "criterion": "The two dark-clothed women toward the right branch corner walk away from ego along the right sidewalk and proceed onto the paved branch mouth near the yellow-box boundary around 6–7.5s. Keep this receding pair distinct from the approaching cabinet trio, the trio crossing the far junction and the coral-top woman approaching across the branch mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "D3",
+          "criterion": "At 0–4.35s, the nearest solo woman, holding a pale paper/item, walks continuously toward the foreground along the paved right sidewalk parallel to the black-and-white curb, then exits the right image edge between 4.0 and 4.35s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.35
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "D3",
+          "criterion": "At 4–6.5s, a solo woman in a coral/reddish top carrying a light-colored shoulder bag walks toward the foreground across the open paved right branch mouth onto the near-side paved sidewalk corner.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    }
+  ]
+}

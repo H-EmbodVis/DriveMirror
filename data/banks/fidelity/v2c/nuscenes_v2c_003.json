@@ -1,0 +1,550 @@
+{
+  "case_id": "nuscenes_v2c_003",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Nighttime Conditions",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene is under a dark night sky without active falling rain or snow, illuminated by artificial nighttime sources rather than daylight.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use a pinhole camera matching the supplied 1280×720 intrinsics: fx=fy=1013.133762, cx=653.013616, cy=393.205653, allowing uniform resolution scaling. Maintain the supplied fixed Blender-convention camera-to-ego 4×4 transform, with local −Z viewing direction, local +Y up, and translation [1.700791, 0.015946, 1.510958] m from the rear-axle road-surface ego origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the approach and left turn, keep the ego origin on the local road surface beneath the rear axle and the camera approximately 1.511 m above it, with source-consistent support height and stable road-aligned pitch and roll; do not float, sink or tilt unnaturally.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, vehicles, two-wheelers and pedestrians must not unintentionally interpenetrate one another or static structures, including curbs, islands, medians, railings, poles, walls and storefront terrace slabs. Normal ground-support contact and held or ridden objects are exempt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Maintain local-surface tire support without floating or sinking: throughout 0.0–7.958333s for all moving non-ego vehicles and two-wheelers, with road-aligned pitch and roll; and during 2.875–7.958333s for all stationary cross-street and shopping-frontage vehicles, with every visible front and rear tire supported. This includes the lead MPV during turning and exit travel, any moving scooter or right-adjacent car, and the opposing queue and frontage vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rolling During Translation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "Whenever the lead silver MPV translates during its initial creep (0.375–1.25s), approach/left turn (1.25–5.5s) and outgoing travel (5.5–7.958333s), its wheels rotate forward about their axles relative to the body. The same applies to every other moving vehicle or two-wheeler during 0.0–2.0s, including any rolling electric scooter during 0.0–1.5s or creeping right-adjacent car during 1.25–2.0s; none slides on rigid, non-rotating wheels.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all vehicles, pedestrians and two-wheeler users maintain continuous world-space trajectories, orientations and scales, without teleportation, position jumps, orientation snaps or abrupt scale changes. Pedestrians and two-wheeler users also retain uninterrupted physical presence through temporary geometric occlusion, including behind the turning MPV, without artificial hiding or popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, all static road surfaces, pavement markings, curbs, islands, medians, signal poles, signs, railings, streetlights and building facades remain fixed in world coordinates, without camera-following drift or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Lead Silver MPV",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S1",
+          "criterion": "A silver compact MPV or similar passenger minivan is directly ahead in the ego approach lane at 0.0s and remains present on the shared route through 7.958333s. Presence does not require uninterrupted image visibility.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "D1",
+          "criterion": "The lead silver MPV advances from the approach and turns left across the intersection and left-hand crosswalk into the outgoing carriageway, on the left side of the central median. Around 3.75–5.25s it is farther along the turn and to the left of the beige-umbrella/pink-bag pedestrian. In the late exit views, especially 7.0–7.958333s, it continues in the left curbside lane close to the dashed divider on its right. Preserve this continuous turn and exit route; the video does not resolve exact clearance of every tire from the divider.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "D2",
+          "criterion": "The lead silver MPV's high-mounted center red stop lamp is lit during 0.0–0.333333s, unlit during 0.666667–1.0s, briefly lit again around 1.25–1.666667s, and unlit during 2.0–3.333333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Ego Left Turn and Following Order",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "D1",
+          "criterion": "During 0.0–7.958333s, ego advances from its approach and turns left into the outgoing carriageway on the left of the raised central median, remaining behind the lead silver MPV without drawing alongside or overtaking. Ego is still completing its turn around 7.0s and straightens behind the MPV toward the end of the clip. In the final view it follows the left curbside lane, with the dashed white divider to the right of its forward path.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Opposing Vehicle Queue",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S6",
+          "criterion": "During 0.0–7.0s, the opposing front row on the left-hand cross street faces the intersection and is arranged from the median toward the shopping frontage as a light commercial panel van, a dark passenger sedan and a white box truck. In the late turn/exit views around 6.5–7.958333s, additional passenger cars extend behind the van and sedan in parallel queue lanes, with at least three trailing cars visible across these views. Keep this opposing queue separate from the side-on frontage sedan and the driveway car.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "D2",
+          "criterion": "During 0.0–7.0s, both front headlights of the median-side light commercial van remain illuminated whenever its front is unoccluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "D1",
+          "criterion": "During 0.0–7.0s, all three opposing front-row vehicles—the median-side light commercial van, middle dark sedan and frontage-side white box truck—hold stationary behind their opposing stop line and do not advance into the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Adjacent-Lane and Frontage Vehicles",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "D1",
+          "criterion": "Around 1.3–2.4s, part of a nearby passenger car’s left side is visible at the right image edge in the approach lane immediately right of ego. While visible, it remains to ego’s right without entering ego’s forward corridor. It leaves the right edge as ego turns left; no later trajectory is specified after it leaves view.",
+          "time_scope": {
+            "start_s": 1.29,
+            "end_s": 2.46
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S6",
+          "criterion": "During approximately 3.75–6.5s, a stationary silver/light sedan occupies the frontage area behind the left-hand crosswalk, separate from the opposing queue. It is seen broadside, approximately parallel to the shop frontage with its front toward image right, beyond the white box truck and in front of the storefront walkway and metal railing. Preserve its position relative to these fixed frontage features; exact equality between its supporting surface and the carriageway height is not established.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S6",
+          "criterion": "During 0.0–4.5s, a passenger car with illuminated headlights occupies the recessed shopping-centre vehicle entrance to the right of the refuge island, beneath the right-hand facade bay. Its front faces outward toward the intersection. Through at least 3.5s it holds position in this entrance rather than entering the active intersection lanes. It is distinct from the nearby car briefly visible at ego’s right edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Road Topology, Frontage Access and Raised Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "S2",
+          "criterion": "During 0.0–6.0s, an open paved right-hand roadway continuation passes along the roadward side of the far-right channelizing refuge island in front of Holland Road Shopping Centre.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the left-hand cross street is a two-way divided road with a raised central median separating outgoing and opposing carriageways. During 6.666667–7.958333s, both carriageways continue into the distance on a smooth longitudinal grade, without an artificial local hump or steep drop immediately ahead of the lead MPV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.125s, an open recessed vehicular entrance lies in the right-hand ground-floor frontage of the shopping centre, to the right of the refuge island. An approach surface connects the opening to the road. Preserve this open vehicle access and its relation to the refuge and facade; the interior ramp slope and exact elevation are not resolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.125
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.5s, a raised pedestrian refuge with black-and-white curb stands on the far-right side of the junction in front of the shopping centre. Storefront steps, a higher walkway and metal railings lie behind it. Preserve these separate road and pedestrian boundaries; the partly obscured connection between the refuge and shop landing does not establish a completely flush continuous surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "S5",
+          "criterion": "During 5.5–7.958333s, a continuous metal pedestrian barrier railing runs atop the raised black-and-white curbed central median separating the outgoing and opposing carriageways.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Road Surface and Lane Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "quota_group": "S2",
+          "criterion": "During 6.75–7.958333s, the outgoing carriageway contains two same-direction lanes between the left roadside curb and raised central median, separated by one longitudinal dashed white line.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S2",
+          "criterion": "During 0.0–4.5s, intersecting diagonal yellow box-junction lines cover the central intersection ahead of the approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S2",
+          "criterion": "During 3.75–6.25s, the left-hand cross-street pedestrian crossing is bounded by a row of short white rectangular dashes on its outer side and a broad continuous light-toned line on the junction side. Preserve the crossing corridor and these distinct boundary patterns; the exact hue of the broad line is not prescribed under the warm night lighting.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S2",
+          "criterion": "During 6.666667–7.958333s, diagonal white hatching fills the tapered channelizing gore ahead of and beside the rounded nose of the raised central median.",
+          "time_scope": {
+            "start_s": 6.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S2",
+          "criterion": "During 7.0–7.958333s, a narrow marked strip follows the outgoing road’s left black-and-white curb, with repeated diagonal strokes between longitudinal edges. It remains outside the main through-lane passage. Preserve this curbside pattern without assigning a parking-bay function or requiring white-only paint; night lighting and blur leave its precise color and the opposite outer curb’s line pattern uncertain.",
+          "time_scope": {
+            "start_s": 6.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "S2",
+          "criterion": "Throughout the approach, turn and exit, the asphalt has a wet, reflective appearance, with bright reflections from traffic signals, vehicle lamps and streetlights. Preserve this road-surface appearance in the open driving corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Commercial Building and Exit Streetscape",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "S5",
+          "criterion": "During 0.0–6.5s, a long multi-story commercial building spans the far side of the junction behind the curb and refuge island. During 0.0–5.5s, its Holland Road Shopping Centre facade has a recessed ground-floor arcade below an overhanging second-floor lightbox band and a curved left corner above the opposing cross street. During 6.5–7.958333s, the commercial facade and continuous illuminated ground-level frontage extend along the right opposing roadside beneath tall residential towers, rather than ending in a dark void behind the queue.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S5",
+          "criterion": "During 6.75–7.958333s, the outgoing carriageway's left roadside boundary has a raised black-and-white curb bordered by dense shrubs and trees.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "S5",
+          "criterion": "During 6.666667–7.958333s, tall streetlight poles and illuminated lamps recede along the divided cross street. Visible lateral arms extend over the road, including a prominent assembly with lamps on opposing left and right arms. Preserve the visible arrangement; the partly obscured pole bases do not establish that every pole is on an outer verge or that the central median has no poles.",
+          "time_scope": {
+            "start_s": 6.666667,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Traffic Guidance and Identification Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP051",
+          "quota_group": "S4",
+          "criterion": "During 0.0–5.5s, the illuminated commercial-building fascia facing the ego's original approach bears the exact inscription 'Holland Road Shopping Centre'. The complete wording is legible in the early approach views when the full inscription is in frame; partial clipping at the right image edge later in the turn does not require the complete inscription to remain visible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "S5",
+          "criterion": "During 6.5–7.958333s, an upright marker/sign assembly stands on the rounded central-median nose ahead of its railing, with a small pale upper face and a vertical support beneath it. Preserve this physical median-nose marker; its precise face shape, arrow, stripe pattern and front/back presentation are unresolved.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "S4",
+          "criterion": "During 7.25–7.958333s, a blue rectangular roadside sign with white markings arranged in horizontal rows stands on the left verge of the exit road, its marked front face oriented toward approaching traffic along the outgoing corridor.",
+          "time_scope": {
+            "start_s": 7.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP069",
+          "quota_group": "S4",
+          "criterion": "During 0.0–5.375s, a horizontal blue-and-white rectangular street-name plate with pale lettering is mounted near the top of the far-right refuge-island signal pole, immediately above its primary vehicular signal head. The lettered face is visible from the ego's original approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.375
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Traffic Signal Installations and States",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP063",
+          "quota_group": "S3",
+          "criterion": "During the early approach and turn, the near-left raised-island signal pole carries a lower head facing ego’s original approach and two higher units offset to its right with different presentation from the lower head. The lower head shows green while visible through about 2.25s; the two higher visible emitting faces show red. As ego turns, the lower head clips at the left edge first and the higher units progressively leave the upper-left view. Keep the heads distinct and preserve their shared mounting; no exact controlled movement is assigned to the higher units.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.625
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "S3",
+          "criterion": "During 0.0–5.5s, a signal pole stands on the far-right refuge island in front of the shopping center. Its primary vehicular head presents its illuminated front toward the ego's original approach and displays steady green while visible. A secondary dark signal housing is mounted on the left side of the shaft below that head, as seen from the approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "S3",
+          "criterion": "During approximately 3.25–6.5s, the signal pole at the far curb end of the left-hand crosswalk becomes visible as the lead silver MPV clears it. It carries an upper vehicular signal showing red in the clear 3.75–5.25s views and a lower, laterally offset unit showing green/cyan in the 3.75–6.0s views. Preserve the common pole and the distinction between the two heads; do not infer the lower unit’s exact symbol or controlled movement from the upper head’s state.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Near-Left Corner Waiting Participants",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP073",
+          "quota_group": "D3",
+          "criterion": "During 0.25–2.5s, a person with a stand-up electric scooter showing blue lower-deck lights is present beside the near-left island signal pole and waits at the corner. A short arrival roll is allowed, but the person does not ride into the road or crosswalk.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D3",
+          "criterion": "During 0.25–2.5s, a pedestrian in a pale top and dark shorts, distinct from the scooter user, stands beside the near-left island signal pole, remaining on the raised island without stepping into the road or crosswalk.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Left-Crosswalk Pedestrian Movements",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP075",
+          "quota_group": "D3",
+          "criterion": "During 0.0–6.0s, the pedestrian carrying a beige umbrella and a light/pink bag crosses toward the far-side refuge/curb. The pedestrian begins left of the lead MPV during 0.0–1.333333s, is temporarily occluded by it during its turn, reappears around 3.75–4.0s and continues along the crosswalk through 6.0s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "D3",
+          "criterion": "The opposite-moving pedestrians cross from the far-side refuge toward the near-left corner. They are hidden by the turning MPV in the early 1.5–2.5s views, with at least one member partially exposed beyond its right-rear silhouette by 3.25s and clearer exposure around 3.5s. Around 4.0s they are still on the beige-umbrella pedestrian’s far-refuge/right side. Their passage is staggered around 4.75–5.0s, with members on both sides of that pedestrian, and by about 5.5s members have progressed to the near-side/left side while continuing toward the near-left corner.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Far-Right Refuge and Crossing Pedestrians",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP079",
+          "quota_group": "D3",
+          "criterion": "During 2.0–6.25s, while the far-right refuge remains visible, the pink/red-top pedestrian moves slowly rightward from just left of the green-signal pole, reaches its vicinity around 4.0–4.5s, then moves just to its right by about 5.0s and continues slowly rightward. While both pedestrians are visible, this person remains to the left of the pale-umbrella pedestrian without overtaking them.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "D3",
+          "criterion": "During 0.0–4.5s, the cream-clothed pedestrian on the far-right junction side walks rightward across the asphalt in front of the far-side black-and-white curb toward the right-hand driveway corner. Keep this road-surface route distinct from the pink/red-top pedestrian’s route beside the refuge and from the separate pale-umbrella pedestrian.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    }
+  ]
+}

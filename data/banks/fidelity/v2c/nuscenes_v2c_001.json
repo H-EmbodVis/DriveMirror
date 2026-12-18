@@ -1,0 +1,525 @@
+{
+  "case_id": "nuscenes_v2c_001",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Visibility",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, show bright daytime lighting under a partly cloudy blue sky, clear atmospheric visibility, and dry pavement, without active rain, snow, or dense fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s–7.958333s, use the supplied rectilinear pinhole intrinsics: fx=fy=1002.25, cx=661.27, cy=375.99 at 1280×720, or an exact uniform resolution scaling, together with the supplied complete 4×4 camera_to_ego mounting matrix. Its translation is [1.7220, 0.0048, 1.4949] m relative to the rear-axle road-surface origin, looking forward along the ego lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s–7.958333s, the recording vehicle and camera rig maintain a consistent, source-supported height above the local road and stable pitch and roll aligned with the local road plane, without levitation, sinking, or erratic tipping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s–7.958333s, applicable vehicles, crossing and waiting pedestrians, traffic cones, signal poles, curbs, and roadside structures avoid unintended persistent visible solid-body interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Local Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Maintain proper local ground support in the original intervals: the first oncoming light-colored SUV at 0.0s–2.25s and the turning silver sedan at 0.0s–5.0s keep their tires on the asphalt; the two marked-crosswalk pedestrians and two jaywalking men, when on the roadway during 2.5s–4.75s, walk at asphalt street grade (z=0); and the left cross-street parked sedans at 4.0s–7.958333s rest flush on level local ground with all tires supported.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Axle-Relative Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During normal forward travel, the first oncoming light-colored SUV at 0.0s–2.25s and the left-turning silver sedan at 0.0s–4.75s have wheels rotating forward about their axles relative to their vehicle bodies.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Participant Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0s–7.958333s, the recording vehicle, oncoming silver SUV, left-turning silver sedan, two jaywalking men, and two marked-crosswalk pedestrians maintain continuous world positions, headings, and scales without teleportation or sudden jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0s–7.958333s, source-static roads, lane markings, curbs, sidewalks, modeled signal poles, waterfront railings, streetlights, buildings, and any present roadside cabinets remain fixed in world coordinates without camera-following drift or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "T-Intersection Road Connectivity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the approach road terminates at a perpendicular cross street with left and right branches and no straight-through roadway beyond the far-side boundary. The left branch continues past the near-left mast-arm signal pole as open, flat, drivable roadway, not blocked by a continuous curb, raised sidewalk platform, or stone wall.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Crosswalk Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, a double solid yellow centerline divides the approach road into a forward right lane and opposing left lane and runs up to the approach crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the approach crosswalk at the stopped dark SUV spans the full road width with white longitudinal parallel bars and transverse white border lines joining their ends. These borders belong to the crosswalk; there is no separate solid white transverse stop line farther upstream in the approach lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "From 2.25s–7.958333s, a second white parallel-bar pedestrian crosswalk spans the mouth of the left cross-street branch past the near-left signal mast.",
+          "time_scope": {
+            "start_s": 2.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic and Street Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, small white vertical rectangular regulatory-style sign panels on slim posts are visible along the left side of the junction, including on the far sidewalk behind the parked row on the left cross-street branch. Preserve their roadside placement; exact lettering or a particular parking restriction is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, a green horizontal street-name blade is mounted on the near-left signal mast shaft just above its shaft-mounted vehicle signal, projecting leftward and facing the approaching lanes. Exact text legibility is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "During 3.25s–7.958333s, the near-right corner signal post carries one yellow rectangular sign bearing a red-bordered inverted yield triangle. Its front is visible below the box-shaped pedestrian signal housing. From 4.0s onward, when the waiting pair between this post and the grey utility cabinet is visible, the sign is above them. The text bands belong to this single panel; no separate lower yellow plaque is required. Exact lettering is not required.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Intersection Traffic Signals",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, an L-shaped signal assembly stands on the near-left corner with a vertical sidewalk shaft and an arm extending rightward over the road. It has four suspended vertical vehicle signal heads along the arm and one directly on the shaft below it. Reading along the arm from the shaft toward its tip, the two nearer heads show image-left-projecting visor profiles, while the two outer heads show oppositely directed, image-right-projecting profiles. Preserve these differing oblique aspects rather than making all four frontal heads aimed at the ego approach. There is no separate freestanding black signal post beside the mast or large streetlamp luminaires on tall stems above its arm; this exclusion does not prohibit the small light-colored horizontal fittings visible on slender stems above the arm.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, two distinct vertical vehicle-signal posts stand by the far-side white waterfront railing, one left-of-center and one right-of-center relative to the approach. Each carries a three-section signal head with visible projecting visors above its lenses.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0s–7.958333s, both far-side vehicle signals near the waterfront railing, left-of-center and right-of-center, display steady illuminated red upper lamps facing the ego approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, box-shaped pedestrian signal housings are mounted at mid-pole height on the near-left signal mast shaft and on the near-right corner signal post beside the waiting pedestrians. The near-right housing is below that post's side-profile vehicle head and above its yellow sign, not on the right-of-center far-side red vehicle-signal post. Preserve the visible side/rear housing aspects; the near-right housing need not be visible through the opening utility-truck occlusion. No readable pedestrian symbol, literal DON'T WALK text, or steady orange/red indication is specified for these unreadable faces.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S3",
+          "criterion": "From 3.75s–7.958333s, a short post carrying a dark rectangular top signal housing above a white vertical rectangular panel stands on the far-right sidewalk in front of the waterfront railing, between the right-of-center far-side red signal and the near-right corner pole.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S3",
+          "criterion": "From 3.25s–7.958333s, a vertical traffic signal post stands on the near-right brick sidewalk corner beside the waiting pedestrians. From 4.0s–7.958333s, its multi-section head appears in side profile with stacked visors projecting toward image-left.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Sidewalk Edges, Curb Ramps, and Waterfront Railing",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a raised curb and adjacent sidewalk border the left approach from the foreground to the near-left corner. From 2.5s–7.958333s, this corner beneath the signal mast includes a sloped pedestrian curb ramp or dropped curb cut meeting the street flush.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "From 0.0s–4.0s, a low grey stone retaining or planter wall borders the landward side of the left foreground sidewalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, white pedestrian railing sections run along the far-side sidewalk across the head of the T-intersection. The visible sections stand at sidewalk level above a low curb, without a tall solid stone base. The stopped SUV obscures much of the central portion between the two far-side red signal posts; the hidden continuity or presence of a central opening is unspecified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "From 4.0s–7.958333s, where the approach crosswalk meets the near-right brick sidewalk, a dropped sloped concrete pedestrian curb ramp transitions flush to the asphalt rather than leaving an unbroken full-height granite curb.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Urban Frontage and Roadside Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, freestanding dark streetlight posts with clustered pale lantern tops stand along the outer edge of the left sidewalk between the foreground planter wall and the intersection corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a curbside fire hydrant stands along the outer edge of the left sidewalk between the foreground planter wall and left intersection corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, multi-story brick and glass building massing lines the left side behind the approach sidewalk and across the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "From 4.0s–7.958333s, a freestanding rectangular grey utility cabinet stands on the near-right sidewalk corner to the right of the vertical signal post and waiting pedestrians.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Left-Side Parked Vehicles",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S6",
+          "criterion": "From 0.0s–2.5s, a stationary white boxy passenger van is visible side-on at the far left behind the low sidewalk planter wall on its landward side, with its front toward image-left. It is clear of the approach sidewalk and opposing travel lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S6",
+          "criterion": "From 4.0s–7.958333s, a stationary row of sedans is parallel-parked in line along the far curb of the left cross-street branch, immediately beside the intersection mouth, with the vehicles facing image-left and arranged nose-to-tail with small gaps. From 5.75s–7.958333s, the bounded row beside the mouth contains three visible sedans: a light-colored car, a grey car and a dark car in image-left-to-right order. The row lies beside the far sidewalk, clear of the branch mouth and its crossing.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Right-Curb Utility Work Zone",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "S6",
+          "criterion": "The opening view contains two stationary white utility trucks parked in tandem along the right side of the approach, occupying the roadside work area beside the remaining ego-lane passage. They face opposite directions: the farther box truck faces the intersection with its rear double cargo doors toward the camera, while the nearer, partly cropped truck faces back toward the camera and shows its hood, front wheel arch, mirror and cab door. Keep the nearer truck parked during its visible opening interval, approximately 0.0s–0.5s, and the farther truck parked through the clearly observed 0.0s–3.75s interval; parts of the farther truck remain visible to about 4.75s. Their right-edge departures result from the ego vehicle passing them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "At 0.0s, exactly four orange traffic cones with white reflective bands stand in a longitudinal row on the asphalt along the road-facing left side of the right-side utility-truck work zone.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S6",
+          "criterion": "During 0.0s–0.75s, the front white utility truck's box body blocks the camera's line of sight to the near-right sidewalk corner, its signal post, and the waiting pedestrians.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Lead SUV and Forward-Lane Occupancy",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0s–7.958333s, the dark crossover SUV remains stationary in world coordinates just before the marked crosswalk as the immediate lead vehicle in the ego approach lane. It lies farther toward the crossing than the front white utility truck while both are visible. The usable approach corridor to it lies on the ego side of the double yellow centerline and to the left of the cone-delimited right-side work area; no other vehicle is between ego and the SUV. Crossing pedestrians may temporarily occupy this corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0s–7.958333s, the dark SUV's high-mounted center stop lamp and small illuminated portions of both main rear lamp clusters remain lit whenever unobscured. Match the bright red-to-pale highlights visible in the reference; the entire main clusters need not glow uniformly bright red.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Ego and Oncoming Vehicle Trajectories",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "The recording vehicle creeps forward in its lane from 0.0s until about 6.46s, passing the right-side utility work zone and closing on the stopped SUV. It then makes a brief stationary pause, with no appreciable forward progress relative to the stopped SUV and fixed road features, during approximately 6.46s–7.33s while the second jaywalking man, wearing a grey shirt and shorts, finishes clearing the opposing lane. It resumes a slight forward creep around 7.38s and continues through 7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "From 0.0s, the first oncoming light-colored SUV travels toward the camera in the left-hand opposing lane and completely exits the left frame edge between 2.0s and 2.25s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.333333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D1",
+          "criterion": "The silver sedan enters from the right cross street ahead of the stopped dark SUV and continuously turns left into the opposing approach lane by approximately 2.5s–2.9s. It then travels toward the camera left of the double solid yellow line and completely clears the left frame edge between 4.666667s and 4.708333s. Its pass occurs after 3.0s, distinctly after the first oncoming light-colored SUV's approximately 1.3s–2.3s pass.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Pedestrian Crossings, Waiting, and Background Presence",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "D3",
+          "criterion": "Two men emerge on the right just ahead of the front white box utility truck around 1.25s–1.75s and walk right-to-left behind the stopped dark SUV, crossing the forward lane and double yellow centerline into the opposing lane. The man in a blue shirt and dark trousers exits the left frame edge first around 6.45s–6.75s; the man in a grey shirt and shorts follows around 7.0s–7.35s.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.35
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "Two pedestrians cross right-to-left on the marked crosswalk in staggered order. The dark-clothed pedestrian with a light shoulder bag emerges from the right corner around 3.25s–3.5s, reaches the stopped SUV's image-right edge around 6.0s–6.33s and is hidden behind it by about 6.5s. This pedestrian reappears at the SUV's image-left only near the end, approximately 7.7s–7.958333s, continuing leftward on the crossing. The maroon-shirted backpack wearer remains near the right landing until about 4.5s, follows onto the crossing around 4.5s–5.0s, reaches the SUV's image-right edge around 7.8s–7.958333s and is only partly occluded in the final view. The SUV is between the camera and these crosswalk pedestrians; they are distinct from the two men crossing closer to the camera behind the SUV.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D3",
+          "criterion": "From 4.0s–7.958333s, the same pair of pedestrians beside the near-right corner signal post remains waiting on the brick sidewalk without entering the roadway. They stand side by side between the post and the grey utility cabinet, clearly separable as two people during 4.5s–6.25s, with generally street-facing or mutually oblique postures rather than a requirement for a fixed body angle. Exclude the adjacent moving crosswalk pedestrians from this pair.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S1",
+          "criterion": "Background sidewalk pedestrians are visibly present around the near-left intersection signal mast during 0.0s–4.5s and along the central waterfront railing to the right of the stopped dark SUV during 2.5s–4.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    }
+  ]
+}

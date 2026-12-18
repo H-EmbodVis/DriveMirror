@@ -1,0 +1,391 @@
+{
+  "case_id": "it2c_097",
+  "rubrics": [
+    {
+      "id": "RB001",
+      "title": "Ego-road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the ego vehicle's road travel throughout 0–8 seconds, its rear-axle-projection origin follows the local road surface and its attitude remains road-supported, without floating, sinking or overturning. This is a local-road relationship, not a fixed world-Z requirement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 1.3 seconds, the recording vehicle creeps straight forward in the right-hand through lane of a flat urban road\n\nText: The recording vehicle is still driving straight behind the red pickup when the scene ends."
+        }
+      ]
+    },
+    {
+      "id": "RB002",
+      "title": "Unintended Solid-body Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, applicable participants and environmental structures have no obvious unintended solid-body interpenetration, whether between entities or through accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB003",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During all eligible normal travel phases within 0–8 seconds, every applicable non-ego vehicle or two-wheeler remains supported by its corresponding local road surface without floating or sinking. Ego support is excluded and is assessed only by B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The red pickup starts close ahead, pulls away more quickly than the recording vehicle, and opens a growing gap.\n\nText: A silver compact car with dark side windows and a low sloping nose enters at the lower left from behind, drawing alongside in the adjacent left lane.\n\nText: The red pickup remains well ahead in the same lane, and the recording vehicle continues following the red pickup along the rail-side road.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable motion intervals within 0–8 seconds, moving participants, including the ego rig, maintain continuous world position, heading and physical scale without unsupported teleportation, pose jumps or sudden resizing. A genuine abrupt maneuver is not by itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing"
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed scenery remains fixed in world coordinates rather than independently drifting, following the camera or toggling visibility without a geometric explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB006",
+      "title": "Road and Rail-corridor Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the roadway has two adjacent same-direction approach lanes, with the ego vehicle in the right-hand lane and the rail corridor to the roadway's left, separated from it by a yellow-edged divider carrying black railing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower roadway with the pickup in the right lane, adjacent left lane, and diagonal yellow-edged black railing between the road and left-hand tracks.\n\nText: From 0 to about 1.3 seconds, the recording vehicle creeps straight forward in the right-hand through lane of a flat urban road\n\nText: Farther left, black metal railings and slender posts with pale bands follow a yellow-edged divider beside a rail corridor."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During about 3.5–5 seconds, the left railing gives way to a paved opening across the rail corridor, with yellow-edged islands separating the crossing approaches.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5
+          },
+          "input_basis": "Text: The black railing on the left gives way to a more open view of the paved crossing area across the rail corridor, with yellow-edged islands and signal poles separating the approaches."
+        },
+        {
+          "id": "CP_i3_efc3d080110d471ee722",
+          "criterion": "During the exposed approach at 5 to about 7.3 seconds, utility cabinets beside the rail corridor stay clear of the running space between paired rails, preserving an unobstructed rail path, and stand along the far side of the rail area, beyond the tracks with the low buildings and the maroon parked vehicle, not on the near side beside the roadway's left edge.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: Low buildings, the maroon parked vehicle, utility cabinets, signal poles, and rail supports extend along the far side of the rail area.\n\nText: A dark maroon, boxy vehicle becomes clearer beside a low illuminated building across the tracks and remains stationary."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Lane Markings and the Right Roadside Edge",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, a solid white longitudinal line separates the ego vehicle's right-hand lane from the adjacent left lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: White longitudinal divider immediately left of the pickup, extending into the lower-centre foreground above the hood occlusion."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During about 3.5–7.3 seconds, short broken white markings beyond the transverse crossing lines define the left boundary of the right-hand through lane.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: Beyond the transverse markings, short broken white lane markings extend forward along the left boundary of the right-hand lane.\n\nText: The short white dashes mark the left edge of the recording vehicle's lane and slide past along the left side"
+        },
+        {
+          "id": "CP018",
+          "criterion": "At time zero, the right-hand lane is bordered by a raised red-edged kerb, then a narrow sidewalk, with a tall fence of closely spaced yellow bars and blue posts on the sidewalk's yard side.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-right road edge, raised kerb and narrow sidewalk between the roadway and yellow-bar, blue-post yard fence.\n\nText: A raised kerb with a red-painted edge borders the right sidewalk\n\nText: The right sidewalk runs beside a tall fence of closely spaced yellow bars and blue posts."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During about 5-8 seconds the tall yellow-bar fence on the right comes to an end, and the right roadside opens to a grassy verge with a wet sidewalk, a plain pale building and bare trees that remain beside the continuing lane.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the recording vehicle passes the crossing equipment, the yellow fence ends and a grassy verge, a wet sidewalk, a plain pale building, and bare trees become more exposed on the right.\n\nText: The wet sidewalk continues beside grass and a pale building, with a narrow grass island immediately to the right of the continuing lane."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Right-hand Railway Crossing Installation",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "During 5–about 7.3 seconds, the railway assembly beside the right kerb presents a white crossbuck readable as \"RAILROAD CROSSING\", with a smaller plaque beneath indicating four tracks.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: The right-hand railway crossing assembly approaches close beside the kerb. The white crossbuck reads \"RAILROAD CROSSING\", and the smaller plaque beneath indicates four tracks."
+        },
+        {
+          "id": "CP_773455f892def1dea2d44aec",
+          "criterion": "During the exposed approach at 5 to about 7.3 seconds, the railway crossing carries paired round warning-lamp housings that remain unlit within dark circular hoods, with their faces oriented toward the approaching roadway.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: The paired warning lamps remain unlit within dark circular hoods, and the red-and-white barrier stays raised clear of the roadway.\n\nText: The right-hand railway crossing assembly approaches close beside the kerb."
+        },
+        {
+          "id": "CP_36b74df24a0c64e2e2c65fdd",
+          "criterion": "During the visible approach at 5 to about 7.3 seconds, the raised railway barrier has a gate arm structurally distinct from the fixed support carrying the high road-signal indications, preserving independent operation of the barrier and road signals.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: The paired warning lamps remain unlit within dark circular hoods, and the red-and-white barrier stays raised clear of the roadway.\n\nText: The through signals remain green above the continuing route, while separate red indications remain visible on the left and two red arrow-shaped indications remain visible high on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Roadside Regulatory Signs along the Approach and Continuing Road",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "criterion": "At time 0 the white roadside lane-use sign ahead on the right shows both arrow panels, a left-turn arrow for the left lane and a straight arrow for the right lane, with its face unobstructed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A white roadside sign ahead on the right shows a left-turn arrow for the left lane and a straight arrow for the right lane.\n\nFirst frame: Right of centre at time 0: white two-panel lane-use sign with left-turn and straight arrows and ONLY legends, face clear."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 7.3-8 seconds, the white \"SPEED LIMIT 35\" sign stands on the narrow grass island immediately right of the continuing lane, with the sidewalk beyond the island.",
+          "time_scope": {
+            "start_s": 7.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The wet sidewalk continues beside grass and a pale building, with a narrow grass island immediately to the right of the continuing lane. A white sign on the island reads \"SPEED LIMIT 35\".\n\nText: The speed-limit sign grows larger on the right and remains ahead beside the kerb as the recording vehicle draws closer to the grass island."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Non-ego Vehicle Forms and Parked Positions",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_6b5fb4e688fb8c377bc9c417",
+          "criterion": "During the alongside encounter at about 1.3–3.5 seconds, the silver compact car has a low, sloping front nose beneath its windscreen, preserving the described compact-car front profile.",
+          "time_scope": {
+            "start_s": 1.3,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: A silver compact car with dark side windows and a low sloping nose enters at the lower left from behind, drawing alongside in the adjacent left lane.\n\nText: Only the front portion of the silver car becomes visible; the rear stays outside the view, leaving the exact body style unclear."
+        },
+        {
+          "id": "CP031",
+          "criterion": "From time 0 until the yard slides out of view at about 4 seconds, a white SUV stands parked diagonally in the brightly lit paved yard behind the yellow-bar fence on the right and remains stationary there.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: Behind the fence, a white SUV stands diagonally in a brightly lit paved yard beside a small pale building with a light roll-up shutter, a dark opening, and stacked black tires.\n\nText: The white SUV remains stationary behind the bars.\n\nFirst frame: Right of the yellow-bar fence at time 0: white SUV standing diagonally in the brightly lit paved yard."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Ego Progression through the Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "Throughout 0–8 seconds, the ego vehicle continues straight in the right-hand through lane without changing lanes or crossing its left boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle continues creeping beside the fence without changing lanes.\n\nText: From about 1.3 to about 3.5 seconds, the recording vehicle accelerates gradually from creeping to a slow pace, continuing straight within the right-hand lane\n\nText: The recording vehicle continues accelerating along the same lane.\n\nText: the recording vehicle remains centred in the right-hand through lane rather than crossing the dashes.\n\nText: From about 7.3 to 8 seconds, the recording vehicle continues straight at moderate city speed with a slight further increase in pace, remaining in the same right-hand through lane without slowing or turning."
+        },
+        {
+          "id": "CP022",
+          "criterion": "The ego vehicle passes the paired transverse white crossing lines across its lane during about 3.5–5 seconds, then passes beneath the overhead signal mast arm during about 7.3–8 seconds, with the signal heads leaving through the upper image edge at that later passage.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 3.5 to 5 seconds, the recording vehicle continues straight at a slow but increasing pace, passes the paired transverse white crossing lines\n\nText: The recording vehicle passes beneath the mast arm carrying the red left-turn arrow, the two green through signals, and the sign reading \"Latham St\". The signal heads rise beyond the upper edge"
+        },
+        {
+          "id": "CP038",
+          "criterion": "The ego vehicle's forward pace follows the described progression along the approach: creeping straight ahead during 0-1.3 seconds, gradual acceleration from creeping to a slow pace during 1.3-3.5 seconds, a slow but still increasing pace during 3.5-5 seconds, a pickup from a slow pace to moderate city speed during 5-7.3 seconds, and a slight further increase during 7.3-8 seconds, with no stop along the way.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 1.3 to about 3.5 seconds, the recording vehicle accelerates gradually from creeping to a slow pace, continuing straight within the right-hand lane while the red pickup travels farther ahead.\n\nText: From about 3.5 to 5 seconds, the recording vehicle continues straight at a slow but increasing pace\n\nText: From 5 to about 7.3 seconds, the recording vehicle picks up from a slow pace to moderate city speed, continuing straight toward the overhead green signals behind the red pickup.\n\nText: the recording vehicle continues straight at moderate city speed with a slight further increase in pace, remaining in the same right-hand through lane without slowing or turning"
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Road-user Encounters on the Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_i3_88a280317603ca2b143f",
+          "criterion": "The red pickup, with a dark rear window and a silver rear bumper that appears light grey and clearly paler than the red tailgate, as in the first frame, starts close ahead with its rear toward the camera in the ego vehicle's right-hand lane, pulls away faster and opens a growing gap during 0–about 1.3 seconds, and continues straight farther ahead in that same lane through the scene end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.3 seconds, the recording vehicle creeps straight forward in the right-hand through lane of a flat urban road, following a red pickup with a dark rear window and a silver rear bumper.\n\nFirst frame: Large red pickup directly ahead in the right-hand lane, showing its rear toward the camera, with a dark rear window above the red tailgate and a full-width bright silver (chrome) rear bumper below it that reads light grey, clearly paler than the red tailgate.\n\nText: The red pickup starts close ahead, pulls away more quickly than the recording vehicle, and opens a growing gap.\n\nText: continuing straight within the right-hand lane while the red pickup travels farther ahead.\n\nText: The red pickup continues straight ahead with a larger gap\n\nText: The red pickup's paired rear lamps stay directly ahead farther along the same lane.\n\nText: The red pickup remains well ahead in the same lane, and the recording vehicle continues following the red pickup along the rail-side road.\n\nText: The recording vehicle is still driving straight behind the red pickup when the scene ends."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 1.3–3.5 seconds, the silver compact car enters from behind at the lower left, briefly draws alongside with only its front portion visible, and then falls rearward relative to the accelerating ego vehicle and disappears below the left edge near the interval end, staying in the adjacent left lane throughout the encounter.",
+          "time_scope": {
+            "start_s": 1.3,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: A silver compact car with dark side windows and a low sloping nose enters at the lower left from behind, drawing alongside in the adjacent left lane. Only the front portion of the silver car becomes visible; the rear stays outside the view, leaving the exact body style unclear.\n\nText: The silver car then falls rearward relative to the accelerating recording vehicle and disappears below the left edge near the end of the interval, without entering the recording vehicle's lane."
+        },
+        {
+          "id": "CP027",
+          "criterion": "One reflective-vest pedestrian stands beside the pole on the narrow right sidewalk from the opening until the ego vehicle passes. During about 3.5–5 seconds, the ego draws level and passes while the pedestrian stays beside the pole rather than entering the road, leaving view at the right edge by the end of that interval because of ego motion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "First frame: Small standing pedestrian on the right sidewalk near the pole and bare tree, beyond the pickup and in front of the fence.\n\nText: Farther along the sidewalk, a pedestrian in dark clothing, a bright reflective vest, and pale trousers stands near a pole, partly aligned with a small bare tree.\n\nText: The reflective-vest pedestrian faces partly toward the roadway and stays on the narrow sidewalk.\n\nText: From about 3.5 to 5 seconds, the recording vehicle continues straight at a slow but increasing pace, passes the paired transverse white crossing lines, and draws level with the reflective-vest pedestrian beside the right-hand pole.\n\nText: The reflective-vest pedestrian stays beside the broad round pole base, with arms lowered, rather than stepping into the road.\n\nText: The reflective-vest pedestrian enlarges and shifts toward the far right edge because of the recording vehicle's forward motion, then passes out of view by the end of the interval."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Signal Installations and Indications along the Approach",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the overhead mast arm carries two through-signal heads to the right of a separate left-turn head, with their visible faces directed toward the approaching roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central overhead signal assembly above the pickup: one separate left head and two heads to its right, with fronts visible from the approach."
+        },
+        {
+          "id": "CP028",
+          "criterion": "From the opening until the overhead heads leave view during mast-arm passage at about 7.3–8 seconds, both through signals remain green.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two green through signals are visible ahead beside a separate red left-turn indication.\n\nText: The through signals remain green, the left-turn indication remains red\n\nText: The through signals remain green above the continuing route\n\nText: The two through signals remain green\n\nText: The recording vehicle passes beneath the mast arm carrying the red left-turn arrow, the two green through signals, and the sign reading \"Latham St\". The signal heads rise beyond the upper edge"
+        },
+        {
+          "id": "CP029",
+          "criterion": "The separate overhead left-turn indication is red during 0–about 3.5 seconds; from 5 seconds until mast-arm passage during about 7.3–8 seconds, it displays an illuminated red left-turn arrow. No state is prescribed here for the unreported 3.5–5-second gap.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two green through signals are visible ahead beside a separate red left-turn indication.\n\nText: The through signals remain green, the left-turn indication remains red\n\nText: the adjacent left-turn signal shows a red arrow beside a small sign identifying the left-turn signal.\n\nText: The recording vehicle passes beneath the mast arm carrying the red left-turn arrow, the two green through signals, and the sign reading \"Latham St\"."
+        },
+        {
+          "id": "CP_75bd3a2b9b98834a7dd33698",
+          "criterion": "During about 3.5-5 seconds, the two elevated signal indications beside the rail-side junction on the right remain visible high on the right and illuminated red.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5
+          },
+          "input_basis": "Text: The through signals remain green above the continuing route, while separate red indications remain visible on the left and two red arrow-shaped indications remain visible high on the right."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During about 1.3-5.5 seconds the pole beside the reflective-vest pedestrian on the right sidewalk carries a small pedestrian signal head showing an illuminated orange pedestrian indication and a small yellow push-button box at pedestrian height; the orange indication appears on the left of the view during about 1.3-3.5 seconds and again near the upper-right edge above the sidewalk around 4.5-5.5 seconds as the ego vehicle passes that pole.",
+          "time_scope": {
+            "start_s": 1.3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A small pedestrian signal on the left shows an orange raised hand.\n\nText: A small yellow button box is attached to the pole beside the reflective-vest pedestrian.\n\nText: An orange raised-hand pedestrian signal briefly passes near the upper-right edge above the sidewalk as the recording vehicle leaves the reflective-vest pedestrian's pole behind."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Night-rain Appearance and Wet-pavement Reflective Delineation",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "criterion": "Throughout 0-8 seconds the scene keeps its night heavy-rain appearance: rain streaks visible against the streetlights and signal lights beneath a dark, dull sky, and a thoroughly wet, glossy roadway and sidewalks carrying long red and green signal reflections and broad white pools of lamplight.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Heavy rain streaks through bright white streetlights beneath a dark, dull sky.\n\nText: The road and narrow sidewalks are thoroughly wet, with standing water producing long red and green signal reflections and broad white pools of lamplight.\n\nFirst frame: Whole frame at time 0: rain streaks in the lamplight, dark sky, wet glossy roadway with red and green reflections."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 3.5-7 seconds, closely spaced low orange reflective markers outline parts of the left-hand islands and the rail-crossing area along the left edge of the roadway.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7
+          },
+          "input_basis": "Text: Closely spaced low orange reflective markers outline parts of the left-hand islands and rail crossing area, with red and amber reflections scattered across the wet pavement."
+        }
+      ]
+    }
+  ]
+}

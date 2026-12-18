@@ -1,0 +1,466 @@
+{
+  "case_id": "v2c_015",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Dusk Weather and Wet Road",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the sky visible between the buildings is non-black, overcast blue-gray dusk. Ambient illumination is dim and diffuse, without direct sunlight or hard solar shadows; the asphalt is wet and reflective, without falling rain streaks.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Fisheye Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied f-theta fisheye polynomial, 16:9 aspect ratio on a 1280×720 grid, principal point cx=633.401937 and cy=505.8051756666667, and the exact supplied 4×4 camera_to_ego mounting matrix under the ego convention +X forward, +Y left, +Z up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the ego rig maintains source-consistent road-supported height, with its rear-axle projection at local road z=0, and stable road-aligned pitch and roll, without floating, sinking, or unsupported angular oscillation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Clearance",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, no unintended solid-body interpenetration occurs between vehicles or between any vehicle and roadside structures. This includes the departing lead MPV's right tires and body against construction fence panels and concrete feet, and all vehicles against curbs, sidewalks, and buildings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Moving Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During its forward departure from 5.0 to 7.958333 s, the lead silver MPV remains supported on the local road surface without floating above or sinking into the asphalt.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP006",
+          "quota_group": "B05",
+          "criterion": "During its approach and passage from 4.5 to 7.75 s, the oncoming white utility van remains supported on the local road surface without floating above or sinking below the pavement.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Axle-Relative Forward Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "From 5.0 to 7.958333 s, the departing lead silver MPV's wheels rotate forward about their axles relative to the body, in proportion to its forward travel.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP008",
+          "quota_group": "B06",
+          "criterion": "From 4.5 to 7.75 s, the oncoming white van's wheels rotate forward about their axles relative to the body, with the top of each wheel moving toward the van's local +X front direction.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Vehicle Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, the ego rig, lead silver MPV, oncoming white van, and stationary curbside or distant cars maintain continuous world positions and orientations and constant scales, without teleportation or sudden snaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, the road, curbs, sidewalks, building facades, construction fences, pallets, scaffolding, hoist cage and mast, contractor signs, overhead lamps, and distant signal heads remain fixed in world coordinates, without drift or unexplained visibility popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Lead Silver MPV Identity, Placement, and Departure",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, the immediate vehicle ahead of the ego is the same silver/gray compact MPV or hatchback, facing forward in the right-hand lane with its tailgate toward the camera and no intervening vehicle. Its rear has a double-chevron badge, plate recess and rear wiper. While waiting during approximately 0.0–5.0 s, its right rear corner sits close beside a concrete foot of the construction fence, with only narrow visible clearance. Fine occupant details behind the dark rear glazing are not prescribed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "D1",
+          "criterion": "The lead MPV holds nearly the same position beside the right construction fence for about the first 5 s, including a pause after its brake lights go out. It starts moving forward around 5.0–5.6 s and continues straight along the right-hand side through the clip end, opening the gap to the ego. It does not turn or enter the opposing lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "D2",
+          "criterion": "The MPV's high-mounted center stop strip and bright brake emitters are on from 0.0 s through at least 3.5 s, extinguish between 3.5 and 3.8 s, and remain off through 5.0 s while the car is stopped. Both outer red rear tail-lamp clusters remain continuously lit throughout 0.0–7.958333 s, including after brake release.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Oncoming White Van and Its Passage",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S1",
+          "criterion": "The close oncoming vehicle is a white/light-colored compact commercial panel van. As it passes at approximately 6.5–7.5 s, green side livery, roof bars and a lime-green roof-mounted item distinguish it from the lead MPV and distant traffic; exact lettering is not required.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.75
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S6",
+          "criterion": "As the van approaches during approximately 3.0–4.5 s, its front and at least one illuminated headlight become visible in the narrow gap to the left of the waiting MPV, with a white reflection on the wet roadway. Do not require the lights to remain hidden until 4.5 s. When the front is sufficiently exposed later in the approach and close passage, both headlights are lit. The van faces toward the ego on the opposing side of the street.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.333333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "D1",
+          "criterion": "The van approaches continuously in the opposing left lane, passes to the left of the MPV and ego without stopping or cutting across their lane, and leaves through the lower-left foreground. It draws alongside and passes the MPV approximately during 6.25–7.0 s, after the MPV has begun its forward departure. Part of the van remains in frame at 7.5 s and it has cleared the foreground by 7.75 s.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Wait and Gentle Forward Creep",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "D1",
+          "criterion": "The ego holds nearly the same view behind the MPV for approximately the first 5.5 s. Around 5.6–6.2 s it begins a gentle forward creep and advances straight through the clip end, after the MPV starts moving. The modest change relative to fixed left-building features and right construction-fence feet establishes ego motion; no turn, reverse movement or lane change is shown. No calibrated travel distance is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Right-Side White Car and Distant Junction Traffic",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S1",
+          "criterion": "During approximately 6.67–7.958333 s, a separate white/light-colored passenger car is progressively revealed ahead and to the right of the advancing MPV, beside the right building line beyond the construction fence. Its rear and red rear lamps face the ego, so it is oriented along the same general forward direction. Throughout this brief visible interval it stays at the right roadside and no entry across the MPV’s path is shown. Its reveal from behind the MPV must not be rendered as a cut-in; an exact speed or longer parking duration is not prescribed.",
+          "time_scope": {
+            "start_s": 6.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "D1",
+          "criterion": "During approximately 6.0–7.958333 s, distant light-colored vehicles move through the junction beyond the far left-building corner. Ordered views show their lateral positions changing relative to that fixed corner, including traffic moving across toward the left. Represent this as junction traffic rather than a fixed parked-car silhouette. Exact vehicle count, model, speed and complete start/end routes are not resolved.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R023",
+      "title": "Road Topology, Boundaries, and Junction Connectivity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the street is a flat, undivided asphalt two-way carriageway with one forward lane on the right and one opposing lane on the left, without a raised central median, curb island, bollard row, or physical lane-separating barrier.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S2",
+          "criterion": "The visible corridor has no intermediate drivable side-street opening through the long left building frontage before its far junction corner, or through the near-to-middle right construction-fence/building frontage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S2",
+          "criterion": "The straight approach corridor connects to the distant signalized junction. Road space opens to the left beyond the far corner of the long left building, and the approaching carriageway connects to that opening. Do not close the approach with a dead-end barrier. A particular curb-return or raised-sidewalk geometry, or a route continuing straight beyond the junction, is not established by this view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S2",
+          "criterion": "During 6.5–7.958333 s, the roadway continues along the right building frontage beyond the downstream end of the temporary construction fence. The separate white car partly obscures this boundary; retain the visible continuation without requiring a clearly raised curb or sidewalk where the edge is unresolved.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "S2",
+          "criterion": "The base of the long left building lies immediately beside the opposing side of the roadway, with only a narrow edge strip between the facade and usable asphalt. No broad raised pedestrian sidewalk or substantial raised curb is discernible along this frontage; do not insert such a sidewalk into the narrow passage. Exact curb height or surface material is not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R027",
+      "title": "Road Markings and Visible Edge Lines",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP052",
+          "quota_group": "S2",
+          "criterion": "During 6.5–7.958333 s, exposed longitudinal white paint behind the departing MPV appears as short separated segments near its left wheel path. No continuous solid centerline is visible in the exposed near corridor. Match the visible segments without extending them into an unsupported regular pattern down the whole street or requiring exact alignment with a wet-road lamp reflection.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the exposed corridor asphalt from the ego to the end of the right construction fence has no painted zebra crossing or transverse white stop line. The exposed corridor asphalt also has no directional lane arrows or pavement text.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "S2",
+          "criterion": "A narrow, continuous pale/white longitudinal boundary line follows the base of the left building along the outside edge of the opposing lane. Preserve this line at the building-side road edge, distinct from the separated markings near the MPV; its appearance does not establish whether it is paint, a shallow gutter edge or another boundary material.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R029",
+      "title": "Junction Signal Heads and Green Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP056",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, a traffic signal head is elevated above the far roadway at the junction, with its illuminated face visible toward the ego approach. A thin horizontal support is visible nearby; a particular mast-arm joint or shared-pole arrangement is not resolved and is not prescribed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP058",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, the elevated junction signal head displays steady green, without a transition from red or yellow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, a second traffic signal head is visible beside the right side of the distant junction, lower and to the right of the elevated head, with its illuminated face visible toward the ego approach. Its precise pole attachment and control relationship to the elevated head are unresolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, the visible lower-right junction signal indication remains green, with no visible red/yellow state change. Wet-glass glare and exposure may vary its apparent brightness without changing the indicated color.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R034",
+      "title": "Right Construction Fence, Scaffold, Hoist, and Storage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP068",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, temporary construction fencing on heavy concrete feet forms the right boundary of the usable road, extending from beside the ego’s starting position to beyond the MPV’s initial waiting position. Near panels are see-through mesh; farther panels include opaque or semi-opaque screening. Preserve the close fence-to-travel-space relationship as the ego advances, without a prescribed metric or pixel gap.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, multi-level steel scaffolding, a tall vertical lattice hoist mast, and an elevated rectangular material-hoist cage are mounted on the right building facade above the construction fence. Pale protective netting covers the upper scaffolding.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, stacked wooden pallets or boards and a blue container sit at ground level behind the foreground right construction-fence panels.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R036",
+      "title": "Street-Canyon Architecture and Suspended Lighting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP074",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a long continuous multi-story concrete/stucco building facade encloses the left side of the street up to the far junction corner. It has projecting vertical bays, a darker lower plinth with windows, and rows of upper windows.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, continuous multi-story facades stand along the right side behind the construction zone, including the foreground scaffolded facade and adjoining older buildings, and extend to the distant junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, warm-lit street luminaires hang from overhead catenary cables above the central roadway, including one near luminaire ahead of the ego and a second farther down the corridor, rather than standing on roadside curb poles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "S5",
+          "criterion": "Beyond the distant junction, a multi-story background building with a visible sloping roof forms the far visual backdrop behind the elevated signal. Preserve this background mass; exact roof continuity across the full street width is not resolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

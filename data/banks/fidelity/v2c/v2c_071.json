@@ -1,0 +1,487 @@
+{
+  "case_id": "v2c_071",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Nighttime Environment and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, depict a dry nighttime environment under a dark sky, with streetlights, the fire-engine work light, and ego headlights illuminating the foreground road, hedge, and people.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Calibrated Fisheye Camera and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, match the calibrated f-theta fisheye polynomial intrinsics, principal point (cx=639.735, cy=499.193 at 1280×720), uniform 16:9 resolution scaling, and exact 4×4 camera_to_ego mounting transform expressed in Blender camera axes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, maintain source-consistent ego support height, with the rear-axle projection at road z=0 and camera height approximately 1.274 m, and stable upright roll and pitch aligned with the local road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, prevent unintended solid-body interpenetration among the ego vehicle, all modeled pedestrians including the bottle carrier and gesturing man, the bicycle, parked vehicles, roadside structures, and refuse bins.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle and Bicycle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Keep tires supported on their local ground surfaces without floating or sinking: the foreground fire engine, silver MPV, and right-side bicycle during 0.0–4.0 s; and the left-branch silver hatchback plus the five right-bay vehicles on their paved aprons during 1.5–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Ego and Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, maintain continuous world-space ego position and attitude and continuous pedestrian/bicycle positions and headings, without teleportation or abrupt pose jumps. All modeled pedestrians and the right-side bicycle retain constant 3D scale.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Static World Fixity and Visibility Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, keep the main road, left branch/apron, right parking bay, both roadside hedges, houses on both sides, streetlight poles, two corner-pole blade signs, cordon tape, and static roadside fixtures fixed in world coordinates. Poles, signs, tape, and fixtures remain visible without unexplained popping whenever unoccluded inside the camera frustum.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Road Layout, Paved Connections, and Through-Corridor",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the main road continues straight as a narrow, undivided paved carriageway with no median or central barrier. A broad paved access joins from the left, giving the visible connection a T shape; there is no opposing through street on the right. As the left opening is revealed during 3.5–7.958333 s, its pavement meets the main road without a raised curb crossing the entrance and extends to the far-corner hedge. Beyond the right foreground hedge, paved parking aprons/recesses are visible from about 1.5 s. Preserve the continuous main-road passage through these connections.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, no additional through or opposing traffic is visible in the main-road corridor from the far corner of the left access to the far end of the right parking area. Keep this stretch free of additional vehicles, cyclists and pedestrians. The following are excluded from this background-traffic inventory: ego; the left foreground bystanders beside the fire engine and silver MPV, the long-haired bottle carrier, and the man in a dark graphic shirt near the MPV; the orange-shirt bicycle holder with the bicycle, the adjacent boy, and the two nearer spectators by the right hedge; and the three roadside parked groups—the left foreground fire engine/silver MPV pair, the silver/grey hatchback behind the left-access tape, and the right parking-bay vehicles. Their locations and movements are outside this check's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a circular utility manhole cover lies near the center of the main carriageway just beyond the foreground left branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Unmarked Road and Branch Mouth",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the main road from the foreground junction to the far end of the right parking bay has no painted centerline or longitudinal lane dividers. Neither the main-road approach at the T-junction nor the visibly revealed left-branch mouth has a painted crosswalk or transverse stop line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Roadside Signs and Traffic Control",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the foreground T-junction has no traffic-signal poles or multi-aspect traffic-signal heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, a small mounted roadside display lies on the left verge outside the asphalt, along the receding left streetlight line and farther down the road than the nearby right parking ensemble. Its visible display face is directed toward approaching ego. Preserve this side and facing without requiring readable text, a particular regulatory function, or a separately identifiable support pole.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "D2",
+          "criterion": "The distant left roadside display appears green from the start through about 5.33 s, loses its green illumination around 5.4 s, and is dark through 7.958333 s. Preserve the green-to-dark transition without adding a red or amber phase.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "During 0.0–6.0 s, two horizontal rectangular street-name blade signs are mounted midway up the foreground left-corner streetlight pole. During 1.5–6.0 s, their faces are light/white with dark borders and small dark street-name markings, not plain unbordered faces or STOP, yield, or speed-limit symbols.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Roadside Lighting, Boundary Vegetation, and Residential Setting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, an illuminated tall streetlight stands at the foreground left intersection corner, with at least two additional illuminated streetlights spaced along the left edge of the main road beyond the junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "During 1.0–7.958333 s, thin red-and-white striped cordon tape spans the left-branch mouth toward the far-corner hedge without blocking the main through carriageway.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a continuous low green hedge curves around the far corner of the left paved access and follows the visible left side of the main road. A narrow grassy verge separates this hedge from the asphalt; no separate paved sidewalk is visible along this stretch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "During 3.0–7.958333 s, a small cluster of short pale upright posts/markers stands in the grassy verge at the near corner of the low left hedge, just beyond the left paved opening. Their specific utility function need not be identifiable.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a continuous green hedge borders the right foreground passage up to the parking-apron opening. The adjoining road edge meets a grass-and-gravel verge with no visibly raised concrete curb or separate paved sidewalk along this foreground hedge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a two-story pitched-roof house with a road-facing upper-floor balcony stands behind the right foreground hedge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, pitched-roof residential houses and leafy trees stand on the left behind the driveway and mid-left corner hedge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Silver Hatchback Behind the Left Cordon",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S1",
+          "criterion": "During approximately 0.5–7.958333 s, as it is revealed, a silver/grey hatchback remains parked inside the left paved access behind the red-and-white tape, with its rear window, taillights and rear bumper facing the main road. It stays fixed relative to the driveway and far-corner hedge and does not pull out. This is a separate car from the silver MPV beside the foreground pedestrians.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "D2",
+          "criterion": "During 1.0–7.958333 s, the left-branch hatchback's taillights, brake lights, and turn indicators remain off, with only passive lens reflections.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Right Parking-Bay Occupants and Arrangement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "quota_group": "S6",
+          "criterion": "As the right parking area is revealed during 1.5–7.958333 s, its vehicles remain parked on the recessed paved aprons outside the main through path. From about 3.75 s, at least four distinct vehicles are visibly distinguishable: a light compact van at the far end, a white estate nearer the middle, a taller light vehicle behind the estate, and dark passenger vehicles nearer the foreground hedge. The far compact van and estate present side views with axes across/oblique to the main road; the estate lies between the far van and nearer dark cars. The taller light vehicle’s upper body and dark side windows appear above/behind the estate. Keep this relative arrangement stationary as ego passes.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S1",
+          "criterion": "During 4.0–7.958333 s, at least one upright wheeled refuse bin is visibly exposed at the right road edge, roadward of the white estate car in the parking area.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Foreground Fire Engine and Silver MPV Staging",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, while each is visible, preserve the stationary left foreground vehicle arrangement: the orange-red fire engine stands farther left on the hardstanding with its cab/front generally facing approaching ego, while a separate silver MPV is nearer the passage and aligned approximately along the main road, with its rear toward approaching ego and front pointing ahead. The MPV stays to the left of the pedestrians clearing the passage. Ego’s advance reveals its rear, then road-facing side, then front-corner/front-wheel portion at the lower-left edge near the end; this change in exposure is not a vehicle pullout.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D2",
+          "criterion": "While visible during 0.0–2.0 s, the fire engine has a steady white mast-mounted floodlight/work light above its body; its blue roof beacon housings and front headlights remain unlit and non-flashing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Right-Roadside Bicycle and Orange-Shirt Holder",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP055",
+          "quota_group": "D3",
+          "criterion": "While visible during 0.0–3.5 s, an orange-shirt adult waits beside the right foreground hedge with an upright bicycle, generally facing approaching ego. The bicycle’s front wheel and handlebars are toward ego; the adult stands behind/over the frame with both hands on the grips while those parts remain visible. The pair stays at the road edge without riding into or crossing the central passage, and becomes clipped at the right edge as ego passes. Allow the small natural posture changes visible in the reference.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Right-Roadside Boy and Near Spectators",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP060",
+          "quota_group": "D3",
+          "criterion": "While visible during 0.0–3.75 s, a boy in a dark graphic T-shirt and grey shorts waits immediately on the roadward side of the bicycle beside the right hedge. He generally faces approaching ego, allows small posture/head movements, and does not enter or cross the central passage. As ego passes, he is progressively clipped at the right edge, with only a fragment remaining around 3.75 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "D3",
+          "criterion": "At the start, two additional spectators stand beside the hedge at the extreme right foreground, closer to ego than the bicycle holder and boy. They remain on the verge outside the central passage while visible, are clipped at the right edge by about 0.25 s, and leave the view by about 0.5 s as ego advances past them.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Gesturing Man's Wave, Clearance Walk, and Final Stance",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP064",
+          "quota_group": "D3",
+          "criterion": "The man in a dark graphic shirt and light grey shorts starts in the left-center roadway with his left arm raised overhead during 0.0–0.25 s, then lowers that arm to his side by approximately 0.5–0.75 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "D3",
+          "criterion": "During approximately 0.5–2.75 s, the man in a dark graphic shirt walks forward and toward the left roadside near the silver MPV, clearing the central passage. During roughly 2.25–3.75 s he turns his head and torso from facing away to generally facing approaching ego, completing the walk-and-turn maneuver with ordinary stepping where his legs are visible.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D3",
+          "criterion": "During 4.25–7.958333 s, after his clearance walk and turn, the man in a dark graphic shirt remains in a settled upright stance beside the road-facing front corner of the silver MPV on the left, generally facing ego. His torso and visible upper legs establish the stance; his lower legs and feet become hidden by foreground masking or image clipping.",
+          "time_scope": {
+            "start_s": 4.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Bottle Carrier's Walk and Interaction",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP069",
+          "quota_group": "D3",
+          "criterion": "During 0.0–3.0 s, the long-haired pedestrian in a dark top walks forward along the left roadside near the silver MPV, carrying a bottle in her right hand and staying clear of the central travel path.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D3",
+          "criterion": "During approximately 3.0–6.0 s, the bottle carrier turns toward the man in a dark graphic shirt beside the silver MPV, briefly gestures outward with her free left arm while retaining the bottle in her right hand, and then steps left. She is nearer ego and initially camera-left of the man: their torsos have a gap around 3.6 s, overlap by about 4.0 s, and she occludes part of his camera-left torso while in front during about 4.0–5.0 s. She remains partly visible after 5.5 s and exits the left edge by approximately 6.0 s.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Left-Side Bystander Group",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP072",
+          "quota_group": "D3",
+          "criterion": "During 0.0–3.5 s, as ego progressively reveals and passes the left foreground, preserve the roadside bystander group outside the central passage: nearest plaid- and blue-shirt spectators visible initially; the folded-arm white-T-shirt man by the fire engine and neighboring dark-/olive-top men beside the MPV; and two young women near the MPV rear, one in a pink sleeveless top and blue jeans and one in a dark top holding a phone. They wait beside the parked vehicles with ordinary small posture changes and leave the left image edge mainly through ego parallax. Keep this group distinct from the walking bottle carrier and the gesturing man; its members need not all be simultaneously unoccluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Ego Straight Passage and Gradual Slowdown",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "Across 0.0–7.958333 s, ego follows the main road straight past the left access, without turning into it or the right parking area. During roughly 0.0–4.0 s it passes slowly through the gap with the MPV-side pedestrians on its left and the bicycle holder and boy on its right. Forward movement progressively slows after the early passage; small perspective changes persist in the later frames, and the view becomes almost stationary during approximately the final second. Match this gradual slowdown without requiring a frame-exact full-stop time.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

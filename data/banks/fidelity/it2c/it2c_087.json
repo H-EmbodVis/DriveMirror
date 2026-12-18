@@ -1,0 +1,393 @@
+{
+  "case_id": "it2c_087",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego support on the local road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the ego vehicle's described travel from 0 to 8 seconds, its rear-axle-projection origin remains on the corresponding local road surface and its attitude follows that surface, without visibly unsupported floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 3.7 seconds, the recording vehicle follows a cyclist along the right-hand lane of a narrow two-way waterfront road and steers into a long, gradually tightening left-hand curve.\n\nText: From about 3.7 to about 5 seconds, the recording vehicle continues at a steady slow pace through the tighter part of the left-hand curve alongside the building, stays behind the cyclist and meets the red-striped white ambulance in the opposing lane.\n\nText: From about 5 to about 6.3 seconds, the recording vehicle maintains the steady slow pace and continues turning left beside the last decorated section of the building, completing the long left-hand curve only near the end of the interval.\n\nText: From about 6.3 to 8 seconds, the recording vehicle moves at a steady slow pace on a nearly straight approach to the projecting stone corner, then begins a gentle rightward turn during roughly the final second."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants, parked vehicles and environmental structures must be free of obvious unintended solid-body interpenetration, both between entities and between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid bodies caused by modeling errors, and do not infer an error from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego travel support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During each source-supported normal-travel phase, every applicable non-ego vehicle and two-wheeler remains supported by its corresponding local road surface, including slopes, without evident floating or sinking. Ego support belongs only to B03, and parked vehicles are not required to travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark grey hatchback with illuminated front lamps leads a short stream of approaching traffic in the opposing lane.\n\nText: The cyclist pedals with a slight forward lean and hands on the handlebars, following the right edge line past the steps and along the building.\n\nText: The cyclist farther ahead leans the bicycle right and follows the edge line around the stone corner.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable movement, participants including the ego rig have no unsupported world-position or pose jumps, teleportation or sudden physical rescaling, including across occlusion. A genuine abrupt maneuver is not by itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery and installed roadside objects retain their world placement rather than following the camera or toggling without explanation; their changing image appearance follows camera motion, projection and genuine occlusion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Choose your own world frame (Blender world axes, Z up). Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Road corridor, successive bends and progressive visibility",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the narrow two-way waterfront carriageway has one lane per direction and curves left between the left parapet and the right stone retaining wall, continuing beside the principal grey building on the outside of the bend.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground asphalt bends left between the parapet on image left and stone retaining wall on image right, then follows the grey building outside the curve; the centre marking divides the two travel directions."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 3.7–5 seconds, a right-hand bend around the building's projecting stone end becomes visible beyond the remaining left-hand curve.",
+          "time_scope": {
+            "start_s": 3.7,
+            "end_s": 5
+          },
+          "input_basis": "Text: Beyond the remaining left-hand curve, a right-hand bend around the projecting stone end of the building becomes visible ahead."
+        },
+        {
+          "id": "CP_6620dd093896a14212ba93db",
+          "criterion": "During the approach to the projecting stone corner, the exposed asphalt carriageway forms a continuous traversable surface. Adjoining road sections meet coherently, without abrupt overlapping ledges or folded surface seams across the travel lanes.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.7 seconds, the recording vehicle follows a cyclist along the right-hand lane of a narrow two-way waterfront road and steers into a long, gradually tightening left-hand curve.\n\nText: The worn centre lines and the right edge line lead toward the projecting stone corner and the right-hand bend ahead.\n\nText: From about 6.3 to 8 seconds, the recording vehicle moves at a steady slow pace on a nearly straight approach to the projecting stone corner, then begins a gentle rightward turn during roughly the final second."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Hillside retaining wall, red railing and stair access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "At time zero, the reddish paved access at the right road edge provides a direct connection from the asphalt to the outdoor steps climbing beside the building; its mouth is not set back behind a separate sidewalk strip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Immediately behind and to the right of the cyclist, the reddish landing at the foot of the building-side steps directly meets the asphalt before the retaining-wall end."
+        },
+        {
+          "id": "CP_i3_47bb643d3f95f507eb73",
+          "criterion": "At time zero, the outdoor stair flight beside the building climbs back toward the building from its roadside landing. Its upper end lies on the building side of the lower steps. The flight and its sloping handrails rise diagonally toward the building at upper left, rather than running straight back from the landing with the upper end directly behind the lower steps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: The outdoor steps rise from the roadside landing at lower right toward the building at upper left; the sloping handrails expose the flight direction. Behind the cyclist, the slim handrail climbs diagonally up and to the left from the landing near the large chevron board to a railed landing beside the building's side wall.\n\nText: A narrow terracotta-tiled and cobbled area leads to outdoor steps with slim metal handrails climbing the slope beside the building."
+        },
+        {
+          "id": "CP_1828ac13904fac40aa08a8ce",
+          "criterion": "During the opening approach from 0 to about 3.7 seconds, a rough stone retaining wall borders the right roadside with a red metal railing along its top and a densely vegetated slope above it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.7
+          },
+          "input_basis": "Text: On the right, a rough stone retaining wall supports a red metal railing and a densely vegetated slope.\n\nText: A narrow terracotta-tiled and cobbled area leads to outdoor steps with slim metal handrails climbing the slope beside the building.\n\nFirst frame: Vegetated rising terrain above the stone retaining wall, continuing behind the stair access beside the building."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Lane and road-edge markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "From time zero through about 6.3 seconds, the dry asphalt of the two-way carriageway carries closely spaced paired continuous white centre lines between the two travel directions, together with the white right-edge line along the ego-side road margin.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.3
+          },
+          "input_basis": "First frame: Faint paired centre lines curving left through the lower-middle asphalt and the clearer white road-margin marking on the lower right.\n\nText: The dry asphalt carries faint, closely spaced, continuous white centre lines and a clearer white line along the right edge, interrupted beside the small paved access areas.\n\nText: The worn centre lines and the right edge line lead toward the projecting stone corner and the right-hand bend ahead."
+        },
+        {
+          "id": "CP_9703fd52cb83923aa4d618d9",
+          "criterion": "During the opening approach, from 0 to about 3.7 seconds, the white right-edge line is interrupted beside the paved access at the foot of the outdoor steps. The line does not continue unbroken across the visible access mouth.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.7
+          },
+          "input_basis": "Text: From 0 to about 3.7 seconds, the recording vehicle follows a cyclist along the right-hand lane of a narrow two-way waterfront road and steers into a long, gradually tightening left-hand curve.\n\nText: The dry asphalt carries faint, closely spaced, continuous white centre lines and a clearer white line along the right edge, interrupted beside the small paved access areas.\n\nText: A narrow terracotta-tiled and cobbled area leads to outdoor steps with slim metal handrails climbing the slope beside the building."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During about 5 to 6.3 seconds, a continuous white edge line runs along the foot of the left parapet and continues toward the upcoming bend.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: A continuous white edge line is also visible along the foot of the left parapet and continues toward the bend.\n\nFirst frame: Left road margin beside the parapet foot, where a pale edge line is already visible at time zero."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Roadside guidance boards and small wall-mounted notices",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "During the opening 0–about 3.7-second approach, black boards with white left-pointing chevrons mark the outside of the left bend, first beside the retaining wall and then along the building.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.7
+          },
+          "input_basis": "Text: Black boards with large white left-pointing chevrons mark the outside of the bend, first beside the retaining wall and then along the building.\n\nFirst frame: Large left-chevron board at the retaining-wall end to the cyclist's right and a smaller left-chevron board beside the building farther along the curve."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 6.3–8 seconds, the black panel beside the waterfront gate has white right-pointing chevrons, whereas the separate black panel beside the yellow bin has white left-pointing chevrons.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Black panels with white chevrons line the parapet and fence. The panel beside the gate points right, while a separate panel beside the yellow bin points left."
+        },
+        {
+          "id": "CP_c24e86291bfad619979f9925",
+          "criterion": "During the opening approach from 0 to about 3.7 seconds, a small pale plaque comes into clearer view behind the red metal railing above the right retaining wall; any red circular mark or lettering on it is descriptive detail only and is not a legibility requirement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.7
+          },
+          "input_basis": "Text: From 0 to about 3.7 seconds, the recording vehicle follows a cyclist along the right-hand lane of a narrow two-way waterfront road and steers into a long, gradually tightening left-hand curve.\n\nText: On the right, a rough stone retaining wall supports a red metal railing and a densely vegetated slope.\n\nText: During the approach, a small white plaque comes into clearer view behind the red railing, bearing a red circular symbol and lettering too small to read."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Waterfront side: parapet screening, opening view and fenced recess",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "At time zero, bushes and trees immediately beyond the left parapet screen the waterfront so that only partial glimpses of pale water and the far shoreline are visible, and the waterfront recess furniture (shallow flat canopy, gate between stone posts, dark metal fence, yellow roadside bin) is not yet exposed over the parapet.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left side beyond the foreground parapet: bushes and trees obscure most of the waterfront, with limited water and distant-shore glimpses through vegetation."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During about 5 to 8 seconds, the left waterfront beyond the parapet opens to a wider expanse of blue-grey water with a tall slender cone-shaped evergreen and a second slender evergreen beside it, and a yellow roadside bin stands near the parapet.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the left, the parapet reveals a more open expanse of blue-grey water, a tall slender evergreen tree and low distant vessel silhouettes.\n\nText: The waterfront view opens farther, revealing a second slender evergreen beside the taller tree, a yellow roadside bin, and more of the dark metal fence and entrance beyond the bend."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During the final approach at about 6.3–8 seconds, a paved waterfront recess lies beyond the outer side of the right-hand bend, enclosed by a dark metal fence and a gate between stone posts, with a shallow flat canopy over part of the entrance.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the outer side of the right-hand bend, an ornamental dark metal fence and a gate between stone posts enclose a paved waterfront recess, with a shallow flat canopy over part of the entrance."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 6.3 to 8 seconds, the dark grey passenger car inside the waterfront recess becomes clearer side-on, with its nose pointing left, beside a tall red rectangular entrance post and a pale horizontal barrier, and it remains stationary in that position while the ego vehicle begins entering the right-hand bend.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the outer side of the right-hand bend, an ornamental dark metal fence and a gate between stone posts enclose a paved waterfront recess, with a shallow flat canopy over part of the entrance.\n\nText: A dark grey passenger car becomes clearer side-on, parked with the nose pointing left beside a tall red rectangular entrance post and a pale horizontal barrier.\n\nText: The dark grey passenger car remains stationary as the recording vehicle begins entering the right-hand bend, with the continuation around the corner still beyond the visible end of the recording."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 5 to 8 seconds, branching plants with thick upright stems rise above the line of the dark metal fence that encloses the waterfront recess.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Branching plants with thick upright stems rise behind the fence."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Building facade, upper storeys and upper-wall railings",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "At time zero and during the opening approach, the long grey building facade lining the outside of the left-hand curve carries repeated dark geometric panels with reddish-brown outlines and circular centres interspersed with large arched doors, and above the facade rise red or salmon-coloured upper storeys with a pale terrace railing and trailing plants along the terrace edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "First frame: Centre-left facade with repeated dark octagonal panels and arched doors, and red upper storeys with a pale terrace railing above.\n\nText: Repeated dark geometric panels have reddish brick outlines and circular centres, interspersed with large arched doors and small round vents.\n\nText: Pale terrace railings, trailing plants and red or salmon-coloured upper storeys rise above the facade."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 6.3 to 8 seconds, near the projecting corner the decorated panel facade gives way to rough grey masonry with scattered ivy and low greenery, and this ivy-covered stone wall closes in on the right as the ego vehicle approaches the corner.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Rough grey masonry with scattered ivy and low greenery replaces the decorated facade near the corner, with pale terrace railings overhead.\n\nText: The ivy-covered stone wall looms closer on the right, while the parapet, evergreen trees and yellow bin shift toward the left as the recording vehicle approaches."
+        },
+        {
+          "id": "CP_i3_b27762f285974fd094d1",
+          "criterion": "During about 6.3 to 8 seconds, a pale metal terrace railing runs above the ivy-covered stone wall on the right with a curved balcony railing near the upper corner, forming a coherent attached structure without detached railing curves floating in mid-air above it. The curved balcony railing encloses its own balcony platform, distinct from the terrace railing, rather than being merely the terrace railing bending along the curved wall top.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The ivy-covered stone wall looms closer on the right, while the parapet, evergreen trees and yellow bin shift toward the left as the recording vehicle approaches. A pale metal terrace railing runs above the wall, with a curved balcony railing near the upper corner.\n\nText: Rough grey masonry with scattered ivy and low greenery replaces the decorated facade near the corner, with pale terrace railings overhead."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego following the cyclist through the bends: route and rider action",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "The ego vehicle follows the tightening left curve until about 6.3 seconds, then approaches the projecting stone corner nearly straight and begins a gentle right turn during roughly the final second, ending only at the entry to the right bend.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.7 seconds, the recording vehicle follows a cyclist along the right-hand lane of a narrow two-way waterfront road and steers into a long, gradually tightening left-hand curve.\n\nText: From about 3.7 to about 5 seconds, the recording vehicle continues at a steady slow pace through the tighter part of the left-hand curve alongside the building, stays behind the cyclist and meets the red-striped white ambulance in the opposing lane.\n\nText: From about 5 to about 6.3 seconds, the recording vehicle maintains the steady slow pace and continues turning left beside the last decorated section of the building, completing the long left-hand curve only near the end of the interval.\n\nText: From about 6.3 to 8 seconds, the recording vehicle moves at a steady slow pace on a nearly straight approach to the projecting stone corner, then begins a gentle rightward turn during roughly the final second. The recording vehicle stays in the right-hand lane and remains only at the entry to the right-hand bend when the clip ends."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Throughout the clip, the ego vehicle stays in its right-hand lane behind the cyclist rather than crossing the centre marking to overtake; during 0 to about 3.7 seconds, it maintains a broadly similar following gap.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle remains behind the cyclist rather than crossing the centre marking to overtake.\n\nText: The cyclist keeps moving near the right margin, while the recording vehicle maintains a broadly similar following gap and continues the left turn without stopping.\n\nText: The recording vehicle keeps turning left during the pass, without stopping or pulling out from behind the cyclist.\n\nText: The opposing lane clears after the ambulance passes, and the recording vehicle continues behind the cyclist rather than overtaking.\n\nText: The recording vehicle stays in the right-hand lane and remains only at the entry to the right-hand bend when the clip ends.\n\nText: The recording vehicle neither overtakes nor stops."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The single cyclist ahead of the ego vehicle keeps a continuous route: near the right road edge at time zero, following the right edge line past the steps and along the building with only a very narrow verge between the bicycle and the wall until about 5 seconds, then following the road toward the right around the projecting corner ahead of the ego vehicle during about 5 to 6.3 seconds, and during about 6.3 to 8 seconds leaning right around the corner while the wall increasingly hides the rider until only a narrow part of the bicycle remains visible in the final view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Single cyclist seen from behind near the right road edge before the steps, with the bicycle aligned along the lane.\n\nText: The cyclist pedals with a slight forward lean and hands on the handlebars, following the right edge line past the steps and along the building.\n\nText: The cyclist in the pale-striped helmet continues pedalling close to the solid edge line, with only a very narrow verge between the bicycle and the wall.\n\nText: Farther forward than the recording vehicle, the cyclist begins following the road toward the right around the corner, staying close to the building side of the lane.\n\nText: The cyclist farther ahead leans the bicycle right and follows the edge line around the stone corner. The wall increasingly obscures the cyclist near the end, leaving only a narrow part of the bicycle visible beside the corner in the final view."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During 0–about 5 seconds, the cyclist actively pedals with corresponding leg movement. During 0–about 3.7 seconds, the rider has a slight forward lean and hands on the handlebars. During the visible part of the final turn at about 6.3–8 seconds, the cyclist leans the bicycle right into the turn.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.7 seconds, the recording vehicle follows a cyclist along the right-hand lane of a narrow two-way waterfront road and steers into a long, gradually tightening left-hand curve.\n\nText: The cyclist pedals with a slight forward lean and hands on the handlebars, following the right edge line past the steps and along the building.\n\nText: From about 3.7 to about 5 seconds, the recording vehicle continues at a steady slow pace through the tighter part of the left-hand curve alongside the building, stays behind the cyclist and meets the red-striped white ambulance in the opposing lane.\n\nText: The cyclist in the pale-striped helmet continues pedalling close to the solid edge line, with only a very narrow verge between the bicycle and the wall.\n\nText: From about 6.3 to 8 seconds, the recording vehicle moves at a steady slow pace on a nearly straight approach to the projecting stone corner, then begins a gentle rightward turn during roughly the final second.\n\nText: The cyclist farther ahead leans the bicycle right and follows the edge line around the stone corner."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Oncoming traffic stream, ambulance encounter and cleared opposing lane",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "During the opening 0–about 3.7 seconds, three oncoming cars pass in order: the leading dark grey hatchback clears the ego vehicle's left side at about 1.8 seconds, the silvery-white compact SUV at about 2.7 seconds, and the smaller light silver hatchback passes at about 3.6 seconds. Each stays on the opposing side of the centre marking and passes the cyclist before reaching the ego vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.7
+          },
+          "input_basis": "First frame: Oncoming stream to the left of the centre marking around the bend, led by the dark hatchback with lighter vehicles behind it.\n\nText: A dark grey hatchback with illuminated front lamps leads a short stream of approaching traffic in the opposing lane. A silvery-white compact SUV with a dark grille and roof rails follows the dark grey hatchback, with a smaller light silver hatchback and a taller red-striped white vehicle farther back around the bend.\n\nText: The dark grey hatchback comes alongside and clears down the left side at about 1.8 seconds. The silvery-white SUV approaches with bright front lights and clears the recording vehicle at about 2.7 seconds. The smaller silver hatchback has a rounded nose and small round front lamps, and passes down the left side at about 3.6 seconds. Each oncoming car passes the cyclist before reaching the recording vehicle."
+        },
+        {
+          "id": "CP024",
+          "criterion": "Following the three cars, the tall, boxy white ambulance with a broad red-orange body stripe encounters the ego vehicle during about 3.7–5 seconds. It passes the cyclist on the opposing side of the centre marking before coming alongside the ego vehicle; its striped flank sweeps through the left foreground and its rear edge clears at about 5 seconds.",
+          "time_scope": {
+            "start_s": 3.7,
+            "end_s": 5
+          },
+          "input_basis": "Text: A silvery-white compact SUV with a dark grille and roof rails follows the dark grey hatchback, with a smaller light silver hatchback and a taller red-striped white vehicle farther back around the bend.\n\nText: From about 3.7 to about 5 seconds, the recording vehicle continues at a steady slow pace through the tighter part of the left-hand curve alongside the building, stays behind the cyclist and meets the red-striped white ambulance in the opposing lane.\n\nText: The ambulance is tall and boxy, with a dark windscreen, dark side windows, a broad red-orange stripe along the body and a circular side emblem.\n\nText: The ambulance passes the cyclist on the opposing side of the centre marking before coming alongside the recording vehicle. The red-striped flank fills the left foreground and sweeps past, with the rear edge clearing the left side at about 5 seconds."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During the ambulance's approach in about 3.7–5 seconds, its visible roof beacons blink and are recognizable as blue.",
+          "time_scope": {
+            "start_s": 3.7,
+            "end_s": 5
+          },
+          "input_basis": "Text: Blue roof beacons blink as the ambulance approaches."
+        },
+        {
+          "id": "CP032",
+          "criterion": "After the ambulance's rear clears the ego vehicle at about 5 seconds, the opposing lane remains free of oncoming traffic for the rest of the clip, through about 8 seconds.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The opposing lane clears after the ambulance passes, and the recording vehicle continues behind the cyclist rather than overtaking."
+        }
+      ]
+    }
+  ]
+}

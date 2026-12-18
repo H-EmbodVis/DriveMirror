@@ -1,0 +1,407 @@
+{
+  "case_id": "it2c_080",
+  "rubrics": [
+    {
+      "id": "RB_M01",
+      "title": "Ego Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During ego travel throughout 0–8 seconds, the ego rig maintains a road-supported height and attitude relative to the local surface, with its rear-axle road-projection origin following that surface rather than floating, sinking or overturning without a described cause.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.2 seconds, the recording vehicle travels at a slow speed straight along the right-hand lane of a narrow two-way urban street, slowing on the approach to a zebra crossing and a small roundabout.\n\nText: From about 2.2 to about 5 seconds, the recording vehicle bears gently right while still travelling at a slow speed, crossing the zebra crossing and braking steadily along the entry toward the broken give-way line.\n\nText: From about 5 to about 6.8 seconds, the recording vehicle slows from walking pace to a very gentle forward crawl by about 6 seconds while the white five-door hatchback passes across the entry.\n\nText: From about 6.8 to 8 seconds, the recording vehicle maintains a very slight forward crawl at the entrance with continuing gentle rightward steering, allowing the red motorcycle to cross ahead rather than committing to a turn into the circulating lane."
+        }
+      ]
+    },
+    {
+      "id": "RB_M02",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and solid structures remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, seating, holding, riding, lead contact and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Any source-supported collision event must be distinguished from persistent passage through solid bodies caused by modelling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB_M03",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During each normal-travel phase within 0–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surface, including any slope, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: A small black city car with bright C-shaped running lights approaches in the opposing lane, passes the recording vehicle on the left, and disappears through the left edge early in the interval.\n\nText: The red motorcycle passes from the left side of the central island across the recording vehicle's path toward the right."
+        }
+      ]
+    },
+    {
+      "id": "RB_M04",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable moving phases within 0–8 seconds, participants maintain continuous world positions, orientations and physical scales, including across ordinary occlusion, without unsupported teleportation, numerical jumps or sudden rescaling; genuine abrupt manoeuvres are not themselves discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB_M05",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates, with apparent motion and visibility changes explained by camera motion, image boundaries or genuine occlusion rather than camera-following scenery or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB_M06",
+      "title": "Roundabout Connectivity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the narrow two-way approach has the ego vehicle's entry corridor to the right of the crossing refuge and an opposing corridor to its left, with a longer rounded splitter island beyond the crossing refuge; during about 2.2–5 seconds that splitter is a raised rounded island bounded by a kerb on the left of the ego vehicle's entry path, not a flat painted disc or flat wedge lying in the carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "First frame: Road between the parked rows, with the opposing black car left of the near crossing refuge and a separate elongated round-ended splitter immediately beyond the crossing.\n\nText: Broad white crossing stripes extend across the roadway on both sides of the refuge, with a longer rounded splitter island beyond.\n\nText: The recording vehicle follows the approach around the right side of the splitter rather than continuing along the original straight street direction."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During about 2.2–5 seconds, a single broad circulating lane surrounds the low-kerbed central island, continues behind the planting and connects to the left road arm.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 5
+          },
+          "input_basis": "Text: The circulating roadway is a single broad lane around the island, with the near side carrying traffic from left to right and the farther road continuing behind the planting."
+        },
+        {
+          "id": "CP011",
+          "criterion": "As the yellow building's corner clears during about 2.2–5 seconds, the revealed right-side street forms a genuine connected opening into the roundabout.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 5
+          },
+          "input_basis": "Text: The cleared building corner gradually reveals a side street joining from the right, with zebra stripes across the side-street mouth."
+        }
+      ]
+    },
+    {
+      "id": "RB_M07",
+      "title": "Approach Markings and Sign Control",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_i3_6a22bfd855aa994066c7",
+          "criterion": "At time zero, the approach's broad zebra stripes precede a separate transverse row of broken white give-way blocks at the roundabout entry mouth. These two marking types remain spatially distinct along the driving approach. The paired white guide lines leading to the crossing refuge branch from a single white line partway along the approach, rather than being two separate side-by-side lines from the near foreground.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Broad white crossing stripes extend across the roadway on both sides of the refuge, with a longer rounded splitter island beyond.\n\nText: Broken white give-way blocks lie beyond the crossing at the mouth of the roundabout.\n\nFirst frame: Native initial crossing stripes and the farther broken give-way blocks across the entry; I0 is 1280 by 720 pixels.\n\nText: Paired white guide lines lead toward a low central refuge dividing the zebra crossing.\n\nFirst frame: Lower centre of the approach below the crossing refuge (roughly x 470-605, y 528-638 of the 1280x720 frame): one white line rises from about x 472-486, y 634 to about x 520-541, y 586, where it branches into two diverging lines that reach the refuge near x 568-572 and x 596-601 at y 532."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 2.2–5 seconds, zebra stripes span the mouth of the newly revealed right-side street.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 5
+          },
+          "input_basis": "Text: The cleared building corner gradually reveals a side street joining from the right, with zebra stripes across the side-street mouth."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At time zero, the approach is controlled by a blue keep-right sign with a recognizable white down-right arrow on the near refuge, together with a red-bordered inverted triangular give-way sign beside the right pavement near the parking meter; both sign faces address approaching traffic.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Blue arrow sign on the central crossing refuge and red-bordered inverted triangular sign above the right-pavement meter."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 2.2–5 seconds, two red no-entry signs stand near the taller grey street containers in front of the low pale building across the left side of the junction.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 5
+          },
+          "input_basis": "Text: Rounded green street containers stand near the brick building's corner, while a row of taller grey street containers stands near two red no-entry signs in front of the low pale building."
+        }
+      ]
+    },
+    {
+      "id": "RB_M09",
+      "title": "Junction-Side Building Forms",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "At time zero, the low pale frontage beyond the left side of the junction has a predominantly flat roofline and a rounded glazed corner at its junction-facing end, rather than replacing that corner with a flat glazed panel or an opaque cylindrical tower.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Low pale building behind the left-side approaching van: mostly flat frontage roof and rounded glass-block corner near its junction-facing end; separate pitched roofs sit farther behind."
+        },
+        {
+          "id": "CP_85dbf878dddc1497b21e199b",
+          "criterion": "As the right background opens during about 2.2–5 seconds, a cream building with a dark roof and a tall projecting glazed stairwell frames the right pavement beside the entrance and parked white passenger van, distinct from the pale rectangular block with a vertical glazing strip beyond the central island, and the glazed stairwell remains prominent on the right during about 6.8–8 seconds; the projecting glazed stairwell reads as a building-scale vertical volume attached to the facade, neither absent nor an oversized detached slab leaning away from the building.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A low pale building with rows of windows and a rounded glass-block corner stands beyond the left side of the junction; a taller pale rectangular block with a dark ground floor and a tall strip of glazing rises beyond the island.\n\nText: A cream building with a dark roof and a tall, projecting glazed stairwell fills the right background as the view opens. A small white passenger van remains parked along the pavement beside the entrance.\n\nText: The low pale building, grey containers, and no-entry signs remain across the left side, and the tall glazed stairwell remains prominent on the right beneath the broken grey cloud.\n\nFirst frame: Taller pale rectangular block with dark ground floor and vertical glazing strip rising beyond the central island at time zero.\n\nText: A cream building with a dark roof and a tall, projecting glazed stairwell fills the right background as the view opens."
+        }
+      ]
+    },
+    {
+      "id": "RB_M10",
+      "title": "Parked Traffic at Kerbs and Left-Arm Parking",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "During about 2.2–5 seconds, the small parking area beyond the left road arm contains a row of light and dark parked cars together with a cluster of dark parked two-wheelers.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 5
+          },
+          "input_basis": "Text: A small parking area beyond the left arm contains a row of light and dark cars and a cluster of dark parked two-wheelers."
+        },
+        {
+          "id": "CP021",
+          "criterion": "At time zero, parked rows flank the approach: the first two adjacent left foreground spaces contain white compact cars with darker cars farther ahead; on the right, the near white compact car faces toward ego and the farther grey hatchback beside the yellow building presents its rear toward ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground parked rows: two adjacent white compact cars on the left, darker cars beyond, near right white car facing the camera and farther right grey hatchback showing its rear."
+        },
+        {
+          "id": "CP_i3_d3038dab1b6f6070d047",
+          "criterion": "At time zero, the taller pale block's dark ground floor seen just beyond the right-side give-way sign and parking meter has no white van parked in front of it; the small white passenger van parked beside the cream building's entrance is not yet in view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right of centre, just beyond the red-bordered give-way sign and the dark parking meter beside the right pavement, the taller pale block's dark ground floor (roughly x 685–825, y 450–490 of the 1280x720 frame) is visible between the sign pole, the meter and a tree trunk, with no white van standing in front of it.\n\nText: A low pale building with rows of windows and a rounded glass-block corner stands beyond the left side of the junction; a taller pale rectangular block with a dark ground floor and a tall strip of glazing rises beyond the island.\n\nText: A cream building with a dark roof and a tall, projecting glazed stairwell fills the right background as the view opens. A small white passenger van remains parked along the pavement beside the entrance."
+        }
+      ]
+    },
+    {
+      "id": "RB_M15",
+      "title": "Right-Pavement Pedestrians, Dog and Van-Side Group",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "criterion": "During about 2.2–5 seconds, the long pale pink-beige-coated pedestrian leads a medium-sized dark dog along the right pavement kerb toward the side-street crossing corner, separately from the passenger-van group; during about 5–6.8 seconds the pedestrian slows and the dog takes short nearby steps while both remain on the pavement and become screened by the passing hatchback and shorter van; during about 6.8–8 seconds the shorter van obscures the pair near the corner.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther right, a pedestrian in a long pale pink-beige coat walks along the pavement with a medium-sized dark dog on a lead beside the kerb. The long-coated pedestrian and medium-sized dark dog head toward the corner by the right-side crossing, separate from the pedestrians moving toward the parked passenger van.\n\nText: The long-coated pedestrian slows near the corner, and the medium-sized dark dog takes a few short steps close beside the long-coated pedestrian. The long-coated pedestrian and medium-sized dark dog remain on the pavement as the shorter white panel van approaches, becoming screened by the passing white hatchback and the shorter white panel van.\n\nText: The shorter white panel van continues edging left from the right-side street, behind the crossing motorcycle, and obscures the long-coated pedestrian and medium-sized dark dog near the pavement corner."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During about 2.2–8 seconds, beside the parked white passenger van in front of the cream building, a small group of pedestrians (a muted green jacket, a dark blue jacket, a dark-coated adult and a brown coat) stand or take slow leftward steps on the pavement, remain outside the circulating roadway and are intermittently screened by passing vehicles.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian in a muted green jacket and a pedestrian in a dark blue jacket initially stand or take short steps near the parked passenger van, then make slow leftward progress toward the parked passenger van.\n\nText: The brown-coated pedestrian also walks left past the doorway, while the green-jacketed and dark-blue-jacketed pedestrians remain close to the parked passenger van, intermittently hidden by passing vehicles.\n\nText: The green-jacketed pedestrian becomes screened near the parked passenger van, while the dark-blue-jacketed pedestrian takes slow steps left toward the parked passenger van's rear."
+        },
+        {
+          "id": "CP042",
+          "criterion": "During about 1.5–3.5 seconds, the light-jacketed pedestrian revealed beside the yellow wall walks toward the ego vehicle along the right pavement and passes out of view to the right, remaining on the pavement throughout and never stepping onto the zebra crossing.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: The light-jacketed pedestrian walks toward the recording vehicle along the pavement, carrying a small dark blue-green bag low beside the body and holding a small dark object close to the face.\n\nText: The light-jacketed pedestrian continues along the pavement without stepping onto the zebra crossing.\n\nText: The yellow building, light-jacketed pedestrian, and parking meter pass out to the right as the recording vehicle advances, and the give-way sign grows large before passing beyond the upper-right edge."
+        }
+      ]
+    },
+    {
+      "id": "RB_M11",
+      "title": "Circulating Vehicle Body Structure",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_7f8c4b2084b02d71421b0c00",
+          "criterion": "During about 2.2–6.8 seconds, as the tall white panel van turns away around the right side of the central island and recedes, its rear face displays delineated rear doors together with the rear-mounted ladder rather than an undivided blank rear wall.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: From about 2.2 to about 5 seconds, the recording vehicle bears gently right while still travelling at a slow speed, crossing the zebra crossing and braking steadily along the entry toward the broken give-way line.\n\nText: The tall white panel van then follows the bend around the right side of the central island, turning away until the rear doors and rear-mounted ladder face the recording vehicle.\n\nText: From about 5 to about 6.8 seconds, the recording vehicle slows from walking pace to a very gentle forward crawl by about 6 seconds while the white five-door hatchback passes across the entry.\n\nText: The tall white panel van continues slowly away around the right side of the central island, with the rear doors remaining visible beyond the crossing hatchback."
+        },
+        {
+          "id": "CP_f68bd1f92a631475e5ea1035",
+          "criterion": "As the white hatchback approaches and crosses the entry during about 2.2–6.8 seconds, its body has the described five-door hatchback configuration: front and rear passenger door divisions on the exposed side and a roof that ends in a rear hatch above the bumper rather than a long-roof estate tail, assessed as the side and rear become visible.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: The following white hatchback comes closer from the left, revealing a five-door body, dark side windows, and illuminated front lights.\n\nText: The white hatchback changes from a three-quarter front view to a broad side view immediately ahead, then begins to show the rear as the hatchback heads toward the right-hand exit."
+        }
+      ]
+    },
+    {
+      "id": "RB_M12",
+      "title": "Ego Approach Route, Speed and Yielding",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "Ego travels straight along the right-hand approach lane during 0–about 2.2 seconds, then bears gently right during about 2.2–5 seconds, crossing the zebra crossing and following the right side of the splitter toward the broken give-way line rather than continuing along the original straight street direction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: From 0 to about 2.2 seconds, the recording vehicle travels at a slow speed straight along the right-hand lane of a narrow two-way urban street, slowing on the approach to a zebra crossing and a small roundabout.\n\nText: From about 2.2 to about 5 seconds, the recording vehicle bears gently right while still travelling at a slow speed, crossing the zebra crossing and braking steadily along the entry toward the broken give-way line. The recording vehicle follows the approach around the right side of the splitter rather than continuing along the original straight street direction."
+        },
+        {
+          "id": "CP024",
+          "criterion": "Across 0–8 seconds, ego decelerates from a slow approach, remains clearly quicker than a crawl through the crossing and following approach, reaches roughly walking pace around 5 seconds and a very gentle forward crawl by about 6 seconds, then continues crawling to the end without a full stop.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.2 seconds, the recording vehicle travels at a slow speed straight along the right-hand lane of a narrow two-way urban street, slowing on the approach to a zebra crossing and a small roundabout.\n\nText: Forward progress remains clearly quicker than a crawl during the crossing and the following approach, then drops toward walking pace around 5 seconds as the recording vehicle reaches the roundabout mouth. The recording vehicle remains outside the left-to-right circulating stream and does not stop.\n\nText: From about 5 to about 6.8 seconds, the recording vehicle slows from walking pace to a very gentle forward crawl by about 6 seconds while the white five-door hatchback passes across the entry.\n\nText: The recording vehicle is still crawling at the mouth of the roundabout when the scene ends, without a full stop or a completed merge."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 2.2–8 seconds, ego stays on the entrance side of the left-to-right circulating stream, yielding to the white hatchback and then the red motorcycle rather than committing to or completing a merge into their lane.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle remains outside the left-to-right circulating stream and does not stop.\n\nText: The recording vehicle yields behind the left-to-right stream rather than merging ahead of the white hatchback and does not come to a full stop.\n\nText: From about 6.8 to 8 seconds, the recording vehicle maintains a very slight forward crawl at the entrance with continuing gentle rightward steering, allowing the red motorcycle to cross ahead rather than committing to a turn into the circulating lane."
+        }
+      ]
+    },
+    {
+      "id": "RB_M13",
+      "title": "Panel Van Passage at the Roundabout",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_i3_7f35bb1a570798fb21fb",
+          "criterion": "The tall white panel van approaches the near side from the left during 0–about 2.2 seconds, crosses directly ahead left to right and turns away around the island's right side during about 2.2–5 seconds, then recedes slowly with its rear face toward the recording vehicle during about 5–6.8 seconds and remains farther away with its rear toward the ego vehicle in the final interval, never swinging broadside to drive right to left along the far-side frontage beyond the island.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Tall white panel van approaching from the left of the planting, behind the already circulating dark hatchback.\n\nText: A tall white panel van approaches the near side of the roundabout from the left, with a more distant white hatchback following near the left edge of the planting.\n\nText: The tall white panel van crosses directly ahead from left to right on the near side of the roundabout.\n\nText: The tall white panel van then follows the bend around the right side of the central island, turning away until the rear doors and rear-mounted ladder face the recording vehicle.\n\nText: The tall white panel van continues slowly away around the right side of the central island, with the rear doors remaining visible beyond the crossing hatchback.\n\nText: The parked white passenger van remains beside the cream building, partly screened by the shorter moving panel van, while the tall white panel van is farther away with the rear still facing the recording vehicle."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During about 5–6.8 seconds, an amber lamp flashes intermittently on the left side of the receding tall white panel van's rear.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: An amber lamp flashes intermittently on the left side of the tall white panel van's rear."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 5–6.8 seconds, the shorter, lower-roof white panel van advances slowly nose-left from the right-side street across that street's zebra stripes, beyond the foreground hatchback; during about 6.8–8 seconds it continues edging left and partly screens the white passenger van parked beside the cream building.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A shorter, lower-roof white panel van enters from the right-side street, nose pointing left, and advances slowly toward the roundabout beyond the foreground hatchback. The shorter white panel van moves across the right-side zebra stripes and increasingly blocks the view of the cream building's pavement.\n\nText: The shorter white panel van continues edging left from the right-side street, behind the crossing motorcycle, and obscures the long-coated pedestrian and medium-sized dark dog near the pavement corner.\n\nText: The parked white passenger van remains beside the cream building, partly screened by the shorter moving panel van, while the tall white panel van is farther away with the rear still facing the recording vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB_M14",
+      "title": "Hatchback Signalling and Motorcycle Passage",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "criterion": "During about 5–6.8 seconds, an amber indicator flashes on the visible side of the white five-door hatchback as it crosses ego's entry toward the right-hand exit.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: The white hatchback changes from a three-quarter front view to a broad side view immediately ahead, then begins to show the rear as the hatchback heads toward the right-hand exit. An amber indicator flashes on the visible side of the white hatchback."
+        },
+        {
+          "id": "CP032",
+          "criterion": "The red motorcycle is not part of the view during 0–about 2.2 seconds; it appears farther back near the planting's left edge, partly hidden by the advancing white hatchback during about 2.2–5 seconds, follows the hatchback's near-side curve without overtaking during about 5–6.8 seconds, then crosses ego's path left to right during about 6.8–8 seconds in front of the shorter side-street van; at the end it remains fully visible just right of centre rather than having completed an exit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall white panel van approaches the near side of the roundabout from the left, with a more distant white hatchback following near the left edge of the planting.\n\nText: A red motorcycle with a bright headlamp is briefly visible farther back near the left edge of the planting, partly hidden as the white hatchback advances.\n\nText: The red motorcycle passes from the left side of the central island across the recording vehicle's path toward the right."
+        }
+      ]
+    },
+    {
+      "id": "RB_M16",
+      "title": "Early-Interval Traffic on the Approach and Circulating Ahead",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "criterion": "During about 0–1.5 seconds, a small black city car with bright C-shaped running lights approaches in the opposing lane left of the crossing refuge, passes the ego vehicle on the left and disappears through the left edge of the view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "Text: A small black city car with bright C-shaped running lights approaches in the opposing lane, passes the recording vehicle on the left, and disappears through the left edge early in the interval.\n\nFirst frame: Centre-left carriageway: black city car with bright C-shaped running lights in the opposing lane, left of the crossing refuge."
+        },
+        {
+          "id": "CP041",
+          "criterion": "At time zero a dark hatchback stands side-on on the near side of the roundabout ahead of the crossing, and during about 0–3 seconds it circulates from left to right across the far side of the island, ending increasingly obscured among the far-side vehicles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: A dark hatchback already circulating ahead moves from left to right and continues away toward the far-side frontage.\n\nText: The dark hatchback farther ahead becomes increasingly obscured near the far-side vehicles.\n\nFirst frame: Centre of the frame beyond the crossing: dark hatchback side-on, facing right, on the near side of the roundabout."
+        },
+        {
+          "id": "CP043",
+          "criterion": "During about 0–2.5 seconds, the more distant white hatchback that follows the tall white panel van near the left edge of the planting remains continuously present in the left approach view while that part of the scene is unobstructed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: A tall white panel van approaches the near side of the roundabout from the left, with a more distant white hatchback following near the left edge of the planting.\n\nText: The following white hatchback comes closer from the left, revealing a five-door body, dark side windows, and illuminated front lights."
+        }
+      ]
+    }
+  ]
+}

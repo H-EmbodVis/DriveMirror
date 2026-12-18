@@ -1,0 +1,550 @@
+{
+  "case_id": "v2c_042",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Nighttime Conditions",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00s, depict a nighttime urban environment with a dark sky and active streetlights, traffic signals, and vehicle rear lamps, without unsupported falling precipitation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.00s-7.958333s, use the supplied f-theta fisheye model, principal point (639.019, 363.354), polynomial distortion coefficients, 1280×720 image proportions up to uniform scaling, and exact supplied 4×4 camera_to_ego transform. Its approximate mounting offsets are 1.760 m forward, 0.0005 m left, and 1.436 m above the rear-axle ground origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Support Height and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.00s-7.958333s, maintain source-consistent ego and camera support height, approximately 1.436 m camera height above the local road plane, with stable upright roll and pitch relative to the roadway and no floating, sinking, or overturning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.00s-7.958333s, reconstructed road vehicles, articulated light-rail sections, pedestrians, the dog, and static fixtures including curbs, poles, signs, hydrants, kiosks, bins, and buildings must have mutually disjoint solid interiors, without unintended 3D interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "External Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.00s-7.958333s, the crossing articulated light-rail train must remain supported on the at-grade rails and road surface. During their visible intervals, the lead dark SUV, near-left red hatchback, and near-right silver and blue sedans must likewise remain supported on the roadway, without floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Light-Rail Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During the train's left-to-right traversal throughout 0.00s-7.958333s, its exposed bogie wheels must rotate about their lateral axles relative to the train body consistently with forward travel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Pose Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.00s-7.958333s, the ego rig, lead dark SUV, crossing train, reconstructed sidewalk pedestrians, and accompanied dog must maintain continuous world positions, orientations, and scales, without teleportation, frame-to-frame pose popping, or sudden rescaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.00s-7.958333s, road surfaces, markings, curbs, signal poles and mast arms, sign posts, buildings, and park structures must remain fixed in world coordinates without camera-following drift or unexplained visibility toggles. This includes the right church, office building, far-right glazed storefront, left shelter, and service kiosk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road, Rail, Bicycle, and Parking Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00s-7.958333s, retain a four-way at-grade junction: the main two-way road continues straight beyond the crossing, and open left and right cross-street branches carry the lateral light-rail corridor. Raised sidewalks, curbs or lawn must not bridge either branch mouth. As the train uncovers the intersection from about 4.00s onward, show parallel rails embedded in the crossing surface between the near and far pedestrian crossings; an exact steel-rail count is not required where the night image does not separate rails from paint and pavement seams.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00s-7.958333s, the near-side approach must have one forward motor lane on the right and one opposing motor lane on the left. On each side, a longitudinal bicycle lane lies between the motor lane and the curbside parking strip. Thus the right bicycle lane is to the right of ego's motor lane and to the left of right curbside parking, with the corresponding opposing bicycle lane between the left motor lane and left curbside parking. Keep the bicycle corridors distinct from both motor traffic and parking; their paint details are outside this criterion's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "S5",
+          "criterion": "During 2.50s-7.958333s, the near-left, near-right, and far-left raised sidewalks and curbstones must form continuous rounded corner returns that wrap smoothly from the main road into the lateral cross street.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Unified Lane and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00s-7.958333s, a continuous solid double-yellow centerline must separate the right forward motor corridor from the left opposing motor corridor along the near-side approach up to the near-side crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "During 2.50s-7.958333s, immediately ahead of the stopped SUV and before the rail corridor, parallel white transverse lines must define a pedestrian crosswalk across the approach motor lanes. At the left side, these lines must terminate at the opposing green bicycle lane's inner, traffic-side white boundary, leaving the green channel uninterrupted to the corner rather than extending across it to the curb.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "During 5.33s-7.958333s, immediately beyond the far-side crosswalk, the roadway center must have a central median island or white channelizing nose, followed by an initial gap before any far-side yellow centerline begins; do not start a flat double-yellow line immediately at the crosswalk.",
+          "time_scope": {
+            "start_s": 5.33,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "The right bicycle lane must contain sequential green rectangular conflict-zone boxes approaching the intersection throughout 0.00s-7.958333s. Across the 0.00s-3.50s approach, its inner boundary must be solid white in the initial foreground visible during 0.00s-2.00s, then transition to dashed white segments through the green mixing area near the junction. During 0.00s-2.00s, white bicycle symbols and forward arrows must appear upstream of and between the green boxes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "For the opposing left bicycle lane, the foreground left boundary nearer the camera than the red hatchback must be a single solid white line during 0.00s-2.00s, not parallel solid-and-dashed lines. During 0.00s-1.25s, this same longitudinal line must include short white strokes extending sideways from it. The green extension must have solid white inner and outer longitudinal boundaries during 2.00s-7.958333s, a white arrow pointing toward the camera during 2.50s-7.958333s, and a white bicycle stencil between the crosswalk and arrow during 3.75s-7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "During 0.00s-2.00s, the exposed white longitudinal and angular markings between the right bicycle lane and curbside parking, in the gap between the blue and silver sedans, must be flat paint flush with the asphalt, not raised geometry.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic and Pedestrian Signal Assemblies",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00s-7.958333s, the far-side central overhead mast-arm signal above the approach corridor must face the recording vehicle's approach and display steady red.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S3",
+          "criterion": "During 4.00s-7.958333s, once the train uncovers the far-left corner, its post-mounted signal must face the recording vehicle's approach and display steady red.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00s-7.958333s, the near-left mast arm over the opposing roadway must carry a signal head facing away from the camera, exposing its unlit back shell. During 2.50s-7.958333s, the same pole must also carry lower signal/pedestrian-control housings below the green street-name blades and above the litter bin, including a distinct lower vehicular signal head seen from its rear/side, rather than having a bare shaft. No lamp color is specified for a face hidden from the camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S3",
+          "criterion": "During 6.00s-7.958333s, the far-right corner's approach-facing post-mounted vehicular signal, visible just above the stopped SUV near the left end of the glazed storefront, must display steady red. During 6.33s-7.958333s, farther right along the storefront, retain the small lower pedestrian-control housing beneath the separate, obliquely viewed vehicular head, including the small illuminated indication on its visible face. Keep these two pole assemblies distinct and preserve the SUV's occlusion of the lower area beneath the approach-facing red head. No exact pedestrian icon, lamp color, phase onset, or controlled crossing is specified for the unresolved small face.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S3",
+          "criterion": "During 6.75s-7.958333s, the near-right pole assembly immediately left of the NO RIGHT TURN post must have two adjacent vertical vehicular signal heads with distinct face orientations. The right-hand head of this pair, nearest the NO RIGHT TURN post, must retain its narrow, obliquely visible face rather than being rotated to face the camera head-on. Its indication must not be steadily red throughout this window: at 7.00s a lit indication is visible below its upper red-aspect position, whereas at 7.958333s its upper red aspect is illuminated. Keep this head distinct from the neighboring left-hand head; the left-hand head's lower green indication is outside this criterion's scope.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D2",
+          "criterion": "The near-right signal head identified in the late view as the left-hand member of the pair immediately left of the NO RIGHT TURN post must show its lower green aspect in the visible early approach and late-clearance windows, approximately 0.00s-2.50s and 6.50s-7.958333s. Preserve the same head identity across changing viewpoint and train occlusion. Do not interpret its reappearance as an observed dark-to-green transition; its hidden indication during intervening occlusion is not independently determined by the video.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Unified Traffic and Street-Name Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S4",
+          "criterion": "On the near-right sidewalk, one tall post must carry approach-facing panels: a dark rectangular blank-out sign with legible three-line white text NO RIGHT TURN when illuminated during approximately 1.50s-6.75s, and a vertical white regulatory panel above it with a red circular prohibition symbol over a black symbol, visible from about 3.25s. At the base of this layout, retain the yellow fire hydrant and a separate low blue/purple parking board to the right of the tall post. The parking board faces the approach and has a white P and a yellow right-pointing arrow. Its small white lettering does not require exact transcription. The blank-out sign's later switch-off is outside this criterion's scope.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "D2",
+          "criterion": "Within 6.50s-7.958333s, the near-right NO RIGHT TURN blank-out sign must switch from illuminated to dark at approximately 6.75s-7.54s and remain unlit through 7.958333s.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S4",
+          "criterion": "During 2.00s-7.958333s, the near-left signal pole must carry two horizontal green street-name blades with white lettering and different orientations. The blade readable as E St John presents its lettered face toward the recording vehicle's approach; the second blade is viewed obliquely. Do not rotate both faces toward the camera. The complete text on the oblique blade is not an exact-lettering requirement.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S4",
+          "criterion": "During 6.00s-7.958333s, a horizontal street-name blade must be mounted directly above the near-right signal heads, on the assembly left of the NO RIGHT TURN post.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Right-Side Architectural Landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "During 0.00s-2.25s, a light-colored church building with a steep pitched gable roof and pointed arched windows must stand adjacent to the right sidewalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S5",
+          "criterion": "During 0.75s-7.958333s, a tall multi-story rectangular office building must stand farther ahead on the right toward the intersection, beyond the foreground church.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "During 6.00s-7.958333s, as uncovered by the train, a low single-story glazed storefront with wide window bays must be present across the cross street on the far-right corner.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Park-Side Public Realm and Street Lighting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00s-7.958333s, the left approach roadside must be an open park/plaza with lawn, scattered trees, and set-back low structures, not a continuous tall frontage or solid wall. Its set-back illuminated transit shelter, visible during 0.00s-4.50s, must have an arched/vaulted canopy lined with small white lights, not a flat rectangular slab roof.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S5",
+          "criterion": "During 1.50s-7.958333s, a pale-green rectangular utility/service kiosk and a dark cylindrical litter bin near the near-left signal pole must both stand entirely behind the roadward face of the left curb.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00s-7.958333s, provide tall curved-arm roadway lamps with cool-white luminaires and shorter decorative pedestrian posts with warm lanterns along both sidewalks. Include the near-right tall curved-arm lamp arching above the NO RIGHT TURN and upper regulatory signs.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Near-Side Parking Inventory and Lane Occupancy",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP054",
+          "quota_group": "S1",
+          "criterion": "During the initial approach, the visible near-right curbside parking group consists of two passenger cars: a foreground blue sedan visible in roughly the first third of a second, and a silver/white sedan with a rear carrier rack farther ahead, still partly visible around 4.50s. Both occupy the curbside strip outside the right bicycle lane, with a substantial vehicle-free curbside gap between them. The silver/white sedan is parallel to the curb, faces forward and presents its rear toward ego. Both cars remain stationary relative to the curb during their visible intervals and leave view through ego's forward motion, without pulling into the bicycle or motor lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "S6",
+          "criterion": "During its visible portion of approximately 0.00s-5.00s, one red compact hatchback occupies the near-left curbside parking strip, outside the opposing bicycle lane. It is parallel to the curb and faces the opposing travel direction, with its front bumper and headlamp housings toward the approaching camera. It remains fixed relative to the curb and moves out of the left image edge through ego forward parallax; it does not pull into the opposing bicycle or motor lane. Headlamp illumination is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00s-7.958333s, both the visible opposing motor lane and adjacent opposing bicycle lane between the camera and near-side crosswalk must remain completely free of vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Far-Side Opposing Vehicle Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP063",
+          "quota_group": "D1",
+          "criterion": "During 5.50s-7.958333s, a distant opposing vehicle with illuminated headlights must approach toward the junction and camera along the far-side opposing lane, while remaining beyond the junction during this interval. This moving headlit vehicle is distinct from the stationary curbside vehicles near the far-left corner.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Lead SUV Queue State",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP066",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.00s-7.958333s, a dark passenger SUV must be directly ahead of ego in the single forward motor lane, stationary in world coordinates at its stopping position immediately before the near-side crosswalk. It must hold this position from the opening frame through the end, without creeping into the crosswalk, reversing or turning. Apparent growth during ego approach must not be mistaken for SUV motion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.00s-7.958333s, the lead SUV's left and right red rear brake lamps and high-mounted center stop lamp must remain continuously illuminated.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Articulated Light-Rail Crossing",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP068",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00s-7.958333s, an elongated multi-section articulated light-rail train must be present on the lateral corridor, with white tapered end cabs and a blue/purple body wrap displaying 'ALWAYS HAVE YOUR CARD'.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP069",
+          "quota_group": "D1",
+          "criterion": "Already occupying the junction at 0.00s, the articulated train must travel continuously from left to right along the transverse rail corridor throughout the clip. Its trailing white cab passes the waiting SUV's right edge in the image at about 6.00s, within the approximate 5.83s-6.25s interval, and continues onto the right cross-street branch. By 7.958333s the train remains partly visible at the right side while the straight road beyond the junction and more of the far-right storefront have been uncovered. Preserve this ordered clearance without a reversal or a turn into ego's road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Ego Approach, Deceleration, and Stop",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP072",
+          "quota_group": "D1",
+          "criterion": "From 0.00s, the recording vehicle must approach straight within the single forward motor lane, smoothly decelerating behind the stationary SUV without swerving, changing into the opposing or right bicycle lane, passing, or colliding. Its slow final approach must continue beyond 5.25s before it completes a stop with a safe following gap at approximately 6.00s-6.50s. It must remain stationary in world coordinates from 6.50s through 7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Sidewalk Pedestrians and Leashed Dog",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP075",
+          "quota_group": "D3",
+          "criterion": "During 3.00s-7.958333s, the dark-clothed near-right pedestrian must walk forward toward the corner curb beside the sign post, yellow hydrant, and blue parking sign, remaining physically supported on the raised sidewalk without stepping onto or hovering over roadway or cross-street asphalt.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "D3",
+          "criterion": "During 2.00s-7.958333s, retain a dog walker with a small dark leashed dog and a nearby companion on the near-left sidewalk/park walkway. The pair and dog occupy the open plaza side to the left of the pale-green kiosk, with lateral separation from its body. They remain within the sidewalk/plaza rather than entering the opposing bicycle lane, motor lane or crosswalk. Preserve their changing relative positions and ordinary partial overlap during the approach; do not require two separately exposed human silhouettes in every frame. This pair is distinct from the two pedestrians beside the kiosk: one near its left/plaza-side edge and one to its right.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "D3",
+          "criterion": "During 2.50s-7.958333s, retain two additional pedestrians near the pale-green kiosk on the raised near-left corner sidewalk, distinct from the dog walker and companion farther left in the plaza. One stays close to the kiosk's left/plaza-side edge and is sometimes partly obscured by the kiosk-side fixtures. The other progresses slowly along the sidewalk to the kiosk's right, near the bin and signal pole. Preserve these two identities and their observed occlusions; do not demand four fully separated left-side silhouettes at every instant. Both kiosk-side pedestrians remain on the sidewalk without entering the bicycle lane, motor lane, crosswalk or cross street.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

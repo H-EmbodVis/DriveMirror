@@ -1,0 +1,382 @@
+{
+  "case_id": "navsim_it2c_098",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Approach",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described approach during 0–8 s, the ego rig maintains a supported height and attitude relative to the local road surface, with its rear-axle-centre origin about 0.3 m above that surface, without floating, sinking or overturning. This is not a world-Z=0 requirement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nText: From 0 to about 2.9 seconds, the recording vehicle rolls straight at a slow speed along the left lane of a paved approach to a broad boulevard and steadily slows while approaching a busy pedestrian crossing.\n\nText: From about 2.9 to about 5.8 seconds, the recording vehicle continues straight in the left-turn lane, slowing to roughly walking pace by about 3.5 to 4 seconds and then creeping toward the near edge of the occupied crossing.\n\nText: From about 5.8 to 8 seconds, the recording vehicle keeps creeping straight at a very low speed in the left-turn lane and remains short of the crossing's near edge."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants, carried objects and environmental structures avoid unintended solid-body interpenetration. Legitimate support, holding, seated riding, articulation within one entity and ordinary image occlusion are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During their applicable normal travel phases within 0–8 s, all non-ego travelling vehicles and two-wheelers, including the mobility scooter, remain wheel-supported on the corresponding local road or crossing surface without evident floating or sinking. Ego support is excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Behind the crossing, a cream double-decker bus with two dark window bands travels from right to left along the boulevard.\n\nText: The older man in the beige T-shirt continues riding the blue mobility scooter toward the left ramp.\n\nText: White and silver sedans and the lighter grey crossover continue leftward along the boulevard behind the pedestrians, while the white SUV's leftward progress dwindles beside the right-hand palms."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, applicable moving participants maintain continuous world position, orientation and physical scale, including through ordinary occlusion and entry or exit, without unexplained teleportation, orientation jumps or sudden scaling. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery remains fixed in world coordinates. Its image motion and visibility changes follow the camera and ordinary occlusion, rather than independent drift, camera-following geometry or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Approach Connection, Crossing Access and Island-Side Content",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the three-lane approach connects at grade to the broad boulevard immediately beyond the crossing. Its island-side lane is for left turns and its two lanes to the right are for right turns; the boulevard extends across the scene to both sides.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground approach and transverse boulevard immediately behind the crossing, carrying the bus and cars and extending left and right.\n\nText: The approach has three lanes separated by faded white lines. The recording vehicle stays in the left-turn lane beside a long planted island;\n\nText: Both lanes to the right are for right turns."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero, the crossing spans the approach between the broad right sidewalk and the left island-side pavement, with an accessible left ramp between the entrance bollards. The bollards flank the pedestrian entrances and continue on the right sidewalk behind the yellow-painted kerb that separates the rightmost lane from that sidewalk, rather than blocking the connecting route.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Crossing entrance beside the left shrubs, its ramp and bollards, and the crossing's connection to the right sidewalk behind the yellow kerb.\n\nText: The pedestrian crossing spans the approach between the island-side pavement and a broad sidewalk on the right.\n\nText: Black cylindrical bollards line the crossing entrances, with white bands becoming clearer on the left as the recording vehicle approaches. More bollards line the broad right sidewalk behind the yellow kerb.\n\nText: the rightmost lane runs beside a yellow-painted kerb\n\nText: More bollards line the broad right sidewalk behind the yellow kerb.\n\nFirst frame: right road edge: yellow kerb strip with banded black bollards on the sidewalk behind it"
+        },
+        {
+          "id": "CP034",
+          "criterion": "At time zero, people already occupy the island-side pavement beyond the crossing's left end: dark-clothed figures and a red top are intermittently visible through gaps in the island shrubs, so the island-side walkway is not empty before the arrivals.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: People already occupy the island-side pavement, with dark clothing and a red top intermittently visible through gaps in the shrubs.\n\nFirst frame: island-side pavement behind the shrub line at the crossing's left end"
+        }
+      ]
+    },
+    {
+      "id": "RB021",
+      "title": "Approach and Crossing Paint",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, two substantially continuous white longitudinal dividers separate the three approach lanes, a large bent right-turn arrow lies inside the middle lane to the right of the divider bordering ego's lane, and worn pale word lettering lies on the paving of ego's lane and of the middle lane beside it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Two foreground longitudinal white divider runs and the bent right-turn arrow between them in the middle lane.\n\nText: worn lettering lies on the paving nearby\n\nFirst frame: faded word lettering on ego lane and middle lane paving"
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 2.9–5.8 s, the worn bent left-turn arrow is recognizable on ego's left-turn lane just before the crossing.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A worn bent left-turn arrow becomes clear on the recording vehicle's lane just before the crossing."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During about 2.9–5.8 s, broad pale crossing bars and the crossing's transverse near boundary are recognizable across the approach ahead of ego.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: Broad, faded pale crossing bars and the transverse near boundary of the crossing spread across the road ahead."
+        },
+        {
+          "id": "CP041",
+          "criterion": "The two longitudinal lane dividers separating the three approach lanes read as faded, worn white lines over the whole approach, clearly darker and thinner than freshly painted bright-white lane paint.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: The approach has three lanes separated by faded white lines.\n\nFirst frame: foreground longitudinal divider runs of the three-lane approach, pale and thin against the dark block paving"
+        }
+      ]
+    },
+    {
+      "id": "RB022",
+      "title": "Junction Signal Hardware and Mounted Instructions",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "At time zero, a mast arm from the right corner carries three approach-facing overhead heads: one left-turn head above ego's lane and two right-turn heads above the lanes to its right. A further approach-facing right-turn head is mounted lower on the right-corner pole beneath the street-name board.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Principal mast arm above the approach, its three overhead heads, and the lower head below the green street-name board on the right.\n\nText: A single signal mast arm extends over the approach from the right corner. A red left-turn arrow hangs over the recording vehicle's lane beside a no-U-turn sign. Two right-turn signal heads hang over the lanes to the right, with a white sign displaying two bent right-turn arrows between the overhead heads. A further right-turn head is mounted lower on the right-corner pole, below a green street-name board."
+        },
+        {
+          "id": "CP016",
+          "criterion": "At time zero, the overhead sign arrangement includes a recognizable no-U-turn sign beside the left-turn head above ego's lane and a white board with two bent right-turn arrows between the two overhead right-turn heads.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: No-U-turn board beside the leftmost principal overhead head and dual-right-arrow board between the two heads to its right.\n\nText: A red left-turn arrow hangs over the recording vehicle's lane beside a no-U-turn sign. Two right-turn signal heads hang over the lanes to the right, with a white sign displaying two bent right-turn arrows between the overhead heads."
+        },
+        {
+          "id": "CP042",
+          "criterion": "At time zero, a second signal mast arm belonging to the intersecting street is visible at the right frame edge beyond the right sidewalk: three signal heads hang from it and a green street-name board is mounted at its far end, separate from the single mast arm that spans the ego approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "First frame: right frame edge beyond the right sidewalk: cross-street mast arm with three signal heads and a green street-name board at its far end"
+        }
+      ]
+    },
+    {
+      "id": "RB023",
+      "title": "Signal-Controlled Creep Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "During 0–8 s, ego approaches straight in the island-side left-turn lane, initially decelerating from slow travel, reaching roughly walking pace by about 3.5–4 s, then creeping through the end without a complete stop. It stays before the occupied crossing's near edge rather than changing lanes or starting the turn. At the end, the immediate approach space remains open while pedestrians occupy the crossing farther forward.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.9 seconds, the recording vehicle rolls straight at a slow speed along the left lane of a paved approach to a broad boulevard and steadily slows while approaching a busy pedestrian crossing.\n\nText: The recording vehicle stays in the left-turn lane beside a long planted island;\n\nText: The recording vehicle remains short of the pedestrians rather than entering the crossing or beginning a turn.\n\nText: From about 2.9 to about 5.8 seconds, the recording vehicle continues straight in the left-turn lane, slowing to roughly walking pace by about 3.5 to 4 seconds and then creeping toward the near edge of the occupied crossing. The recording vehicle neither changes lanes nor begins the left turn.\n\nText: From about 5.8 to 8 seconds, the recording vehicle keeps creeping straight at a very low speed in the left-turn lane and remains short of the crossing's near edge.\n\nText: The recording vehicle is still rolling slowly at the end rather than stopping to wait.\n\nText: The last visible approach remains open immediately ahead of the recording vehicle, but pedestrians still occupy the crossing farther forward as the recording vehicle continues the slow approach."
+        },
+        {
+          "id": "CP019",
+          "criterion": "The overhead left-turn arrow above ego's lane starts red and stays red through 0–8 s. The lower right-corner head starts with an amber right arrow; at about 2.9 s the approach's right-turn indications change to red right arrows and remain red through the end. No definite initial color is required for the faint overhead right-turn indications.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A red left-turn arrow hangs over the recording vehicle's lane beside a no-U-turn sign.\n\nText: The lower right-turn head clearly shows an amber right arrow at the start; the overhead right-turn indications are much fainter in the bright light. At about 2.9 seconds, the right-turn indications change to red right arrows, while the left-turn arrow stays red.\n\nText: The overhead left-turn arrow and the right-turn arrows remain red.\n\nText: Dry paving, sharp shadows, the palm-lined boulevard, and the pale high-rise façades remain visible, with the red left-turn and right-turn arrows still illuminated."
+        }
+      ]
+    },
+    {
+      "id": "RB024",
+      "title": "Beyond-Boulevard Backdrop and Far-Side Edge",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "At time zero, the skyline across the boulevard contains a distinct pale stepped-roof tower ahead left of centre with its roof visible inside the frame, a much broader pale building filling the right background, and a dark high-rise beyond the far-left palms.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper-half skyline: pale stepped tower left of centre with sky above its roof, broad pale right building, and dark tower behind far-left palms.\n\nText: Across the boulevard, a pale beige tower with a stepped roof and regular vertical rows of dark windows stands ahead, while a much broader pale building with a matching window grid fills the right background. A dark glass high-rise rises beyond the palms on the far left."
+        },
+        {
+          "id": "CP040",
+          "criterion": "Throughout the clip, a pale railing with regular posts runs along the far-side boulevard pavement behind the passing traffic, together with tall ordinary streetlight poles, while low pale built frontage stands among the trees on the same far side; these are edge and lighting furniture with backdrop buildings, not traffic signals.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Trees, railings, tall streetlights, and low pale structures extend along the far side of the boulevard, where scattered distant pedestrians are partly obscured by passing traffic.\n\nText: The thinning pedestrian stream exposes more of the broad asphalt boulevard and the railings along the far pavement.\n\nFirst frame: far-side boulevard band behind the traffic: pale railing and tall poles"
+        }
+      ]
+    },
+    {
+      "id": "RB025",
+      "title": "Boulevard Traffic Behind the Crossing",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "The cream double-decker bus travels right to left behind the crossing during the opening section, progresses toward the far-left edge behind the palms and island gathering during about 2.9–5.8 s, and its remaining rear portion disappears past that edge during about 5.8–8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Behind the crossing, a cream double-decker bus with two dark window bands travels from right to left along the boulevard.\n\nText: The cream double-decker bus progresses toward the far-left edge behind the palms and the crowded island corner.\n\nText: The remaining rear portion of the cream double-decker bus disappears past the far-left edge."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The boulevard carries a leftward stream behind the pedestrians: the opening white pickup and dark SUV pass on the nearer side of the bus, with a dark grey pickup and red vehicles including a red SUV in the surrounding lanes. During about 2.9–5.8 s the pickup/SUV group continues leftward, followed by white and silver sedans and a lighter grey crossover; those later vehicles continue leftward through the final section.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white pickup truck and a dark SUV move leftward on the nearer side of the bus, with a dark grey pickup and red vehicles, including a red SUV, following through the surrounding lanes.\n\nText: The white pickup, dark SUV, dark grey pickup, and red SUV continue leftward, followed by white and silver sedans and a lighter grey crossover.\n\nText: White and silver sedans and the lighter grey crossover continue leftward along the boulevard behind the pedestrians, while the white SUV's leftward progress dwindles beside the right-hand palms."
+        },
+        {
+          "id": "CP022",
+          "criterion": "Starting behind the crossing pedestrians and in front of the bus, the nearer dark grey crossover curves rightward during 0–about 2.9 s, changing from a diagonal heading toward the approach to side-on rightward travel along the boulevard. Its route lies between the walkers and farther leftward traffic; it continues rightward and leaves the right edge early in about 2.9–5.8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "First frame: Diagonal dark crossover behind the central crossing pedestrians, nearer the camera than the cream double-decker bus.\n\nText: Separately, a nearer dark grey crossover curves rightward behind the pedestrians, changing from a diagonal orientation facing the approach to a side-on alignment along the boulevard toward the right. The nearer rightward crossover passes between the walkers and the more distant leftward traffic.\n\nText: The nearer dark grey crossover continues in the opposite direction behind the rightward walkers and leaves the right edge early in this interval."
+        }
+      ]
+    },
+    {
+      "id": "RB026",
+      "title": "Leftward Crossing Participants: Scooter Cluster and Following Walkers",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "criterion": "The blue mobility scooter is a tiller-steered scooter with a front basket ahead of the seated rider; during 0-5.8 s the older beige-T-shirted man rides it leftward behind the white- and yellow-shirted walkers toward the left ramp while the slim black-T-shirted man walks close behind the scooter; during 5.8-8 s the scooter reaches the crowded left end where the banded bollards and gathered pedestrians increasingly obscure its basket and blue body, and the black-T-shirted man is no longer separately distinguishable among the overlapping figures near the ramp.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Seated older rider on the blue scooter right of the initial white/yellow walkers on the central crossing.\n\nText: An older man with grey hair, a beige T-shirt, dark shorts, and white shoes rides a blue mobility scooter from right to left behind the white-shirted and yellow-shirted pedestrians.\n\nText: The older man in the beige T-shirt continues riding the blue mobility scooter toward the left ramp.\n\nText: The older man in the beige T-shirt brings the blue mobility scooter to the crowded left end of the crossing; the front basket and blue body become partly obscured by the bollards and the standing pedestrians.\n\nText: The banded bollards and the gathered pedestrians increasingly hide the blue mobility scooter at the left ramp.\n\nText: A slim man in a black T-shirt and dark shorts walks close behind the blue mobility scooter, separate from a long-haired woman in a white sleeveless top and olive shorts walking leftward nearer the camera.\n\nText: The man in the black T-shirt is no longer separately distinguishable among the overlapping figures near the left ramp."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During about 2.9–5.8 s, the woman in a white sleeveless top and olive shorts walks faster than the blue mobility scooter, draws alongside around 5 s and begins passing it on the side nearer ego. Around 6 s she reaches the left kerb, steps onto the island pavement and continues leftward past the near bollards.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The woman in the white sleeveless top and olive shorts walks faster than the blue mobility scooter, draws alongside around 5 seconds, and begins passing ahead on the side nearer the recording vehicle.\n\nText: The woman in the white sleeveless top and olive shorts reaches the left kerb around 6 seconds, steps onto the island-side pavement, and continues leftward along the pavement past the near bollards."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During about 2.9-5.8 s the man in the blue-and-white striped shirt and salmon shorts, carrying a pale cup, walks leftward across the crossing; by the end he reaches the left kerb and steps up beside the island group.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The man in the blue-and-white striped shirt and salmon shorts walks leftward behind the white-sleeveless-top woman, carrying a pale cup. The man in white clothing and a white cap and the braided-haired woman in the light top and white shorts continue leftward together farther back, with the cup and orange bag visible beside the braided-haired woman.\n\nText: The man in the blue-and-white striped shirt and salmon shorts continues toward the same kerb and steps up beside the group at the end."
+        }
+      ]
+    },
+    {
+      "id": "RB027",
+      "title": "Opposing-Stream and Late-Interval Crossing Movements",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "criterion": "During 0–about 5.8 s, the woman in a dark olive top, denim shorts and red shoes and the man in a dark blue T-shirt and grey shorts walk rightward toward the right sidewalk through the opposing island-bound stream. The woman crosses ego's projected route and leaves the right edge early in about 2.9–5.8 s; no exact departure time is imposed on the man.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A woman in a dark olive top and blue denim shorts with red shoes and a dark bag at the hip walks toward the right sidewalk across the recording vehicle's projected route.\n\nText: A man in a dark blue T-shirt and grey shorts walks rightward through the opposing stream.\n\nText: The woman in the dark olive top, blue denim shorts, and red shoes continues rightward and leaves the right edge early in this interval, while the man in the dark blue T-shirt and grey shorts also continues toward the right sidewalk."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 2.9–5.8 s, the dark-haired woman in a short pale sleeveless outfit with a dark shoulder bag waits at the left ramp, partly hidden by the orange-red-shirted man and bollards. Late in about 5.8–8 s, she steps off the ramp and begins walking rightward with the bag and a pale cup, passing near the approaching white-capped man and braided-haired woman while still close to the crossing's left end.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small yellow tactile pad is visible between the bollards at the crossing entrance. A dark-haired woman in a short pale sleeveless outfit with a dark shoulder bag stands near the pad, partly hidden behind the orange-red-shirted man and the bollards.\n\nText: Late in this interval, the dark-haired woman in the short pale sleeveless outfit steps off the left ramp and begins walking rightward onto the crossing, carrying the dark shoulder bag and a pale cup. The pale-outfit woman passes near the approaching white-capped man and braided-haired woman while remaining close to the left end of the crossing."
+        },
+        {
+          "id": "CP_690844bab7244cc7317af428",
+          "criterion": "During about 5.8–8 s, the man in a dark cap, loose white short-sleeved shirt, and tan knee-length shorts enters from the right and walks leftward across the more open right-hand part of the crossing, remaining in the middle right-turn lane right of the faded line bordering ego's lane at the end rather than already entering ego's lane.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: A man wearing a dark cap, a loose white short-sleeved shirt, tan knee-length shorts, white socks, and dark shoes enters from the right and walks leftward across the more open right-hand part of the crossing.\n\nText: During the walk, the dark-capped man raises a hand to the side of the head and continues walking.\n\nText: At the end, the dark-capped man is still crossing the middle right-turn lane, to the right of the faded line bordering the recording vehicle's lane, and is approaching rather than already entering the recording vehicle's lane."
+        }
+      ]
+    },
+    {
+      "id": "RB028",
+      "title": "Left Ramp Gathering, Held Gesture and Standing Rollator User",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "criterion": "During about 2.9-5.8 s, roughly ten pedestrians stand clustered beside the planted island kerb and the black banded bollards at the left crossing entrance, including newly arrived backpack wearers and the woman in the black sleeveless top; most of them stand close to the bollards with only small shifts around the arrivals, while the man in the orange-red T-shirt steps up at the ramp.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: About ten pedestrians now cluster beside the planted kerb and the black bollards with white bands, including the newly arrived backpack wearers and the woman in the black sleeveless top and blue shorts.\n\nText: Most of the gathering stands close to the bollards, with small shifts around the arrivals. The man in the orange-red T-shirt steps up at the ramp as more walkers approach."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During about 2.9-5.8 s, at the left ramp the man in the orange-red T-shirt raises and extends both forearms in front of his body and turns toward the adjacent man in a white T-shirt, a distinct held gesture rather than arms hanging at his sides.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: At the ramp, the man in the orange-red T-shirt raises and extends the forearms in front of the body and turns toward the adjacent man in a white T-shirt."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During about 5.8-8 s, a dark-haired woman in a light short-sleeved top stands beside the banded bollards at the left ramp with a hand on the handle of a compact dark rollator with a reddish lower frame and small wheels, and the rollator stays by the ramp as the blue mobility scooter arrives.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A separate dark-haired woman in a light short-sleeved top stands beside the banded bollards with a hand on the handle of a compact dark rollator. The rollator has a reddish lower frame and small wheels, and stays by the ramp as the blue mobility scooter arrives."
+        }
+      ]
+    }
+  ]
+}

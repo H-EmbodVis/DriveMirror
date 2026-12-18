@@ -1,0 +1,516 @@
+{
+  "case_id": "v2c_091",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Lighting and Weather",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene has a dark dusk or night sky, active urban artificial lighting from windows, streetlamps, vehicle lamps and traffic signals, and clear air without falling rain, snow or heavy fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the calibrated ftheta polynomial lens model, principal point cx=641.573382 and cy=363.282399 on the 1280×720 grid with uniform scaling accounted for, and the supplied 4×4 camera_to_ego transform: approximately 2.010 m forward, 0.001 m left and 1.342 m up from the rear-axle road-projected origin, looking forward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the recording vehicle and camera rig maintain consistent road-supported height and stable roll and pitch aligned with the local road surface, without floating, sinking or erratic tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Absence of Unintended Solid-Body Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, traffic participants and static objects have no unintended solid-body interpenetration with other participants or non-ground structures. This includes the follower of the two faster right-to-left crossing cyclists versus the cargo van's rear, cyclists versus buildings, and poles or branches versus sign panels. Normal rider/bicycle contact and held items are excluded; vertical road/sidewalk support is excluded from this interpenetration check.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Participant Support on Roads and Raised Sidewalks",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, all moving or queued motor vehicles and roadway bicycles remain supported on their local pavement, with wheels neither floating nor sinking. Pedestrians standing or walking within raised sidewalks have their shoes supported on the sidewalk top, not at roadway elevation with shoes or ankles buried below it; this includes the near-right waiting pedestrians during 0.0–4.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rolling and Initial Cyclist Coasting",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B06",
+          "criterion": "During forward rolling phases throughout the clip, moving motor-vehicle and bicycle wheels rotate about their axles relative to their frames in the forward rolling direction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP009",
+          "quota_group": "B06",
+          "criterion": "During 0.0–0.625s, the foreground blue share-bike rider slowly coasts or balances across the near crosswalk with the left leg extended low and the right foot higher, rather than continuously completing full-cadence pedal cycles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.625
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all tracked motor vehicles, cyclists and pedestrians maintain continuous world-space positions, headings or orientations, and physical scales, without teleportation, frame-to-frame jumps or sudden rescaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment World-Space Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, static roads, sidewalks, curbs, buildings, traffic-signal poles, overhead mast arms and mounted signs remain fixed in world coordinates without drifting, sliding or unexpectedly toggling visibility.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Intersection Topology, Left Vehicle Row and Curb/Cycle-Lane Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the road network is a four-way at-grade urban intersection: the recording vehicle's avenue continues straight ahead and meets a perpendicular cross street extending both left and right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S6",
+          "criterion": "During 4.5–7.958333s, whenever exposed by the crossing vehicles, a longitudinal row of front-lit vehicles occupies the left-side roadway corridor of the avenue beyond the intersection. The nearer visible fronts face back toward the junction, and the row leaves the central/right avenue corridor open. Preserve this distribution and orientation; the short, partly occluded views do not establish whether every member is parked or temporarily queued.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "The left-side cycle-lane separator system has white flexible bollards at the near-left corner refuge transition during 0.0–7.333333s, terminating before the perpendicular cross-street travel lanes rather than continuing across them. A separate row continues along the avenue beyond the far-left corner throughout 0.0–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "During 0.0–6.5s, the near-right corner has a raised sidewalk bounded by a curved curb. Where the right-hand zebra crosswalk meets it, a depressed pedestrian curb-cut ramp with a pale rectangular tactile warning pad interrupts the raised curb lip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Intersection Road and Lane Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During 5.0–7.958333s, the avenue beyond the intersection has white dashed longitudinal lane dividers and no yellow two-way centerline, with departing traffic in its right/central lanes. During 7.333333–7.958333s, the exposed central and right portions of its far-side entrance have no transverse zebra crosswalk.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "During 0.0–6.0s, a white zebra crosswalk spans the approach directly ahead of the recording vehicle. Immediately beyond it, on the intersection side, a parallel cross-road strip is bounded by two rows of short white dashes. In the exposed central junction throughout the clip, these dashed guides run along the cross street, left–right in the camera view, rather than continuing forward along the recording vehicle’s avenue.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "The foreground approach before the near zebra crosswalk has no prominent longitudinal white lane dividers during 0.0–6.0s. During 0.0–2.75s, the unobstructed lower-left asphalt outside the near and left crosswalks carries double yellow longitudinal lines. During 1.25–2.625s, between those yellow lines and the hood, the near ends of the zebra bars meet plain asphalt without a solid transverse white stop line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, a white zebra crosswalk spans the right-hand cross-street branch, without lane-guide dashes running along the cross street cutting through its stripes. White bicycle-symbol and chevron sharrow markings lie immediately to its left, on the intersection side.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "During 0.0–4.5s, a white zebra crosswalk spans the left-hand branch of the perpendicular cross street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S2",
+          "criterion": "During 0.0–7.333333s, diagonal buffer crosshatching is present and confined to the near-left cycle-lane/pedestrian refuge. Continuous longitudinal white cycle-lane lines do not extend from this refuge across the near zebra crosswalk or perpendicular cross-street lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Traffic Signal Assemblies and Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S3",
+          "criterion": "During 0.0–7.0s, the two yellow vertical three-lamp heads on the near-left overhead mast arm are present in oblique side profile, with visored lamp openings directed rightward across the intersection rather than squarely toward the recording vehicle. The upper three-lamp head on the near-left corner pole has the same orientation until leaving the left edge around 6.33s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "D2",
+          "criterion": "During 0.0–7.0s, both suspended yellow three-lamp signal heads on the near-left overhead mast arm continuously show steady red.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, the far-left upper mast-arm cluster above the angled green street-name blade includes an approach-facing vehicle-signal unit on its left and an adjacent housing angled away on its right. During 0.0–4.5s, a distinct lower signal fixture is visibly pole-supported below/slightly left of that cluster, near the street-name blade whenever unoccluded, rather than floating over the roadway. During 0.0–6.0s, a separate approach-facing vehicle signal is visible farther right in the image on a different pole along the left edge of the avenue ahead, whenever unoccluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, the far-right corner '1 Av' support pole has an overhead mast arm extending leftward over the roadway and carrying a vehicle signal whose lamp face points toward the recording vehicle's approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D2",
+          "criterion": "The small, lower pedestrian-signal face just to the right of the far-right '1 Av' support pole, below the sign stack near the avenue-side end of the right-hand crossing, shows red/orange during 0.0–0.5s and has changed to a bright white indication by 1.0s. It remains white in later unobscured views through 7.958333s. Identify this lower face separately from the higher red point beside the signs and the oblique yellow housing to its upper left. The native image does not resolve an exact pedestrian pictogram or countdown.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D2",
+          "criterion": "The identified approach-facing signals show red during 0.0–0.5s, change from red to green during 0.5–1.0s, and then continue showing a green indication. This applies to the left, approach-facing unit of the far-left upper mast-arm cluster above the angled green street-name blade through 7.5s; to the separate pole-mounted vehicle head farther right along the left edge of the avenue ahead whenever unoccluded through 6.0s; and to the far-center/right overhead head immediately left of the '1 Av' blade through 7.958333s. This shared phase does not apply to the lower fixture beside the far-left street-name blade or the adjacent angled housing. No particular green-arrow shape is required where the native lamp image does not resolve it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S3",
+          "criterion": "During 0.0–6.5s, the near-right curbside support pole carries a pedestrian signal beside the HELIPORT sign that continuously shows an orange/red raised-hand DONT WALK symbol. During 0.0–6.0s, this assembly on the pole's left side consists of two vertically stacked yellow boxes: the upper raised-hand housing and a second yellow housing directly below.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Street, Directional and Regulatory Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S4",
+          "criterion": "During 3.5–7.958333s, the far-left corner pole beneath the upper signal cluster carries an angled green street-name blade with white lettering and a separate lower horizontal black-and-white regulatory panel. Preserve their pole mounting and oblique presentation to the camera. The full street-name lettering and the lower panel's exact words and arrow direction are not resolved by the native views.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, a horizontal green street-name sign reading '1 Av' is mounted at the far-right overhead signal position and faces the recording vehicle's approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, the vertical support post of the far-right '1 Av' mast-arm assembly carries a yellow diamond warning panel and a lower horizontal black-and-white regulatory panel with a left-pointing arrow. Their visible faces are oblique to the recording vehicle's approach. A separate yellow signal housing is mounted immediately below/slightly left of this sign stack and is also seen obliquely; it is not specified as another readable approach-facing lamp face. The panels' unresolved small lettering and the lower housing's indication or controlled approach are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S4",
+          "criterion": "During 0.0–6.0s, the near-right corner pole carries a camera-facing green rectangular sign reading 'HELIPORT' above a white upward arrow. During 0.0–5.5s, a black-and-white 'ONE WAY' sign with a left-pointing arrow is mounted above it, with an oblique green 'E 34 St' street-name blade higher on the pole. The upper signs remain mounted panels, but the pole partly occludes the ONE WAY panel in the camera view; their lettering is not required to be fully unobstructed at every moment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R022",
+      "title": "Far-Right Trees and Recessed Illuminated Facade",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP051",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, roadside trees stand along the far-right sidewalk in front of the corner buildings. Along the right side of the avenue beyond the intersection, the hospital's vertical white illuminated columns/pilasters are recessed on the facade behind those trees, not omitted or placed as free-standing glowing posts at the outer curb in front of them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R023",
+      "title": "Cargo Van and Police SUV Crossing Pair",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP054",
+          "quota_group": "D1",
+          "criterion": "The white Boyce-liveried cargo van and NYPD police SUV begin nearly stationary in the cross-street intersection area, both facing left, with the van ahead of the SUV in that direction. The van makes gradual leftward progress during the early part of the clip while ego still waits; the SUV follows more slowly. Their leftward crossing becomes pronounced during roughly 3.0–7.958333s. The van stays ahead and leaves the left edge during about 7.0–7.75s; the SUV continues left across ego’s path and remains partly visible at the final frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R024",
+      "title": "Right-Approach Queue, Bus and Silver Crossover Holds",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP057",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, the right-hand cross-street approach contains a transit bus and at least three adjacent passenger cars facing left toward the intersection. The silver crossover is beside the far curb and immediately left of the bus in the view; dark and blue passenger cars occupy the nearer lanes. These vehicles occupy the roadway beside the raised corner sidewalks. The near/middle-lane passenger cars hold behind the right-hand zebra crossing and do not proceed into the central intersection. This queue-configuration requirement excludes the bus and far-side silver crossover’s late motion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP060",
+          "quota_group": "D1",
+          "criterion": "After holding or creeping minimally before 5.8s, the far-side transit bus on the right-hand approach remains nearly stationary during 5.8–7.958333s, facing left toward the intersection beside the silver crossover at the far end of the right-hand zebra crosswalk. It does not follow the police SUV leftward into the intersection during this late interval.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "D1",
+          "criterion": "During 5.5–7.958333s, the silver crossover beside the far-right curb, immediately to the left of the transit bus at the far end of the right-hand zebra crossing, remains nearly stationary and facing left toward the intersection. It does not turn or travel away along the avenue ahead during this interval.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R025",
+      "title": "Near-Left Crosswalk-Edge Car",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP064",
+          "quota_group": "D1",
+          "criterion": "During 3.5–7.0s, a dark passenger car’s nose is visible at the near-left crosswalk margin, angled right toward the intersection. Its nose becomes more exposed early in this interval, consistent with a short creep, but the car remains at that margin and does not complete a rightward crossing of ego’s path. As ego advances, the nose recedes toward the left image edge; do not require an exactly fixed image position or infer a retreat from that parallax.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R026",
+      "title": "Ego Wait and Straight Forward Creep",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP066",
+          "quota_group": "D1",
+          "criterion": "The recording vehicle waits stationary behind the near zebra crosswalk from 0.0s to approximately 3.0s. From approximately 3.25s through 7.958333s, it creeps slowly straight across that crosswalk into the intersection without turning left or right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R027",
+      "title": "Foreground and Transverse Cyclist Passage Order",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP069",
+          "quota_group": "D3",
+          "criterion": "The foreground rider on a blue share-bike starts at the near zebra crossing directly ahead of ego, left of ego’s centerline during 0.0–0.5s. The rider moves diagonally forward/right across that crossing. Around 3.95–4.4s the rider is nearer the camera than the left-moving police SUV and occludes its camera-facing cabin/doors, with overlap shifting toward its rear. During roughly 4.5–5.75s the rider clears the SUV’s trailing rear, to the right of the SUV in the view. Around 6.0–7.958333s the rider steers left from the inner edge of the right crossing toward the middle of the roadway, remaining ahead of ego. The clip does not establish a completed turn or a final departing lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "D3",
+          "criterion": "Two faster cyclists cross right to left in sequence, distinct from the foreground blue-bike rider. The leader starts beside the cargo van’s camera-facing side, passes on the intersection side of the foreground rider during about 0.0–1.25s and reaches the left branch first. The follower starts beside the police SUV’s camera-facing side, passes on the intersection side of the foreground rider during about 0.5–1.75s, then crosses the left zebra ahead of the van by about 2.5–3.0s. It continues along the left crossing/roadway corridor while identifiable around 3.0–3.5s; no later route is required once it is lost among the left-edge people and bicycles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R029",
+      "title": "Pedestrian Crossings and Corner Groups",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP074",
+          "quota_group": "D3",
+          "criterion": "Two side-by-side pedestrians wait together at the near-right curb entrance to the right zebra crosswalk from 0.0s to approximately 4.5s, start entering during 4.5–6.0s, and proceed along its stripes toward the opposite far-right corner through 7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "D3",
+          "criterion": "During 3.75–7.0s, an opposing dark-clothed pedestrian, first clearly visible in front of the stopped bus after emerging from behind the police SUV, moves rightward toward the near-right curb along the right zebra crosswalk, passes the two pedestrians heading toward the opposite far-right corner in the near-right portion of the crossing, and reaches the near-right curb around 6.5–7.0s.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "S1",
+          "criterion": "During approximately 6.5–7.958333s, several additional pedestrians are visible along the far-right sidewalk beside the trees and building frontage, mainly to the left of the silver crossover in the camera view. They are farther from ego than the two pedestrians crossing from the near-right curb. Preserve this background sidewalk presence without assigning the group a shared crossing route or identifying it as the dark-clothed pedestrian moving along the right zebra crosswalk toward the near-right curb.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

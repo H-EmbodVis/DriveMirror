@@ -1,0 +1,375 @@
+{
+  "case_id": "it2c_078",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the stationary 0–8 s interval, keep the ego rig upright relative to the roughly level approach road, with its origin at the specified rear-axle projection onto that local surface, rather than floating or sinking. This is a local-road relationship, not a requirement that the road have world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nText: From 0 to about 1.8 seconds, the recording vehicle remains stationary immediately before a wet zebra crossing, pointing straight into a broad, roughly level junction from the left-hand, left-turn side of the approach.\n\nText: From about 1.8 to about 3.6 seconds, the recording vehicle remains stationary on the left-turn side of the approach, with no forward movement or change of heading before the zebra crossing.\n\nText: From about 3.6 to about 6.9 seconds, the recording vehicle continues waiting stationary before the same zebra crossing on the left-turn side of the approach.\n\nText: From about 6.9 to 8 seconds, the recording vehicle remains stationary on the left-turn side of the approach, still aligned straight before the wet zebra crossing."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and structures remain free of unintended solid-body interpenetration, excluding legitimate support or contact, joins within one entity, and image-plane occlusion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 s, every applicable non-ego vehicle or two-wheeler remains supported by its corresponding road or rail surface, including local slopes, without evident floating or sinking. Hidden contact points alone do not establish failure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Vehicles and other road objects: every road user or object the text mentions or the first frame shows, with the correct category, count, position, size and orientation, including parked vehicles, cones, barriers and signs, and the motion relations between the vehicles.\n\nText: A long red articulated tram is already moving steadily from left to right across the recording vehicle's path beyond the zebra crossing.\n\nText: The red tram continues rightward."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable movement within 0–8 s, participants maintain continuous world position, orientation and physical scale, including across ordinary occlusion, without numerical teleportation, pose jumps or sudden resizing. A real source-supported abrupt maneuver is not itself a continuity defect.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery remains fixed in world coordinates without unexplained drifting or existence toggles. Ordinary occlusion, disocclusion and changes in reflected light are allowed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera."
+        }
+      ]
+    },
+    {
+      "id": "RB106",
+      "title": "Approach Crossing and Exposed Junction Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_i3_c027475f4c1247463fcb",
+          "criterion": "At t=0, broad white zebra stripes span the approach immediately ahead of ego, between the low pedestrian island on the left and the raised kerb on the right. The white striping continues across the whole crossing up to that right kerb, with the stripes nearest the kerb also white rather than dark grey or unpainted.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Broad white crossing stripes in the lower central approach, with the left pedestrian island and right kerb defining the crossing sides; the pale stripes continue across the crossing until they meet the diagonal raised right kerb, the rightmost stripes dirtier but still pale.\n\nText: Broad white crossing stripes span the approach between a low pedestrian island on the left and a raised kerb on the right."
+        },
+        {
+          "id": "CP_7756a50adcf29b7b7a733152",
+          "criterion": "At t=0, the approach road provides a coherent drivable connection through the zebra crossing into the junction. Pedestrian kerbs bound the vehicle surface at its sides without forming a raised full-width barrier across the approach lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: From 0 to about 1.8 seconds, the recording vehicle remains stationary immediately before a wet zebra crossing, pointing straight into a broad, roughly level junction from the left-hand, left-turn side of the approach.\n\nText: Broad white crossing stripes span the approach between a low pedestrian island on the left and a raised kerb on the right.\n\nFirst frame: Foreground crossing and adjacent approach surface, with side kerbs; the ego hood masks the nearest road strip."
+        },
+        {
+          "id": "CP_a4115289599b057fc744cc6d",
+          "criterion": "As the tram exposes the junction during approximately 1.8-8 seconds, the cross street extends left and right and joins the roadway continuing ahead between small refuge islands, and the exposed island areas carry their blue circular direction signs, narrow red-and-pale roadside posts and low railings. Assess the connected road layout and its island furniture in the visible portions as they become exposed.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The growing gap to the left of the tram exposes more of the cross street running left and right and the roadway continuing ahead between small refuge islands.\n\nText: Blue circular direction signs, narrow red-and-pale posts and low railings become visible around the islands.\n\nText: The newly exposed ground contains low refuge islands, blue direction signs, railings and thin roadside markers, with dirty snow along the island edges and beyond the roadway.\n\nText: The central roadway is clear of the tram, exposing the crossing rails, wet road connections, refuge islands, snowy verges and distant commercial signs under the same grey sky."
+        }
+      ]
+    },
+    {
+      "id": "RB107",
+      "title": "Junction Signage and Support Hardware",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At t=0, the gantry's small white sign above the left-turn side shows an upward stem bending left. Above the lane to its right, the large board associates straight-ahead travel with HERVANTA, RISTINARKKU and red route panels 3, 9 and 12 on blue, and its lower KAUPPAKESKUS panel with an upward stem bending right. The named destinations remain legible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Small bent-left arrow sign near the upper centre-left of the gantry and large straight/right destination board above the right-hand lane; both turn arrows have upward stems.\n\nText: The large overhead direction board above the right-hand lane points straight toward the named destinations \"HERVANTA\" and \"RISTINARKKU\", beside red route panels marked 3, 9 and 12 on a blue background. The lower part of the board reads \"KAUPPAKESKUS\", meaning \"shopping centre\", beside a right-turn arrow."
+        },
+        {
+          "id": "CP_16454410098ad569e5b40e66",
+          "criterion": "At t=0, the blue pedestrian-crossing sign between the two right gantry signal heads presents its information face toward traffic approaching the zebra crossing. Its mounting leaves the crossing-symbol area visible from that approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The high signal on the right support and a lower repeater display circular amber lights, with a blue pedestrian-crossing sign between the right-hand signal heads.\n\nFirst frame: Right gantry signal heads with the blue crossing sign mounted between them, facing the ego approach with its central symbol exposed."
+        },
+        {
+          "id": "CP_b9858b8250686296a8f73b9b",
+          "criterion": "At t=0, the dark approach gantry carries a high approach-facing signal head and a lower repeater on each support. Beside each upper approach-facing head, an additional signal head is angled away from the ego approach and seen substantially in profile.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A dark gantry spans the approach.\n\nFirst frame: Left gantry upper approach-facing signal, adjacent profile-oriented housing and support; the lower repeater is visible farther down the same support.\n\nFirst frame: Right gantry upper approach-facing signal and adjacent housing seen substantially in profile.\n\nFirst frame: Both gantry signal installations, including the lower repeaters."
+        },
+        {
+          "id": "CP_457e00b34da9d67a2823bafe",
+          "criterion": "At the opening view, the projecting fixture arms of the junction’s support poles and streetlamps remain structurally connected to their uprights, forming supported assemblies rather than isolated arms suspended beside the poles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Dark support poles and streetlamps surround the junction, including a prominent pole right of centre with a short lamp arm extending left."
+        }
+      ]
+    },
+    {
+      "id": "RB109",
+      "title": "Far Background: Winter Roadside Enclosure and Commercial Frontage",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "During approximately 1.8-6.9 seconds, as the tram exposes the far roadway, its roadside keeps the winter enclosure described for it: snowbank accumulations beside the open vehicle surface and a dark tree line forming the wooded background edge beyond the junction. Assess this boundary in the visible portions of the far roadway.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: Snowbanks and a dark tree line border the far roadway.\n\nText: The newly exposed ground contains low refuge islands, blue direction signs, railings and thin roadside markers, with dirty snow along the island edges and beyond the roadway."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During approximately 3.6-8 seconds, as the tram's trailing end clears the middle of the junction, a single low pale commercial building carrying both the \"XXL\" and \"POWER\" advertising boards stands in the far background beyond the tram's crossing path, and farther right a larger pale building with bright yellow-green facade panels and a green \"PRISMA\" sign; the board lettering remains legible in the exposed portions.",
+          "time_scope": {
+            "start_s": 3.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A low pale commercial building and advertising boards emerge beyond the tram, including boards marked \"XXL\" and \"POWER\". Farther right, a larger pale building has bright yellow-green facade panels and a green \"PRISMA\" sign."
+        }
+      ]
+    },
+    {
+      "id": "RB110",
+      "title": "Stationary Wait and Junction Signal Control",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Throughout 0–8 s, ego waits immediately before the zebra crossing, pointing straight into the junction from the left-turn side, close to the left gantry support and nearly beneath the small left-turn sign, with the straight-ahead/right-turn lane to its right. It remains at that waiting position and heading through the final right-hand green phase.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.8 seconds, the recording vehicle remains stationary immediately before a wet zebra crossing, pointing straight into a broad, roughly level junction from the left-hand, left-turn side of the approach. The recording vehicle waits close to the left gantry support, almost beneath the small overhead left-turn arrow, with the straight-ahead and right-turn lane to the right.\n\nText: From about 1.8 to about 3.6 seconds, the recording vehicle remains stationary on the left-turn side of the approach, with no forward movement or change of heading before the zebra crossing.\n\nText: From about 3.6 to about 6.9 seconds, the recording vehicle continues waiting stationary before the same zebra crossing on the left-turn side of the approach.\n\nText: From about 6.9 to 8 seconds, the recording vehicle remains stationary on the left-turn side of the approach, still aligned straight before the wet zebra crossing.\n\nText: The right-hand high signal and lower repeater change from red to red and amber together at about 7 seconds, then turn green at about 7.8 seconds.\n\nText: The recording vehicle does not pull away or begin a turn before the recording ends."
+        },
+        {
+          "id": "CP018",
+          "criterion": "The gantry's left-support group, its high head and the small repeater below, and the right-support group, its high head and lower repeater, begin amber together; at about 1.8 s both groups turn red together and remain red through about 6.9 s; in the closing section the right-support pair changes to red-and-amber together at about 7 s and to green at about 7.8 s while the left-support pair remains red.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The high signal on the left gantry support and a small repeater below display amber left arrows. The high signal on the right support and a lower repeater display circular amber lights, with a blue pedestrian-crossing sign between the right-hand signal heads.\n\nText: From about 1.8 to about 3.6 seconds, the recording vehicle remains stationary on the left-turn side of the approach, with no forward movement or change of heading before the zebra crossing. The left-arrow signals and the right-hand circular signals now show red.\n\nText: The left-arrow signals and the near right-hand circular signals remain red.\n\nText: The left-arrow signals remain red. The right-hand high signal and lower repeater change from red to red and amber together at about 7 seconds, then turn green at about 7.8 seconds."
+        },
+        {
+          "id": "CP030",
+          "criterion": "The small secondary signal heads beyond the near gantry follow their stated aspects: the head standing in front of the long dark building on the far left shows red from the opening view through the end of the clip, and the heads beyond the right part of the junction, exposed as the tram clears at about 5.5-6.9 s, show red while first visible and change to green at about 6.9 s, staying green to the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small signal in front of the dark building shows red.\n\nText: Small signal heads beyond the right part of the junction become exposed as the tram clears, showing red before changing to green at about 6.9 seconds.\n\nText: The small signal beside the dark building on the far left remains red.\n\nFirst frame: Small red signal head in front of the long dark building at the far left of the opening view."
+        }
+      ]
+    },
+    {
+      "id": "RB111",
+      "title": "Tram System: Crossing Infrastructure, Vehicle and Passage",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "During the opening 0–about 1.8 s section, rails cross the approach immediately beyond the zebra crossing beneath a pole-supported overhead contact-wire network; the tram may conceal the rails.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.8
+          },
+          "input_basis": "Text: Rails cross the approach immediately beyond the zebra crossing beneath overhead contact wires. Dark support poles and streetlamps surround the junction, including a prominent pole right of centre with a short lamp arm extending left.\n\nText: A long red articulated tram is already moving steadily from left to right across the recording vehicle's path beyond the zebra crossing."
+        },
+        {
+          "id": "CP016",
+          "criterion": "At t=0, the red tram is a long multi-section articulated vehicle with flexible joints and a recognizable raised pantograph attached to its roof beneath the contact wires, and its left-facing trailing cab carries a small illuminated display showing route 3 while the smaller destination lettering beside it stays indistinct.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Long red tram across the middle/lower frame, flexible inter-section joints and raised roof-connected pantograph near the prominent centre-right pole.\n\nText: The tram has a broad dark window band, dark passenger doors, flexible joints and a grey roof with a raised pantograph beneath the wires.\n\nText: A small illuminated display near the trailing cab shows route 3; the smaller destination lettering is indistinct."
+        },
+        {
+          "id": "CP020",
+          "criterion": "From its opening position beyond the zebra crossing, with the left-facing trailing cab near the left gantry support and the body extending almost to the far-right edge, the red tram travels steadily rightward across ego's path during 0–8 s. By the end, its red-tail-lit trailing cab is just left of the right gantry support, with the remaining body extending to the right image edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Tram trailing cab near and partly behind the left gantry support, body stretching across the junction to the initially visible leading end near the right edge.\n\nText: A long red articulated tram is already moving steadily from left to right across the recording vehicle's path beyond the zebra crossing.\n\nText: The rounded cab facing left forms the trailing end of the rightward-moving tram.\n\nText: Beneath the same overcast sky, the wet crossing, raised right kerb and foreground support poles stay in the same positions while the red tram continues smoothly rightward.\n\nText: As the tram's trailing cab moves from the central junction toward the right-hand wire-support poles, the view opens across the wet junction and the far approach under flat grey daylight.\n\nText: The red tram continues rightward. By the end, the trailing cab, with a visible red tail light, has reached the right part of the junction but remains just to the left of the right gantry support. The tram body extends from the trailing cab to the right edge and is partly hidden by the support."
+        },
+        {
+          "id": "CP_8601ad82f074ae35887ae1ad",
+          "criterion": "During visible rightward travel within 0–8 seconds, the tram’s raised pantograph maintains a physically plausible collecting relationship with the overhead contact wire, with its upper collector reaching the wire rather than travelling through a clear air gap below it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The tram has a broad dark window band, dark passenger doors, flexible joints and a grey roof with a raised pantograph beneath the wires.\n\nText: A long red articulated tram is already moving steadily from left to right across the recording vehicle's path beyond the zebra crossing.\n\nText: The red tram continues rightward."
+        },
+        {
+          "id": "CP_i3_deb5911871537bb5cf4c",
+          "criterion": "As the tram moves right during approximately 1.8–8 s, the ground it uncovers left of the zebra crossing, where its trailing cab stood beside the left gantry support at the opening, shows the tram rails continuing leftward toward the left side of the junction rather than the track stopping near the left edge of the crossing.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A long red articulated tram is already moving steadily from left to right across the recording vehicle's path beyond the zebra crossing.\n\nText: Rails cross the approach immediately beyond the zebra crossing beneath overhead contact wires.\n\nText: Dirty snow and slush cover parts of the verges, pedestrian areas and ground beside the tram rails, rather than covering the open traffic lanes.\n\nText: The trailing cab moves farther across the middle of the junction, and the articulated sections pass behind the fixed poles.\n\nFirst frame: The tram's left-facing trailing cab stands left of the zebra crossing, near and partly behind the left gantry support, so the rails carrying this rail-bound vehicle run beneath that position."
+        }
+      ]
+    },
+    {
+      "id": "RB113",
+      "title": "Cross-Street Flow and Island-Car Routes",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "The small white panel van, initially partly visible beside the tram's trailing end on the left, travels leftward along the cross street in front of the dark building, passes behind the nearer pedestrian pair during approximately 1.8–3.6 s, and leaves through the left image edge shortly after 3 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.6
+          },
+          "input_basis": "Text: A small white panel van, initially partly visible beside the tram's trailing end on the left, travels leftward along the cross street in front of the dark building.\n\nText: The white panel van passes behind the nearer pedestrians and leaves through the left edge shortly after 3 seconds."
+        },
+        {
+          "id": "CP022",
+          "criterion": "Across 0–8 s, the dark car initially farther left on the cross street advances slowly rightward in front of the dark building. In the opening 0–about 1.8 s, the grey car emerges through the gap left of the tram, approaches and curves onto the left cross street, then continues leftward in the farther opposing corridor through the end. During approximately 3.6–6.9 s, these opposing passages remain well beyond the foreground crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark car with white headlights is farther left on the same cross street, partly hidden by a roadside pole, and advances slowly rightward toward the junction. A grey car with headlights becomes visible farther back through the gap opening to the left of the tram, approaches the junction and curves toward the cross street on the left.\n\nText: The dark car with headlights on the left cross street continues slowly rightward in front of the dark building. The grey car continues leftward farther back, intermittently hidden by poles and the low slushy bank.\n\nText: On the left cross street, the dark car with headlights continues rightward while the grey car travels leftward in the opposing direction. The moving background cars stay well beyond the zebra crossing, and the orange utility vehicle does not advance into the recording vehicle's immediate path.\n\nText: The dark car with headlights in front of the dark building continues rightward as the grey car passes leftward farther back."
+        },
+        {
+          "id": "CP_i3_c80c5e33ce22352a3a92",
+          "criterion": "The separate dark car revealed beside the far-left refuge island's blue signs during approximately 1.8–3.6 s becomes nearly fixed there by about 2.5 s and remains nearly fixed through about 5.5 s, allowing very slight creep. It then begins curving left toward the cross street and continues that curve in the closing section, still curving toward the left cross street at the end rather than having already passed behind the left gantry support onto the cross street.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A separate dark car with two white headlights becomes clearer beside blue direction signs on the far-left refuge island. By about 2.5 seconds, the dark car beside the far island appears nearly fixed near the blue signs, with waiting and very slight forward creep difficult to distinguish.\n\nText: The dark car beside the far island remains in nearly the same position near the blue signs through about 5.5 seconds, with waiting and very slight creep still difficult to distinguish. Later in the interval, the dark car beside the far island begins curving left toward the cross street.\n\nText: The more distant dark car continues right to left behind the orange utility vehicle, and the dark car beside the far island continues curving toward the left cross street.\n\nText: The dark car with headlights on the left cross street continues slowly rightward in front of the dark building."
+        },
+        {
+          "id": "CP_9d0b8ebf3f1665fd51ff8bce",
+          "criterion": "During its visible departure toward the left cross street after about 5.5 seconds, the dark car beside the far island follows the road around the refuge island, keeping its route outside the island’s pedestrian space.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Later in the interval, the dark car beside the far island begins curving left toward the cross street.\n\nText: The more distant dark car continues right to left behind the orange utility vehicle, and the dark car beside the far island continues curving toward the left cross street.\n\nText: The newly exposed ground contains low refuge islands, blue direction signs, railings and thin roadside markers, with dirty snow along the island edges and beyond the roadway."
+        }
+      ]
+    },
+    {
+      "id": "RB114",
+      "title": "Far-Approach: Orange Utility Vehicle and Distant Car",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "During approximately 3.6–6.9 s, a more distant dark car emerges farther right beyond the clearing tram and travels right to left on the far roadway behind the orange utility vehicle, continuing that passage in the closing 6.9–8 s section.",
+          "time_scope": {
+            "start_s": 3.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A more distant dark car emerges farther right beyond the clearing tram and travels right to left behind the orange utility vehicle.\n\nText: The more distant dark car continues right to left behind the orange utility vehicle, and the dark car beside the far island continues curving toward the left cross street."
+        },
+        {
+          "id": "CP025",
+          "criterion": "At about 3.6 s, the compact orange tractor-type utility vehicle, identified by its dark glazed cab, bright white beacon on a short mast and low front blade-like attachment, emerges from behind the tram's trailing end on the far side. It edges slowly left and turns from partly side-on toward an end-on position facing into the junction by about 5 s, with its translation staying compatible with its changing body heading rather than sustained sideways sliding, then waits almost straight ahead of the ego vehicle on the far approach through the end, the beacon remaining conspicuous.",
+          "time_scope": {
+            "start_s": 3.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A compact orange tractor-type utility vehicle emerges from behind the tram's trailing end on the far side of the junction at about 3.6 seconds. The orange utility vehicle has a dark glazed cab, a bright white beacon on a short mast and a dark blade-like attachment low at the front.\n\nText: The orange utility vehicle edges slowly left and turns from a partly side-on view toward an end-on position facing into the junction by about 5 seconds. The orange utility vehicle then waits almost straight ahead of the recording vehicle on the far approach, with the beacon remaining conspicuous against the trees.\n\nText: The orange utility vehicle remains waiting almost straight ahead on the far approach.\n\nText: The orange utility vehicle has a dark glazed cab, a bright white beacon on a short mast and a dark blade-like attachment low at the front.\n\nText: The orange utility vehicle then waits almost straight ahead of the recording vehicle on the far approach, with the beacon remaining conspicuous against the trees."
+        }
+      ]
+    },
+    {
+      "id": "RB115",
+      "title": "Left Frontage Streetscape and Pedestrian Episodes",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "criterion": "Across the left side of the junction stands a long, low, dark commercial building whose frontage shows a red \"K\" logo with \"Supermarket\" lettering on the left part and pale \"KALE\" lettering near its right corner, with pale rectangular frontage blocks and a low bank of dirty slush along its base throughout 0-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Left third of the opening view: long low dark building with red K logo and Supermarket lettering on the left frontage, pale KALE lettering near the right corner, pale base blocks and a slush bank.\n\nText: Across the left side of the junction stands a long, low, dark building with tall glazed bays and grey vertical trim. A red \"K\" logo and \"Supermarket\" lettering occupy the left frontage, and pale \"KALE\" lettering appears near the right corner.\n\nText: A parking sign, pale rectangular frontage blocks and a low bank of dirty slush line the building side."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During 0–8 s, the nearer black-jacketed and red-and-navy-jacketed pedestrians walk rightward along the left pedestrian area toward the crossing, with the red-and-navy pedestrian slightly ahead. Around 6.4 s the left gantry support partly hides them, and the red-and-navy pedestrian emerges first. By about 7.5 s both stop beside the left kerb, short of the stripes: the black-jacketed pedestrian is nearer the camera, while the red-and-navy pedestrian is nearer the crossing entrance and faces the roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the nearer left pedestrian area, a pedestrian in a black quilted jacket and dark trousers walks rightward beside a pedestrian in a navy jacket with a bright red shoulder and chest section, light grey trousers and dark shoes. The pedestrian in the red-and-navy jacket stays slightly ahead and nearer the crossing entrance.\n\nText: The pedestrian in the black quilted jacket and the pedestrian in the red-and-navy jacket continue rightward along the left pedestrian area toward the gantry support and the crossing entrance.\n\nText: Around 6.4 seconds, the thick left gantry support partly hides the nearer pair. The pedestrian in the red-and-navy jacket emerges on the right side of the support first, followed by the pedestrian in the black quilted jacket.\n\nText: The pedestrian in the black quilted jacket and the pedestrian in the red-and-navy jacket finish approaching the crossing and stop beside the left kerb by about 7.5 seconds. The pedestrian in the black quilted jacket stands slightly nearer the camera, while the pedestrian in the red-and-navy jacket stands closer to the crossing entrance and faces the roadway. Neither pedestrian steps onto the white stripes."
+        },
+        {
+          "id": "CP_730fc331d8a442dd91614174",
+          "criterion": "During their visible approach and kerbside wait within 0–8 seconds, the black-jacketed and red-and-navy-jacketed pedestrians retain connected articulated bodies. Their feet remain attached to their own lower legs rather than moving as detached pieces below the trousers.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the nearer left pedestrian area, a pedestrian in a black quilted jacket and dark trousers walks rightward beside a pedestrian in a navy jacket with a bright red shoulder and chest section, light grey trousers and dark shoes.\n\nText: The pedestrian in the black quilted jacket and the pedestrian in the red-and-navy jacket finish approaching the crossing and stop beside the left kerb by about 7.5 seconds.\n\nFirst frame: Nearer pair on the left pedestrian area, with legs and shoes meeting as ordinary articulated pedestrians."
+        }
+      ]
+    }
+  ]
+}

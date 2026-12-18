@@ -1,0 +1,489 @@
+{
+  "case_id": "v2c_016",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Daylight",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, depict clear sunlit daytime weather: direct sunlight illuminates the mountain valley and dry asphalt and casts distinct pavement shadows, with blue sky and white clouds above the ridges and clear visibility without falling rain, falling snow, or dense fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Fisheye Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use the supplied f-theta fisheye polynomial projection, principal point (641.222941, 500.87833666666666), uniform resolution scaling from the 1280×720 reference grid, and verbatim 4×4 camera-to-ego transform. The transform maps Blender camera-local axes (+X right, +Y up, -Z forward) into ego axes (+X forward, +Y left, +Z up), without an extra axis flip or modelled ego hood/bonnet geometry.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Road Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the ego rig maintains stable road-supported height, with its rear-axle projection on the local road at z=0 and camera height approximately 1.28 m. Its upright pitch and roll follow the roadway smoothly, without levitating, sinking, or erratic tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, vehicles, responders, traffic cones, tools, the left retaining wall, and the right guardrail must not undergo unintended solid-body interpenetration. Permit normal support and tool contact, including boots on road or platform, hands on the broom handle, and bristles touching pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Surface Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their applicable visible intervals within 0.0–7.958333 s, non-ego objects remain supported without floating or sinking: the crane truck's tires during 0.0–4.75 s and the emergency van, lead hatchback, and distant traffic tires contact the road; the six ground responders' stance boots contact asphalt, allowing normal walking swing-foot lift, while the elevated operator's boots contact the rear platform. During 0.0–2.0 s, the left-side woody/leafy debris and stones rest on pavement or the debris pile, and the lowered crane grab contacts the pile or ground rather than hanging with detached shadows.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving-Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During forward travel within 0.0–7.958333 s, the lead light-colored hatchback and moving far silver car in the open right lane have wheels actively rotating about their axles in the forward-rolling direction relative to their bodies, rather than remaining locked or spinning backward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Actor Temporal Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, all vehicles, including the ego rig, and all seven responders maintain continuous world positions, orientations, and scales, without teleportation, heading snaps, or sudden resizing. Responders' torso, head, and limb orientations must not exhibit abrupt single-frame pose snapping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, the road surface, longitudinal markings, right W-beam guardrail, left retaining wall, mountain terrain, and traffic cones remain fixed in world coordinates, without camera-following drift, sliding, or visibility popping. Normal occlusion and leaving the field of view are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Mountain Highway and Lower-Valley Road Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the main highway is one continuous, unbranched paved corridor between the left retaining wall and right guardrail, without side-road intersections, forks, driveways, or median openings. Beyond the red emergency van it bends gently right. Once exposed during 4.0–7.958333 s, its cross-section has three longitudinal paved strips: one open lane right of the solid divider and two strips to its left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "A separate paved lower-valley road with a roadside barrier must be constructed in the valley to the right below the main highway's guardrail. Its construction is distinct from foreground-vegetation sightline occlusion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a continuous solid white longitudinal divider separates the open right lane from the closed left work zone. During 0.0–2.5 s, a parallel broken white line lies immediately to its right in the foreground approach, with dashes extending along the solid divider up to the first cone rather than ending far short.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a continuous solid white edge line runs along the right boundary of the open travel lane immediately inside the right metal guardrail.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 4.0–7.958333 s, a broken white longitudinal line separates the two left-hand paved strips. Throughout 0.0–7.958333 s, the outer left paved boundary meets the grey retaining wall and drainage margin without an invented continuous solid white painted wall-side edge line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Work-Zone Cone Delineation",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S3",
+          "criterion": "Across 0.0–7.958333 s, orange-and-white cones form a spaced row along the solid divider between the crane work area and the approach to the red emergency vehicle. At least four different cones are identifiable over the sequence. As ego advances, the first two foreground cones leave the forward view in order, around 4.5–5.0 s and 6.5–6.75 s respectively. A wide longitudinal gap separates the second foreground cone from the farther cones, and at least two cones remain ahead near the end of the clip. The visible row does not establish an exhaustive cone count or a cone-free terminal gap before the van.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic-Sign Absence",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, do not introduce roadside regulatory signs, warning signs, directional signboards, or handheld STOP/SLOW paddles along the roadway or in workers' hands.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Boundaries and Valley Environment",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a continuous metal W-beam guardrail supported by regularly spaced vertical posts runs along the right road edge just outside the solid white edge line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "Slender upright roadside delineator poles with dark shafts and conspicuous orange bands stand outside the travel lane behind the right guardrail. They are visible in the early views around 0.0–1.667 s and again around 5.0–6.667 s as ego passes them; they are distinct from the guardrail support posts.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a grey retaining wall bounds the leftmost paved road margin behind the truck and responders, with a steep tree-covered mountain embankment rising directly above it. The exposed wall-side margin is a narrow paved/drainage strip rather than a separate raised pedestrian sidewalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, multiple parallel sagging overhead utility wires supported by utility poles are visible in the valley to the right of the roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "During approximately 6.5–7.958333 s, gaps and lower sections in the vegetation beyond the right guardrail reveal portions of the sunlit grassy valley floor and lower-road corridor. Scattered bushes and trees remain in the foreground and may interrupt the view; do not replace the visible gaps with a continuous dense screen.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "During 0.0–2.0 s, coarse woody and earthy cleanup debris under the crane grab is laterally confined to the left-side pile near the retaining wall and left of the sweeping firefighter. Coarse rectangular stone blocks must not be scattered across the inner closed lane up to the solid white center divider.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Parked Work-Zone Vehicles",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S6",
+          "criterion": "During 0.0–4.75 s, a flatbed work truck with a rear-mounted articulated crane occupies the left work zone and remains completely stationary in world coordinates relative to the retaining wall and pavement markings. It is parallel to the roadway, with its cab facing in the ego travel direction and rear bed toward the approaching camera. During 0.0–2.75 s, its boom rises from the rear and extends upward and left over the retaining-wall/debris area rather than folding flat or reaching toward the open right lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, a red fire-service emergency van/truck is present downstream in the closed left work zone and remains stationary in world coordinates rather than driving forward or reversing. During 4.0–7.958333 s, its front cab, windshield, grille, and bumper face back along the roadway toward the approaching ego vehicle, opposite the ego travel direction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Vehicle Lights",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "D2",
+          "criterion": "During 0.0–4.625 s, the visible right side of the crane-truck cab roof carries a conspicuous amber/orange warning beacon. It appears bright in the approach and alongside views as ego passes the cab. The requirement concerns this visible beacon; it does not specify hidden roof fittings or an exact flash phase.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.625
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "D2",
+          "criterion": "During 4.0–7.958333 s, the red emergency van displays two illuminated white or warm-white headlamps on its lower front cab facing the approaching ego vehicle.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "D2",
+          "criterion": "During 4.0–7.958333 s, the red emergency vehicle displays active blue roof warning lights with intermittent bright blue flashes and dimmer appearances over time. Preserve the visibly changing warning-light activity without imposing an exact left-right phase relationship, flash period or final-frame phase.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "D2",
+          "criterion": "During 0.0–7.958333 s, the lead light-colored hatchback does not show conspicuous sustained bright-red brake-lamp illumination in its visible rear views. Red lens color or sunlight reflections alone do not establish active braking lights.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Rear Cleanup Crew",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S6",
+          "criterion": "During 0.0–1.25 s, five people form the rear crane-truck cleanup group: two orange high-visibility workers and three tan-suited firefighters. One orange worker stays at ground level between the truck rear and retaining wall, remaining at that station through about 1.75 s; the other stays elevated at the rear operator platform beside the crane base while visible through about 2.75 s. Of the three firefighters, the nearest is the pale-helmeted broom worker, while the standing pair is ordered with the pale-helmeted firefighter nearer the truck and the red-helmeted, blue-vested firefighter nearer the solid divider. While visible during 0.0–2.5 s, the standing pair stays beside the truck at the work-zone boundary. Some visible boot placements reach onto the solid white divider or the narrow strip between it and the adjacent broken line; do not require every boot to remain wholly left of the solid line. This requirement does not assess sweeping or turning actions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "D3",
+          "criterion": "During 0.0–1.75 s, the nearest pale-helmeted firefighter operates a long-handled red push broom with both hands. He makes short shuffling steps and repositions the broom during roughly the first second, then leans farther forward into a push stroke across the pavement during approximately 1.0–1.75 s. His torso angle changes with the work rather than remaining in one fixed deep bend.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D3",
+          "criterion": "The standing pale-helmeted firefighter behind the truck's right rear initially has his back toward the camera and takes a few short forward steps during 0.0–1.1 s. During 1.25–2.25 s, he pivots his upper body and head toward the passing ego vehicle with a hand raised near his upper chest.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "D3",
+          "criterion": "The red-helmeted, blue-vested firefighter at the truck's right rear initially faces away or obliquely with his vest/torso back visible during 0.0–0.75 s, then rotates to face the approaching ego vehicle by 1.75–2.25 s rather than remaining camera-facing from the first frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Downstream Responders",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "S6",
+          "criterion": "During 0.0–7.0 s, two downstream responders are arranged longitudinally between the crane-truck area and red emergency van: the nearer responder wears tan clothing with a dark head/cap and no bright helmet, while the farther responder toward the van wears a bright yellow helmet and blue vest. Preserve their distinct identities and near/far order while both are in view. This requirement does not assess their divider containment or individual walking/passing behavior.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D3",
+          "criterion": "While visible within 0.0–7.25 s, the tan-suited responder with a dark head/cap and no bright helmet downstream of the crane-truck area stays left of the coned divider in the work zone. During approximately 4.5–7.25 s, he walks in the ego travel direction with his back toward the approaching camera. Ego progressively closes the gap from about 3.0 s and overtakes him; he leaves through the left image edge during 6.75–7.5 s. Walking requirements apply only before his exit or occlusion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D3",
+          "criterion": "Throughout 0.0–7.958333 s, the farther yellow-helmeted, blue-vested responder remains left of the coned divider in the closed work zone and ahead of the ego vehicle in the forward view through the final frame. During 4.5–7.958333 s, he walks downstream away from the camera toward the red van with his back visible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Road Traffic Occupancy and Flow",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "quota_group": "S1",
+          "criterion": "During 6.875–7.958333 s, at least one small dark vehicle is present and visible on the separate lower-valley road to the right beyond the main highway's guardrail.",
+          "time_scope": {
+            "start_s": 6.875,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, a light-colored hatchback travels continuously forward ahead of the ego vehicle in the same direction, rear facing the camera. It remains entirely within the open right lane between the solid center divider and right edge line, without entering the left work zone or crossing the right edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S6",
+          "criterion": "During 0.0–7.958333 s, a distant white-cab lorry and other small passenger vehicles are visible on the main highway near the downstream right bend, farther along the road than the red emergency van and nearest lead hatchback. They remain outside the near passage between ego and the van. The video does not establish an exact passenger-car count, a shared convoy motion, or precise lane and speed assignments for this distant group.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, the interior of the open right lane between the ego vehicle and lead hatchback remains free of obstructing vehicles, traffic cones, or barriers. This requirement excludes human foot placement and containment relative to the divider.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Ego Route and Crane-Truck Pass",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the ego travels continuously forward within the open right lane between the solid center divider and right edge line/guardrail, without stopping, pausing, or reversing. It approaches from behind the crane truck during 0.0–1.5 s and travels alongside the truck's flatbed and cab on the ego's left during 2.0–4.25 s. The cab remains visible near the left frame edge at 4.25 s and completely exits the forward view through that edge by 5.25 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

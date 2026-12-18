@@ -1,0 +1,574 @@
+{
+  "case_id": "v2c_012",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Opening Nighttime Lighting and Precipitation",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, depict nighttime illumination with a dark sky and active artificial lighting from street lamps, traffic signals, or buildings, together with visibly resolved airborne falling precipitation particles or streaks in the 3D scene. Wet pavement or lens droplets alone do not establish airborne precipitation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Calibrated Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use the source-bound f-theta calibration recorded in calibration_reference: the 1280×720 input grid or uniform scaling, off-center principal point, forward and backward polynomial coefficients, and complete column-vector camera_to_ego transform. Apply the stated projection-coordinate and Blender mounting-axis conventions without substituting rectified-preview calibration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the ego vehicle and camera rig must maintain a stable, reference-consistent height above the local road, approximately 1.604 m for the camera, and steady upright pitch and roll without floating, sinking, or erratic tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, distinct moving or stationary traffic participants, including the ego rig, must not visibly interpenetrate one another or static structures such as poles, curbs, bollards, barriers, fences, and buildings. Normal tire-road contact, riders' contact with their own bicycles, and held accessories are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, the six moving non-ego motor vehicles (the receding grey car, turning grey SUV, blue hatchback, dark station wagon, white panel van, and trailing dark compact) must have their tires supported on the local roadway without floating or sinking into raised sidewalk slabs. Cyclists and pedestrians at the left crossing, far-left corner, near-right corner/right-branch crossing, and far-right fenced sidewalk must likewise have their bicycle tires and supporting feet meet the appropriate local asphalt or sidewalk surface without visible floating or sinking. Assess only support of participants that are present; participant inventory and permanent omissions are outside this criterion's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Motor Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During normal forward travel in 0.0–7.958333 s, moving motor-vehicle wheels must rotate about their lateral axles in the forward rolling direction consistent with vehicle translation, rather than remain locked and slide, rotate backward, or tumble about another axis.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Temporal Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, the ego rig and moving motor vehicles must maintain continuous world-space positions and headings. Traffic participants, including pedestrians and cyclists, must retain continuous trajectories, stable 3D scale, and persistent existence while unoccluded inside the camera frustum, without teleportation, abrupt pose or scale jumps, or unexplained popping. Normal occlusion and frustum entry or exit are exempt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, roads, curbs, markings, rails, corner buildings, fences, signal poles and housings, mast arms, streetlights, traffic signs, bollards, and cycle barriers must remain fixed in world coordinates rather than drift or follow the camera. Roadside furniture and control structures must not toggle visibility inexplicably while unoccluded inside the frustum; normal occlusion, frustum exit, and signal-lamp changes are exempt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Junction and Left-Branch Corridor Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the road network must form a four-way at-grade junction connecting the near approach, far straight street, oblique left branch, and right branch. The near-to-far main corridor must provide connected two-way passage, with the outgoing lane on the ego’s right and the opposing lane on its left. At the narrow far-street mouth visible during 5.0–7.958333 s, raised sidewalks and curbs must bound the roadway on both sides; the right curbside rack installation must leave a usable central passage for these opposing movements.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "During 1.5–7.958333 s, the oblique left branch must provide a roadway-level vehicular approach lane between the near-left building corner/curb and the bollard-lined corridor, image-left of that corridor. A continuous raised sidewalk must not block this approach. During 2.5–7.958333 s, embedded parallel metal tram rails must cross the junction and curve continuously into the left branch, with suspended overhead wires spanning above the junction and branch. The rails must be connected physical rails, not merely painted substitutes.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane, Crossing, and Channelizing Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "The near-approach marking layout must have two separated parallel rows of transverse white dashes across the pedestrian/cycle crossing and right-turn area during 0.0–2.0 s, rather than a single row, solid stop lines, or unmarked pavement. During 0.0–0.75 s, its longitudinal dashed white divider must separate the straight lane from the right-turn lane, without a spurious bright longitudinal dashed line left of the ego lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "At the far straight street entrance, a row of separated transverse white dashes must cross from the far-left sidewalk corner to the right curb ahead of the cycle barriers during 6.0–7.958333 s. During 5.0–7.958333 s, white longitudinal and dashed markings must delineate the right cycle/curbside zone immediately left of those barriers and curve toward the right cross street, without a spurious longitudinal stripe along the opposing left curb.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 0.0–4.5 s, transverse white dashed crossing markings must span the right cross-street mouth between the near-right curb corner and the far-right fenced corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "During 5.0–7.958333 s, continuous unbroken solid white longitudinal channelizing lines must run alongside the rail alignment and bollard row on the oblique left branch.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signal Assemblies and Operation",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S3",
+          "criterion": "During 0.0–0.25 s, the near-right approach signal assembly must include an overhead head suspended above the ego approach and a lower roadside head on the corner pole. Both must face the ego approach and display visibly illuminated green indications.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.25
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S3",
+          "criterion": "During 0.0–4.25 s, the roadside signal assembly at the near-left crossing corner beside the shopfront must show a lower green indication and a higher red indication visible from the ego approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S3",
+          "criterion": "During 0.0–6.375 s, a left-side curved mast arm, seen against the multi-story slab building across the left branch, must extend over that branch and carry two side-by-side suspended vertical signal housings. Its roadside shaft must be separate from the support of the near-left shopfront-corner green/red heads. During 1.5–4.25 s, its arm must curve upward into a near-horizontal overhead span, with both suspended housings presenting dark rear-facing shells toward the ego camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.375
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "D2",
+          "criterion": "The far-left island crossing signal beside the stacked circular signs and advertising board must show green during 0.0–4.0 s, change to red during 4.0–6.0 s, and continuously show a single red indication during 6.0–7.958333 s. During 3.5–7.958333 s, its post must carry an upper dark housing vertically above this lower crossing head, making a two-housing stack immediately right of the signpost.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S3",
+          "criterion": "The far-right corner signal pole beside the perimeter fence must have a lower roadside head showing green toward the ego approach during 0.0–3.0 s. During 0.0–3.958333 s, the same pole must continue upward into a curved mast arm carrying an upper housing rather than terminate at the lower head.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S3",
+          "criterion": "During 4.0–7.958333 s, a vertical signal pole must stand in front of the far-right fence at the forward-branch entrance, left of the tall curved streetlight. Its vertical housing must face sideways or away, presenting a dark side/back shell rather than a camera-facing front lamp panel.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S3",
+          "criterion": "During 4.0–7.958333 s, the right entrance curb of the far straight street, just ahead of the right 30 ZONE sign and cycle barriers and opposite the far-left signal pole, must have a post carrying a side-facing head for the pedestrian/cycle crossing across the street mouth.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S3",
+          "criterion": "During 4.0–7.958333 s, the far-left sidewalk corner of the far straight street mouth, beside the waiting pedestrian pair, must have one integrated curved mast-arm pole. Its shaft must support the lower roadside head and its upper arm must arch rightward over the opposing lane to carry a back-facing overhead housing, rather than splitting these components onto separate poles. The lower head must show red toward the ego approach during 4.75–7.958333 s.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs and Mounting",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S4",
+          "criterion": "During 0.0–0.25 s, a downward-pointing red-and-white Yield triangle must face the ego approach from the vertical shaft of the near-right signal pole, immediately above the lower green head and angled white street-name plaques at the base of the mast-arm curve, not on a separate post or high on the curved arm.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.25
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S4",
+          "criterion": "During 0.0–2.5 s, a downward-pointing red-and-white Yield triangle must stand on a post at the near-left sidewalk corner directly in front of the 'lekker' building corner, just left of the near-left signal pole, with its front face visible obliquely rather than displaced into the left cross-street opening behind the cyclist.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "During 4.0–7.958333 s, a downward-pointing triangular Yield sign must be mounted above the lower red head on the far-left sidewalk-corner signal pole at the entrance to the far straight street.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S4",
+          "criterion": "During 5.0–7.958333 s, two rectangular white zone signs must stand on posts at the left and right curbs flanking the far straight street entrance, facing the intersection. Each must show a red-ringed circular '30' symbol and a lower zone legend at reference-consistent scale and legibility. Preserve the visible lower-legend markings; exact lettering is required only to the extent actually resolved on that sign's front face in the native reference, without requiring greater legibility than the source.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S4",
+          "criterion": "During 5.0–7.958333 s, the far-left island post just beyond the bollard row must carry a red-bordered white circular '30' sign above a blue circular mandatory bicycle-route sign, with both front faces toward the ego approach.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Corner Frontages and Perimeter Enclosure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.0 s, the near-left corner must have a multi-story commercial/office building bordering the sidewalk, with a ground-floor shopfront, illuminated white fascia lettering, and a blue projecting corner sign. During 0.0–2.0 s, this shopfront's sidewalk edge must have a longitudinal row of short vertical grey metal bollards between the utility cabinet and corner curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a multi-story rectangular slab building must stand at the far-left corner across the left cross street from the near-left building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a continuous open, see-through perimeter fence must line the inner edge of the far-right sidewalk along both the right cross street and the right side of the far straight street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Bollards and Cycle Barriers",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "The left branch's roadside-separation layout must have a longitudinal row of short upright posts along the far-left boundary beside the rail alignment, in front of the across-left building, during 4.0–7.958333 s. During that interval, a low railing with horizontal members must also be present farther along the left branch, behind the nearer post alignment. During 1.5–5.5 s, the near-left pedestrian/cycle crossing mouth immediately behind the waiting cyclist must remain open asphalt, without extending a tall post row to the near-left corner.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "During 0.0–0.8 s, rounded metal U-shaped barrier hoops must stand on the near-right sidewalk corner to the right of the near-right green signal pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.8
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "During 5.0–7.958333 s, a longitudinal row of rounded metal cycle barriers/racks must occupy the right curbside roadway edge at the far straight street entrance. A single red-and-white diagonally striped warning marker must be attached at the installation’s near, intersection-facing end, as visible in the reference. The number or identity of small unresolved objects farther down the street is not specified.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Vehicle Traffic Layout and Maneuvers",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the ego vehicle must advance from the near approach through the intersection along the straight corridor toward the far straight street mouth, without turning into either cross street or reversing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "D1",
+          "criterion": "During 0.0–0.5 s, a light-grey/silver lead car must occupy the straight lane ahead of the ego. It must drive straight across the junction into the outgoing right-hand lane of the far street during 0.0–5.0 s, then continue steadily deeper along that lane through 7.958333 s without stopping or drifting toward the opposing lane in the final second.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "During 0.0–0.5 s, a grey SUV must occupy the near approach’s right-turn lane, laterally to the right of the straight lane occupied by the silver lead car. During 0.0–3.0 s, that SUV must turn right into the right cross street and completely clear the right image edge approximately during 2.25–3.0 s. The silver lead car only locates the adjacent straight lane; its presence is outside this criterion's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S6",
+          "criterion": "At the opening, the receding silver lead car must substantially occlude the fronts of the leading oncoming blue hatchback and dark station wagon in the far opposing corridor. At 0.5 s, at least one oncoming front/headlight region must already be partly exposed to the lead car’s image-left. Do not require both oncoming fronts to remain completely concealed through 0.75 s, and do not assign a frame-exact first-emergence instant to either actor. Assess only occlusion and emergence between these vehicles when they are present; permanent vehicle omissions are outside this criterion's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "During 2.75–6.35 s, the oncoming blue compact hatchback must approach from the far street’s opposing corridor and turn left across the ego’s front into the right cross street. During 2.75–3.75 s, it must be image-right of the straight-moving dark station wagon. It must be present in the far-approach/intersection region during 3.75–4.5 s, cross the ego’s front approximately during 3.75–5.75 s, and completely clear the right image edge approximately during 6.0–6.35 s. The lateral comparison applies when the dark station wagon is present; assess the blue hatchback's placement, not the wagon's presence or movement.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 6.35
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "During 2.75–5.65 s, the dark station wagon must approach from the far opposing lane and travel straight through the junction toward the ego’s left. It must be present in the far-approach/intersection region during 3.75–4.5 s, stay on the roadway image-right of the waiting left-corner cyclist with clear lateral separation, and clear the lower-left edge approximately during 5.5–5.65 s. Its route must not swerve toward the cyclist or turn into a cross street.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 5.65
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "D1",
+          "criterion": "During its visible approach and passage in 3.0–7.35 s, the white panel van must follow the dark station wagon through the far opposing corridor without overtaking it. The van must be present in the far-approach/intersection region during 3.75–4.5 s and remain behind the wagon during their visible approach in 3.75–5.25 s. It must advance straight through the junction during 4.0–7.35 s, display illuminated white front headlights during 4.0–6.5 s, pass close alongside the ego’s left approximately during 6.25–7.25 s, and clear the left edge approximately during 7.0–7.35 s. Keep its route within the opposing corridor without lateral weaving into the ego’s outgoing lane. When the van's own route and timing are correct, omission or incorrect movement of the dark station wagon is not an error in this criterion.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.35
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "D1",
+          "criterion": "By about 5.75 s, the trailing dark compact must be visible behind the white panel van on the opposing approach. During 5.75–7.958333 s, it must continue straight through the junction along the ego’s front-left side, follow the van without overtaking, remain present during 6.0–7.958333 s, and reach the lower-left foreground by the final frame. Its path must stay in the opposing corridor without weaving into the ego’s outgoing lane; it must remain distinct from distant curbside vehicles and the left-branch waiting cars. When the compact's own route and timing are correct, omission or incorrect movement of the white panel van is not an error in this criterion.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "During 1.5–7.958333 s, two headlight-lit passenger cars must be staged on the roadway-level approach of the oblique left branch, between the near-left building/curb and the bollard-lined corridor, image-left of that corridor rather than on the island side or a raised sidewalk. During 2.0–4.25 s, they must wait outside the intersection, and no motor vehicle or tram may enter from that branch to cross left-to-right. Their apparent lateral movement with the advancing camera must not be treated as an entry into the junction.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Vehicle Lighting States",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "D2",
+          "criterion": "The foreground grey SUV must show illuminated red left and right rear lamps together with its high-mounted center third brake lamp during 0.0–2.25 s. During 1.0–2.0 s of its right turn, its right rear lamp cluster must also show an illuminated amber/yellow right indicator, either flashing with lit phases or continuously illuminated. Assess only rear-lamp operation when the foreground grey SUV is present; vehicle presence and the right-turn route are outside this criterion's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Pedestrians, Cyclist, and Crossing Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "D3",
+          "criterion": "During 1.25–4.75 s, the pedestrian beside the near-left signal pole, on the sidewalk curb image-left of the waiting cyclist, must remain stationary without stepping into or crossing the left cross street or ego approach. During 1.25–4.5 s, this pedestrian must hold an open dark umbrella overhead.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D3",
+          "criterion": "During 0.0–4.75 s, the foreground cyclist astride a bicycle at the near-left crossing edge must wait stationary relative to the curb and crossing, without riding across the left branch or into the ego lane. During 1.625–5.75 s, this crossing group must contain exactly one cyclist and exactly one bicycle, with no second cyclist or bicycle regardless of whether the dark-clothed walking pedestrian or accompanying small dog behind and to the right of the waiting cyclist is present.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D3",
+          "criterion": "During 1.625–5.75 s, the left-branch crossing must include a dark-clothed walking pedestrian behind and to the right of the waiting cyclist, accompanied by a small dog visible during 1.625–4.5 s. During 1.75–4.75 s, the pedestrian must progress leftward from near the bollard-lined island toward the near-left sidewalk. During 2.0–5.5 s, the crossing user or users must remain clearly separated farther back along the crossing from the waiting bicycle, with intervening open crossing pavement rather than crowding immediately against its rear wheel.",
+          "time_scope": {
+            "start_s": 1.625,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "During 4.0–7.958333 s, two pedestrians must wait together on the far-left sidewalk corner at the narrow forward-street entrance, beside the curved signal pole with the lower red head, without stepping into the roadway. Keep their position fixed relative to this corner while allowing normal traffic occlusion; do not require them to remain on one image side of the pole as the ego advances.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S6",
+          "criterion": "During 0.0–3.0 s, the mustard-coated pedestrian carrying a white shopping bag must be at the right-side sidewalk/curb edge and leave the right image edge by approximately 2.5 s, rather than remain in the middle of the right cross-street carriageway in front of the far-right green signal pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During 0.75–4.75 s, the light-clothed pedestrian must walk rightward along the raised far-right fenced sidewalk behind the curb, pass beside the tall white lamppost approximately during 3.0–3.4 s without entering the right-branch roadway, and leave the right image edge approximately during 4.5–4.75 s. The lamppost passage is a sidewalk-route landmark; no specific front-to-back occlusion ordering with the pole is required.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D3",
+          "criterion": "During 1.75–6.0 s, the dark-clothed pedestrian with a light backpack must walk rightward from nearer the far-right corner while the blue-coated/skirted pedestrian farther along the fence walks leftward, reversing their left-to-right order around 5.0–5.75 s. During 3.0–7.958333 s, both must follow a fence-parallel route within the raised sidewalk corridor immediately in front of the right cross-street fence and behind the roadway curb, rather than drift away from that corridor or enter the roadway.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "case_id": "it2c_071",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During ego travel throughout 0–8 seconds, preserve the calibration-defined road-projected rear-axle origin and a road-supported attitude, without unsupported floating, sinking or overturning. The local road need not lie at world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 2.1 seconds, the recording vehicle creeps very slowly straight ahead at the entrance to a broad urban roundabout, with the front of the recording vehicle at the broken white give-way line.\n\nText: From about 2.1 to about 4.8 seconds, the recording vehicle increases the creep to walking pace and then a slow forward roll, bearing gently right to join the outer circulating lane behind and to the right of the dark crossover.\n\nText: From about 4.8 to 8 seconds, the recording vehicle ends the gentle rightward entry manoeuvre and follows a sustained left curve counter-clockwise around the grass island, remaining in the outer circulating lane behind and to the right of the dark crossover."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Across 0–8 seconds, all applicable participants and structures avoid obvious unintended solid-body interpenetration, both between entities and between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid geometry.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all non-ego travelling vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident wheel floating or embedding. Parked objects are not assigned invented travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The dark crossover travels left to right along the circulating roadway across the recording vehicle's approach."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout eligible presence and motion intervals within 0–8 seconds, participants including the ego rig maintain continuous world position, orientation and physical scale, including through occlusion, without unsupported teleportation, rotational jumps or resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nText: The white compact hatchback continues away along the tree-lined street beyond the island, becoming small among the distant cars and briefly disappearing behind the passing dark crossover."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates rather than following the camera, drifting or toggling without explanation. Projection changes, normal occlusion and leaving the field of view are permitted.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Roundabout Roadway, Connections and Entry Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the broad circulating roadway wraps around a low grass island ahead-left, whose raised kerb separates the island from the road; the roadway provides an island-side inner path and a building-side outer path, and broken white markings curve along the circulating roadway between those two paths.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Grass island and raised perimeter across the lower-left and centre, with circulating asphalt between the island and the opposite buildings.\n\nFirst frame: Separated white divider segments across the foreground asphalt, curving around the island toward the opposite frontage."
+        },
+        {
+          "id": "CP_d987da9e39a0711c06c32fcc",
+          "criterion": "At time zero, the narrower street beside the beige apartment block connects to the roundabout through an open roadway mouth between the near-right pavement corner and the white-outlined corner space holding the two green wheeled bins beside that entrance; preserve both the branch connection in the road surface and the marked bin space.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Two green wheeled bins stand farther ahead in a white-outlined corner space, beside the entrance to a narrower street rising to the right.\n\nFirst frame: The side-street asphalt mouth lies beyond the two green bins and before the rounded near-right corner, beneath the beige block and parked grey SUV.\n\nFirst frame: Green bins and their corner pavement/road markings below the beige building, beside the uphill-street mouth."
+        },
+        {
+          "id": "CP011",
+          "criterion": "At time zero, an open onward street extends beyond the grass-island tip between the low glazed frontage on the left and the red-brown corner building on the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central street corridor beyond the island tip, between the receding left frontage and the left flank of the red-brown corner building."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At time zero, short, wide, separated white give-way dashes extend diagonally across the ego entry from the right kerb toward the ego front, distinct from the solid white edge line following the rounded right kerb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-right approach: broad separated give-way dashes and the separate continuous line beside the rounded pavement."
+        }
+      ]
+    },
+    {
+      "id": "RB_crossing",
+      "title": "Side-street Entrance: Crossing, Sign and Roadside Objects",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "At time zero, zebra stripes span the uphill right-hand side-street mouth between its pavement corners, rather than belonging to the main circulating lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Exposed zebra stripes across the branch mouth beyond the rounded near-right corner, beside the green bins and below the grey SUV."
+        },
+        {
+          "id": "CP017",
+          "criterion": "At time zero, the pole-mounted blue square sign at the near side of the right-hand side-street crossing presents a recognizable white-triangle pedestrian-crossing face to the ego view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Blue pedestrian-crossing sign immediately left of the near-right recycling containers, above the crossing corner."
+        },
+        {
+          "id": "CP_c362e4f090c31e2f5ece87fe",
+          "criterion": "During approximately 4.5-6.5 seconds, once the recycling containers and parked cars no longer screen the uphill street's far side, the orange temporary barriers border the disturbed strip beside the pavement on the side of the uphill street opposite the building-side kerb. Preserve this roadside barrier-and-work-strip boundary.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A dark hatchback stands beside orange temporary barriers on the opposite side, with white vans and a dark green car farther uphill.\n\nText: The orange barriers border a disturbed strip beside the pavement.\n\nText: The recycling containers, side-street crossing, green bins and orange barriers progressively pass out to the right as the recording vehicle curves left around the island, rather than turning into the uphill street."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At time zero, three tall dark-blue recycling containers stand together on the near-right mosaic pavement, each with a coloured opening near its rounded top (blue, green and yellow); during the entry and the later left curve they slide towards and beyond the right edge and are out of view by the end, rather than staying ahead or moving into the roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Three tall dark-blue recycling containers stand together on the near-right mosaic pavement, with blue, green and yellow openings near the rounded tops.\n\nText: The recycling containers, side-street crossing, green bins and orange barriers progressively pass out to the right as the recording vehicle curves left around the island, rather than turning into the uphill street.\n\nFirst frame: Near-right foreground mosaic pavement with the three dark-blue containers and their coloured openings."
+        }
+      ]
+    },
+    {
+      "id": "RB_left",
+      "title": "Building Frontages Framing the Roundabout",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "At time zero, the left-side complex has a balcony tower above a long low glazed frontage, with the pale rectangular building behind that frontage; the pale building does not replace or interrupt the foreground glazed band at the pavement line.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left third: tall balcony tower, continuous low glazed frontage receding toward the central street, and pale rectangular building rising behind the frontage."
+        },
+        {
+          "id": "CP_d62a7a020f4ae007a31a409e",
+          "criterion": "At time zero, the green-grey tower on the left presents a broad frontage of stacked recessed balconies toward the roundabout. Preserve this principal balcony-bearing face above the long low glazed building.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: On the left, a green-grey balcony tower rises over a long, low glazed frontage, with a pale rectangular building farther behind.\n\nFirst frame: Broad green-grey tower face with repeated recessed balcony openings above the low glazed frontage at the left of I0."
+        },
+        {
+          "id": "CP_89a9cc89aa41001a52f28591",
+          "criterion": "At time zero, the red-brown corner building's road-facing ground floor keeps its glazed lower storey above the bright red shop frontage, and the red frontage wraps around the corner onto both road-facing sides beneath the blue sign.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A bright red frontage wraps around the corner beneath a blue sign.\n\nFirst frame: Broad red shopfront fascia and ground-floor panels on the two exposed faces of the red-brown corner building.\n\nText: Across the roundabout, a tall red-brown building has regular small windows, external air-conditioning units and a glazed lower floor supported by repeated curved concrete brackets."
+        },
+        {
+          "id": "CP_i3_4e391e88db1fc9d267b7",
+          "criterion": "At time zero, the beige apartment block's turquoise vertical strip runs down its balcony storeys and stops at the matching turquoise trim above the ground floor, rather than continuing downward across the ground-floor shopfront toward the green bins.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Immediately to the right, a beige apartment block has long stacked balconies, a turquoise vertical strip and matching turquoise trim above the ground floor.\n\nFirst frame: Beige apartment block immediately right of the red-brown building, above the two green bins: the turquoise vertical strip descends the corner balcony storeys and merges into the turquoise trim above the ground floor; beneath that trim the red-white shop fascia, shop windows and beige ground-floor pillar carry no turquoise strip."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Ego Entry and Crossover Interaction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "The ego keeps moving throughout 0–8 seconds: it creeps very slowly straight ahead until about 2.1 seconds; during about 2.1–4.8 seconds it increases to walking pace and a slow roll, bearing gently right into the outer circulating lane rather than the uphill street; from about 4.8 seconds it follows a sustained counter-clockwise left curve around the island, slowly and without stopping or changing lanes, through the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.1 seconds, the recording vehicle creeps very slowly straight ahead at the entrance to a broad urban roundabout, with the front of the recording vehicle at the broken white give-way line.\n\nText: From about 2.1 to about 4.8 seconds, the recording vehicle increases the creep to walking pace and then a slow forward roll, bearing gently right to join the outer circulating lane behind and to the right of the dark crossover. The rightward movement is the entry manoeuvre into the roundabout, not a turn into the uphill side street.\n\nText: From about 4.8 to 8 seconds, the recording vehicle ends the gentle rightward entry manoeuvre and follows a sustained left curve counter-clockwise around the grass island, remaining in the outer circulating lane behind and to the right of the dark crossover. The recording vehicle continues at a slow speed without stopping, changing lanes or overtaking."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During approximately 0–2.1 seconds, the dark crossover enters from the left and travels left to right across the ego approach while the ego yields. It then turns away around the island nearer the grass and remains ahead-left through the end, with the ego following behind and to its right with a gap, without overtaking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Meanwhile, a dark crossover with silver roof rails, silver window edging and illuminated front lamps enters from the left. The dark crossover travels left to right along the circulating roadway across the recording vehicle's approach. The recording vehicle yields to the dark crossover while maintaining the very slow forward creep.\n\nText: The dark crossover continues across the approach, turns away around the island and presents the dark rear window and red rear lamps. The dark crossover travels nearer the grass while the recording vehicle advances along the outer part of the roadway, leaving a following gap without overtaking.\n\nText: From about 4.8 to 8 seconds, the recording vehicle ends the gentle rightward entry manoeuvre and follows a sustained left curve counter-clockwise around the grass island, remaining in the outer circulating lane behind and to the right of the dark crossover."
+        },
+        {
+          "id": "CP024",
+          "criterion": "After the dark crossover turns away around the island during approximately 2.1-8 seconds, its rear face shows red rear lamps as that face becomes visible, and from about 4.5 seconds intermittent amber flashes appear at its left rear corner and recur through the late circulating phase.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Meanwhile, a dark crossover with silver roof rails, silver window edging and illuminated front lamps enters from the left.\n\nText: The dark crossover continues across the approach, turns away around the island and presents the dark rear window and red rear lamps.\n\nText: By about 4.5 seconds, intermittent amber flashes are visible beneath the dark crossover's left rear lamp.\n\nText: The dark crossover remains ahead-left near the island, with red rear lamps visible and the left rear indicator flashing intermittently."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During approximately 0-2.1 seconds, the dark vehicle crossing the ego approach from the left appears as a complete passenger crossover of ordinary apparent size on the circulating roadway at ordinary junction distance, rather than an oversized flat-fronted box vehicle occupying the immediate foreground beside the ego path.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.1
+          },
+          "input_basis": "Text: Meanwhile, a dark crossover with silver roof rails, silver window edging and illuminated front lamps enters from the left. The dark crossover travels left to right along the circulating roadway across the recording vehicle's approach.\n\nFirst frame: Whole circulating roadway at time zero contains no crossover; only the white hatchback, parked cars and far-side traffic.\n\nFirst frame: Consecutive-frame burst at t=1.0: crossing vehicle scale relative to the ego hood and its roof rails / window edging."
+        }
+      ]
+    },
+    {
+      "id": "RB_departure",
+      "title": "Onward-street Traffic and Far-side Parked Row",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_i3_e480b9a8b164b7b9f904",
+          "criterion": "From its initial rear-facing position immediately ahead of the ego entry, the white compact hatchback travels away-left into the street beyond the island during approximately 0-4.8 seconds, receding among the more distant vehicles. The passing dark crossover hides it only briefly: before about 4.8 seconds the hatchback is visible again from behind, smaller, continuing away along the tree-lined street beyond the island.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.8
+          },
+          "input_basis": "First frame: White hatchback near the island tip immediately ahead of the ego approach, presenting its rear.\n\nText: A white compact hatchback immediately ahead, showing the rear window and upright rear lamps, travels away towards the left and continues into the street beyond the end of the island. The white hatchback becomes smaller among the more distant vehicles.\n\nText: The white compact hatchback continues away along the tree-lined street beyond the island, becoming small among the distant cars and briefly disappearing behind the passing dark crossover."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During approximately 0-2.1 seconds, a small dark car moves leftward along the far roadway behind the grass island, followed by a pale-silver estate and then a white panel van; during approximately 2.1-4.8 seconds the estate and following van continue leftward, with the van passing beyond the far-left image edge toward that interval's end, while the white vans and dark cars standing along the far-side kerb remain parked.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.8
+          },
+          "input_basis": "Text: A small dark car moves leftward on the far roadway behind the grass, followed by a pale silver estate car, with a white panel van approaching behind the pale silver estate car.\n\nText: Across the grass, the pale silver estate car and following white panel van continue leftward, with the white panel van passing beyond the far-left edge towards the end of the interval.\n\nText: Additional white vans and dark cars stand along the far-side kerb."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During approximately 4.8–8 seconds, the red compact car advances toward the roundabout along the far-side carriageway and travels leftward beyond the grass island and planted strip relative to fixed road landmarks.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The red compact car with headlights advances towards the roundabout along the far-side carriageway and travels leftward beyond the grass and planted strip."
+        }
+      ]
+    },
+    {
+      "id": "RB_parked",
+      "title": "Kerbside Parked Row and Signalling",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "criterion": "Initially, the silver sedan, dark-blue estate and pale-silver compact form a row along the same kerb beneath the red frontage, in that order from the uphill-street end toward the onward street, with their wheels on the asphalt side of the kerb and the raised pedestrian pavement behind them. Throughout 0-8 seconds they remain parked there; the compact does not pull into the circulating lane when its later indicator flashes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Three cars beneath the central red frontage: silver sedan nearest the beige-block corner, dark-blue estate to its left, and pale-silver compact farther left toward the onward street.\n\nText: A silver sedan, a dark blue estate car and a pale silver compact car remain parked along the kerb beneath the red frontage.\n\nText: Beneath the red frontage, the parked silver sedan, dark blue estate car and pale silver compact car remain at the kerb.\n\nText: The pale silver compact car stays by the kerb without a visible pull-out into the circulating lane. The silver sedan and dark blue estate car remain fixed against the frontage; the changing apparent size and position result from the recording vehicle's approach and left curve.\n\nFirst frame: Silver sedan and dark blue estate beneath the red frontage, with asphalt beneath their wheels and the raised pavement behind."
+        },
+        {
+          "id": "CP029",
+          "criterion": "From about 5.5 seconds through the end, intermittent amber flashes are visible at the left rear corner of the pale-silver compact beneath the red frontage when that corner is exposed.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.5 seconds onward, amber flashes can also be seen at the pale silver compact car's left rear corner."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Onward-street Corridor Roadside Objects and Late-view Elements",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "In the approximately 4.8–8 second onward-street view, a narrow planted strip containing mostly bare trees separates portions of the roadway, rather than placing all such trees only on an outer building-side pavement.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pale rectangular building rises behind the frontage, and mostly bare trees occupy a narrow planted strip separating portions of the roadway farther ahead."
+        },
+        {
+          "id": "CP_9ff23128a4403356b233af5a",
+          "criterion": "During approximately 4.8-8 seconds, judge the exposed gaps of the onward-street corridor: where the trees and poles leave the farther corridor visible, a white-and-yellow bus body with a dark window area must be discernible farther back; if those gaps expose the corridor and contain no such large white-and-yellow body, the bus is missing. Partial screening by trees and poles is allowed as context, and no precise bus motion is required.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white-and-yellow bus with a dark window area is visible farther back, partly screened by trees and poles that make movement of the bus difficult to distinguish."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During approximately 4.8-8 seconds, a pale column-like structure with a broad flared top stands on the right pavement beyond the pale silver compact car, becoming clearer as the ego vehicle approaches; it is a static roadside structure, not a vehicle or a tree.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pale column-like structure with a broad flared top stands farther along the right pavement beyond the pale silver compact car, becoming clearer as the recording vehicle approaches."
+        },
+        {
+          "id": "CP032",
+          "criterion": "Small green traffic-signal aspects are visible farther along the onward street beyond the roundabout during about 4.8-8 seconds, while no traffic signal controls the ego vehicle's give-way entry at the roundabout; ordinary slender streetlight poles along the street are not traffic signals.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Small green traffic-signal aspects are visible farther along the street, beyond the roundabout rather than at the recording vehicle's entry.\n\nText: Small green signal aspects remain visible down the street.\n\nFirst frame: Onward-street gap left of the red-brown corner building and the entry area bottom centre/right: give-way dashes only, no signal head at the ego entry."
+        },
+        {
+          "id": "CP038",
+          "criterion": "The tall rectangular advertising panel beside the opposite (far-side) pavement of the onward street, together with the parked dark two-wheeler and the short red-and-white post next to it, remains in place beside that pavement throughout 0-8 seconds, including the late onward-street corridor view, while traffic moves past it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall rectangular advertising panel stands beside the opposite pavement, near a parked dark two-wheeler.\n\nText: The dark two-wheeler remains parked near the advertising panel and a short red-and-white post, with parts of the two-wheeler obscured as the dark crossover passes across the view.\n\nText: Slim poles, advertising panels and blue-and-white roadside signs stand beside the pavements.\n\nFirst frame: Left onward-street corridor at time zero: framed white advertising board on the far sidewalk in front of the long glazed frontage, with a dark two-wheeler and a short red-and-white post at its base."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Pedestrians: Side-street Crossing with Carried Items and Frontage Pavement Figures",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "criterion": "From time zero to about 5.5 seconds, the burgundy-jacket pedestrian in tan trousers walks diagonally from beside the green bins across the uphill side-street mouth toward the near-right kerb, along the roundabout side of the zebra crossing and to the right of the ego course. The pedestrian reaches the kerb around 5.3 seconds and passes beyond the right image edge by about 5.5 seconds as the ego travels to the pedestrian's left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Burgundy-clothed pedestrian beside the green bins at the building-side end of the right-hand branch mouth.\n\nText: A pedestrian wearing a burgundy hooded jacket, tan trousers and dark shoes walks rightward from beside the green bins, carrying a small white bag, and starts diagonally across the side-street mouth towards the near-right corner.\n\nText: The pedestrian in the burgundy hooded jacket continues diagonally across the side-street mouth towards the near-right kerb, walking along the roundabout side of the zebra crossing.\n\nText: The pedestrian in the burgundy hooded jacket remains to the right of the recording vehicle's course rather than crossing the main circulating lane directly in front of the hood.\n\nText: Around 5.3 seconds, the pedestrian in the burgundy hooded jacket reaches the kerb, and by about 5.5 seconds the pedestrian in the burgundy hooded jacket has passed beyond the right edge as the recording vehicle travels to the left of the crossing."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During the visible walk of the pedestrian in the burgundy hooded jacket and tan trousers from time zero to about 5.5 seconds, the small white bag remains hand-carried by that pedestrian. During approximately 2.1–4.8 seconds, the same pedestrian takes alternating leg steps while the bag swings beside that pedestrian's hip, rather than translating as a rigid standing figure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A pedestrian wearing a burgundy hooded jacket, tan trousers and dark shoes walks rightward from beside the green bins, carrying a small white bag, and starts diagonally across the side-street mouth towards the near-right corner.\n\nText: The tan trouser legs alternate through visible steps, dark shoes have pale soles, and the small white bag swings beside the pedestrian's hip.\n\nText: A dark pack rests against the back of the pedestrian in the burgundy hooded jacket, separate from the small white hand-carried bag.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During the visible diagonal walk of the pedestrian in the burgundy hooded jacket and tan trousers from time zero to about 5.5 seconds, a dark pack rests against that pedestrian's back, separate from the small white bag carried in the hand.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A dark pack rests against the back of the pedestrian in the burgundy hooded jacket, separate from the small white hand-carried bag."
+        },
+        {
+          "id": "CP037",
+          "criterion": "From about 2.1 seconds through the end, two dark-clothed pedestrians are distinguishable on the pavement beneath the red frontage beyond the dark blue estate car; neither steps into the roadway and both remain beside the frontage at the end.",
+          "time_scope": {
+            "start_s": 2.1,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two dark-clothed pedestrians become more distinguishable on the pavement beyond the dark blue estate car, although the parked vehicles still obscure parts of the lower bodies.\n\nText: A pedestrian in a longer dark coat is nearer the kerb, while a taller pedestrian in a shorter dark jacket and blue trousers is closer to the building. Neither dark-clothed pedestrian steps into the roadway, and both dark-clothed pedestrians remain visible beside the frontage at the end."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "case_id": "it2c_088",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described ego travel during 0–8 s, the ego rig maintains a road-supported position and attitude, with its calibrated origin at the rear-axle centre projected onto the local road, rather than floating, sinking or overturning. This does not require a fixed global world height.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.6 seconds, the recording vehicle travels straight at a moderate city speed along the right-hand side of a level, two-way urban road, approaching and passing a large white box truck parked along the right kerb.\n\nText: From about 2.6 to 4.9 seconds, the recording vehicle continues straight towards the pedestrian crossing at a moderate city speed and starts easing down as the stationary black motorcycle grows nearer.\n\nText: From about 4.9 to 7 seconds, the recording vehicle decelerates from a moderate city speed to a slow speed while rolling straight along the right-hand part of the road towards the stationary black motorcycle.\n\nText: From about 7 to 8 seconds, the recording vehicle continues rolling straight towards the crossing and eases to walking pace as the black motorcycle begins moving slowly straight ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, applicable participants and solid environmental structures do not unintentionally interpenetrate; legitimate support, riding, holding and connections within one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal travel phases within 0–8 s, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road or access surfaces, without floating or sinking. Ego support is excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 2. Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road.\n\nText: Farther ahead, the white panel van moves out of the right-side parking access and swings leftward into the main road, well beyond the waiting motorcycle and crossing.\n\nText: The motorcycle advances a short distance, well under a car length, from the middle of the crossing towards the far edge, remaining in the recording vehicle's half of the road."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, applicable moving participants maintain continuous world position, heading and physical scale, including across occlusion, without unsupported teleportation, pose jumps or sudden resizing. A genuine abrupt maneuver is not automatically a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed scenery remains fixed in world coordinates, with camera-consistent parallax rather than camera-following motion, relative drift or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Road Corridor Surfaces, Crossing Markings and Sunlight Shadows",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero and through the approach to about 4.9 s, the level two-way grey carriageway provides room for traffic in both directions without any painted centre line; usable carriageway lies between raised pavements on both sides, and a continuous pale edging separates its right edge from the reddish block-paved roadside strip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.9
+          },
+          "input_basis": "First frame: Visible main carriageway between the raised left and right pavements, including the pale right edging and reddish strip leading to the truck; exclude the hood-covered foreground.\n\nText: The dry grey carriageway provides room for traffic in each direction without a painted centre line. A continuous pale edging separates the right side of the carriageway from a reddish block-paved roadside strip.\n\nText: From 0 to about 2.6 seconds, the recording vehicle travels straight at a moderate city speed along the right-hand side of a level, two-way urban road, approaching and passing a large white box truck parked along the right kerb."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 2.6–4.9 s, the pedestrian crossing is recognizable as broad white bars with conspicuous elongated red-painted portions.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 4.9
+          },
+          "input_basis": "Text: The crossing consists of worn broad white bars with conspicuous elongated red-painted portions."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 4.5–8 s, as the ego vehicle draws up to the pedestrian crossing, its broad white bars and elongated red-painted portions show a worn condition, with patchy wear and fading across the marking rather than crisp, uniformly saturated fresh paint.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The crossing consists of worn broad white bars with conspicuous elongated red-painted portions.\n\nText: The red-and-white crossing markings expand and move steadily towards the hood, and the motorcycle grows larger as the gap closes."
+        },
+        {
+          "id": "CP_9b086962fed6ed590cc242b9",
+          "criterion": "During the visible approach past the right-side compound, the pavement beside the small grey building forms a solid, physically supported walking surface, including at its exposed edge beside the roadside strip.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 5.75
+          },
+          "input_basis": "Text: Raised pavements run along both sides.\n\nText: The crossing links the left pavement beside the direction boards and shrubs to a broad light-coloured paved area on the right."
+        },
+        {
+          "id": "CP033",
+          "criterion": "Under bright sunlight the scene shows sharply defined cast shadows during the approach: during 0-2.6 s the parked white box truck's shadow stretches onto the adjacent carriageway, and during 2.6-4.9 s shelter and roadside pole shadows cross the right reddish strip and paved margins, while the open carriageway stays clearly brighter than shaded areas.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.9
+          },
+          "input_basis": "Text: Bright sunlight, a blue sky with faint pale streaks and sharply defined shadows make the open roadway much brighter than the shaded pavement beside the buildings.\n\nText: The truck remains on the roadside strip, and the truck's shadow stretches onto the adjacent carriageway.\n\nText: Sunlight illuminates the carriageway while shadows from the shelter and roadside structures cross the right paved margin.\n\nFirst frame: Dark shadow patch on the carriageway immediately left of the truck rear and a long lamp-shadow band across the right reddish strip."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Crossing Signage, Bus Stops and the Absence of Traffic Lights",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "During about 2.6–4.9 s, blue pedestrian-crossing signs flank the crossing. In the closer 4.9–7 s view, the blue sign on a red pole near the right kerb communicates pedestrian-crossing meaning through a recognizable crossing pictogram.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 7
+          },
+          "input_basis": "Text: Blue pedestrian-crossing signs flank the crossing ahead, and a more distant blue bus-stop sign and small red shelter stand along the left pavement.\n\nText: A blue pedestrian-crossing sign is mounted on a red pole close to the right kerb.\n\nTask instructions: 7. Traffic-control meaning: signs, signals, hand-held paddles, gestures, cones and markings must carry the meaning the text and the first frame give."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During about 2.6–4.9 s, two distinct bus-stop installations are identifiable: a nearer red-framed glass shelter with curved roof panels on the right pavement beyond the truck, and a separate small red shelter farther along the left pavement beyond the crossing; each is accompanied by a blue bus-stop sign.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 4.9
+          },
+          "input_basis": "Text: The pale building recedes behind the right side, exposing a red-framed glass bus shelter with adjoining curved translucent roof panels, a bench and a small blue stop sign on the right pavement.\n\nText: Blue pedestrian-crossing signs flank the crossing ahead, and a more distant blue bus-stop sign and small red shelter stand along the left pavement."
+        },
+        {
+          "id": "CP029",
+          "criterion": "No traffic lights exist at or beside the pedestrian crossing at any time during 2.6-8 s; the crossing is uncontrolled and identified only by the blue pedestrian-crossing signs on both sides.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: No traffic lights are visible at the crossing."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Left Side Access and Its Control Installation",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "During about 2.6–4.9 s, the left fence and shrub boundary opens into a short side access beside small grey utility structures, while the main road continues straight past that opening.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 4.9
+          },
+          "input_basis": "Text: On the left, the fence and shrubs give way to a short access beside small grey utility structures.\n\nText: The main roadway continues straight rather than turning towards the striped posts."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 2.6–4.9 s, the short left-side access is marked by upright red-and-white striped posts and railway-style crossbucks, with a recognizable red circular no-entry sign and white direction boards pointing left near the opening in the ego approach view; during about 7–8 s, while the ego vehicle creeps short of the crossing's near edge, the direction boards, no-entry sign and striped posts remain visible ahead on the left pavement in front of the shrubs.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: Upright red-and-white striped posts and railway-style crossbuck signs mark the side access, with a small yellow board mounted above the shrubs nearby.\n\nText: A red circular no-entry sign and white left-pointing direction boards stand near the access.\n\nText: At the end, the recording vehicle is still creeping short of the near edge of the crossing, behind the slowly moving motorcycle, without coming to rest or steering around the motorcycle.\n\nText: Across the road, the left pavement continues past the direction boards, no-entry sign and striped posts in front of the shrubs.\n\nText: The crossing links the left pavement beside the direction boards and shrubs to a broad light-coloured paved area on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Corridor Enclosure, Roadside Lining and Right Frontage Order",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "At time zero, fenced dense vegetation borders the left pavement, while the right frontage consists of a tall pale ribbed building stepping down farther along the road to a lower rectangular section with rows of dark windows.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left pavement and wire fence with dense vegetation behind; right tall ribbed frontage and its lower windowed continuation beside and beyond the white truck."
+        },
+        {
+          "id": "CP_7931737b7a53297e96090580",
+          "criterion": "At time zero, dense trees form a substantial backdrop beyond the pedestrian crossing and right-side parking area, visually enclosing the far end of the visible road corridor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Native distant approach around and beyond the crossing, including the continuous-looking tree backdrop behind the right parking frontage and the far roadway.\n\nText: Farther ahead on the right, a wide paved entrance connects the main road to a parking area holding rows of white, silver, dark and red vehicles, with dense trees behind the compound and parking area."
+        },
+        {
+          "id": "CP030",
+          "criterion": "Red streetlamps with tall curved stems and drooping heads repeat along both the left and the right pavement through the whole approach, as ordinary roadway lighting rather than traffic control.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A slender pale mast rises above the vegetation, and red streetlamps with tall curved stems and drooping heads repeat along both pavements.\n\nFirst frame: Near red curved-stem lamp on the left pavement and one on the right in front of the ribbed building, with further lamps receding on both sides; slender pale mast above the left vegetation."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During about 2.6-4.9 s, once the pale ribbed frontage and its lower dark-window section have receded behind the ego vehicle, the right side beyond the red-framed bus shelter shows only the low fenced compound (grey structure, canopy, vessels, stack); no multi-storey building with rows of dark windows stands beyond the shelter.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 4.9
+          },
+          "input_basis": "Text: The pale building recedes behind the right side, exposing a red-framed glass bus shelter with adjoining curved translucent roof panels, a bench and a small blue stop sign on the right pavement.\n\nFirst frame: Right side near-to-far order: ribbed facade, then lower rectangular section with rows of dark windows, then the parked truck; the bus shelter lies beyond all of these."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Right Roadside Entrance, Compound and Parked Rows",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "During about 4.9–7 s, the crossing connects the left pavement to the broad light-coloured paved frontage on the right. Immediately beyond the crossing, the right kerb turns into a genuine vehicle connection between the main road and the populated parking area, with short pale cylindrical bollards bordering the pavement.",
+          "time_scope": {
+            "start_s": 4.9,
+            "end_s": 7
+          },
+          "input_basis": "Text: Farther ahead on the right, a wide paved entrance connects the main road to a parking area holding rows of white, silver, dark and red vehicles, with dense trees behind the compound and parking area.\n\nText: The crossing links the left pavement beside the direction boards and shrubs to a broad light-coloured paved area on the right. The right kerb turns into the parking entrance immediately beyond the crossing, where short pale cylindrical bollards border the pavement.\n\nText: White vans and dark blue and grey cars fill the rows behind and alongside the near parked cars."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During about 2.6–7 s, the light-grey structure, the open-sided metal canopy, the tall silvery cylindrical vessels and the narrow upright stack form one roadside installation group on the grassed area behind the roadside fence line beyond the right bus shelter, rather than unrelated objects scattered outside that area; during the later part of that approach, about 4.9–7 s, the small grey building and the open-sided metal canopy occupy the near side of the right-hand parking entrance immediately beyond the pedestrian crossing.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 7
+          },
+          "input_basis": "Text: Beyond the shelter, a low fenced compound contains a light grey structure, an open-sided metal canopy, several tall silvery cylindrical vessels and a narrow upright stack.\n\nText: The small grey building and metal canopy occupy the near side of the entrance, with a yellow rectangular box on thin legs and blue and yellow containers beside the wall.\n\nText: The right kerb turns into the parking entrance immediately beyond the crossing, where short pale cylindrical bollards border the pavement."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During about 4.9-8 s, the right-side parking area holds stationary parked rows: a bright red hatchback stands side-on facing left behind the low stone border, a white hatchback is parked beside it, and white vans with further light and dark cars fill the rows behind.",
+          "time_scope": {
+            "start_s": 4.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: A bright red hatchback stands side-on behind a low stone border, facing left, with a white hatchback parked beside the red hatchback. White vans and dark blue and grey cars fill the rows behind and alongside the near parked cars.\n\nText: Rows of parked cars, including the bright red hatchback, the adjacent white hatchback and the greenish grey compact car, remain beside the low fenced compound.\n\nFirst frame: Far right beyond the parked truck: small white and red parked car shapes on the right parking area."
+        },
+        {
+          "id": "CP_i3_576ec2e03a5323000e56",
+          "criterion": "During about 4.9–8 s, a greenish grey compact car, distinct in colour from the white hatchback and the white vans, stands parked in the right-side parking area close to the small grey building, nearer to that building than the bright red hatchback, and remains there through the end.",
+          "time_scope": {
+            "start_s": 4.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: A greenish grey compact car stands nearer the small grey building.\n\nText: A bright red hatchback stands side-on behind a low stone border, facing left, with a white hatchback parked beside the red hatchback. White vans and dark blue and grey cars fill the rows behind and alongside the near parked cars.\n\nText: Rows of parked cars, including the bright red hatchback, the adjacent white hatchback and the greenish grey compact car, remain beside the low fenced compound."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Ego Approach Past the Parked Truck and the Waiting Motorcycle",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "During 0–about 2.6 s, ego travels generally straight along the right-hand road half and passes the large white box truck on its left. The truck is parked on the reddish strip beside the raised right kerb, facing ego's travel direction, and its cab clears the right image edge near the end of this interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.6
+          },
+          "input_basis": "First frame: Near white box truck seen from behind on the right reddish roadside strip, with grey carriageway to its left and raised pavement to its right.\n\nText: From 0 to about 2.6 seconds, the recording vehicle travels straight at a moderate city speed along the right-hand side of a level, two-way urban road, approaching and passing a large white box truck parked along the right kerb.\n\nText: The white box truck stands on the reddish strip beside the raised right kerb, facing the same direction as the recording vehicle.\n\nText: The recording vehicle passes the truck on the left without leaving the generally straight route.\n\nText: Near the end of the interval, the truck's cab clears the right edge, revealing more pavement, a nearer red-framed shelter and the open area ahead."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During about 2.6–8 s, ego continues straight behind the motorcycle in the right-hand road half: it starts easing down during 2.6–4.9 s, slows further during 4.9–7 s and reaches walking pace during 7–8 s while continuing to roll rather than stopping or steering around the motorcycle. At the end, ego remains short of the crossing's near edge and approximately matches the motorcycle's pace, so their gap stops noticeably shrinking.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 2.6 to 4.9 seconds, the recording vehicle continues straight towards the pedestrian crossing at a moderate city speed and starts easing down as the stationary black motorcycle grows nearer.\n\nText: From about 4.9 to 7 seconds, the recording vehicle decelerates from a moderate city speed to a slow speed while rolling straight along the right-hand part of the road towards the stationary black motorcycle. The recording vehicle does not stop or steer around the motorcycle.\n\nText: From about 7 to 8 seconds, the recording vehicle continues rolling straight towards the crossing and eases to walking pace as the black motorcycle begins moving slowly straight ahead.\n\nText: The recording vehicle initially continues drawing closer, but the motorcycle and recording vehicle move at approximately the same walking pace in the final moments, so the gap between the motorcycle and recording vehicle stops noticeably shrinking.\n\nText: At the end, the recording vehicle is still creeping short of the near edge of the crossing, behind the slowly moving motorcycle, without coming to rest or steering around the motorcycle."
+        },
+        {
+          "id": "CP_9003958a0d3b5a429e894e70",
+          "criterion": "At the opening, the black motorcycle and seated rider occupy ego's road half on the crossing, farther ahead and much smaller than the parked white truck. It waits until about 7 s, then creeps straight within that half from mid-crossing towards its far edge during 7–8 s, well under a car length; despite its flashing amber left rear indicator during about 4.9–8 s, no left turn begins.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Small motorcycle/rider at the distant crossing near the central approach, compared with the much larger nearer white truck on the right.\n\nText: A small black motorcycle with a seated dark-clothed rider is already visible farther ahead in the recording vehicle's half of the road, on red-and-white pedestrian-crossing markings.\n\nText: The motorcycle stays in place while the recording vehicle draws closer.\n\nText: The rider remains seated on the stopped black motorcycle on the crossing, with the motorcycle slightly inclined to the rider's left and the rider's left foot lowered to the road.\n\nText: The motorcycle's left rear indicator flashes amber. The motorcycle remains stopped on the crossing until about 7 seconds.\n\nText: From about 7 to 8 seconds, the recording vehicle continues rolling straight towards the crossing and eases to walking pace as the black motorcycle begins moving slowly straight ahead. The motorcycle advances a short distance, well under a car length, from the middle of the crossing towards the far edge, remaining in the recording vehicle's half of the road. The motorcycle's left rear indicator continues flashing amber, but no left turn begins."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Opposing Traffic and Van Entry",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "From 0 to about 4.9 s, the dark blue passenger car approaches in the opposing road half, traverses the crossing during about 2.6–4.9 s, and passes ego on its left to leave through the lower-left image edge near 4.9 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.9
+          },
+          "input_basis": "Text: A dark blue passenger car approaches in the distance on the opposing side.\n\nText: The dark blue passenger car, showing a yellow front registration plate and narrow bright front lights, advances over the crossing in the opposing half of the road. Near the end of the interval, the dark blue passenger car passes the recording vehicle on the left and disappears through the lower left edge."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 2.6–8 s, the dark grey compact hatchback approaches behind the dark blue car in the opposing road half. During 7–8 s it advances onto the crossing approximately level with the slowly moving motorcycle; at the end it remains ahead-left of ego rather than passing alongside ego.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark grey compact hatchback follows farther back on the opposing side, with a smaller dark car more distant along the road.\n\nText: The dark grey compact hatchback continues approaching in the opposing half of the road.\n\nText: The dark grey compact hatchback with a yellow front registration plate advances onto the crossing in the opposing half of the road and draws approximately level with the slowly moving motorcycle. At the end, the dark grey compact hatchback remains ahead of the recording vehicle in the left part of the view rather than passing alongside the recording vehicle."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 2.6–4.9 s, the white panel van is staged at the farther right parking exit with its long side exposed and nose towards the road. During 4.9–7 s it swings leftward out, turns to face ego and joins the opposing stream behind the dark grey hatchback; its front appears to the motorcycle's left in the ego view before the nearer rider increasingly obscures part of it. During 7–8 s the van retains the ego-facing heading with partial rider occlusion.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther ahead, a white panel van is visible at the farther right-side parking access, partly screened by a low shrub, with a long white side and a nose pointing leftward towards the carriageway.\n\nText: Farther ahead, the white panel van moves out of the right-side parking access and swings leftward into the main road, well beyond the waiting motorcycle and crossing. The long white side becomes less exposed as the white panel van turns to face towards the recording vehicle and joins the opposing stream behind the dark grey compact hatchback.\n\nText: The van's front becomes visible to the left of the motorcycle before the rider increasingly obscures part of the van.\n\nText: Farther back, the white panel van faces towards the recording vehicle after turning out of the parking access and becomes partly hidden behind the rider."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Rider and Pedestrian Actions and the Motorcycle's Identifying Features",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "During about 2.6–4.9 s, the seated rider keeps the left foot lowered to the road while the stopped motorcycle inclines slightly to the rider's left. During 4.9–7 s, the left boot is planted beside the motorcycle and the rider faces along the road. During the 7–8 s advance, the rider remains seated facing forward with the left leg held low.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The rider remains seated on the stopped black motorcycle on the crossing, with the motorcycle slightly inclined to the rider's left and the rider's left foot lowered to the road.\n\nText: The rider remains seated facing along the road, with the rider's left boot planted beside the motorcycle and the rider's upper body nearly upright.\n\nText: The rider remains seated facing forward with the left leg held low beside the motorcycle."
+        },
+        {
+          "id": "CP026",
+          "criterion": "From around 7.2 s to the end, an orange-clad pedestrian is clearly visible beside the small grey building inside the paved entrance behind the bollards, stays off the carriageway and away from the crossing, and at some point during 7.2-8 s bends or leans toward the partly obscured pale two-wheeler beside them.",
+          "time_scope": {
+            "start_s": 7.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian wearing a bright orange upper layer over dark clothing and dark trousers becomes clearly visible beside the small grey building on the right around 7.2 seconds.\n\nText: The orange-clad pedestrian shifts the upper body leftward and leans forward beside a partly obscured pale two-wheeler within the paved entrance area behind the bollards, remaining away from the carriageway.\n\nText: The final view retains the slowly advancing motorcycle near the far side of the sunlit crossing, the approaching dark grey compact hatchback on the opposing side, the orange-clad pedestrian within the right-side entrance and the distant booth and small blue sign with the adjacent dark form still indistinct, while the recording vehicle follows at walking pace."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During about 4.9-8 s the black motorcycle shows a large black rear luggage box with a conspicuous bright green outline across its back, and the seated rider wears a white helmet with dark markings and dark upper clothing.",
+          "time_scope": {
+            "start_s": 4.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: A large black rear luggage box has a conspicuous bright green outline across the back. Beneath the luggage box are a red rear lamp, a yellow registration plate and a broad rear tyre, with bright metal exhaust fittings on the motorcycle's right side.\n\nText: The closer view reveals a white-and-black helmet, a black jacket, blue jeans and dark footwear."
+        }
+      ]
+    }
+  ]
+}

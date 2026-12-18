@@ -1,0 +1,418 @@
+{
+  "case_id": "it2c_069",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8 s travel, the ego vehicle keeps road-relative support and attitude as visible in the rendered views, with the body resting on the bridge or street surface it travels over, allowing local slopes without unsupported floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nText: From 0 to about 3.2 seconds, the recording vehicle travels straight ahead at a slow pace along the right-hand traffic lane of a bridge\n\nText: From about 3.2 to 6 seconds, the recording vehicle continues straight at a slow pace toward the far bridge exit\n\nText: From 6 to 8 seconds, the recording vehicle continues straight at a slow pace through the bridge exit"
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid-Body Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable scene participants and structures avoid obvious unintended solid-body interpenetration, whether between participants, between participants and the environment, or accidentally between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from modeling errors that cause persistent passage through solid bodies.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Realise every stated condition, including counts, relative positions and order. Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During their source-supported normal travel phases within 0–8 s, all non-ego vehicles and two-wheelers remain supported by their corresponding road or cycle-track surfaces, including local slopes, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road.\n\nText: The white boxy van continues slowly ahead.\n\nText: A cream-coloured motor scooter approaches in the opposing lane beside the central island.\n\nText: The beige-jacketed cyclist and pale-blue-shirted cyclist continue along the red cycle track beyond the right-hand paved separator."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "During applicable participant motion within 0–8 s, world positions, headings and physical scales remain continuous, including consistent reappearance after occlusion, without unsupported jumps, teleportation or sudden rescaling; a genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery remains fixed in world coordinates and stable relative to neighboring structures, rather than following the camera, drifting or toggling unexplainedly; ordinary occlusion and leaving the view are allowed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Bridge Carriageway, Refuge and Pavement Enclosure",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_i3_afa01d34c9d540d7c4f3",
+          "criterion": "At t=0, the bridge has one motor lane in each direction, with ego's forward lane on the right and the opposing lane on the left, reddish cycle tracks outside the motor lanes and pavements farther outside. Low equipment islands separate motor and cycle passages, and narrow central islands separate opposing motor lanes at the barrier areas. During 0–about 3.2 s, white longitudinal lines along the deck between the near and far barrier areas divide the forward and opposing motor lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.2
+          },
+          "input_basis": "First frame: Bridge cross-section across the foreground motor lanes, central and side islands, reddish outer tracks and pavements.\n\nText: The bridge carries a traffic lane in each direction, with white longitudinal boundaries, reddish cycle tracks along the outer sides and pavements beside green metal railings and low tan parapet walls. Low paved islands carry barrier equipment between the traffic lanes and cycle tracks, while narrow central islands separate the opposing lanes at the barrier areas.\n\nText: From 0 to about 3.2 seconds, the recording vehicle travels straight ahead at a slow pace along the right-hand traffic lane of a bridge\n\nFirst frame: Beyond the near hatched barrier area, white longitudinal lane lines continue along both sides of the forward lane toward the far end of the bridge, converging toward the lead van."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During approximately 3.2–6 s, a narrow raised central refuge with a low tan kerb separates the forward and opposing motor lanes at the bridge exit.",
+          "time_scope": {
+            "start_s": 3.2,
+            "end_s": 6
+          },
+          "input_basis": "Text: The central refuge has a low tan kerb and a striped signal post near the approaching end.\n\nText: The scooter approaches the refuge as the grey-shirted pedestrian reaches the island, remaining on the opposite side from the recording vehicle."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During approximately 3.2–6 s, the right red cycle track continues outside the paved separator along the brick frontage into the street, distinct from the paved right kerbside bay occupied by the tall white panel van.",
+          "time_scope": {
+            "start_s": 3.2,
+            "end_s": 6
+          },
+          "input_basis": "Text: The red cycle track continues outside the paved separator and follows the right-hand brick building into the street beyond, with short white dashes visible along the red surface.\n\nText: The tall white panel van remains stationary in the paved right kerbside bay"
+        },
+        {
+          "id": "CP018",
+          "criterion": "At t=0, low tan parapets and open green metal railing sections border the bridge pavements; the identifiable railing sections use vertical bars rather than forming a tall solid roadside enclosure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Outer bridge pavement boundaries, especially the low tan parapets and open green vertical-bar railing along the left pavement."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Barrier-Zone, Crossing-Surface and Cycle-Track Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At t=0 and during the visible barrier approaches within 0–about 6 s, white diagonal hatching marks the near barrier passages across both motor lanes and the right reddish cycle track and continues around the bridge exit, with the opposing-lane hatching reaching the central-island boundary; wherever present it stays a flat painted marking on the road surface rather than raised solid bars.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "First frame: Foreground diagonal white markings across both motor lanes and the right reddish passage between the large inner cabinet and outer barrier equipment.\n\nText: White diagonal hatching marks the barrier area, and a yellow bollard stands on the narrow central island to the recording vehicle's left.\n\nText: Black signal housings, striped posts and white diagonal markings remain around the bridge exit, with the barriers upright and no discernible signal change."
+        },
+        {
+          "id": "CP_955330169f6f171ef8f67c96",
+          "criterion": "During approximately 3.2–6 seconds, short white dashed markings are visible along the red cycle-track surface outside the right paved separator as the track continues toward the street. These markings are distinct from diagonal hatching at the bridge gates.",
+          "time_scope": {
+            "start_s": 3.2,
+            "end_s": 6
+          },
+          "input_basis": "Text: The red cycle track continues outside the paved separator and follows the right-hand brick building into the street beyond, with short white dashes visible along the red surface."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During approximately 3.2-6 s the grey-shirted pedestrian's crossing of the forward lane takes place on plain asphalt beyond the white hatched barrier area, with no striped zebra crossing markings under the pedestrian's path.",
+          "time_scope": {
+            "start_s": 3.2,
+            "end_s": 6
+          },
+          "input_basis": "Text: The crossing takes place beyond the white hatched barrier area rather than on a striped zebra crossing.\n\nFirst frame: Plain asphalt road surface ahead of the near hatched gate areas, between them and the central refuge."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Bridge Control Installations and Island Markers",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At t=0, the prominent near-left and near-right island posts carry black oval signal housings, with their broad faces generally toward approaching ego traffic and horizontal black-and-white bands on their mounting posts. Throughout the housings' visible windows within 0-8 s they never show a clearly illuminated coloured aspect while the barrier arms stay raised.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Large oval signal housings on the near-left central island and near-right separator island, including their striped supports.\n\nText: Black oval signal housings stand on black-and-white striped posts, with no clearly illuminated signal aspect distinguishable.\n\nText: Black signal housings, striped posts and white diagonal markings remain around the bridge exit, with the barriers upright and no discernible signal change."
+        },
+        {
+          "id": "CP015",
+          "criterion": "The bridge barrier arms are raised beside the motor and cycle passages during their source-described visible phases within 0-8 s; the opening 0-about 3.2 s arms are red-and-white. During approximately 3.2-6 s, the exit installation includes dark rectangular gate cabinets beside the right-hand lane and black signal housings on striped posts around the bridge exit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Red-and-white barrier arms stand upright beside the traffic lanes and cycle tracks.\n\nText: The right-hand barrier arms and dark rectangular gate cabinets grow larger beside the lane. Black signal housings, striped posts and white diagonal markings remain around the bridge exit, with the barriers upright and no discernible signal change.\n\nText: The final bridge signal posts and raised arms fall behind"
+        },
+        {
+          "id": "CP_ab4729493a8d14e609337801",
+          "criterion": "During 6–8 seconds, as the final bridge signal posts and raised barrier arms fall behind, a yellow bollard on the tapered central island remains visible beyond those exit posts and moves toward the lower left with the tapered island.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The final bridge signal posts and raised arms fall behind, and the yellow bollard and tapered central island move toward the lower left.\n\nText: The dark blue people carrier then approaches beside the yellow refuge bollard and passes the recording vehicle on the left."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During approximately 3.2–6.5 s, the narrow central refuge at the bridge exit carries a black-and-white striped signal post near its approaching end, in addition to its low tan kerb and yellow bollard.",
+          "time_scope": {
+            "start_s": 3.2,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The central refuge has a low tan kerb and a striped signal post near the approaching end."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Right-Corridor Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "During 0–about 3.2 s, a red-bordered triangular warning sign with pale supplementary plates stands high on a right-side pole. During approximately 3.2–6 s, a second red-bordered triangular warning sign with a pale rectangular plate underneath becomes clearer high beside the right-hand exit streetlamp, just beyond the gate cabinet.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "Text: A red-bordered triangular warning sign and pale supplementary plates stand high on a pole on the right.\n\nText: A second red-bordered triangular warning sign with a pale rectangular plate underneath becomes clearer high beside the right-hand streetlamp, just beyond the gate cabinet. The supplementary plate is shaded and unreadable."
+        },
+        {
+          "id": "CP_de86fac76f543b8ba92b7315",
+          "criterion": "During their visible approaches within 0–approximately 6 seconds, the right-side triangular warning signs present their symbol-bearing faces to approaching traffic without their own mounting poles running across and concealing the warning symbols.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "Text: A red-bordered triangular warning sign and pale supplementary plates stand high on a pole on the right.\n\nText: A second red-bordered triangular warning sign with a pale rectangular plate underneath becomes clearer high beside the right-hand streetlamp, just beyond the gate cabinet.\n\nFirst frame: The near right triangular warning sign has its face visible above the pole; the pole continues below the supplementary plate."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During 6-8 s, at least one blue circular path sign with a small white plate is distinguishable beside the right cycle track; no exact count, plate wording or simultaneous visibility of several installations is required.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: Blue circular path signs with small white plates stand beside the right track."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Road-User Placement at Kerbs, Bay and Cycle Track",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "At t=0, the dark-clothed red-backpack cyclist is immediately alongside and partly overlaps the image-left side of the pale-blue-shirted cyclist on the right cycle track, just beyond the near gate cabinet.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near right-cycle-track pair immediately beyond the large cabinet: the red backpack lies just image-left of and partly overlaps the pale-blue rider's torso."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During 6-8 s, a larger pale bus with a broad dark window area and a blue lower section is partly visible farther along the right side of the street, beyond the parked panel van and overlapping the white boxy lead van, aligned with the street, where the substantial occlusion described in the text leaves standing and slow forward movement indistinguishable in the view.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A larger pale bus with a broad dark window area and a blue lower section becomes partly visible farther along the right side of the street, beyond the parked panel van and partly behind the white boxy van. The bus is aligned with the street, but the substantial occlusion makes standing and slow forward movement difficult to distinguish."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During 6-8 s a small white van is parked facing the recording vehicle along the left kerb among the parked bicycles and street trees, with further parked vehicles extending into the distance behind it.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small white van is parked facing the recording vehicle along the left kerb among the bicycles and street trees, with more parked vehicles extending into the distance."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Following and the Kerbside Van",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "Throughout 0-8 s, ego travels slowly straight behind the moving white boxy lead van in the right-hand motor lane, through the open bridge barriers and onto the street, without stopping or changing lanes, and at the end approaches along the parked panel van's left side without completing the pass. Whenever both vans are visible, the lead van has a clearly lower roof than the taller white panel van at the right kerb, and the two remain distinct vehicles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.2 seconds, the recording vehicle travels straight ahead at a slow pace along the right-hand traffic lane of a bridge\n\nText: The recording vehicle maintains a straight course and leaves space ahead of the hood, without stopping or changing lanes.\n\nText: The lead white boxy van has a lower roof than the tall white panel van.\n\nText: The recording vehicle approaches along the panel van's left side without completing the pass."
+        },
+        {
+          "id": "CP_868ff01ddc9ab618637392cc",
+          "criterion": "During approximately 3.2-8 s, the tall white panel van remains stationary in the paved right kerbside bay and presents its closed rear doors toward the recording vehicle; the rear stays closed with no open cargo area and the van shows no forward motion before the clip ends.",
+          "time_scope": {
+            "start_s": 3.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The tall white panel van remains stationary in the paved right kerbside bay, with closed rear doors facing the recording vehicle and amber lamps flashing together at both rear corners.\n\nText: The tall white panel van becomes large on the right, remaining in the paved kerbside bay with both amber rear lamps flashing intermittently. The recording vehicle approaches along the panel van's left side without completing the pass."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During approximately 3.2–8 s, the tall white panel van's two amber rear-corner lamps flash intermittently together during the source-supported views of its rear.",
+          "time_scope": {
+            "start_s": 3.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The tall white panel van remains stationary in the paved right kerbside bay, with closed rear doors facing the recording vehicle and amber lamps flashing together at both rear corners.\n\nText: The tall white panel van becomes large on the right, remaining in the paved kerbside bay with both amber rear lamps flashing intermittently."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Opposing Traffic Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "The black crossover with bright white front running lights approaches in the opposing lane during 0–about 3.2 s, begins passing ego on the left near that section's end, and completes the pass and leaves the left edge early in the approximately 3.2–6 s section.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "Text: A black crossover with bright white front running lights approaches in the opposing lane and begins passing on the left near the end of the interval.\n\nText: The black crossover completes the opposing pass and disappears at the left edge early in the interval."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During approximately 3.2–6 s, the cream-coloured scooter, with its seated helmeted rider behind a tall transparent windscreen, approaches in the opposing motor lane beside the central refuge as the grey-shirted pedestrian reaches the island, keeping to the opposing-lane surface on the side opposite the ego vehicle and off the raised refuge. It completes its pass at the left edge early in 6–8 s, after the black crossover's completed pass.",
+          "time_scope": {
+            "start_s": 3.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The black crossover completes the opposing pass and disappears at the left edge early in the interval. A cream-coloured motor scooter approaches in the opposing lane beside the central island. The seated scooter rider wears a dark helmet and a light long-sleeved top, with bare lower legs and light shoes visible behind a tall transparent windscreen and the scooter's front bodywork. The scooter approaches the refuge as the grey-shirted pedestrian reaches the island, remaining on the opposite side from the recording vehicle.\n\nText: The cream-coloured scooter completes the oncoming pass at the left edge early in the interval."
+        },
+        {
+          "id": "CP_0f61727a41dba9af052e57c3",
+          "criterion": "During 6–8 seconds, after the cream-coloured scooter passes, the dark blue people carrier approaches in the opposing lane and passes ego on the left. The following silver-grey compact crossover approaches but remains ahead when the clip ends.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The cream-coloured scooter completes the oncoming pass at the left edge early in the interval. The dark blue people carrier then approaches beside the yellow refuge bollard and passes the recording vehicle on the left. A silver-grey compact crossover follows in the opposing lane, growing larger but remaining ahead when the recording ends."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Right Cycle-Track Riders: Progression and Described Gesture",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "The pale-blue-shirted and beige-jacketed cyclists ride away along the right cycle track. During 0–about 3.2 s, the beige rider becomes more visible ahead as the near cabinet clears; during their joint visibility through approximately 6 s, that rider remains longitudinally ahead. Both continue through the raised cycle-track barriers during approximately 3.2–6 s and along the red track outside the paved separator during 6–8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A cyclist wearing a pale blue short-sleeved top and light beige shorts pedals away on a dark upright bicycle along the right cycle track, just beyond the near barrier equipment. A beige-jacketed cyclist with dark bottoms becomes more visible ahead as the near cabinet clears.\n\nText: The pale-blue-shirted cyclist and beige-jacketed cyclist continue away along the right cycle track and through the raised cycle-track barriers.\n\nText: The beige-jacketed cyclist remains ahead of the pale-blue-shirted cyclist.\n\nText: The beige-jacketed cyclist and pale-blue-shirted cyclist continue along the red cycle track beyond the right-hand paved separator."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During 0–about 3.2 s, the dark-clothed red-backpack cyclist rides beside and slightly behind the pale-blue-shirted cyclist along the right cycle track, then leaves the right edge near the section's end as ego gains on the nearer riders.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.2
+          },
+          "input_basis": "Text: A dark-clothed cyclist carrying a large bright red backpack rides closer to the outer railing, beside and slightly behind the pale-blue-shirted cyclist. The recording vehicle gradually gains on the nearer riders. The cyclist carrying the red backpack leaves the right edge near the end of the interval, while the beige-jacketed cyclist and pale-blue-shirted cyclist continue toward the far raised barriers."
+        },
+        {
+          "id": "CP034",
+          "criterion": "Around the beginning of the approximately 3.2-6 s section (about 3.3-4.2 s), the beige-jacketed cyclist ahead on the right cycle track raises the right forearm and holds the right hand beside the head while continuing to pedal, then lowers the arm again.",
+          "time_scope": {
+            "start_s": 3.2,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Around the beginning of the interval, the beige-jacketed cyclist raises the right forearm and holds the right hand beside the head while continuing to pedal, then lowers the arm."
+        },
+        {
+          "id": "CP_i3_19cd550bab4dec63e9f0",
+          "criterion": "During 0–about 3.2 s, farther ahead than the beige-jacketed and pale-blue-shirted riders, two separate small cyclists, one brown-topped and one dark grey-green-topped, ride away along the right cycle track close to the far bridge exit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.2
+          },
+          "input_basis": "Text: Farther ahead, a brown-topped cyclist and a dark grey-green-topped cyclist ride away close to the bridge exit, remaining small against the shaded right-hand building.\n\nText: The cyclists stay on the cycle track rather than entering the motor-traffic lane.\n\nText: The brown-topped and grey-green-topped cyclists farther ahead become obscured by the barrier equipment, the tall white panel van and the shaded roadside.\n\nFirst frame: Two small cyclists side by side on the right cycle track beside the far raised exit barriers, a short distance right of the lead van."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Pedestrians: Refuge Crossing and Left-Pavement Walking",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_c8dacc94bd0e5129489e4f32",
+          "criterion": "During approximately 3.2-8 s, the grey-shirted pedestrian crosses the forward lane from the right separator to the central refuge, behind the moving white boxy van and ahead of ego. The pedestrian reaches the refuge around 6 seconds, pauses there by about 6.5 seconds, and remains on the island as ego passes to the right.",
+          "time_scope": {
+            "start_s": 3.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The grey-shirted pedestrian steps away from the right-hand paved separator near the streetlamp, passes behind the moving white boxy van and takes brisk strides through the gap ahead of the recording vehicle.\n\nText: Near the end of the interval, the grey-shirted pedestrian reaches the low kerb of the narrow central refuge and begins stepping onto the island.\n\nText: The grey-shirted pedestrian finishes stepping onto the narrow island and pauses by about 6.5 seconds, standing angled along the refuge while still holding the tan paper bag under the left arm.\n\nText: From 6 to 8 seconds, the recording vehicle continues straight at a slow pace through the bridge exit, passes to the right of the grey-shirted pedestrian on the central refuge and follows the white boxy van onto the tree-lined street.\n\nText: The grey-shirted pedestrian turns the head toward the passing recording vehicle but does not enter the opposing traffic lane before disappearing beyond the left edge."
+        },
+        {
+          "id": "CP_eaf9e892648f309f30e7055f",
+          "criterion": "During the described 6–8 second refuge phase, the grey-shirted pedestrian turns the head toward the passing recording vehicle before leaving view. Assess the visible change in head orientation toward the vehicle, without requiring a particular angle or exact instant.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The grey-shirted pedestrian turns the head toward the passing recording vehicle but does not enter the opposing traffic lane before disappearing beyond the left edge."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During 0-about 3 s a pedestrian in a dark top and dark shorts with white trainers and a grey backpack on the upper back walks along the left pavement beside the green railing toward the small tan windowed structure, staying outside the cycle track and the motor lanes, and leaves the view at the left edge at about 3 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.2
+          },
+          "input_basis": "Text: A pedestrian wearing a dark top, dark shorts and white trainers becomes clearer beside the green railing on the left pavement as the near signal post clears.\n\nText: A grey backpack rests against the dark-clothed pedestrian's upper back.\n\nText: The dark-clothed pedestrian walks along the pavement toward the small tan, windowed structure at the far end of the railing, remaining outside the cycle track and traffic lanes.\n\nText: The recording vehicle gains on and draws alongside the dark-clothed pedestrian, so the pedestrian moves toward the left edge and disappears at about 3 seconds."
+        }
+      ]
+    }
+  ]
+}

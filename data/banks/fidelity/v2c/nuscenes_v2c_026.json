@@ -1,0 +1,570 @@
+{
+  "case_id": "nuscenes_v2c_026",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Night and Wet-Weather Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00 s, show a dark nighttime sky above the shopping centre and roadside trees. Artificial streetlights, ground-floor storefronts, traffic signals and vehicle lamps illuminate and reflect on wet pavement. There must be no solar daylight or invented falling-rain streaks.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Calibrated Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied pinhole calibration: at 1280×720, fx=fy=1013.1338 px, cx=653.0136 px and cy=393.2057 px, or exact proportional scaling preserving the off-centre principal point. Use the supplied 4×4 camera_to_ego pose: approximately +1.7008 m forward, +0.0159 m left and +1.5110 m up from the rear-axle road-surface origin, looking along ego +X with local camera +Y up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, keep the ego rear-axle road-surface origin supported on the local approach road and the calibrated camera approximately 1.511 m above that plane, without sinking or levitation. Roll and pitch must remain stable and aligned with the local road, allowing only normal smooth braking settle well under 1 degree.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, vehicles, two-wheelers and pedestrians must not interpenetrate one another or static structures, including corner paving and pedestrian railings, curbs, islands, hedges, walls, poles and trees. Normal tire/foot contact, seated riders and held umbrellas are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Tire Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible intervals, all non-ego cars and motorcycles on the approach and opposing lane—including the lead silver MPV, oncoming grey sedan and turning motorcycle—must have their tires supported by their local road surface without floating or sinking. Apply the same support rule to the stationary far-right pale sedan on the cross street from 1.50 s through the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rotation During Travel",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During forward-travel intervals within 0.00–6.50 s, all moving cars and two-wheelers—including the oncoming sedan, crossing vehicles, turning motorcycle and distant cross-street motorcycle—must roll their wheels forward about the axles relative to their bodies consistently with travel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all modeled vehicles, two-wheelers and pedestrians—including ego, stopped or queued traffic, passing traffic and sidewalk/storefront pedestrians—must retain continuous world position, heading or body orientation, and 3D scale. No teleportation, unexplained instantaneous orientation changes, abrupt scale changes, or appearance/disappearance in unobstructed view is permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Infrastructure Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, roads, markings, curbs, islands, walls, the shopping-centre building, traffic signs, signal poles and housings, lamp posts, trees and hedges must stay fixed in world coordinates and persist whenever unobstructed. They must not drift, follow the camera or flicker in and out.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Topology and Junction Grade",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the approach terminates at a three-way T-junction with a perpendicular left–right cross street in front of the shopping centre and no straight-ahead through-road continuation. The far-side paved shopping-centre access area is not an additional through-road arm. During 0.00–3.00 s, the visible approach carriageway between the left curb and right hedge island has one forward lane on the left and one opposing lane on the right. The junction, cross street and far storefront walkway remain approximately aligned in grade with the approach, allowing normal curb-height differences, without an artificial junction-mouth depression that visibly sinks the cross street or storefront walkway below the lead MPV's road-contact level.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "From 3.25 s through the end, show the dark asphalt access apron/opening on the far side of the cross street in front of the shopping centre, immediately to the right of the lead MPV's right flank, with the visible low black-and-white curb segments along its edges. Keep the open paved surface distinct from these curb-edged pieces rather than filling the opening with a raised splitter/channelizing island. Brief occlusion by crossing traffic is allowed.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Approach and Junction Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, an unbroken solid white longitudinal centre line must separate the left approach lane from the right opposing lane up to the T-junction mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "During 0.75–3.00 s, show a white combined left-and-right turn arrow, with no straight-ahead arrowhead, centred in the left approach lane behind the lead MPV. Its longitudinal placement must leave part of its stem/base visible at the bottom-centre foreground directly behind the MPV during 3.958–7.958 s.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "From 3.25 s through the end, short dashed white markings must cross the right opposing-lane mouth to the right of the lead MPV. No fabricated wide solid white stop bar may protrude laterally from beneath either flank of the MPV.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Intersection Signal Assemblies and Red State",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, the primary signal pole stands at the left junction corner, ahead of the no-waiting sign and near the waiting pedestrians. Its primary vertical lens face points toward the approach lane. A secondary hooded signal housing is on this same corner pole immediately right of the primary head, facing sideways/away and presenting a dark side/rear profile; its outline is discernible from 4.00 s onward. Require the secondary housing's visible mounting and orientation, not a hidden indication or an inferred controlled cross-street approach. No signal head or illuminated green lamp is mounted beneath the no-waiting sign on its separate post.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "D2",
+          "criterion": "Throughout the clip, the approach-facing primary head on the left-corner signal pole must display a steady illuminated red aspect, without switching off or changing to yellow or green.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S3",
+          "criterion": "During 0.00–2.75 s while it remains in the right field of view, show the signal pole beside the nose of the right hedge island, with its upper vertical housing viewed obliquely against the shopping-centre facade. The housing remains clear of foreground tree crowns in the inspected views from the opening frame through approximately 2.67 s. Preserve its visible silhouette and pole attachment without requiring a fully approach-facing lens face. Its lamp indication and precise controlled approach are not reliably resolved and are unspecified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Left-Sidewalk Traffic Sign Assembly",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, the left-sidewalk sign upstream of the corner signal faces the approach and shows a square-backed blue circular no-waiting/no-parking symbol with a red border and a diagonal red slash; the upper symbol is clearly discernible from about 4.00 s onward. Preserve the narrow pale lower-panel/attachment profile at the same sign post when visible from about 3.50 s onward. Its lower surface is too oblique and poorly resolved to require readable wording, an arrow, or a definite front-versus-back orientation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Shopping Centre Building and Landmark Fascia",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a long multi-level commercial building must span the background across the far side of the cross street, with illuminated ground-floor storefronts, a second-floor row of lit rectangular windows and an upper clerestory strip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, the horizontal fascia above the central ground-floor shops must display 'Holland Road Shopping Centre', with at least the unoccluded 'Shopping Centre' portion clearly legible to the right of the lead MPV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Roadside Pedestrian Corridor, Lighting and Hedge Boundary",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a continuous raised left curb must separate the approach lane from the sidewalk up to the corner. During 0.00–1.25 s, a low planar wall borders the sidewalk's outer edge behind the foreground walker. From 1.625 s onward, the downstream curb stays nearly straight close to the lead MPV's left flank without flaring left; the wall ends upstream of the large corner tree, leaving an open walkway and low sloped verge. The corner meets the cross street at normal curb height, not an artificially tall corner cliff. Black-and-white blocks are locating context only.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S5",
+          "criterion": "From 1.00 s through the end, at least one large roadside tree must stand on the left verge near the corner, just left of the prohibition-sign pole, with a prominent trunk and foliage canopy extending above the sidewalk.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, the junction's street lighting uses tall poles with elevated warm/white luminaires, including the central/left-corner lamp above the lead MPV and shopping-centre roofline. From 3.50 s onward, the upper-left area above the wall/verge left of the large tree must not contain an invented short pedestrian post with a glowing white spherical globe near the frame border.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "During 0.00–2.75 s, a raised curbed island with low dark hedges bounds the opposing lane's right edge. During 3.958–7.958 s, this roadside boundary shows only the low island nose at the bottom-right edge; oversized opaque spherical or balloon-like foreground tree crowns must not cover the upper-right sky or upper shopping-centre facade.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R024",
+      "title": "Ego Approach and Stop Behind the MPV",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "During 0.00–4.25 s, ego travels continuously forward in the left approach lane toward the T-junction, passes over the combined turn arrow and closes the gap to the stationary lead MPV. It completes its deceleration settle approximately during 4.25–4.80 s, then remains stopped behind the MPV from 4.80 s through the end without turning or restarting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R025",
+      "title": "Lead Silver MPV Queue State",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, the lead MPV must remain stationary in world coordinates in the left approach lane, without entering the junction or reversing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D2",
+          "criterion": "Throughout the clip, the lead MPV's left rear, right rear and high-mounted top-centre red brake lamps must all remain continuously illuminated.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, exactly one silver minivan/MPV-class lead vehicle must be visibly present ahead of ego in the left approach lane before the T-junction, facing toward the junction with its rear tailgate and rear lamps toward ego. From 3.50 s onward, its body occludes the central cross-street roadway between the left-corner signal pole and the junction-mouth end of the solid white centre line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R027",
+      "title": "Opposing-Lane Sedan and Motorcycle Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "S6",
+          "criterion": "During 0.00–1.25 s, the oncoming grey/silver sedan occupies the opposing lane right of the solid white centre line and left of the hedge island, facing toward ego opposite to the lead MPV's heading.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D2",
+          "criterion": "During 0.00–1.00 s, while both front lamps of the oncoming sedan are in view, both white headlights must remain continuously illuminated.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "D1",
+          "criterion": "During 0.00–2.25 s, the oncoming sedan travels continuously toward the camera along the opposing lane and passes completely out of the right frame edge between 1.75 s and 2.25 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "S1",
+          "criterion": "During 1.50–2.50 s, an oncoming motorcycle with a seated helmeted rider must be visibly present in the opposing lane to the right of the solid white centre line.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "D2",
+          "criterion": "During its visible opposing-lane approach from 1.50 s to 2.50 s, the motorcycle must show one continuously illuminated white front headlight.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "D1",
+          "criterion": "The motorcycle follows the oncoming sedan in passage order. During 1.25–2.25 s it turns from the junction into the right opposing lane, angled/leaning behind the passing sedan around 1.25–1.75 s and straightened along the lane by about 2.00–2.25 s. During 2.00–4.00 s it advances toward the camera; both motorcycle and seated rider remain visible through at least 3.45 s and exit the right frame edge during 3.50–4.00 s, after the sedan.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP058",
+          "quota_group": "S1",
+          "criterion": "From 4.25 s through the end, the visible opposing approach lane right of the centre line, between ego and the cross-street mouth, must remain empty of vehicles and two-wheelers.",
+          "time_scope": {
+            "start_s": 4.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R031",
+      "title": "Cross-Street Queues and Traversals",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP059",
+          "quota_group": "D1",
+          "criterion": "Show the two-car queue in the left cross-street opening beyond the corner sidewalk and railing: a dark car in side profile with its front pointing right toward the junction, and a pale compact car partly visible beside/behind it. Both are at least partly visible after the crossing light crossover clears the principal opening at about 4.6–4.7 s. The pale compact car remains in place. From about 5 s to the end, the dark car makes a small rightward advance relative to the fixed corner pole and railing while remaining in the left opening, so its nose becomes increasingly hidden by the lead MPV. Its white headlight is visible when the nose is exposed. Allow brief occlusion by cross-street vehicles, including the light crossover around 4.0–4.5 s and the late motorcycle around 7.0–7.4 s; do not treat those moving vehicles as members of this queue.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "S1",
+          "criterion": "From about 1.50 s through the end, show the pale sedan in the far-right shop-side cross-street opening, in an oblique front view toward the junction/camera. During 1.50–2.75 s it is visible behind the approaching motorcycle. From about 1.75 s onward it remains stationary relative to the nearby storefront and curb, without pulling into the junction or reversing. It remains distinct from the crossing light crossover, the motorcycle approaching ego in the opposing lane and the later motorcycle travelling right to left on the cross street; brief occlusion by passing traffic is allowed. Keep the vehicle’s visible opening clear of an oversized foreground hedge or tree.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "D2",
+          "criterion": "From 1.75 s through the end, the stationary far-right pale sedan must keep both white front headlights continuously illuminated toward the junction.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP064",
+          "quota_group": "D1",
+          "criterion": "During the opening approximately 0.00–0.50 s, a tall boxy dark van/MPV travels right to left through the cross-street opening between the lead MPV and the oncoming sedan, then enters occlusion behind the lead MPV. It reappears in the left opening around 0.75–1.00 s and continues left on the carriageway beyond the corner sidewalk/railing, briefly overlapping the queued-car region in projection before clearing it around 1.25 s. Keep this vehicle on the roadway, separate from the near-left pedestrian waiting area; its exact depth relative to every partly hidden queued car is not prescribed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "D1",
+          "criterion": "From about 2.75 s, a light crossover/MPV enters the right cross-street opening and travels right to left behind the oncoming motorcycle. It is a separate vehicle from the stationary pale shop-side sedan. It disappears behind the lead MPV around 3.6–3.7 s, reappears in the left opening around 4.0 s and continues left past the corner by about 4.7 s. In the left opening it passes nearer the camera than the queued dark car and briefly occludes that car, while remaining on the carriageway beyond the corner sidewalk and railing. It does not drive through the waiting pedestrians.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D1",
+          "criterion": "During approximately 5.75–6.50 s, a motorcycle/scooter with a seated rider travels right to left through the right cross-street opening, passes in front of the stationary pale sedan and disappears behind the lead MPV around 6.3–6.5 s. Around 7.0–7.4 s it reappears in the left opening and continues left, briefly occluding the queued dark car in projection. It remains on the cross-street carriageway behind the corner railing and waiting pedestrians; it does not enter the opposing approach lane or the pedestrian waiting area. This is a different motorcycle from the one that earlier turned toward and passed ego.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "During approximately 0.50–1.125 s, a low dark sedan travels left to right along the cross street in the opening right of the lead MPV, moving right against the fixed storefront background before becoming increasingly hidden by the nearer oncoming sedan. It is distinct from the boxy dark van moving right to left, and it does not turn into either approach lane during its visible passage.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 1.125
+          }
+        }
+      ]
+    },
+    {
+      "id": "R036",
+      "title": "Sidewalk and Storefront Pedestrians",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP069",
+          "quota_group": "S1",
+          "criterion": "During 0.00–1.00 s, one foreground pedestrian must be visible on the near-left raised sidewalk between the approach-lane curb and the low outer boundary wall.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D3",
+          "criterion": "During 0.00–1.35 s, while visible, the foreground pedestrian walks continuously away from the junction toward the camera, opposite ego's travel, staying on the sidewalk without entering the road. The pedestrian exits the left frame edge around 1.15–1.45 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.45
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D3",
+          "criterion": "From 4.50 s through the end, a pedestrian on the outer-left walkway left of the large tree must walk forward/rightward in world coordinates, advancing from near the left frame edge toward the tree trunk's left side while remaining on the walkway.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "S1",
+          "criterion": "From 1.50 s through the end, a group of two to three pedestrians must be visible on the left sidewalk corner between the large tree trunk and primary signal pole.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D3",
+          "criterion": "From 1.50 s through the end, the pedestrians near the left-corner primary signal must remain stationary waiting on the sidewalk, without stepping off the curb into either the approach lane or cross street.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "S6",
+          "criterion": "From 2.50 s through the end, at least two waiting corner pedestrians must be visibly beneath open umbrella canopies held above their heads in the gap between the large tree trunk and primary signal pole.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "D3",
+          "criterion": "From 4.50 s through the end, at least two distinct pedestrians must walk right to left along the far shopping-centre storefront walkway in the opening between the lead MPV's right side and the stationary pale sedan, beneath the yellow/blue shopfront area. They remain visibly present through 6.875–7.958 s and do not enter the cross-street roadway.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

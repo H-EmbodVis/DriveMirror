@@ -1,0 +1,509 @@
+{
+  "case_id": "navsim_v2c_046",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Weather and Atmospheric Clarity",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, depict overcast daytime with a grey sky, diffuse shadowless illumination, and clear air without visible falling rain, snow, or dense fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Rigid Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied 1280×720 pinhole intrinsics (fx=fy=1030.0, cx=640.0, cy=373.333333), or exact uniform scaling, and the supplied rigid 4×4 camera_to_ego transform: approximately 1.686 m forward, -0.007 m lateral, and 1.505 m above the rear-axle origin, using Blender local +Y up and -Z forward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, maintain source-consistent ego support height—approximately 0.30 m from the local road to the rear-axle origin and 1.805 m to the camera—with stable road-following pitch and roll, without floating, sinking, or abnormal tilt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, prevent unintended visible interpenetration among reconstructed vehicles, pedestrians, curbs, walkway columns, railings, and buildings. Queued vehicles must clear columns and pedestrians; the rearmost sedan's doorway pedestrian must lean through the open doorway aperture, not through solid lower bodywork.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Surface Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible intervals, all non-ego vehicles—including opposing traffic, the left-lane queue, and the dark turn-bay MPV/SUV—must remain supported by all four tires on their local asphalt carriageway, without floating or sinking into pavement, curbs, sidewalk, or the raised median.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP007",
+          "quota_group": "B05",
+          "criterion": "Throughout their visible intervals, all reconstructed pedestrians must have proper foot support on the surface beneath their lateral position: road elevation on asphalt and raised-sidewalk elevation after crossing the left curb, without floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving-Vehicle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B06",
+          "criterion": "During each opposing vehicle's moving intervals, and during the dark turn-bay MPV/SUV's moving and turning interval from 3.5 s to clip end, wheels must rotate about their axles relative to the vehicle body in the forward rolling direction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Dynamic-Agent World-Space Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all reconstructed vehicles and pedestrians must maintain continuous world-space positions, orientations, and scales, without unsupported teleportation, frame-to-frame position jumps, abrupt orientation snaps, or sudden scaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-Infrastructure World-Space Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, road surfaces, markings, raised medians, curbs, traffic signs, streetlights, the left covered walkway, the pedestrian bridge, and roadside buildings must remain fixed in world coordinates, without camera-following drift or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Network, Median Opening, and Through-Lane Availability",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "The ego carriageway has two main same-direction lanes, curving gently right initially and straightening toward the pedestrian bridge. The left curb lane contains the stopped queue; the right through lane provides a usable passage alongside it. A separate median-side auxiliary turn bay becomes clearly visible in the middle of the clip and leads to a paved median opening before the bridge. In the late views, the through road and its edges continue beneath and beyond the bridge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "A grass-planted median separates the ego carriageway from oncoming traffic on the right. In the opening views, the opposing carriageway has at least two marked lanes: one next to the median and another immediately outside it. An additional outer lane or taper is visible at the far right beside the initial maroon vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, a broken white longitudinal line separates the two main same-direction through lanes on the ego carriageway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "Two continuous yellow edge lines run along the asphalt immediately roadward of the left curb. They remain visible in the gaps beside and between queued vehicles and may be partly covered by those vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "From 5.0 s to clip end, the auxiliary right-turn bay has a short-dashed white boundary along its taper, ending before rather than crossing the paved median-opening mouth. Its white right-turn arrows have forward longitudinal shafts and arrowheads bending right toward the opening.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S2",
+          "criterion": "From 0.0–2.5 s, a visible broken white longitudinal line divides the opposing median-adjacent inner lane from its outer through lane. From 0.0–0.75 s, a further white longitudinal separator distinguishes the initial silver car's through lane from the far-right outer lane/taper occupied by the initial maroon vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S2",
+          "criterion": "In the opening two seconds, the median-adjacent opposing lane has a white bent turn arrow: its shaft follows the opposing travel direction and its single visible arrowhead bends toward the median, to image left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs and Wayfinding",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S4",
+          "criterion": "At 0.0 s, a pole-mounted circular prohibition sign with a red ring and diagonal slash above a yellow supplementary plate stands near the left image edge, behind the rearmost stopped grey sedan.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "From 0.0–4.625 s, a tall purple-and-white directory stands on the right grassy median before the turn bay, facing ego-direction approaching traffic. In the clearest front-face views during 3.5–4.5 s, its upper guidance group reads 'one-north Park' and shows a boxed 'P' beside 'Mediapolis'; its lower group reads 'Mediacorp'. Both groups have right-pointing arrows. Uniform small-text legibility throughout that interval is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.625
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S4",
+          "criterion": "From 0.0–6.75 s, one pole-mounted blue rectangular U-turn sign with a white arrow stands on the right grassy median between the purple directory and the median opening. During 3.5–6.75 s, its symbol face is oriented toward approaching ego-direction traffic.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Pedestrian-Side Infrastructure and Road Edges",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "From 0.0–7.5 s, a continuous canopy on regularly spaced vertical columns covers the raised left sidewalk beside the queue. From 0.0–6.5 s, a continuous dark-green metal railing with vertical balusters follows the sidewalk's outer, building-side edge beneath that canopy.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, both the left sidewalk curb and the right median curb bordering the ego carriageway are raised and painted in alternating black or dark and white segments.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, regularly spaced tall metal streetlights with curved overhanging arms line the left roadside. Every pole base, including the first near the rearmost grey sedan, is on the sidewalk or verge outside the left curb, not in the asphalt lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Corridor Landmarks and Vegetation Sightlines",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "Multi-storey brick-brown and cream building blocks stand behind the left covered walkway. In the early and middle views, their nearby facades are directly visible above the walkway roof; trees become prominent farther along the corridor toward the bridge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, an elevated covered pedestrian bridge spans horizontally across the road corridor ahead, supported by vertical towers on both sides.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "From 3.0 s to clip end, a large modern building beyond the opposing carriageway projects clearly into the upper-right view, with a sweeping curved white overhanging upper volume above a recessed dark lower facade.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S5",
+          "criterion": "From 3.0 s to clip end, shrubs and small trees on the right raised median partially screen near and middle views of the opposing carriageway. From 5.75 s, planting near the median opening and pedestrian overpass remains low enough to leave a clear forward sightline to opposing traffic, rather than forming a tall continuous hedge.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Left-Lane Queue Configuration and Vehicle States",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S1",
+          "criterion": "A long single-file queue occupies the left curb lane and extends past the longitudinal position of the blue U-turn sign toward the bridge. Vehicles sit lengthwise on the asphalt close to the left curb, following the local road direction and facing the same way as ego. From the rear, the nearest sequence is a blue-grey sedan, dark grey SUV, white sedan with roof bars, another dark grey SUV, white SUV, then dark blue crossover/hatchback. The first five remain stopped relative to the curb and walkway as ego passes; their leftward image motion is caused by ego's advance. Preserve the dense downstream continuation without requiring an exact count of partly occluded distant cars.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP058",
+          "quota_group": "D1",
+          "criterion": "The rearmost blue-grey sedan's right front door is closed initially, opens outward toward the traffic side around 1.1–1.5 s, and remains clearly open through the last door view around 3.5 s as ego passes and the sedan is progressively cropped at the left edge. The open door remains on the queue side of the main broken white divider.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP060",
+          "quota_group": "D2",
+          "criterion": "In the left curb-lane queue, counting forward from the rearmost blue-grey sedan as position one, the dark SUVs at positions two and four show red rear illumination in their clear early/middle views. The fifth white SUV shows red rear illumination in the late views. The sixth dark blue crossover/hatchback shows illuminated rear elements and its high-mounted central lamp at 6.5 s, 7.0 s and the end. For these vehicles when present and visible, reproduce only these lamp states, without assessing vehicle inventory, arrangement or stopped-body state or inferring a braking maneuver or a flashing cycle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP083",
+          "quota_group": "D2",
+          "criterion": "The white sedan with roof bars, third from the rear of the left curb-lane queue, has bright rear lamp bars around 3.5–4.3 s. They appear dark by about 4.5 s and remain dark in the view at about 5.1 s. For this vehicle when present and visible, reproduce only this bright-to-dark change, without assessing vehicle inventory, arrangement or stopped-body state, requiring an exact switching frame, or inferring a braking or vehicle-motion maneuver.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Pedestrians at the Queue and Covered Sidewalk",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP062",
+          "quota_group": "D3",
+          "criterion": "At the start, a dark-clothed pedestrian is on the traffic side of the rearmost blue-grey sedan, separate from the grey-shirted curb walker and navy-shirted sidewalk walker. This person walks forward to the right front door during roughly 0–1.5 s, then remains by the open door, holding or reaching through the doorway and leaning toward the front cabin during roughly 1.5–3.25 s. The person's path remains on the left-lane side of the main broken white divider.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP064",
+          "quota_group": "D3",
+          "criterion": "The grey-shirted pedestrian initially beside the blue-grey sedan's left rear corner moves forward along its curb side, close to the yellow lines and raised sidewalk edge. This person remains behind the next dark SUV and leaves the left image edge around 2.8 s, before the dark-clothed pedestrian at the same blue-grey sedan's right front door. A precise step onto the sidewalk is not required where the feet are hidden by the sedan.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.875
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "D3",
+          "criterion": "The navy-shirted pedestrian visible on the covered sidewalk beside the rearmost sedan walks toward ego, opposite the queue's heading, while staying on the sidewalk. This person is still partly visible at the far left at 1.958 s and is out of view by 2.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "D3",
+          "criterion": "During approximately 4.5–5.75 s, a light-shirted pedestrian with a pale face covering walks toward ego on the covered left sidewalk beside the white roof-bar sedan. The person moves along the car's sidewalk side while the car partly hides the lower body, becoming more exposed as ego draws alongside. Keep this pedestrian separate from the navy-shirted walker initially on the covered sidewalk beside the rearmost blue-grey sedan and the dark-clothed pedestrian at that sedan's right front door.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 5.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Opposing Traffic Configuration and Progression",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "S1",
+          "criterion": "At the beginning, three separate oncoming vehicles are visible right of the median: a maroon car partly cropped at the far-right edge, a nearer silver/white passenger car, and a farther white SUV/MPV. They face toward ego in the opposing travel direction. In the middle views, a dark grey passenger car/MPV follows farther back in the median-adjacent opposing lane, distinct from the leading white SUV/MPV and from the later dark van near the bridge. Keep these opposing vehicles on the opposite side of the median.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "S1",
+          "criterion": "In the late views, a commercial box truck with a separate forward cab and tall white rectangular cargo body is visible on the opposing carriageway near the bridge's right support tower. Closer opposing traffic includes a dark van/MPV in the median-adjacent lane and a dark passenger car farther right. Nearer vehicles partly mask the truck; reproduce the visible cab/cargo-body silhouette and depth order without requiring the truck to be fully unobstructed.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "D1",
+          "criterion": "During 0.0–1.625 s, the first oncoming silver/white passenger car advances in the opposing outer lane toward the right foreground, reaches and is cropped by the right image boundary around 0.875–1.375 s, and exits completely by 1.625 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.625
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "D1",
+          "criterion": "During 0.0–4.5 s, the second oncoming white MPV/SUV advances steadily from upstream of the purple directory, passes it, reaches the right foreground by 4.0 s, and exits past the right image edge during 4.25–4.5 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "D1",
+          "criterion": "The oncoming dark grey passenger car/MPV advances along the median-adjacent opposing lane, passes the U-turn-sign area and reaches the right foreground. It is partly cropped at the right edge around 5.8–5.9 s and has exited by 6.0 s. It is a different vehicle from the dark van still approaching near the bridge in the final views.",
+          "time_scope": {
+            "start_s": 4.25,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "D1",
+          "criterion": "From 5.75 s to clip end, the oncoming dark MPV/van near the pedestrian overpass, on the opposing carriageway right of the planted median, visibly advances in the opposing direction toward the foreground.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Forward Travel and Lane Keeping",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP056",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, the ego travels continuously forward alongside the left-lane queue without stopping or reversing, remaining in the right through lane: right of the main broken white divider and left of the right median curb and the auxiliary turn bay's short-dashed boundary.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Dark MPV/SUV Turn-Bay Approach and Rightward Turn",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "From about 4.0–6.5 s, a separate dark MPV/SUV travels ahead near the left edge of the median-side auxiliary turn bay toward the median opening. In the final views from about 7.0 s to clip end, its nose turns right into the opening and its rear view develops into an oblique rear/side view. It stays to the right of ego's through path, and the clip ends while the turn is still in progress.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "case_id": "nuscenes_it2c_034",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the ego vehicle's travel from about 2.1 to 8 seconds, the ego vehicle stays visibly supported by the local road it travels on, without gross floating, sinking or overturning relative to that road surface. This does not require a globally flat road or world Z = 0, and it concerns the visible support of the vehicle on the road rather than small numerical offsets between the supplied flat trajectory origin and a separately modelled road cross-fall.",
+          "time_scope": {
+            "start_s": 2.1,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle on the road surface (z = 0 is the road)\"\n\nText: From about 2.1 to about 4.6 seconds, the recording vehicle pulls away at walking pace and begins steering left around the stopped dark gray pickup, gradually angling toward the double yellow centre lines.\n\nText: From about 4.6 to about 6.8 seconds, the recording vehicle continues edging forward at walking pace along the left side of the stopped pickup, close to the double yellow centre lines, while the gray sedan passes on the left.\n\nText: From about 6.8 to 8 seconds, the recording vehicle gently gathers speed but continues at a slow roll with the pickup now outside the forward view, gradually straightening while still running close along the double yellow centre lines."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable scene participants and environmental solids have no obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary projected occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Source-supported collision events are distinguished from persistent passage through solid bodies caused by modeling errors. Ego and normally travelling wheeled-participant road-support errors belong to B03 and B05 rather than being counted again here.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During their source-supported normal travel within 0–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by the corresponding local road surface, including any slope, without evident floating or sinking. Parked participants are not assigned travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road.\n\nText: A gray sedan with bright headlights approaches in the opposing lane, followed at a distance by a small white cargo van and more distant vehicles with headlights.\n\nText: The white cargo van follows along the same opposing lane, still well behind the sedan.\n\nText: The small white cargo van continues approaching in the opposing lane, with a broad dark front bumper and headlights reflected on the wet road. A taller white van and further headlight-bearing cars remain farther back.\n\nText: The small white cargo van grows steadily larger on the opposing side of the centre lines and remains ahead when the recording ends."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, applicable moving participants maintain continuous world position, orientation and physical scale, including across ordinary occlusions, without unsupported teleportation, pose jumps or sudden rescaling. A genuine abrupt maneuver is not by itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates. Changes in its image position and visibility follow camera motion and ordinary occlusion, rather than camera-following motion or unexplained appearance and disappearance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Road Corridor, Markings and Space Allocation",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the straight street has one through lane in the ego direction on the right and one opposing through lane on the left, with raised kerbed pavements on both sides. The left kerbside parking strip is outside, rather than part of, the opposing through lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Full roadway from the foreground to the central vanishing point: opposing sedan left of the yellow divider, pickup in the right travel corridor, parked white minivan beyond the left white boundary, and raised pavements along both sides."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time 0, double solid yellow centre lines with patches of worn, faded paint separate the two opposing through lanes, and a continuous solid white line separates the left parking strip from the opposing lane. The yellow divider stays a solid pair rather than regularly dashed lines.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground double yellow lines extending toward the vanishing point and the solid white line roadward of the left parked minivan.\n\nText: The road runs straight between long buildings, with a through lane in each direction separated by double solid yellow centre lines with patches of worn paint.\n\nText: A continuous white line separates the left parking strip from the opposing lane, and short white edge markings are visible farther ahead on the right."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 6.8-8 seconds, the exposed narrow strip beside the right kerb carries short white edge markings in a visibly worn and faded state, with low-contrast and partly broken segments.",
+          "time_scope": {
+            "start_s": 6.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A continuous white line separates the left parking strip from the opposing lane, and short white edge markings are visible farther ahead on the right.\n\nText: The narrow strip along the right kerb and the worn white edge markings are now unobstructed, and the straight street extends toward distant traffic between the long gray building on the left and the beige frontage on the right."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During 0-8 seconds, the large red boxy truck-like vehicle far down the right side of the street faces the recording vehicle, showing bright white front lamps and small red lights high on its body, and remains far ahead along the right side, stopped or barely moving, without a clearly discernible change of position relative to the roadside; it never drives past the recording vehicle and never disappears from the forward view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Far down the right side of the street, a large red, boxy truck-like vehicle appears to face the camera, with bright white front lamps and small red lights high on the body.\n\nText: Rain haze obscures the red truck's finer details, and the red truck appears stopped or barely moving.\n\nText: The distant red truck-like vehicle stays far ahead along the right side with bright front lamps, without a clearly discernible change of position relative to the roadside.\n\nFirst frame: Distance centre-right of the vanishing point: hazy red boxy mass with lights, right of the double yellow centre lines."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Right-Hand Parking Frontage",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time 0, the reddish-brown pickup is parked side-on in the parking frontage beyond the right pavement and narrow grass verge, with its windowed cab toward the right image edge and its cargo bed toward image left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Reddish-brown side-on pickup beyond the right pavement and grass: cab and front wheel toward the right edge, bed toward image left."
+        },
+        {
+          "id": "CP_0bb7590039ebeea65b322ca4",
+          "criterion": "At time 0, in addition to the side-on reddish-brown pickup, dark parked cars are visibly present along the same right-hand parking frontage beyond the right pavement and narrow grass strip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A reddish-brown pickup is parked side-on beyond the right pavement and narrow grass strip, beside a young leafy tree. Dark parked cars extend along the same frontage.\n\nFirst frame: Right-hand parking frontage around the side-on reddish-brown pickup, showing dark parked cars immediately to the right of its front nose in front of the entrance canopy and extending to the left beyond its bed."
+        },
+        {
+          "id": "CP024",
+          "criterion": "From about 2.1-4.6 seconds onward, once the right frontage beyond the stopped pickup becomes unobstructed, a yellow sign panel carrying a red diamond-shaped graphic stands along the right-hand parking frontage behind the raised pavement and grass verge, near the gray boxy van, and remains fixed in that place until the end of the recording.",
+          "time_scope": {
+            "start_s": 2.1,
+            "end_s": 8
+          },
+          "input_basis": "Text: A yellow sign panel with a red diamond-shaped graphic stands farther along the frontage.\n\nText: Beyond the pickup, the right pavement, narrow grass strip, young trees, and tightly parked cars become unobstructed. A blue crossover and several gray and dark crossovers stand beside the beige building, with a gray boxy van near the yellow sign panel.\n\nText: The right-hand parking row remains stationary beyond the pavement and grass verge, including the blue crossover, gray and dark vehicles, and gray boxy van near the yellow panel with the red diamond-shaped graphic."
+        },
+        {
+          "id": "CP030",
+          "criterion": "From about 4.6 seconds onward, once the stopped pickup no longer obstructs the right-hand parking frontage, a small motorcycle- or scooter-like two-wheeler with no rider stands parked immediately beside the gray boxy van near the yellow sign panel, and remains parked there for the rest of the recording.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small motorcycle- or scooter-like two-wheeler is parked immediately beside the gray boxy van near the yellow sign panel, with no clearly distinguishable rider.\n\nText: The small two-wheeler remains parked beside the gray boxy van."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Street Backdrop and Rainy Atmosphere",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time 0, the street is enclosed by a long gray building directly along the left pavement, with broad ground-floor glazing beneath a projecting entrance band, and a long beige building behind the right parking frontage with a high horizontal window band.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Long left gray frontage immediately behind the pavement, including broad entrance glazing and the projecting band; right beige frontage behind the reddish pickup, including its high window strip."
+        },
+        {
+          "id": "CP_30d6a9d269d83461772f174d",
+          "criterion": "At time 0, a taller white building rises above the low beige frontage ahead on the right. Its visible mass has rows of dark windows and a raised central roof section containing a circular feature.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Farther ahead, a taller white building with rows of dark windows and a circular feature in a raised central roof section rises above the lower frontage.\n\nFirst frame: Taller white building above the low right frontage, including its central raised roof and circular feature."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Throughout 0-8 seconds rain is visibly falling in the air (rain streaks or rain haze, not merely wet ground), over wet asphalt that shows elongated reflections of approaching headlights and of the stopped pickup's rear lamps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Rain falls beneath a gray, overcast sky, and the wet asphalt reflects approaching headlights and the pickup's rear lights.\n\nText: Rain continues, with a large droplet briefly blurring the upper right part of the view.\n\nText: Rain, diffuse gray light, droplets on the glass, and the broad wet-road reflections persist as the recording vehicle continues slowly near the centre markings."
+        }
+      ]
+    },
+    {
+      "id": "RB_f1d6cfd1110f95c0",
+      "title": "Left Kerbside Parking Configuration",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_aebdffd8747ac77d5b7d89b1",
+          "criterion": "At time 0, the boxy white van parked farther along the left kerb behind the white minivan faces toward the camera, presenting its front end down the street toward the recording vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A white minivan with illuminated front lamps is parked facing the camera along the left kerb.\n\nText: A boxy white van and a closely spaced row of gray and dark cars are parked farther along the same side.\n\nFirst frame: The boxy white van immediately beyond the left white minivan: its dark windscreen, front lamps and nose face the recording vehicle."
+        },
+        {
+          "id": "CP_454fb504a2bc6557415401b7",
+          "criterion": "Throughout 0–8 seconds whenever unoccluded, the white minivan parked along the left kerb fits within the left parking strip between the raised left kerb and the continuous white line, without straddling that white boundary line into the opposing through lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A continuous white line separates the left parking strip from the opposing lane, and short white edge markings are visible farther ahead on the right.\n\nText: A white minivan with illuminated front lamps is parked facing the camera along the left kerb.\n\nText: The cargo van approaches alongside the white minivan parked against the left kerb; the taller white van and further cars continue following in the distance.\n\nFirst frame: Left kerbside parking strip at time 0 showing the parked white minivan standing wholly between the raised left kerb and the continuous white line."
+        },
+        {
+          "id": "CP026",
+          "criterion": "Throughout 0-8 seconds the white minivan parked facing the camera along the left kerb keeps its front lamps illuminated while remaining parked; it never drives away and never changes its parked state.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white minivan with illuminated front lamps is parked facing the camera along the left kerb.\n\nText: The cargo van approaches alongside the white minivan parked against the left kerb; the taller white van and further cars continue following in the distance.\n\nFirst frame: Left kerbside parking strip, nearest parked vehicle: white minivan facing the camera with two bright front lamps and reflections on the wet asphalt."
+        },
+        {
+          "id": "CP028",
+          "criterion": "At time 0 and throughout 0-8 seconds, beyond the parked white minivan and the boxy white van, a closely spaced row of gray and dark cars is parked in the left kerbside parking strip, and all vehicles of this left-side parked row remain stationary for the whole recording.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A boxy white van and a closely spaced row of gray and dark cars are parked farther along the same side.\n\nText: The parked white minivan, boxy white van, lamp posts, and glazed frontage on the left grow larger through the recording vehicle's movement.\n\nFirst frame: Left kerb behind the minivan: boxy white van followed by a tight row of gray and dark cars receding toward the vanishing point."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Slow Bypass of the Stopped Pickup",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "The ego waits stationary behind and slightly to the left of the close dark gray pickup from 0 to about 2.1 seconds, advances at walking pace during about 2.1–6.8 seconds, then gently gathers speed while still moving at a slow roll during about 6.8–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Large dark gray pickup rear close ahead on the right, viewed from behind and slightly to its left.\n\nText: From 0 to about 2.1 seconds, the recording vehicle remains stationary on the right-hand side of a two-way city street, waiting behind and slightly to the left of a stopped dark gray pickup beside the right kerb.\n\nText: From about 2.1 to about 4.6 seconds, the recording vehicle pulls away at walking pace and begins steering left around the stopped dark gray pickup, gradually angling toward the double yellow centre lines.\n\nText: From about 4.6 to about 6.8 seconds, the recording vehicle continues edging forward at walking pace along the left side of the stopped pickup, close to the double yellow centre lines, while the gray sedan passes on the left.\n\nText: From about 6.8 to 8 seconds, the recording vehicle gently gathers speed but continues at a slow roll with the pickup now outside the forward view, gradually straightening while still running close along the double yellow centre lines."
+        },
+        {
+          "id": "CP016",
+          "criterion": "The ego steers left around the stopped pickup toward the double yellow lines during about 2.1–4.6 seconds and remains angled toward the road centre during the close sedan passage. After the sedan clears at about 5.9 seconds, it continues farther left; by about 6 seconds its left side appears to overlap the double yellow lines and intrude partly into the opposing lane. During about 6.8–8 seconds it gradually straightens while remaining near the centre lines, not fully returning to the middle of its right-hand through lane.",
+          "time_scope": {
+            "start_s": 2.1,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 2.1 to about 4.6 seconds, the recording vehicle pulls away at walking pace and begins steering left around the stopped dark gray pickup, gradually angling toward the double yellow centre lines.\n\nText: The gray sedan's front reaches the near left side, followed by the side windows and rear wheel, before the sedan clears the view at about 5.9 seconds. The recording vehicle remains angled toward the centre of the road during the close passage between the gray sedan and the pickup. After the sedan clears, the recording vehicle continues farther left around the pickup. By about 6 seconds, the recording vehicle is running along the centre markings, with the left side appearing to overlap the double yellow lines and intrude partly into the opposing lane.\n\nText: From about 6.8 to 8 seconds, the recording vehicle gently gathers speed but continues at a slow roll with the pickup now outside the forward view, gradually straightening while still running close along the double yellow centre lines. The recording vehicle has not returned fully toward the middle of the right-hand through lane."
+        },
+        {
+          "id": "CP017",
+          "criterion": "The dark gray pickup remains stopped, parallel to the right kerb and occupying part of the ego's lane, from the opening until it is passed at about 6.8 seconds. During the about 4.6–6.8 second pass, its rear leaves the right image edge before its left flank and front portion; it is outside the forward view by about 6.8 seconds and remains outside during 6.8–8 seconds. This disappearance results from ego passing, not pickup movement into the pavement or parking area.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Foreground dark gray pickup aligned with the right kerb, on the roadway rather than in the parking frontage.\n\nText: The dark gray pickup stands parallel to the right kerb, occupying part of the recording vehicle's lane.\n\nText: The pickup remains in the same position beside the pavement throughout the wait.\n\nText: The dark gray pickup stays parallel to the kerb without turning or moving into the parking frontage.\n\nText: The pickup remains stopped beside the unbroken right kerb. The pickup's rear and flashing lamps leave the right edge first, followed by the left flank, side doors, mirror, and front wheel as the recording vehicle drives past. The pickup disappears from the forward view by about 6.8 seconds, without entering the pavement or the parking area.\n\nText: From about 6.8 to 8 seconds, the recording vehicle gently gathers speed but continues at a slow roll with the pickup now outside the forward view, gradually straightening while still running close along the double yellow centre lines."
+        },
+        {
+          "id": "CP018",
+          "criterion": "The stopped dark gray pickup's paired red rear corner lamps repeatedly brighten and dim together in a regular hazard-warning rhythm from the opening until those lamps leave view during the about 4.6–6.8 second pass. During 0–about 4.6 seconds, its high-mounted central red stop lamp stays steadily illuminated rather than flashing with the corner lamps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.8
+          },
+          "input_basis": "First frame: Foreground pickup's illuminated rear corner lamps and central high-mounted red lamp above the rear cab window.\n\nText: The red rear corner lamps repeatedly brighten and dim together in a regular hazard-warning rhythm, while the high-mounted red stop lamp stays steadily illuminated.\n\nText: The paired rear hazard lamps continue flashing together beneath the steady high-mounted red lamp.\n\nText: The pickup's rear and flashing lamps leave the right edge first, followed by the left flank, side doors, mirror, and front wheel as the recording vehicle drives past."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Opposing Sedan Passage and Following Stream",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "The gray sedan approaches on the opposing side of the double yellow centre lines, passes close on the ego's left during about 4.6–5.9 seconds, and clears the forward view at about 5.9 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.9
+          },
+          "input_basis": "First frame: Gray sedan ahead on the left side of the yellow centre divider, separate from the left parked vehicles.\n\nText: A gray sedan with bright headlights approaches in the opposing lane, followed at a distance by a small white cargo van and more distant vehicles with headlights.\n\nText: The approaching gray sedan stays on the opposing side of the yellow lines, with a low silver-gray nose, dark windows, bright headlights, and long white reflections across the rain-covered asphalt.\n\nText: From about 4.6 to about 6.8 seconds, the recording vehicle continues edging forward at walking pace along the left side of the stopped pickup, close to the double yellow centre lines, while the gray sedan passes on the left. The gray sedan's front reaches the near left side, followed by the side windows and rear wheel, before the sedan clears the view at about 5.9 seconds."
+        },
+        {
+          "id": "CP020",
+          "criterion": "The small white cargo van follows well behind the gray sedan during 0–about 4.6 seconds and continues approaching in the opposing lane through the ending. During about 6.8–8 seconds it draws alongside the white minivan parked at the left kerb and remains ahead in the forward view at the end. During about 4.6–8 seconds, a taller white van and further cars follow farther behind the cargo van.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A gray sedan with bright headlights approaches in the opposing lane, followed at a distance by a small white cargo van and more distant vehicles with headlights.\n\nText: The white cargo van follows along the same opposing lane, still well behind the sedan.\n\nText: The small white cargo van continues approaching in the opposing lane, with a broad dark front bumper and headlights reflected on the wet road. A taller white van and further headlight-bearing cars remain farther back.\n\nText: The small white cargo van grows steadily larger on the opposing side of the centre lines and remains ahead when the recording ends.\n\nText: The cargo van approaches alongside the white minivan parked against the left kerb; the taller white van and further cars continue following in the distance."
+        },
+        {
+          "id": "CP_13761fec37e8883bcf28edbc",
+          "criterion": "During the gray sedan's approach and close passage, from about 2.1 to about 5.9 seconds, its windscreen wipers change position across the windscreen. The blades are only resolvable during the close passage from about 4.0 seconds, and the required position change is judged across the resolvable views of that interval. The requirement concerns visible wiper motion without prescribing a sweep cadence or phase.",
+          "time_scope": {
+            "start_s": 2.1,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: The sedan's windscreen wipers change position during the approach.\n\nText: From about 2.1 to about 4.6 seconds, the recording vehicle pulls away at walking pace and begins steering left around the stopped dark gray pickup, gradually angling toward the double yellow centre lines.\n\nText: From about 4.6 to about 6.8 seconds, the recording vehicle continues edging forward at walking pace along the left side of the stopped pickup, close to the double yellow centre lines, while the gray sedan passes on the left."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During the gray sedan's close passage on the ego vehicle's left, from about 4.6 to about 5.9 seconds, the sedan's red rear lamps stay small lamp bodies attached to the rear corners of its body and move together with the body.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: The approaching gray sedan stays on the opposing side of the yellow lines, with a low silver-gray nose, dark windows, bright headlights, and long white reflections across the rain-covered asphalt."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Pedestrian Pavement Route and Occlusions",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "criterion": "At time 0 the dark-clothed pedestrian on the left pavement is partly hidden behind the nearest slim black lamp post, with the post in front of the body, and during about 0-2.1 seconds the pedestrian emerges on the far side of that lamp post and begins jogging away along the gray building.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.1
+          },
+          "input_basis": "Text: A dark-clothed pedestrian is partly hidden behind the nearest black lamp post on the left pavement at the beginning. The dark-clothed pedestrian emerges on the far side of the lamp post and jogs lightly away along the gray building toward the yellow-topped hydrant and the parked white minivan.\n\nFirst frame: Left pavement: nearest slim black lamp post whose pole overlaps the dark pedestrian silhouette; pale back marking and light shoes visible."
+        },
+        {
+          "id": "CP_ec00278f8acb1679d5685558",
+          "criterion": "During approximately 0–6.8 seconds, the dark-clothed pedestrian’s visible light jog along the left pavement uses coordinated leg movement and foot placement to carry the body forward. Assess the gait during unobscured movement without prescribing a cadence or stride length.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: The dark-clothed pedestrian emerges on the far side of the lamp post and jogs lightly away along the gray building toward the yellow-topped hydrant and the parked white minivan.\n\nText: Along the left pavement, the dark-clothed pedestrian keeps jogging toward the parked white minivan, passing the yellow-topped hydrant."
+        },
+        {
+          "id": "CP_8aa8d226ede47d4fa4365792",
+          "criterion": "During 0–8 seconds, the dark-clothed pedestrian travels away along the left pavement toward the parked white minivan, staying out of the roadway. The route passes the yellow-topped hydrant during approximately 4.6–6.8 seconds and reaches the pavement beside the minivan during approximately 6.8–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark-clothed pedestrian emerges on the far side of the lamp post and jogs lightly away along the gray building toward the yellow-topped hydrant and the parked white minivan.\n\nText: The pedestrian remains on the pavement while the gray sedan approaches and the recording vehicle continues waiting behind the pickup.\n\nText: The dark-clothed pedestrian continues away toward the hydrant without entering the road.\n\nText: Along the left pavement, the dark-clothed pedestrian keeps jogging toward the parked white minivan, passing the yellow-topped hydrant.\n\nText: The dark-clothed pedestrian reaches the pavement beside the parked white minivan, where the minivan increasingly hides the pedestrian's lower body.\n\nText: The dark upper body remains briefly distinguishable near the minivan's pavement-side front corner, without a visible step into the moving lane."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During the sedan passage in about 4.6–5.9 seconds, the gray sedan briefly hides the pedestrian's lower body, which reappears beside the hydrant as the sedan leaves view. Later, during about 6.8–8 seconds, the parked white minivan increasingly hides the pedestrian's lower body, while the dark upper body remains briefly distinguishable near its pavement-side front corner.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The passing gray sedan briefly obscures the pedestrian's lower body; the pedestrian reappears beside the hydrant as the sedan moves out of view.\n\nText: The gray sedan's front reaches the near left side, followed by the side windows and rear wheel, before the sedan clears the view at about 5.9 seconds.\n\nText: The dark-clothed pedestrian reaches the pavement beside the parked white minivan, where the minivan increasingly hides the pedestrian's lower body. The dark upper body remains briefly distinguishable near the minivan's pavement-side front corner, without a visible step into the moving lane."
+        }
+      ]
+    }
+  ]
+}

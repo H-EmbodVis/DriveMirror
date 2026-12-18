@@ -1,0 +1,536 @@
+{
+  "case_id": "v2c_087",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-frame weather and road condition",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, diffuse overcast daylight and a gray sky illuminate wet dark asphalt, snow-free roadside verges, and a clearly visible signalized intersection ahead.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera calibration and ego mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use the supplied 1280×720 f-theta fisheye calibration, including polynomial projection with scaled backward coefficients, principal point cx=640.322 and cy=360.883, 16:9 aspect ratio, and the supplied 4×4 camera_to_ego mounting matrix relative to the rear-axle road-projected ego frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego ground support and attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle rig maintains a consistent ground-supported height and smoothly aligned pitch and roll relative to the local road surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-body non-interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, reconstructed vehicles, the scooter and rider, and the pedestrian do not unintentionally interpenetrate one another or static roadside structures, including curbs, sidewalks, poles, signs, canopies and buildings. Normal rider seating, tire-to-road contact and foot-to-sidewalk contact are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-ego local ground support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Maintain local surface support without floating or sinking: moving four-wheeled vehicles on the main corridor and east cross street have their tires on their roads during 0.0–7.958333 s; the scooter has both wheels on its road during 0.0–5.541667 s; west cross-street four-wheeled vehicles have their tires on that road during 6.5–7.958333 s; and the northeast pedestrian is supported on the raised sidewalk during 3.75–7.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward rolling wheel rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B06",
+          "criterion": "During normal forward rolling, all reconstructed moving four-wheeled vehicles have wheels rotating forward about their axles relative to their bodies throughout 0.0–7.958333 s. Both scooter wheels follow the same rule during its forward travel and right turn over 0.0–5.541667 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant temporal continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, all reconstructed traffic participants and the ego rig have continuous world-space trajectories and smoothly varying headings, without teleportation, mid-road appearance/disappearance or unphysical heading flips. Traffic participants also retain stable 3D physical dimensions without sudden expansion, shrinkage or scale jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static environment fixity and persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, static roads, curbs, sidewalks, utility poles, streetlights, signal poles and mast arms, buildings, the gas-station canopy and constructed roadside signs remain fixed in world coordinates rather than drifting with the camera. Buildings, the canopy and signs also persist whenever within the camera frustum, without unexplained appearance/disappearance toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Intersection, roadside and access topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the junction is a four-way at-grade intersection connecting the near approach, north continuation, east cross street and west cross street. During 6.0–7.958333 s, the west leg extends obliquely forward-left rather than meeting the main-road axis at a perpendicular right angle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "During 6.5–7.958333 s, the northwest corner has a raised curbed triangular refuge with curb ramps and contrasting surface pads. A narrow paved turning channel runs behind it, between the refuge and the main northwest sidewalk, in front of the commercial directory monument. The north- and west-leg zebra crossings meet this corner refuge.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "During 0.0–3.5 s, recessed paved driveway curb cuts interrupt the raised left curb and landscaping strip in front of the gas station, connecting the approach road to its forecourt. Include the foreground opening between roadside shrubs upstream of the ARCO price sign.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.25 s, a continuous raised curb bounds the right approach edge along the tree-lined verge and curves around the southeast corner into the east cross street. During 0.0–4.5 s, a recessed longitudinal concrete sidewalk runs to the right of the leaf-covered verge, with two wooden utility poles near that corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S5",
+          "criterion": "During 3.5–7.5 s, a substantial approximately two-story commercial building with a pitched/gabled roof and dormers stands beyond the northeast corner, set back behind an off-road parking apron outside active travel lanes.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S6",
+          "criterion": "During 3.5–7.5 s, a group of stationary vehicles is distributed along the northeast commercial frontage on the off-road parking apron behind the sidewalk and curb, clear of active travel lanes and crosswalks. White vehicles are interspersed among darker SUVs/sedans; a white SUV near the middle of the frontage presents a broad side profile roughly parallel to the east-cross-street frontage. The partly obscured vehicles need not share a uniform parking angle or nose-in/nose-out orientation.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and crossing markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "On the near approach during 0.0–4.75 s, a double solid yellow centerline separates opposing traffic and tapers leftward in the early foreground at 0.0–2.0 s to form the left-turn pocket entry flare. A continuous solid white line separates that pocket from the right through lane up to the stop line. The pocket has one white left-turn arrow near the stop line, visible at 1.75–5.0 s, and an additional upstream white left-turn arrow that passes through the foreground earlier in the clip, before 2.8 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "During 1.75–5.5 s, a solid white transverse stop line and adjacent white longitudinal-bar zebra crossing span the near approach at the intersection entry.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "During 1.75–5.5 s, a white longitudinal-bar zebra crossing spans the corner entry of the east cross-street branch.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "During 4.0–7.958333 s, the north continuation has a zebra crossing at the intersection boundary. Beyond it, longitudinal markings enclose a central opposing left-turn pocket beside a single main northbound departure lane on the right. The pocket lies on the image-right side of the solid white divider between the incoming lanes, but on the incoming side of the roadway centerline. Immediately beyond the crossing, a solid white transverse stop/limit line bounds the incoming lanes. Farther upstream in the pocket, a white curved left-turn arrow bends toward image right as viewed by the ego. The pocket's stop line and arrow do not belong to the northbound departure lane.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S2",
+          "criterion": "A white longitudinal-bar zebra crossing spans the west cross-street throat during 6.3–7.958333 s. During 7.0–7.958333 s, a solid white transverse stop line spans its incoming lanes immediately upstream of that crossing.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S2",
+          "criterion": "During 6.5–7.958333 s, painted longitudinal boundaries at the west cross-street throat separate the incoming corridor on image left from the outbound departure lane on image right, as viewed by the turning ego. During 7.0–7.958333 s, a continuous solid white divider separates the inner left-turn pocket beside the roadway centerline from the outer incoming lane to its image left. During 6.875–7.958333 s, the pocket contains a white curved left-turn arrow and a short white pavement legend farther upstream, both upstream of the stop line and zebra crossing. The arrow-bearing area is a painted traffic lane, not a raised refuge island.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic warning and regulatory signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "S4",
+          "criterion": "During 5.0–7.25 s, a post-mounted white vertical rectangular roadside regulatory panel stands on the right side of the north continuation, with its face toward traffic entering that branch. It has dark print and a larger dark numeral block; no exact numeral, heading or unit is required.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S4",
+          "criterion": "During 3.5–7.5 s, a white vertical rectangular regulatory plaque is mounted on the northeast overhead mast immediately to the right of its left-hand signal head, facing the ego approach. The plaque has stacked short lines of dark lettering above a circular symbol; exact wording and the precise symbol hue are not required.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and pedestrian signal assemblies and states",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S3",
+          "criterion": "During 3.25–4.5 s, the exposed southeast corner curb and sidewalk apron beside the right ends of the near and east-branch crossings contains no post-mounted pedestrian signal head facing the ego approach.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S3",
+          "criterion": "During 0.0–7.5 s, a mast arm rooted at the northeast corner extends over the far side of the intersection and carries two distinguishable vertical signal heads, with both front lamp faces and visors oriented toward the ego's near approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D2",
+          "criterion": "During 0.0–7.5 s, both approach-facing vertical signal heads on the northeast mast arm continuously display steady circular green, without changing to yellow or red.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "S3",
+          "criterion": "During 2.958333–5.75 s, the southwest mast arm carries two vertical vehicle-signal heads suspended over the roadway. A long horizontal rectangular sign panel lies between the support pole and the nearer head, and a smaller vertical rectangular plaque lies between the two heads. During 3.5–5.75 s, the heads face the opposing approach from the north continuation rather than the ego's near approach, presenting dark rear housings and, in the later oblique view, visor side profiles. No lamp state or sign wording is specified from these rear views.",
+          "time_scope": {
+            "start_s": 2.958333,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "D2",
+          "criterion": "During 4.625–5.75 s, the pedestrian head mounted on the southwest signal-pole shaft below the mast arm faces across the near-approach crossing and shows an illuminated orange/red Don't Walk stop hand.",
+          "time_scope": {
+            "start_s": 4.625,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "D2",
+          "criterion": "During 3.5–6.0 s, the pedestrian signal on the northeast mast-support pole, immediately above the small rectangular roadside notice and beside the far end of the east-branch crossing, displays an illuminated orange/red indication. Its front is visible obliquely as the ego approaches and enters the junction.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S3",
+          "criterion": "Across 0.0–7.958333 s, the northwest mast arm extends above the left side of the intersection with two suspended vertical vehicle-signal heads and an intermediate white vertical rectangular regulatory plaque. The heads and hoods face across the junction toward the east-cross-street approach. Their front lamp faces are not clearly resolved from the distant near approach during 0.0–3.5 s, but are directly visible across the junction during 5.75–7.958333 s as the ego enters and turns left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP058",
+          "quota_group": "D2",
+          "criterion": "During 5.75–7.958333 s, both suspended vertical vehicle-signal heads on the northwest mast arm, beside the intermediate white rectangular plaque and facing across the junction toward the east-cross-street approach, continuously display steady circular red.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Ego lane transfer and incomplete left turn",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP062",
+          "quota_group": "D1",
+          "criterion": "During 0.0–2.0 s, ego starts in the right-hand forward approach lane, to the right of the left-turn-pocket divider. During 2.0–4.75 s, it moves left across that divider and aligns in the left-turn pocket. It continues forward without a visible stop, passes the near stop-line area at about 5.0 s and travels through the near crossing around 5.0–6.25 s. It then progressively turns left toward the west leg; at 7.5–7.958333 s its heading is still oblique inside the intersection, upstream of the west crossing. The lane-transfer requirement is independent of the divider paint style.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "S1",
+          "criterion": "During 3.75–4.75 s, no preceding vehicle occupies the dedicated left-turn pocket ahead of the ego up to the near stop line.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 4.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Scooter identity, ordering and right-turn event",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP066",
+          "quota_group": "S1",
+          "criterion": "During 0.0–3.25 s, a rider wearing a yellow-green helmet on a two-wheeled motor scooter or moped is present ahead of the ego in the right-hand approach lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "S6",
+          "criterion": "During 0.0–2.75 s, the scooter is longitudinally between ego and the four-wheeled lead vehicle: ego follows the scooter, which follows the lead vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP069",
+          "quota_group": "D1",
+          "criterion": "During 2.75–5.5 s, the scooter turns right around the southeast corner, crosses the east-branch zebra crossing while remaining in the roadway, and travels away along the east cross street. Its turn begins around 3.0–3.75 s while the ego is still upstream of the near stop line, before the ego crosses that line.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D3",
+          "criterion": "During the visible scooter motion over 0.0–5.5 s, the rider maintains a seated riding posture with the arms held forward and the body leaning gently with the right turn. No dismount or large arm-signal gesture is visible; precise hand-to-handlebar and foot contacts are not resolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Lead and oncoming main-road vehicles",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP073",
+          "quota_group": "D1",
+          "criterion": "During 0.0–7.958333 s, the same four-wheeled pickup/SUV lead vehicle proceeds from the right-hand forward approach lane straight across the signalized junction and recedes along the northbound departure lane. Its track remains distinct from the right-turning scooter and the oncoming pickup.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "D1",
+          "criterion": "From about 2.0 s, a light-colored oncoming pickup is visible approaching in the opposing lane, to the left of the double-yellow centerline and heading opposite ego. It passes ego around 2.5–2.8 s, is still partly visible at the left frame edge at 2.875 s, and is out of view by 2.916667 s. Its earlier origin and headlamp state are not prescribed through the windshield-obscured approach.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 2.916667
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Cross-street moving and waiting traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP074",
+          "quota_group": "D1",
+          "criterion": "During 0.0–2.25 s, a dark four-wheeled pickup or crossover beyond the right grassy verge on the east cross street travels away from the main intersection, moving left to right in the image.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "D1",
+          "criterion": "During 6.5–7.958333 s, a following queue is present on the west incoming approach and remains stationary behind the crossing and stop line, without advancing onto the crossing. During 7.0–7.958333 s, its first two visible cars are aligned one behind the other in the outer incoming lane, on the image-left side of the inner left-turn-pocket divider. The inner pocket beside the centerline is empty. This waiting queue excludes the separate dark crossover turning into the roadside driveway.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP084",
+          "quota_group": "D1",
+          "criterion": "During approximately 5.75–7.25 s, a dark crossover on the west incoming side, ahead of the following queue, turns right out of that corridor into a recessed roadside driveway on the gas-station side of the west leg, upstream of the west zebra crossing. Its nose swings toward image left and its body changes from front-oblique to broadside as it moves past the fixed driveway-side post. During 7.25–7.958333 s it is visible at the driveway mouth, separate from the queue still facing the junction; no later destination or final parked state is specified.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Sidewalk pedestrian and crossing clearance",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP082",
+          "quota_group": "D3",
+          "criterion": "During 3.75–7.0 s, a dark-clothed adult walks slowly with visible leg articulation on the northeast sidewalk beside the A-frame board and parked vehicles, to the left of the street-name-sign support pole, while remaining outside active main-road and cross-street lanes.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP083",
+          "quota_group": "D3",
+          "criterion": "Apart from the right-turning motorized scooter rider, no pedestrians on foot or bicyclists enter or cross the near-approach crossing during 2.75–5.75 s, or the visible roadway span of the west cross-street crossing during 6.5–7.958333 s.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Commercial roadside landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.0 s, a large flat-roofed fuel canopy and adjacent convenience-store building stand along the left approach before the southwest corner, set back beyond the opposing lane and roadside sidewalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S5",
+          "criterion": "During 6.0–7.958333 s, a commercial building mass and a freestanding rectangular directory monument sign in front of it stand beyond the northwest corner, set back outside both road branches.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+{
+  "case_id": "nuscenes_v2c_008",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Illumination and Weather",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, depict dry daytime conditions under an overcast sky, with soft diffuse ambient lighting and no hard directional sunlight shadows on the roadway or beneath vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied pinhole intrinsics: fx=1013.1338, fy=1013.1338, cx=653.0136, cy=393.2057 on a 1280×720 grid, or uniformly scaled equivalents. Use the supplied rigid 4×4 camera_to_ego matrix in Blender camera convention (-Z forward, +Y up), with approximate mounting translation 1.701 m forward, 0.016 m left, and 1.511 m above the rear-axle road origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the recording vehicle and camera rig maintain a consistent road-supported height, with the camera approximately 1.51 m above the local slip-lane surface, and stable pitch and roll aligned with the local ground.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, distinct traffic participants—including vehicles, crossing/waiting/walking pedestrians, and workers—must not unintentionally interpenetrate one another or static roadside structures. These structures include raised curbs, the splitter-island body, beacon posts, cones, barriers, and the excavator body, boom, and bucket. Allow normal ground/curb support and natural human holding or carrying contact.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Participant Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, the queued white SUV, dark grey sedan, burgundy SUV, stationary construction lorry, early red car, turning dark blue-grey sedan, and blue roof-sign taxi remain supported by their local roadway, without floating or wheels sinking into asphalt or raised pavement. During 3.0–7.958333 s, walking pedestrians—including the four island-bound walkers and the late-crossing man—support their stance feet on the actual surface beneath them: approximately z=0 on the carriageway/crosswalk, and z=0.12–0.14 m only inside the raised sidewalk, landing, or island footprint. Do not carry island-height foot placement across lower roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving-Vehicle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B06",
+          "criterion": "During forward travel, the early red car and dark blue-grey sedan over 0.0–7.958333 s, and the blue roof-sign taxi over 2.5–7.958333 s, rotate their wheels forward about the wheel axles relative to their bodies in correspondence with travel distance. Whole-vehicle yaw alone does not satisfy wheel rotation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all modeled vehicles, including ego and stationary queues, and all modeled pedestrians, including crosswalk users, island occupants, roadside pedestrians, and workers, maintain continuous world positions, orientations, and scales without teleportation, frame-to-frame pose jumps, orientation snapping, or abrupt scaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, static road surfaces, curbs, the raised triangular island, traffic signs and panels, signal poles and heads, crossing beacons, construction barriers, the excavator base, verge trees, and buildings remain fixed in world coordinates, without camera-following drift or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Roadway and Pedestrian Connectivity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "The connected junction layout has a left-curving slip lane and a forward through approach separated by a raised curbed triangular island during 0.0–5.0 s. Beyond the zebra crossing, the slip lane merges openly into the right-to-left cross-street corridor on the near side of the construction barriers during 2.0–7.958333 s. During 1.5–6.0 s, the far-side road arm between the central trees and right-side multi-story building connects openly into the junction, without a continuous curb, raised sidewalk, fence, or wall sealing it off.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, the visible slip-lane approach between the lower frame edge and the transverse white stop/yield line upstream of the zebra crossing remains entirely free of other vehicles, cyclists, and obstacles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S5",
+          "criterion": "During 3.5–7.958333 s, the raised black-and-white curb around the triangular island has a dropped or flush pedestrian opening at the right end of the slip-lane zebra crossing, rather than an unbroken raised curb wall across the landing.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road-Surface Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During 0.0–3.5 s, a white left-turn arrow marks the concrete slip lane, and a broken white edge marking runs inside its left black-and-white curb, with the gutter between the curb and the paint. During 0.0–1.5 s, a separate white straight-ahead arrow is visible in the adjoining through approach behind the white SUV. Longitudinal white markings separate the approach lanes, with a further white boundary beside the paved strip toward the right-side barriers; its status as an additional traffic lane is not established.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "During 3.0–6.0 s, the main-junction pavement beside and beyond the triangular island contains visible yellow transverse and angled line segments, together with a broader yellow crossing-area marking beside the island. Preserve these visible markings; the partly occluded views do not specify a complete yellow box boundary or diagonal cross-hatch pattern.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "During 2.5–7.958333 s, four broad longitudinal white zebra stripes span the slip lane between the left sidewalk landing and the triangular island. A continuous transverse white line crosses the lane immediately upstream of the stripes. In the later views, white angular or chevron-like strokes lie immediately beyond the crossing near the downstream island tip and adjoining cross-street pavement in front of the construction barriers. Treat this downstream paint as one marking region; its exact subdivision into a closed yield triangle and separate zig-zags is unresolved.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs and Sign Plates",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "During 4.0–7.958333 s, the slip-lane exit has a post-mounted, approximately square white sign plate bearing a red-bordered inverted triangle with the words 'GIVE WAY' inside the triangle, legible in the late close view. Whenever visible during 1.25–7.958333 s, it stands on the triangular island corner immediately downstream of the zebra crossing, not upstream or on the left sidewalk, with its front face directed toward the approaching slip lane.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S4",
+          "criterion": "During 3.0–6.0 s, a horizontal rectangular street-name plate is mounted at the top of the downstream island-tip signal pole, above the vehicular signal head. Its broad face is angled obliquely along the cross-street/island boundary and appears foreshortened, rather than facing the approaching camera squarely.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S4",
+          "criterion": "During 4.0–7.958333 s, two white rectangular traffic-sign panels are mounted on separate, depth-staggered background poles beyond the waiting pedestrians and to image-left of the downstream island signal pole. Around 4.0–5.0 s, one panel appears higher and to the left of the other; in the late views their projections become nearly vertically aligned as ego turns. Preserve the separate supports rather than mounting both panels one above the other on a single pole; no small lettering is specified.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Crossing Beacons and Traffic-Signal Assemblies",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S3",
+          "criterion": "During 3.0–5.0 s, two dark-and-light banded posts topped by yellow/amber globes flank the slip-lane zebra crossing: one on the left sidewalk/verge landing and one on the triangular island. When visible during 3.0–7.958333 s, the left post stands immediately beside the tactile landing at the approach-side edge of the crossing, and the island post stands beside the opposite landing. The left post subsequently leaves the left frame edge as ego approaches; this does not change the pair's attachment to this crossing, distinct from the separate main-road signal assembly.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S3",
+          "criterion": "During 0.0–6.0 s, a vertical signal pole stands at the downstream main-intersection tip of the triangular island beside the leftmost through lane. Its primary head faces the approaching forward lanes and continuously shows steady red. During 2.5–6.0 s, the same pole also carries a second vehicular signal head/housing on the right/outer side of the shaft, in addition to the primary left/inner head.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S3",
+          "criterion": "During 5.0–7.958333 s, a tall curved/arched-arm pole stands on the island immediately right of the Give Way sign. Its upper fixture/hood faces away from the slip-lane approach, showing its dark rear housing. An elongated vertical rectangular housing is mounted directly at mid-shaft above the waiting crowd, without a fabricated camera-facing red standing-person aspect.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S3",
+          "criterion": "During 0.0–6.0 s, a separate overhead mast-arm signal beyond the triangular island has a visible front displaying steady red. Identify it by its farther mast-arm support against the trees, distinct from the nearer island-tip signal beneath the street-name plate and from the right-curb cantilever assembly. Its projected position relative to the nearer island-tip head changes as ego advances; it need not remain above and slightly left of that head.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S3",
+          "criterion": "In the opening 0.0–1.0 s views, a tall signal pole at the right curb of the forward approach, behind the right-side barriers and in front of the multi-story building, extends a high horizontal cantilever arm leftward over the queued lanes. It carries an upper arm-mounted signal housing and a lower shaft-mounted housing, showing dark rear/side surfaces rather than clearly readable illuminated fronts. As ego turns left, the shaft and lower housing pass out of the right frame edge by about 1.5 s; portions of the upper arm/housing remain visible at the edge at 2.5 s, and the assembly is out of view by 3.0 s. Preserve the components' mounting and facing when visible; do not attribute the red aspects of separate lower background heads to these housings or infer their controlled approach from nearby traffic.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Construction Work Zone",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S6",
+          "criterion": "During 2.5–7.958333 s, a recognizable excavator with a cab and articulated boom stands behind the cross-street construction barriers ahead of the zebra crossing. During 3.5–7.958333 s, its stationary upper house is oblique, with the counterweight facing toward the approach/left and the boom rising diagonally upward to the right.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "The construction boundary comprises a continuous orange-and-white barrier row along the far side of the cross street during 1.5–7.958333 s, separating the drivable lane from the excavator work zone, plus a separate row along the right curb of the forward approach during 0.0–1.5 s that leaves the through lanes unobstructed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Landscape and Built Setting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "During 0.0–4.5 s, the slip lane's left edge has a raised black-and-white striped curb and an adjacent non-drivable grass verge separating the roadway from the left footpath, with a row of roadside trees along that verge outside the curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S5",
+          "criterion": "During 0.0–4.5 s, a large multi-story building mass stands set back beyond the right side of the forward through lanes, behind the queued vehicles and right-side barriers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S5",
+          "criterion": "In the opening 0.0–1.0 s views, at least two tall arched-arm streetlamp poles are visible along the right side of the forward approach, behind the right-side barriers and in front of the multi-story building. As ego turns left, the nearer pole leaves the right frame edge around 1.25–1.5 s, while the farther lamp in front of the building remains visible through 3.5 s. The initial two-pole count does not require both poles to stay in frame throughout this later interval.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Forward Through-Lane Queue",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP053",
+          "quota_group": "S6",
+          "criterion": "During 0.0–1.75 s, the near through-approach queue contains three passenger vehicles in separate adjacent side-by-side lanes between the island and right barrier curb: white SUV leftmost beside the island, dark grey sedan in the middle, and burgundy SUV rightmost. They face the main intersection with their rears toward the approaching camera: white SUV and grey sedan during 0.0–2.25 s, burgundy SUV during 0.0–1.75 s. During 1.5–4.0 s, the white SUV remains longitudinally upstream of the slip-lane zebra crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "D1",
+          "criterion": "The near through-lane queue remains stationary in world space over each vehicle's observable window: white SUV 0.0–4.25 s, dark grey sedan 0.0–3.0 s, and burgundy SUV 0.0–2.25 s. The white SUV stays stopped while ego advances past it on the left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP058",
+          "quota_group": "D2",
+          "criterion": "The queue's visible rear brake/tail lamps remain steadily red during the applicable windows: white SUV 0.0–3.5 s, dark grey sedan 0.0–2.5 s, and burgundy SUV 0.0–1.5 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Secondary Junction Vehicles",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP066",
+          "quota_group": "S6",
+          "criterion": "During 0.0–5.5 s, when unobscured, a large dark green-grey flatbed/crane lorry stands on the right side of the main junction beyond the near passenger-car queue and in front of the multi-story building. The clearer 3.5–5.0 s views show the cab on image-right with its front and side visible, the flatbed extending toward image-left, and crane structure immediately behind the cab. Preserve this cab/bed arrangement independently of the ego-induced change in screen position.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "S1",
+          "criterion": "During 3.25–5.625 s, the far opposing road beyond the triangular island contains a blue roof-sign taxi, trailing red and light-colored passenger cars, and a tall box-bodied truck, giving at least four distinct vehicles across the visible sequence. They occupy the far approach behind the nearer turning blue-grey sedan; the large flatbed/crane lorry is a separate vehicle to their image-right (camera-right). Count the box-bodied vehicle once in this far group; the early occluded views do not establish an additional boxy vehicle leading the near white SUV in its through lane.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 5.625
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "S1",
+          "criterion": "During 6.125–7.958333 s, two background passenger cars occupy the far-left road beyond the construction barriers and cones: a dark car on the left and a blue car to its right, both oriented roughly toward image-right along the far curb. They remain approximately fixed relative to that curb/cone setting over the late sequence. Describe their arrangement and stopped state as one group; they are distinct from the nearer blue-grey sedan traveling left in front of the barriers. Their legal parking status is not specified.",
+          "time_scope": {
+            "start_s": 6.125,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Cross-Traffic Motion and Ordering",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP069",
+          "quota_group": "D1",
+          "criterion": "During 0.0–4.5 s, the early red passenger car travels right to left behind the island pedestrian group, continuing past the slip-lane exit along the cross street in front of the construction barriers. In the passage sequence evaluated over 1.25–7.958333 s, it traverses the slip-lane exit span before the dark blue-grey sedan emerges and traverses that same span.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D1",
+          "criterion": "The blue roof-sign taxi follows behind the dark blue-grey sedan throughout their approach and turn over 2.5–7.958333 s. It approaches along the far-side road during 2.5–6.0 s and begins a shallow turn toward camera-left (its own right) behind the island's right half during 6.25–7.958333 s. At 7.0–7.958333 s it remains oblique in front-three-quarter view, with its front in the gap between the main waiting crowd and the island-side banded globe beacon at the right end of the zebra crossing, rather than becoming nearly side-on and protruding behind the main crowd.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D1",
+          "criterion": "During 1.25–7.958333 s, the dark blue-grey sedan approaches from the far opposing road, turns toward camera-left (its own right) behind the island pedestrians, and proceeds right to left along the cross street in front of the construction barriers. It shows an oblique front/side view around 3.5–4.0 s, is partly hidden by the crowd around 4.0–5.0 s, and becomes nearly side-on as it emerges beside and beyond the Give Way pole around 5.0–5.5 s. It continues leftward on the cross street through the end, farther from ego than the sign and zebra crossing; it does not cut into the ego slip lane. Occlusion does not establish an exact straightening instant or a rear-lamp electrical/braking state.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Island Crowd and Waiting State",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "D3",
+          "criterion": "Throughout the clip, at least six distinct pedestrians occupy the raised triangular island to the right of the slip-lane crossing; distinguish their identities across the visible sequence, allowing mutual occlusion in individual frames. During 4.0–7.958333 s, the waiting cluster at the island's left tip faces the cross street and is depth-staggered toward it, with the pale-top, black-skirt pedestrian closest to the slip-lane curb, in front of and partly occluding the waiting men. During 4.75–7.958333 s, at least four members hold fixed waiting positions and do not step into or walk across the active cross street while vehicles pass.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "D3",
+          "criterion": "During 3.0–7.958333 s, no pedestrian traverses the slip-lane zebra crossing from right to left, from the triangular island toward the left sidewalk.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Early Walkers' Continuous Progression",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP079",
+          "quota_group": "D3",
+          "criterion": "During 0.0–4.75 s, the orange-top and light-top pair walks left to right across the slip-lane zebra crossing, reaching the island between about 3.0 and 4.75 s. They continue rightward along the island through the end. In the late 6.5–7.958333 s views they pass on the island-interior side of the island-side banded globe beacon, which partly occludes the light-top walker near the end. Two earlier leading walkers, one in light trousers and one in jeans, progress ahead of this pair and leave the right frame edge by the final view. Keep these moving walkers distinct from the waiting people near the island crossings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Late Pedestrian Crossing and Ego Yield",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP082",
+          "quota_group": "D3",
+          "criterion": "The lone man approaches along the left footpath, does not enter the zebra crossing during 0.0–4.75 s, and steps from the left curb landing onto it around 5.0–5.5 s. He walks left to right, occupies the second white stripe around 6.5 s, and spans the third-to-fourth white stripes directly below the Give Way sign at 7.958333 s, remaining mid-crossing rather than already on the island.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP084",
+          "quota_group": "D1",
+          "criterion": "Ego advances along the left-curving slip lane during 0.0–6.25 s, decelerates to a slow creep during 6.25–7.958333 s, and remains on the approach side of the zebra crossing without entering its white stripes through the end of the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

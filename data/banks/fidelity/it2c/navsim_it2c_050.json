@@ -1,0 +1,386 @@
+{
+  "case_id": "navsim_it2c_050",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the approach from 0 to about 4.3 seconds and the stationary wait from about 4.3 to 8 seconds, keep the ego rig supported by the local access-road surface, with a plausible attitude and the supplied rear-axle-origin height relationship. Do not substitute a fixed world-Z requirement for road-relative support.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.2 seconds, the recording vehicle travels straight ahead at a slow speed along the right half of a narrow, approximately level access road, already braking at the start and decelerating continuously toward walking pace.\n\nText: From about 2.2 to 4.3 seconds, the recording vehicle creeps farther straight ahead on the right side of the double yellow lines, continuously reducing the remaining forward movement and coming to a complete stop at about 4.3 seconds.\n\nText: From about 4.3 to 6.2 seconds, the recording vehicle remains stationary, aligned straight along the right half of the access road and waiting roughly three to four car lengths behind the crossing route.\n\nText: From about 6.2 to 8 seconds, the recording vehicle remains stationary well back from the crossing route and cross street, staying on the right side of the access road without beginning a turn.\n\nCalibration (ego_frame.origin): \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\""
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, applicable participants, props and structures must avoid obvious unintended solid-body penetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Do not infer penetration from harmless mesh overlap, hidden contact or insufficient evidence. Distinguish source-supported collision events from persistent passage through solid bodies caused by modelling errors. Ego/local-road support is owned by B03. Only support-elevation errors of eligible normally travelling non-ego wheeled participants, during those travel phases, are owned by B05 rather than this check. Other unintended ground penetration, including that involving pedestrians or stationary non-ego participants, remains covered here.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all non-ego travelling vehicles, two-wheelers and wheeled props, including the clothing racks, must remain supported by their corresponding road, apron, ramp or sidewalk surface without evident floating or sinking. Apply this to the entire eligible class, not selected named vehicles; hidden contact alone does not establish an error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: Both metal racks roll laterally across the junction apron, with the hanging garments shifting slightly around the pedestrians' legs.\n\nText: The pale-clothed pedestrian leans forward against the leading clothing rack and guides the leading wheels onto the sloping left curb ramp, then steps onto the paved sidewalk and continues left with the rack.\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable motion and occlusion intervals within 0–8 seconds, participants must maintain continuous world position, heading and physical scale, without unsupported teleportation, pose jumps or sudden resizing. A genuine abrupt maneuver is not by itself a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed roads, structures, signs and other scenery must remain fixed in world coordinates. Their rendered motion and visibility must follow the camera and ordinary occlusion, not camera-following scenery or unexplained appearance toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Access-Road Mouth: Connections, Pedestrian Surfaces and Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the narrow access road, with one lane in each opposing direction, connects at grade to the broader left-to-right two-way street as a T-junction. The opposite sidewalk and building frontage terminate the forward road axis rather than forming a fourth road branch.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground access-road halves, central mouth, left-to-right cross street and opposite sidewalk/building frontage.\n\nText: The access road has a single lane in each direction, separated by double solid yellow lines that end short of the junction apron. The access road meets a broader two-way street running left to right, with a sidewalk and buildings opposite rather than a continuation straight ahead."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero, sloping curb ramps connect the raised sidewalks on both sides of the access-road mouth to the junction-apron crossing: the right ramp is beside the signs, and the left ramp lands on the paved area beside the triangular grass verge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left mouth corner at the grass-verge tip and curving walkway; right mouth corner beneath the sign and rack cluster.\n\nText: Raised curbs and sidewalks border the access road, with sloping curb ramps at the mouth.\n\nText: On the left, a triangular grass verge and curving paved walkway surround a tall black streetlamp with an arched arm."
+        },
+        {
+          "id": "CP034",
+          "criterion": "At time zero, a curving paved walkway wraps around the tip of the triangular grass verge at the left corner and surrounds the base of the tall black streetlamp, which stands on that paved surface rather than on the grass.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: On the left, a triangular grass verge and curving paved walkway surround a tall black streetlamp with an arched arm.\n\nFirst frame: Left corner approx x 150-500, y 330-450: light concrete pad and curving walkway wrapping the triangular grass verge tip around the streetlamp base."
+        },
+        {
+          "id": "CP011",
+          "criterion": "At time zero, two parallel solid yellow centerlines divide the access road and terminate at a small dark pavement patch immediately before the unstriped junction-apron crossing between the curb ramps, leaving that crossing surface unstriped.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground double yellow lines ending at a small dark rectangle (approx x 545-600, y 398-412) short of the pavement between the mouth ramps.\n\nText: The access road has a single lane in each direction, separated by double solid yellow lines that end short of the junction apron.\n\nText: The double yellow access-road lines lead toward a small dark pavement patch before the unstriped crossing between the curb ramps."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During about 2.2–4.3 seconds, short, faint white lane dashes are visible on the broader cross street beyond the pedestrian crossing route, distinct from the access road's yellow divider.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: The cross traffic stays on the broader road beyond the pedestrians' crossing route. Short, faint white lane dashes are visible across the broader road.\n\nText: The double yellow access-road lines lead toward a small dark pavement patch before the unstriped crossing between the curb ramps."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Junction Sign Installations",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the right-corner sign stack faces the ego approach: a red octagonal sign displaying the complete legible white word STOP sits directly below a white prohibited-left-turn sign with a black left-turn arrow crossed by a red prohibition circle and slash.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right-corner red STOP face and white prohibited-left-turn board directly above it.\n\nText: At the right curb ramp, a red stop sign faces the recording vehicle beneath a white sign showing a prohibited left turn.\n\nTask instructions: Text, shape and colour each carry meaning, so reproduce all three, and keep decisive text legible from the camera."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At time zero, a portable black directional board beside the right-corner stop-sign post shows an orange arrow pointing right and stands on a white post with a broad black base beside the curb ramp. Do not require transcription of its indistinct lettering.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Small black horizontal arrow board below and beside the STOP post, with its portable support at the right curb ramp.\n\nText: Beside the stop-sign post, a smaller black sign carries indistinct orange lettering beside a right-pointing orange arrow, mounted on a portable white post with a broad black base."
+        },
+        {
+          "id": "CP_12334c5dd32eabec1b273caf",
+          "criterion": "During about 2.2–4.3 seconds, the smaller traffic sign across the junction remains visible with its red prohibition slash, distinct from the stop and prohibited-left-turn signs at the near right curb ramp.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: A smaller red-slash traffic sign and blue street-name plaques remain visible across the junction.\n\nFirst frame: Small white regulatory board with a red prohibition mark on the opposite sidewalk, left of the near-right stop-sign stack."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Left and Right Roadside Streetscape Furniture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "At time zero, a large gray column-supported entrance canopy projects over the dark glazed right frontage beside a broad sidewalk bordered by low raised planting beds, and its substantial square columns carry diagonal supports up to the overhead roof framing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper-right canopy and substantial columns above dark glazing; broad right sidewalk and low planted boundary at the corner and lower-right frontage.\n\nText: The gray metal canopy has substantial square columns, diagonal supports, and small suspended lamps above a frontage of tall dark glass doors and windows. A broad concrete sidewalk, low stone-edged planting beds, and gray-green plants with purple flowers run along the right side."
+        },
+        {
+          "id": "CP027",
+          "criterion": "At time zero and throughout 0-8 seconds, a small black rectangular sign carrying a white pictogram stands fixed in the raised planting bed beside the right sidewalk, between the purple-flowered planting and the canopy columns.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small black sign with a white pictogram stands beside the planting.\n\nFirst frame: Right side, approx x 950-985, y 335-385: black board with a white pictogram inside the raised planting bed."
+        },
+        {
+          "id": "CP029",
+          "criterion": "At time zero, the tall black streetlamp on the left grass verge carries its lamp head on an arched arm that branches from the pole and reaches out over the paved area toward the access road; the head must not float detached beside a plain straight pole top.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: On the left, a triangular grass verge and curving paved walkway surround a tall black streetlamp with an arched arm.\n\nFirst frame: Approx x 250-370, y 0-60: arched arm branching from the pole to the cone lamp head over the road edge."
+        },
+        {
+          "id": "CP026",
+          "criterion": "At time zero, a small yellow diamond-shaped roadside sign on a thin post stands farther left along the cross street beyond the left grass verge, in front of the far-side trees and low wall; it is separate from the near-corner stop-sign stack and from the left streetlamp.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A small yellow roadside sign is visible farther left along the cross street.\n\nFirst frame: Far-left image edge, approx x 20-60, y 300-335: yellow diamond on a thin post in front of the far wall and trees."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego Approach, Stop and Near-Field Parallax",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "From 0 to about 4.3 seconds, the ego travels straight along the right half of the access road, initially between the double yellow divider and the right curb. Already braking at the start, it continuously slows through a creeping approach and comes to a complete stop at about 4.3 seconds, having advanced only a short distance so that a long empty stretch of approach pavement remains between the ego and the crossing pedestrians.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.3
+          },
+          "input_basis": "First frame: Ego viewing corridor along the right access-road half, with double yellow lines to its left and the raised right curb beside it.\n\nText: From 0 to about 2.2 seconds, the recording vehicle travels straight ahead at a slow speed along the right half of a narrow, approximately level access road, already braking at the start and decelerating continuously toward walking pace.\n\nText: From about 2.2 to 4.3 seconds, the recording vehicle creeps farther straight ahead on the right side of the double yellow lines, continuously reducing the remaining forward movement and coming to a complete stop at about 4.3 seconds.\n\nText: After advancing only about two to three car lengths from the opening position, the recording vehicle stops well back in the approach lane, roughly three to four car lengths short of the unstriped crossing route, the curb ramps, and the stop sign."
+        },
+        {
+          "id": "CP017",
+          "criterion": "From about 4.3 to 8 seconds, the ego remains stationary and straight-aligned on the right half of the access road, stopped well back from the crossing route, the curb ramps and the stop sign with the long empty approach pavement and the crossing pedestrians visibly far ahead, without beginning a turn.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: After advancing only about two to three car lengths from the opening position, the recording vehicle stops well back in the approach lane, roughly three to four car lengths short of the unstriped crossing route, the curb ramps, and the stop sign.\n\nText: From about 4.3 to 6.2 seconds, the recording vehicle remains stationary, aligned straight along the right half of the access road and waiting roughly three to four car lengths behind the crossing route.\n\nText: From about 6.2 to 8 seconds, the recording vehicle remains stationary well back from the crossing route and cross street, staying on the right side of the access road without beginning a turn."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 2.2-4.3 seconds, as the ego vehicle completes its creeping approach, the near left streetlamp moves toward the left image edge and drops out of view, while the right-corner sign stack and the entrance canopy remain in view and grow larger.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: The left streetlamp drops out of view as the recording vehicle completes the approach, while the stop and prohibited-left-turn signs become more prominent beside the right sidewalk.\n\nText: The near left streetlamp moves toward the edge of the view as the recording vehicle advances, while the stop sign, curb ramps, and canopy supports grow larger.\n\nFirst frame: Anchor: near-left lamp pole spanning the left of the frame at t0, approx x 250-260."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Opposing Cross-street Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "The opening dark charcoal crossover starts on the cross street to the left of, and farther from the ego than, the right-corner rack pairs, pointing right. During 0–about 2.2 seconds it travels steadily rightward behind the racks and becomes obscured by the right frontage and planting; during about 2.2–4.3 seconds it finishes disappearing as the white pickup emerges fully from the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.3
+          },
+          "input_basis": "First frame: Dark crossover on the central-left cross street, pointing toward the right frontage, beyond the nearer right-corner people and racks.\n\nText: A dark charcoal crossover already on the cross street travels steadily from left to right behind the clothing racks, passes the right-corner pedestrians, and becomes obscured at the right edge by the entrance frontage and planting.\n\nText: The dark charcoal crossover finishes disappearing behind the right-hand frontage as the white pickup emerges fully from the right, revealing a crew cab and open rear bed."
+        },
+        {
+          "id": "CP019",
+          "criterion": "The white pickup's front begins appearing beyond the right canopy and planting toward the end of 0–about 2.2 seconds. It emerges fully during about 2.2–4.3 seconds as a crew-cab pickup with an open rear bed, then continues right to left along the farther cross-street stream beyond the rack-crossing route, finishing its left-edge exit at about 7 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "Text: Toward the end of the interval, the front of a white pickup begins appearing from beyond the right-side canopy and planting, moving left along the cross street.\n\nText: The dark charcoal crossover finishes disappearing behind the right-hand frontage as the white pickup emerges fully from the right, revealing a crew cab and open rear bed. The white pickup drives right to left along the farther part of the cross street.\n\nText: The cross traffic stays on the broader road beyond the pedestrians' crossing route.\n\nText: The white pickup proceeds leftward through the cross street, passing behind the clothing racks and approaching the far left edge.\n\nText: The white pickup finishes leaving the view on the left at about 7 seconds."
+        },
+        {
+          "id": "CP020",
+          "criterion": "At about 3.3 seconds, a silver station wagon with dark roof bars enters from the far left and travels rightward in the nearer cross-street stream beyond the rack-crossing route. It gradually slows during about 4.3–6.2 seconds, then keeps rolling at roughly walking pace during about 6.2–8 seconds, briefly becoming partly obscured by the leading rack and hanging garments at the left corner. By the end its nose reaches the left edge of the access-road opening, still aligned along the cross street with no turn begun.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: At about 3.3 seconds, a silver station wagon with dark roof bars enters at the far left and moves rightward along the nearer part of the cross street. The cross traffic stays on the broader road beyond the pedestrians' crossing route.\n\nText: Meanwhile, the silver station wagon advances rightward in the nearer opposing traffic stream, gradually slowing and still approaching from the left of the pale-clothed pedestrian.\n\nText: The silver station wagon has slowed to roughly walking pace but keeps rolling rightward along the nearer part of the cross street. The silver station wagon passes just beyond the pale-clothed pedestrian at the left corner, briefly becoming partly obscured by the leading rack and hanging clothing. By the end, the silver station wagon's nose reaches the left edge of the access-road opening while the silver station wagon remains in motion, still pointing along the cross street with no turn begun."
+        },
+        {
+          "id": "CP021",
+          "criterion": "Around the middle of the about 4.3–6.2-second interval, the leftward white pickup and rightward silver station wagon pass one another on the cross street to the left of the crossing pedestrians.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: The white pickup and silver station wagon pass one another in opposite directions to the left of the pedestrians around the middle of the interval."
+        },
+        {
+          "id": "CP022",
+          "criterion": "At about 7.5 seconds, a dark sedan emerges from the right beyond the planted corner and travels leftward in the farther cross-street stream through the end, with its lower body partly concealed by the raised planting border and flowers during the emergence.",
+          "time_scope": {
+            "start_s": 7.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark sedan enters from the right at about 7.5 seconds, emerging beyond the planted corner and moving leftward along the farther traffic stream, with the dark sedan's lower body partly hidden by the raised planting border and flowers.\n\nText: The recording vehicle continues waiting as the trailing pedestrian and rack approach the left sidewalk and the dark sedan continues across the junction."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Two Pedestrians Guiding Clothing Racks",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "Of the two right-corner person-and-rack pairs, the pale-clothed leader pushes the leading garment-loaded wheeled metal rack from the right sidewalk into the access-road mouth during 0–about 2.2 seconds. The pair progresses beyond the mouth's middle during about 2.2–4.3 seconds and across its opposite half during about 4.3–6.2 seconds. During about 6.2–8 seconds, the leader leans into the rack, guides its leading wheels onto the left curb ramp and steps onto the sidewalk, continuing left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Pale-clothed pedestrian beside the leading rack at the right curb ramp, with the second person-and-rack pair farther right.\n\nText: Beside the signs are two pedestrians, each accompanying a tall silver metal clothing rack on small caster wheels.\n\nText: The pale-clothed pedestrian pushes a rectangular rack loaded with long red, cream, brown, and dark garments from the right sidewalk into the access road, walking toward the left sidewalk with arms extended against the metal frame.\n\nText: The pale-clothed pedestrian continues across the end of the recording vehicle's lane and beyond the middle of the access-road mouth.\n\nText: The pale-clothed pedestrian continues leftward across the opposite half of the access-road mouth, pushing the leading garment rack toward the left curb ramp.\n\nText: The pale-clothed pedestrian leans forward against the leading clothing rack and guides the leading wheels onto the sloping left curb ramp, then steps onto the paved sidewalk and continues left with the rack."
+        },
+        {
+          "id": "CP024",
+          "criterion": "The second pair is the blond pedestrian in a dark blue jacket and light gray trousers with a separate tan-coat-loaded rack. During 0–about 2.2 seconds, the pedestrian initially waits at the right corner, then angles the rack toward the crossing. During about 2.2–4.3 seconds, the pair leaves the right curb ramp around the portable arrow-sign base. During about 4.3–6.2 seconds, the rack crosses the ego lane to just beyond the double-yellow-line ends; during about 6.2–8 seconds it continues across the remaining left portion, approaching the left ramp without fully clearing the mouth by the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Blond blue-jacketed follower with the second rack at the right corner beside the sign cluster.\n\nText: The long-haired blond pedestrian in a dark blue jacket, light gray trousers, and pale shoes initially stays at the right corner beside a separate rack carrying pale and dark garments and a prominent long tan coat, then starts angling the following rack toward the crossing.\n\nText: The long-haired blond pedestrian in the dark blue jacket rolls the tan-coat-loaded clothing rack off the right curb ramp, moving around the portable arrow sign's base and following the pale-clothed pedestrian toward the left.\n\nText: The long-haired blond pedestrian in the dark blue jacket follows at a clear gap, walking behind and beside the tan-coat-loaded rack as the following rack crosses the recording vehicle's lane and reaches the area just beyond the ends of the double yellow lines.\n\nText: The long-haired blond pedestrian in the dark blue jacket continues pushing the tan-coat-loaded rack across the remaining left portion of the access road. By the end, the following rack approaches the left curb ramp but has not fully cleared the access-road mouth."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 2.2–6.2 seconds, the blond pedestrian's tan-coat-loaded rack follows the pale-clothed leader's rack toward the left sidewalk with a clear separation gap, preserving their leading and following order.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: A clear gap separates the leading garment rack from the following tan-coat-loaded rack.\n\nText: The long-haired blond pedestrian in the dark blue jacket follows at a clear gap, walking behind and beside the tan-coat-loaded rack as the following rack crosses the recording vehicle's lane and reaches the area just beyond the ends of the double yellow lines."
+        },
+        {
+          "id": "CP_1911471c8994e3c5f8c1ca59",
+          "criterion": "During the leader’s 0–8-second and follower’s about 2.2–8-second pushing phases, each pedestrian’s body orientation and arm-to-frame arrangement should be consistent with walking toward the left sidewalk while pushing the clothing rack in that direction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pale-clothed pedestrian pushes a rectangular rack loaded with long red, cream, brown, and dark garments from the right sidewalk into the access road, walking toward the left sidewalk with arms extended against the metal frame.\n\nText: The long-haired blond pedestrian in the dark blue jacket rolls the tan-coat-loaded clothing rack off the right curb ramp, moving around the portable arrow sign's base and following the pale-clothed pedestrian toward the left.\n\nText: Both pedestrians continue walking with hands against the rack frames, while the hanging garments partly conceal the pedestrians' arms and legs.\n\nText: The pale-clothed pedestrian leans forward against the leading clothing rack and guides the leading wheels onto the sloping left curb ramp, then steps onto the paved sidewalk and continues left with the rack.\n\nText: The long-haired blond pedestrian in the dark blue jacket continues pushing the tan-coat-loaded rack across the remaining left portion of the access road."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Opposite Buildings, Scaffold Tower and Far Roadside Enclosure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_bc99ab79cd167920f8877ae6",
+          "criterion": "At time zero, the far side of the cross street is framed by a tan-and-muted-red multistory building on the left and a separate pale multistory building with a reddish-brown lower story on the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Across the junction, leafy trees and a low wall stand in front of a tan and muted red multistory building with repeated pale window surrounds and lettering near the roof.\n\nText: A pale multistory building with gray trim, a reddish-brown lower story, and projecting balconies occupies the opposite right side.\n\nFirst frame: Tan/red multistory volume left of center and pale multistory volume across the junction to the right."
+        },
+        {
+          "id": "CP_3b57024d913d191c4c338ee3",
+          "criterion": "At time zero, a low wall separates the cross street from the planted frontage of the tan-and-muted-red multistory building opposite the access road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Across the junction, leafy trees and a low wall stand in front of a tan and muted red multistory building with repeated pale window surrounds and lettering near the roof.\n\nFirst frame: Low wall along the far sidewalk beneath leafy trees and the tan-and-muted-red building."
+        },
+        {
+          "id": "CP031",
+          "criterion": "At time zero, a tall open lattice scaffold tower stands against the left edge of the pale multistory building across the junction, rising alongside its facade; that facade edge must not be plain there.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Approx x 640-665, y 105-235: vertical open lattice mast attached to the pale building's left facade edge."
+        },
+        {
+          "id": "CP_i3_751aa7047b81a5bbc3d0",
+          "criterion": "At time zero, dark metal railing sections with vertical posts border the pale building's ground-floor glazed frontage across the junction, and a further railing section stands at the far-left roadside corner beside the small yellow diamond sign. Both are separate open railings, distinct from the glazing's own window mullions and from the solid low wall.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Across the junction approx x 560-700, y 290-390: dark railing with vertical posts in front of the pale building's ground-floor glazing; far-left approx x 0-140, y 270-400: dark railing section behind the yellow diamond sign.\n\nFirst frame: Zoomed, the central railing (approx x 580-650, y 325-365) is an open railing of thin posts with top and mid rails bordering the left end of the pale building's ground-floor glazed frontage, just left of and separate from its dark glazed doors with pale frames (approx x 650-690); the far-left section (approx x 32-67, y 330-366) is a dark open frame with end posts and a top rail standing just behind the small yellow diamond sign's post, at the left end of the solid low wall, with foliage visible through it."
+        }
+      ]
+    }
+  ]
+}

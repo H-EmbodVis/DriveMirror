@@ -1,0 +1,559 @@
+{
+  "case_id": "v2c_025",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Winter Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP101",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, show overcast winter daytime: gray cloud cover, diffuse illumination without harsh direct-sun shadows on roads or vehicles, snow-covered off-road verges, and no falling rain or snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Intrinsics and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP102",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied f-theta radial-polynomial intrinsics, principal point cx=639.533895 and cy=502.848755 on the 1280×720 reference grid with uniform resolution scaling, and supplied 4×4 camera_to_ego transform. The mounting is approximately 2.003 m forward, -0.043 m left, and 1.357 m up from the rear-axle ground origin, using the stated Blender camera-axis convention.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP103",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the ego vehicle's ground-projected rear-axle reference remains at the actual local road-surface height without floating or sinking, with stable upright roll and pitch aligned to the local roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP104",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, vehicles, open doors, on-foot pedestrians/responders, and static roadside structures show no clearly visible unintended solid-body interpenetration. Exclude legitimate tire-road support, normal assembly within one entity, and source-consistent static crash deformation or contact between the damaged silver SUV and dark compact car.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP105",
+          "quota_group": "B05",
+          "criterion": "During their visible intervals throughout the clip, all present non-ego vehicles remain properly supported on the local road without floating or sinking, whether traveling, waiting, or stationary. This includes the lead black SUV, further moving dark sedan, oncoming traffic, Fire Engine 392, both police SUVs, both damaged cars, the ambulance, school bus, and cross-street waiting vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving-Vehicle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP106",
+          "quota_group": "B06",
+          "criterion": "Throughout their visible travel intervals, the wheels of all moving same-direction and oncoming non-ego vehicles rotate forward about their axles relative to their bodies, consistently with each vehicle's forward travel. Include the lead black SUV, further dark sedan, and all moving opposing vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion and Identity Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP107",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all moving vehicles and the walking responder have smooth, continuous world-space positions and headings without unsupported teleportation or abrupt trajectory/orientation jumps. All moving and stationary vehicles and on-foot responders also retain consistent world-space root scales and persistent identities, without abrupt rescaling or mesh/category swaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Anchor Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP108",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, static roads, curbs, medians, markings, signal poles/mast arms, utility poles, fences, trees, and buildings remain fixed in world coordinates rather than drifting with the camera. Modeled static anchors remain visible whenever unoccluded and inside the camera frustum, without unexplained appearance, disappearance, or toggling; permanently absent road geometry, pavement markings, signal assemblies, signs, and static roadside elements are excluded from this visibility rule.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Intersection Topology, Medians and Road Edges",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP109",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the approach continues straight through an at-grade four-way intersection into a far-side road, with paved left and right cross-street branches connected opposite one another. It is neither a T-junction nor a grade-separated crossing. The opposing corridor, across the junction and left of the central median, accommodates at least two side-by-side lanes carrying two parallel oncoming traffic streams.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP110",
+          "quota_group": "S2",
+          "criterion": "During the approach, a raised curbed central median lies immediately left of the ego's inner lane and separates opposing traffic; its tapered nose terminates at the near edge of the intersection. As the straight-ahead exit is revealed later in the clip, a separate raised curbed median resumes beyond the junction. The two median ends leave the cross-street intersection box open; the far nose need not be clearly visible before occlusions and distance permit it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP151",
+          "quota_group": "S2",
+          "criterion": "During the approach, raised outer curbs border the paved roadway and curve around the near cross-street corners, with snow-covered verge beyond. A narrow dark paved roadside strip is visible outside the right approach curb. Preserve these physical road edges and the junction openings; exact sidewalk width and a continuous sidewalk beyond occluded portions are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Intersection Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP111",
+          "quota_group": "S2",
+          "criterion": "During 0.0–3.2 s, preserve faint, worn white pavement marking remnants within the ego's median-adjacent approach lane, before the near intersection crossing. Their lettering and directional shape are partly indistinct or obscured by source pixelation; do not require an exact 'ONLY' transcription or a complete bent-left-arrow glyph.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.2
+          }
+        },
+        {
+          "id": "CP112",
+          "quota_group": "S2",
+          "criterion": "From 0.0–3.75 s, the exposed foreground white line between the ego's inner approach lane and Fire Engine 392's adjacent right lane is continuous solid, allowing realistic wear but not periodic dashes. From 0.0–3.0 s, an additional longitudinal white marking lies to the right of the fire-engine lane, between that lane and the curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP113",
+          "quota_group": "S2",
+          "criterion": "From 0.0–3.25 s, the exposed near-side opposing pavement left of the raised median has no discernible painted white lane divider, solid or dashed. An unpainted dark longitudinal pavement seam is permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP114",
+          "quota_group": "S2",
+          "criterion": "During approximately 3.0–5.5 s, the near main-road throat shows a worn transverse stop line and a crosswalk made of separate broad white rectangular stripes aligned roughly with main-road travel. Preserve their faded, low-contrast appearance while retaining the striped pattern. At the left cross-street mouth near the far-left signal pole, stop/crosswalk paint is not reliably discernible in the available views; neither definite transverse paint nor definite absence of paint is required there.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Intersection Signal Assemblies and Phases",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP115",
+          "quota_group": "S3",
+          "criterion": "At 0.0–4.75 s, the near-left corner pole and overhead mast arm carry three vehicle signal heads: one at the inner/middle arm and two grouped near its outer tip. The heads face opposing traffic away from the ego, exposing their rear housings. At 3.5–4.5 s, a pedestrian signal housing is visible lower on the same pole beneath the arm. This checkpoint owns omission of this assembly.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP116",
+          "quota_group": "S3",
+          "criterion": "At 0.0–6.5 s, the near-right corner mast arm supports three distinct vertical vehicle signal heads. At 0.0–6.375 s, their faces and visors point leftward across the junction toward the left cross-street approach, not toward the ego approach. This checkpoint owns omission of this assembly.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP117",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, the far-right corner mast arm extends over the straight-ahead through corridor and carries two distinct vehicle signal heads with their lamp faces directed toward the ego's approach. This checkpoint owns omission of this assembly.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP118",
+          "quota_group": "S3",
+          "criterion": "At 3.75–7.333333 s, before the outer head leaves the left frame edge, the far-left corner mast arm carries two distinct vertical signal heads with their lamp faces directed across the junction toward the right cross-street approach, not toward the ego approach. This checkpoint owns omission of this assembly.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.333333
+          }
+        },
+        {
+          "id": "CP119",
+          "quota_group": "D2",
+          "criterion": "The cross-street-facing signals remain steadily red whenever their faces are visible and unoccluded: near-right heads at 0.0–6.75 s and far-left heads at 3.75–7.958333 s. They do not go dark, turn green or yellow, or flash during those respective intervals.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP120",
+          "quota_group": "D2",
+          "criterion": "Throughout the clip, the heads on the far-right mast arm whose lamp faces point toward the ego's approach continuously show steady green whenever those faces are visible and unoccluded, without a phase change.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Street-Name Signage",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP121",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, green rectangular street-name blades are mounted on the horizontal signal mast arms at all four corners. Each blade remains visible when that blade itself is in frame and unoccluded; partial visibility of its supporting arm does not require an off-screen blade to be visible. The near-left blade exposes its rear toward the ego camera. At 4.0–7.958333 s, the near-right, far-right, and far-left blades, when present with their fronts visible and unoccluded, show white horizontal street-name lettering and face, respectively, the left cross-street approach, the ego approach, and the right cross-street approach. The readable portion of the near-right blade includes the numerals '116'; its remaining small characters and the other blades' complete street names are not exact-transcription requirements.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Near-Left Roadside Boundary and Utility Corridor",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP122",
+          "quota_group": "S5",
+          "criterion": "At 0.0–4.5 s, an open white horizontal post-and-rail fence follows the near-left roadside boundary up to the left cross-street opening. At 0.0–3.5 s, when the fence and foreground wooden utility pole are present, the fence is set well outboard/left of the pole across a broad snowy verge, not immediately beside the pole base and sidewalk edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP123",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, tall wooden utility poles with horizontal crossarms and parallel overhead wires follow the left roadside, including the early foreground pole and the receding line beyond the left cross street. Preserve this roadside alignment and its separation from the green corner signal poles; small pole-mounted equipment does not require an exact component inventory.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Fire Engine 392",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP124",
+          "quota_group": "S1",
+          "criterion": "During its visible interval at approximately 0.0–5.75 s, a recognizable red-and-white fire engine is stopped in the approach lane immediately right of the ego corridor, aligned in the ego travel direction with its rear toward the approaching camera. It holds that road position while ego passes along its left side; it does not pull into the ego corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP126",
+          "quota_group": "D2",
+          "criterion": "At 0.0–5.5 s, the fire engine, when present in the right approach lane, has actively time-varying red emergency warning lights on its rear and side body.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Right-Side Crash Cluster and Responder Activity",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP127",
+          "quota_group": "S1",
+          "criterion": "As ego passes the fire engine, the immediate incident group on the intersection's right is revealed across approximately 4.75–7.958333 s. It comprises three distinct stationary vehicles, each assessed during its own in-frame, unoccluded intervals: a silver compact SUV with a rear spare tire, a dark compact car immediately farther ahead along ego travel and facing back/diagonally toward the silver SUV, and a dark police SUV outboard/right, angled back toward the approaching ego. The silver SUV shows its rear to ego; the compact car's damaged front becomes visible to its image-left as occlusion clears. Keep this close arrangement to the right of the open vehicle passage. The police SUV and then the silver SUV leave the right frame edge as ego passes; the damaged compact car remains visible at the clip end. Do not require all three to be simultaneously visible or to remain on screen after frame exit. The farther ambulance and yellow school bus are separate from this group.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP129",
+          "quota_group": "S6",
+          "criterion": "At 5.75–7.5 s, the silver SUV's left-front driver door, when the vehicle is present, is swung open toward the adjacent through travel lane.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP132",
+          "quota_group": "D2",
+          "criterion": "At 4.75–6.625 s, the close dark police SUV, when present on the intersection's right, actively flashes time-varying red and blue lights on its roof lightbar and front grille.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 6.625
+          }
+        },
+        {
+          "id": "CP133",
+          "quota_group": "S1",
+          "criterion": "During unoccluded intervals at 5.25–6.75 s, at least two on-foot emergency responders are visible beside the damaged silver SUV and close police SUV on the intersection's right. This checkpoint owns omission of those near-SUV responders.",
+          "time_scope": {
+            "start_s": 5.25,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP134",
+          "quota_group": "D3",
+          "criterion": "At 6.166667–6.833333 s, when the responders beside the damaged silver SUV and close police SUV on the intersection's right are present, the nearer lime-vested responder walks a short distance toward/around the silver SUV's rear and becomes progressively occluded by it, while the other responder remains planted.",
+          "time_scope": {
+            "start_s": 6.166667,
+            "end_s": 6.833333
+          }
+        },
+        {
+          "id": "CP135",
+          "quota_group": "D3",
+          "criterion": "The ego's active passage remains clear of on-foot incursions: at 3.5–5.0 s, the near-approach crossing zone directly ahead contains no pedestrian or cyclist; at 5.0–7.958333 s, all right-side responders and pedestrians stay beside the incident vehicles to the right of the open through corridor and never enter or cross the ego's active lane inside the intersection.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Right Cross-Street Ambulance, Bus, and Queue",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP136",
+          "quota_group": "S1",
+          "criterion": "During unoccluded intervals at 0.0–6.75 s, including the early approach and the later reveal after the fire engine, a recognizable red-and-white ambulance is stopped on the right cross-street branch. It is broadside to ego, with its white cab pointing outward along the branch, away from the main junction. It is separate from the closer police SUV and silver SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP137",
+          "quota_group": "D2",
+          "criterion": "At 5.75–6.75 s, the red-and-white ambulance, when present on the right cross street, displays actively time-varying emergency warning lights on its body.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP138",
+          "quota_group": "S1",
+          "criterion": "During its unoccluded intervals throughout the clip, including 0.0–2.0 s and 6.0–7.958333 s, a recognizable yellow school bus is stopped on the right cross-street branch farther outboard than the close crash group comprising a silver SUV, a dark compact car, and a dark police SUV. Its long side is visible and its front points toward the main junction, opposite the ambulance cab’s outward heading.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP139",
+          "quota_group": "S6",
+          "criterion": "At 0.0–2.5 s, several passenger cars/SUVs occupy the farther right cross-street branch beyond the ambulance and school bus in perspective, distributed in a receding roadside traffic queue. Preserve this elongated grouping along the branch; exact vehicle totals and individual headings are not required because the distant vehicles are small and overlapping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Left Cross-Street Waiting SUV",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP140",
+          "quota_group": "S6",
+          "criterion": "During its visible intervals at 0.0–6.0 s, a dark SUV waits at the left cross-street mouth, with its front directed toward the main junction. It stays at that branch corner rather than advancing into the intersection; its changing image position follows ego passage. Keep it distinct from the dark oncoming SUVs passing on the main road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Far-Side Emergency SUV",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP142",
+          "quota_group": "S6",
+          "criterion": "At 6.5–7.958333 s, an emergency SUV beyond the intersection is visible image-left of the lead black SUV, showing its rear window and tail lamps rather than front headlights.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP143",
+          "quota_group": "D2",
+          "criterion": "At 6.5–7.958333 s, the far-side emergency SUV, when present, has roof warning lights that vary over time between red and blue flashing states.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Ego and Lead SUV Through Progression",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP144",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, the ego travels continuously forward from the inner approach lane across the intersection toward the straight-ahead exit corridor, without stopping or turning onto either cross street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP145",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, a recognizable dark/black SUV remains continuously present ahead of the ego vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP146",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, the lead black SUV, when present, moves continuously ahead of ego through the junction toward the straight-ahead exit, without stopping, reversing or turning onto either cross street. In the later views it follows the open exit corridor to the right of the far median. Preserve that continuous forward path; the faint pavement does not establish a precise numbered exit lane or a particular divider crossing, and overhead signal-head alignment is not a lane boundary.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Oncoming Traffic Passage Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP147",
+          "quota_group": "D1",
+          "criterion": "At 0.0–3.15 s, the first oncoming dark crossover/SUV travels straight toward the ego through the opposing corridor and passes on the ego's left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.15
+          }
+        },
+        {
+          "id": "CP148",
+          "quota_group": "D1",
+          "criterion": "At 2.0–5.15 s, the next oncoming pair consists of a dark boxy SUV and a light-colored passenger car. Both travel straight along the opposing corridor past the ego’s left. The dark boxy SUV reaches and exits the left frame edge before the light-colored car.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 5.15
+          }
+        },
+        {
+          "id": "CP149",
+          "quota_group": "D1",
+          "criterion": "At 3.5–6.5 s, the subsequent oncoming pair consists of a white crossover SUV and a blue sedan. Both move continuously straight across the intersection and pass the ego on the left without stopping or turning onto the cross street.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP150",
+          "quota_group": "D1",
+          "criterion": "At 5.25–7.65 s, the sixth oncoming dark passenger vehicle, a hatchback or crossover following the white crossover in the outer opposing lane, travels straight across the intersection and passes the ego on the left.",
+          "time_scope": {
+            "start_s": 5.25,
+            "end_s": 7.65
+          }
+        }
+      ]
+    }
+  ]
+}

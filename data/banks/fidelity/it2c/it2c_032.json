@@ -1,0 +1,402 @@
+{
+  "case_id": "it2c_032",
+  "rubrics": [
+    {
+      "id": "RB_M01",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the initial hold and subsequent road travel in 0–8 s, the ego rig maintains a supported height and upright attitude relative to its local road surface, using the specified road-projected rear-axle origin, without floating or sinking. This is a local-road relationship, not a requirement that the road have world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: From 0 to about 1.5 seconds, the recording vehicle initially remains stationary well behind a worn white stop line on the approach to a broad four-way intersection, then begins creeping very slowly straight ahead at about 1 second.\n\nText: The recording vehicle keeps moving slowly forward without turning or stopping."
+        }
+      ]
+    },
+    {
+      "id": "RB_M02",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, applicable participants, equipment and environmental solids remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Normal white-model assembly or harmless mesh overlap alone is not an error, and hidden contact or insufficient evidence does not establish penetration. Source-supported collision events must be distinguished from modeling errors that persistently pass through solids. Ego-to-road support height belongs only to B03, and normal-travel non-ego vehicle/two-wheeler support height belongs only to B05.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB_M03",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During all applicable normal-travel phases within 0–8 s, non-ego vehicles and two-wheelers remain supported by their corresponding local road surface, including any slope, without evident floating or sinking. Parked phases and the ego rig are outside this checkpoint.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The gray sedan advances diagonally toward the recording vehicle's left side, growing larger while moving from the crossing toward the stop-line area on the opposing side.\n\nText: The dark sedan approaches diagonally through the far-left portion of the junction toward the recording vehicle's left side, passing the small upright-handled machine near the far-left kerb and remaining well to the left of the recording vehicle's straight path.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB_M04",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, applicable moving participants maintain continuous world position, orientation and physical scale, including through occlusion, without unsupported teleportation, pose jumps or resizing. A source-supported abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB_M05",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed environmental geometry remains fixed in world coordinates; its apparent movement follows camera motion rather than camera-following scenery or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB_M06",
+      "title": "Junction Ground Layout, Crossings and Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At 0 s, the approach connects at grade to a broad four-way junction: the road continues straight ahead, and the cross street connects to both left and right between the near and far pedestrian crossings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: The full junction road space between the crossings, including the left branch behind the gray sedan, the right branch beyond the pickup, and the continuing road beneath the far signals."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At 0 s, a transverse white stop line lies ahead of the ego vehicle and before the near crossing of white rectangular markings, which spans the full width of the approach from the left corner across the ego vehicle's lane to the right corner beyond the pale machine; a separate far crossing spans the continuing road on the opposite side of the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground stop line, near rectangular crossing behind it spanning from the left corner under the gray sedan across the ego lane to the right corner beyond the pale machine, and the separate crossing below the distant work vehicles/far-right pole.\n\nText: A pedestrian crossing with white rectangular markings spans the approach beyond the stop line, and a further crossing spans the continuing road on the far side of the junction.\n\nText: The crossing continues farther right toward the corner beyond the pale machine."
+        },
+        {
+          "id": "CP_817653723f232fc392869b28",
+          "criterion": "During the visible approach before the near crossing, the worn transverse stop line and the longitudinal approach markings lie on the asphalt as flat road-surface paint. Neither shows raised side faces or curb-like thickness that would turn painted markings into strips standing above the pavement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.6
+          },
+          "input_basis": "Text: The gray asphalt appears mostly dry, with dark seams, patches, and worn paint.\n\nText: From 0 to about 1.5 seconds, the recording vehicle initially remains stationary well behind a worn white stop line on the approach to a broad four-way intersection, then begins creeping very slowly straight ahead at about 1 second.\n\nFirst frame: Native 1280 by 720 image: foreground worn transverse stop line and painted yellow and white longitudinal approach markings beneath it."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During the visible approach before the near crossing, the white rectangular bars of the near crossing and the worn stop line keep their worn, patchy paint state, with faded paint and asphalt showing through the bars, rather than appearing as crisp, uniform, complete markings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.6
+          },
+          "input_basis": "Text: The gray asphalt appears mostly dry, with dark seams, patches, and worn paint.\n\nText: The worn stop line moves down toward the hood, the crossing rectangles expand ahead, and the stationary police pickup becomes larger along the right edge as the recording vehicle approaches the pickup's nose.\n\nFirst frame: Native 1280 by 720 image: mottled, faded white rectangular crossing bars with asphalt showing through, and the worn stop line band in front of them."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 7.2–8 s, beyond the far crossing, three forward lanes lie to the right of a solid yellow centre marking, with two distinct broken white internal separators and a solid white outer edge line beside the right kerb and grassy verge.",
+          "time_scope": {
+            "start_s": 7.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: Three lanes continue away to the right of a solid yellow centre marking, separated by two distinct broken white lines, with a solid white edge line beside the right kerb and grassy verge."
+        }
+      ]
+    },
+    {
+      "id": "RB_M08",
+      "title": "Signal-Head Installations and Their Facing",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At 0 s, the left-corner side-approach support carries two distinct vehicular signal heads: one mounted on its upper arm and a second mounted lower on the pole shaft.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left-corner support near the pale-shirted worker: upper-arm head near the left end of the short arm and a separate vertical head lower on the pole shaft."
+        },
+        {
+          "id": "CP_90559f6786157c1c5431fb09",
+          "criterion": "At 0 s, the vehicular signal heads on the left-corner support face the left branch of the cross street; their lamp faces are not presented toward the ego vehicle's approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Two green circular signals face the straight-ahead route, a separate red indication shows farther left on the far overhead support, and red signals face the side approaches.\n\nFirst frame: Left-corner support: obliquely viewed signal faces above and beside the street-name board, with the left cross-street branch below."
+        },
+        {
+          "id": "CP_0215eff79dc108bbe675e73b",
+          "criterion": "At the initial frame, the overhead vehicular signal housings on the near-left mast arm present their backs to the recording vehicle. Their lamp-bearing fronts face away from the recording vehicle's approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Native upper-left mast arm and the rear surfaces of its overhead signal housings."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At 0 s, the far-right pole supports an arm extending leftward across the continuing road, carrying two separated horizontal through-signal heads facing ego's straight route and another distinct head farther left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Far overhead arm across the continuing road, its right-hand supporting pole, the two horizontal housings at the visible green indications, and the separate head farther left."
+        }
+      ]
+    },
+    {
+      "id": "RB_M10",
+      "title": "Right-Side Roadside Signs and Boundary",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_b09f182e948cfd90516e735d",
+          "criterion": "At the initial frame, a white rectangular regulatory placard stands beside the nearer right signal pole, above the police pickup's front portion, with its sign face visible from the approach. Its small printed restriction need not be legible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Street-name boards and white regulatory signs are attached to the signal supports and roadside poles.\n\nFirst frame: White vertical regulatory placard just left of the nearer right signal pole, above the pickup's front window and hood; inspect saved native crop evidence/source/right_controls_native.png."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 1.5–4.6 s, an orange diamond-shaped warning sign stands farther ahead along the right roadside of the continuing road, outside the forward travel lanes; its unreadable wording is not required.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 4.6
+          },
+          "input_basis": "Text: An orange diamond-shaped warning sign stands farther along the right side of the continuing road, although the wording is unreadable."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During about 7.2–8 s, a sidewalk and grassy verge border the continuing road on the right, with a pale fence, leafy trees and a low building extending alongside that boundary.",
+          "time_scope": {
+            "start_s": 7.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: Three lanes continue away to the right of a solid yellow centre marking, separated by two distinct broken white lines, with a solid white edge line beside the right kerb and grassy verge.\n\nText: The right-hand sidewalk, pale fence, leafy trees, poles, and green-lit low building extend beside the continuing road, and the orange warning diamond remains farther ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB_M16",
+      "title": "Opposing Work Vehicles: Equipment, Lamps and Stationing",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_1158a8e6468b39728fa90b25",
+          "criterion": "During about 4.6-8 s, the stationary white work truck across the junction retains an upright equipment-rack structure on its bed as a visible part of the work-vehicle structure (the source calls it dark; under headlight glare the rack may read pale, so rack presence and structure, not its lit colour, are decisive).",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the junction, a large white work truck with bright headlights, amber roof lamps, and dark equipment racks stands on the left side of the continuing road, facing the recording vehicle.\n\nText: An orange-vested worker stands close to the kerb side of the white work truck's front, while a yellow-green-vested worker with a pale head covering stands beside the dark equipment racks and a small reddish wheeled apparatus.\n\nText: The orange-vested worker remains on the kerb side of the truck's front, and the yellow-green-vested worker with the pale head covering stays beside the dark equipment racks and small reddish wheeled apparatus."
+        },
+        {
+          "id": "CP035",
+          "criterion": "Throughout 0-8 s while visible, the stationary white work truck on the opposing side keeps its bright headlights and amber roof lamps illuminated, and the separate warning-lit vehicle to its right keeps flashing blue with amber lamps visible above and behind the bright front lights.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the junction, a large white work truck with bright headlights, amber roof lamps, and dark equipment racks stands on the left side of the continuing road, facing the recording vehicle.\n\nText: A warning-lit vehicle stands to the right of the white work truck within the same opposing-side work area, with blue flashes and amber lamps shining through the glare.\n\nText: The white work truck's headlights and amber roof lamps remain illuminated, and the warning-lit vehicle beside the white work truck continues flashing blue, with amber lamps visible above and behind the bright front lights."
+        },
+        {
+          "id": "CP026",
+          "criterion": "Throughout 0–8 s, the large white work truck facing ego and the separate warning-lit vehicle to its right remain stationed across the junction on the opposing side of the continuing road. In the final 7.2–8 s section they occupy the side left of the yellow centre marking, leaving the outgoing forward lanes open.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Two separate illuminated work vehicles ahead-left across the junction: the white truck on the left and warning-lit vehicle immediately to its right.\n\nText: Across the junction, a large white work truck with bright headlights, amber roof lamps, and dark equipment racks stands on the left side of the continuing road, facing the recording vehicle. A warning-lit vehicle stands to the right of the white work truck within the same opposing-side work area, with blue flashes and amber lamps shining through the glare.\n\nText: The cross street remains beyond the near crossing, with the white work truck and warning-lit vehicle stationary on the opposing side of the road ahead.\n\nText: The white work truck and warning-lit vehicle stay on the opposing side of the continuing road.\n\nText: The illuminated work vehicles occupy the opposing side to the left of the yellow marking, leaving the forward lanes open.\n\nText: The roadside work vehicles remain across the intersection from the recording vehicle as the recording vehicle continues slowly forward toward the far crossing."
+        },
+        {
+          "id": "CP_i3_120a1c2bf8250863ec93",
+          "criterion": "During about 4.6–8 s, a small reddish wheeled apparatus stands on the ground beside the stationary white work truck's equipment racks in the opposing-side work area, as a separate item distinct from the truck body, vehicle lamps and the workers. At this distance its wheels need not be individually resolved.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: An orange-vested worker stands close to the kerb side of the white work truck's front, while a yellow-green-vested worker with a pale head covering stands beside the dark equipment racks and a small reddish wheeled apparatus.\n\nText: The two workers around the stationary white work truck grow clearer as the recording vehicle continues forward. The orange-vested worker remains on the kerb side of the truck's front, and the yellow-green-vested worker with the pale head covering stays beside the dark equipment racks and small reddish wheeled apparatus."
+        }
+      ]
+    },
+    {
+      "id": "RB_M15",
+      "title": "Roadwork Personnel, Machines and Dust Plume",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_5f7f798dfac6e2123ee8e3df",
+          "criterion": "0-6 s the pale-shirted worker stays left of the open passage, in front of the left roadside vegetation, with a long-handled broad-headed tool: held near the pavement initially, resting by his feet during the raised-hand posture, held angled to the pavement-resting head again by about 6 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "First frame: Pale-shirted reflective-vest worker left of the open passage near the left-corner signal pole, distinct from the farther-left machine attendant.\n\nText: A pale-shirted worker in a yellow-green vest with orange reflective bands and blue trousers stands to the left of the open passage, holding a long-handled tool with a broad flat head near the pavement.\n\nText: The pale-shirted worker on the left turns away from the recording vehicle and, around 3 seconds, raises both bent arms with the hands near the head. The broad head of the long tool rests on the pavement near the pale-shirted worker's feet while the raised-hand posture continues.\n\nText: The pale-shirted worker remains facing away with both hands near the head at first. Around 5 seconds, the pale-shirted worker lowers the left arm while keeping the right hand raised a little longer. By about 6 seconds, the pale-shirted worker has lowered the right arm and again holds the long-handled tool angled down toward the broad head resting on the road.\n\nFirst frame: Pale-shirted worker left of the open passage with foliage/vegetation as the background of his workspace."
+        },
+        {
+          "id": "CP031",
+          "criterion": "The third near worker, in reflective clothing with a head-level light, attends the small gray wheeled machine beside the near-left kerb, farther left than the pale-shirted worker. During about 1.5–4.6 s the attendant keeps the hands near the machine's handles and makes small stance adjustments beside it. During about 4.6–7.2 s, ego's advance takes this worker and machine beyond the left image edge before the pale-shirted worker leaves that edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.2
+          },
+          "input_basis": "First frame: Near-left kerbside worker and gray wheeled machine, to the left of the pale-shirted tool worker and outside the central passage.\n\nText: Farther left, a reflective-clothed worker in dark trousers with a bright head-level light attends a small gray wheeled machine beside the kerb.\n\nText: The reflective-clothed worker beside the left kerb keeps the hands near the gray machine's handles and makes small stance adjustments without entering the open passage.\n\nText: The reflective-clothed kerbside worker and gray machine disappear beyond the left edge first, followed by the pale-shirted worker."
+        },
+        {
+          "id": "CP_aa3547a2c3c1dd3d66ef3d13",
+          "criterion": "0-8 s the pale dust/vapour around the left-side workers and machines rises and drifts across the left corner, partly into the junction, forming a taller illuminated column during 0-4.6 s; the pale plume still veils the left corner and the work area beside the approach during 4.6-7.2 s and a pale column still rises above the left work area during 7.2-8 s (airborne material motion, not just illumination change).",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pale plume of dust or vapour rises around the left-side machines and workers, drifts across the left corner and partly into the junction, and forms a taller illuminated column against the dark background.\n\nText: The pale dust or vapour plume remains conspicuous around the workers, spreading over the left kerb and rising above the work area.\n\nText: The pale plume still veils the left corner and the work area beside the approach.\n\nText: A pale column still rises above the left work area and softer drifting material veils the far-left corner."
+        },
+        {
+          "id": "CP_96449b90608d87583834e541",
+          "criterion": "During 0-about 7.2 s, the orange-shirted worker walks rightward with alternating steps from the near-crossing middle, clears the ego vehicle's passage and joins the compact pale wheeled machine that stands on the right portion of the near crossing about one lane to the right of the ego vehicle's path and beyond the police pickup's nose. The worker slows beside its handles during about 1.5-4.6 s, then brings the hands to its tall handles and stays on the ego vehicle's right during about 4.6-7.2 s. Worker and machine leave the right edge around 7.2 s as the ego vehicle advances.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.2
+          },
+          "input_basis": "First frame: Orange-shirted reflective-vest worker near the crossing middle and the pale wheeled machine on the crossing to the right, beyond the pickup's nose.\n\nText: An orange-shirted worker in a yellow-green reflective vest and blue jeans is already walking rightward near the middle of the crossing. The orange-shirted worker takes alternating steps through the recording vehicle's intended route toward a compact pale wheeled roadwork machine. The pale machine has light-colored housings and tall yellow handles and stands on the right portion of the near crossing, roughly one lane to the right of the recording vehicle's path and beyond the police pickup's nose.\n\nText: From about 1.5 to about 4.6 seconds, the recording vehicle continues creeping straight forward at walking pace toward the stop line and near crossing, while the orange-shirted worker continues moving rightward out of the central passage.\n\nText: The orange-shirted worker approaches the pale wheeled machine on the right part of the crossing and slows beside the upright handles. The orange-shirted worker turns more toward the recording vehicle, and a bright light at head level shines toward the camera.\n\nText: The orange-shirted worker steps behind and beside the pale machine, brings the hands to the tall handle area, and stays beside the equipment on the right part of the crossing. The pale machine remains to the right of the recording vehicle's path.\n\nText: The orange-shirted worker and pale machine enlarge toward the right edge and leave the view around 7.2 seconds as the recording vehicle closes on the crossing."
+        },
+        {
+          "id": "CP_262b9a5b6f28017f70185703",
+          "criterion": "During about 4.6–8 s, two distinct workers remain at their stations beside the opposing white work truck: the orange-vested worker at its kerb-side front and the yellow-green-vested worker beside its equipment work area. They stay beside the work vehicles rather than crossing the open forward lane.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: An orange-vested worker stands close to the kerb side of the white work truck's front, while a yellow-green-vested worker with a pale head covering stands beside the dark equipment racks and a small reddish wheeled apparatus.\n\nText: The orange-vested worker remains on the kerb side of the truck's front, and the yellow-green-vested worker with the pale head covering stays beside the dark equipment racks and small reddish wheeled apparatus.\n\nText: The two distant workers remain beside the work vehicles rather than crossing the open forward lane."
+        }
+      ]
+    },
+    {
+      "id": "RB_M18",
+      "title": "Ego Advance Past the Parked Police Pickup",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "criterion": "During 0-about 1 s the recording vehicle remains stationary behind the worn white stop line, begins creeping very slowly straight ahead at about 1 s, and stays behind the stop line throughout 0-1.5 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "Text: From 0 to about 1.5 seconds, the recording vehicle initially remains stationary well behind a worn white stop line on the approach to a broad four-way intersection, then begins creeping very slowly straight ahead at about 1 second.\n\nText: The recording vehicle stays aligned with the open passage toward the road continuing straight ahead and remains behind the stop line throughout the interval.\n\nFirst frame: Worn white stop line across the foreground approach at t=0."
+        },
+        {
+          "id": "CP019",
+          "criterion": "From about 1.5–4.6 s, ego creeps straight at walking pace along the open passage toward the near crossing. From about 4.6–7.2 s it gently increases to a slow straight roll, continuing slowly without turning or stopping through 8 s and without entering the blocked neighboring lanes. In the final section it is aligned with the leftmost outgoing forward lane, while the far crossing remains a few car lengths ahead.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 1.5 to about 4.6 seconds, the recording vehicle continues creeping straight forward at walking pace toward the stop line and near crossing, while the orange-shirted worker continues moving rightward out of the central passage.\n\nText: The recording vehicle remains on the approach to the crossing without turning or moving into the blocked lanes.\n\nText: From about 4.6 to about 7.2 seconds, the recording vehicle gently increases from a creep to a slow straight roll and continues toward the near pedestrian crossing along the open passage beside the police pickup.\n\nText: The broad open junction and far crossing remain ahead, with the far crossing still a few car lengths away. The recording vehicle keeps moving slowly forward without turning or stopping.\n\nText: The recording vehicle remains aligned with the leftmost of the forward lanes, next to the yellow marking."
+        },
+        {
+          "id": "CP024",
+          "criterion": "The marked white crew-cab police pickup with dark side windows remains parked broadside across the neighboring right approach lanes during its visible approach sequence. Initially its nose points left toward the ego vehicle's lane and its front wheel is near the right portion of the stop line, leaving a passage directly ahead of the ego vehicle. As the ego vehicle approaches, only its front corner remains near the end of about 1.5-4.6 s, and the stationary pickup leaves the right edge early in about 4.6-7.2 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.2
+          },
+          "input_basis": "First frame: White police pickup in the lower-right image, nose pointing left, front wheel near the stop line, and an open passage immediately to its left.\n\nText: A white crew-cab police pickup is parked broadside across the approach lanes immediately to the right of the recording vehicle. The police pickup's front wheel is near the right-hand portion of the stop line, and the nose points left toward the recording vehicle's lane, leaving a passage directly ahead of the recording vehicle. The police pickup blocks the neighboring lanes beside the work area, with the cross street beyond the parked pickup and near crossing.\n\nText: Only the pickup's front corner remains visible near the end of the interval.\n\nText: The stationary police pickup disappears beyond the right edge early in the interval, although red and blue flashes continue reaching the foreground."
+        }
+      ]
+    },
+    {
+      "id": "RB_M12",
+      "title": "Passing Traffic Through the Junction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_i3_f4ce2550e9b59d5722ea",
+          "criterion": "During 0–about 1.5 s, the gray sedan starts ahead-left over the left part of the near crossing with its front angled toward the near-left, advances diagonally toward the opposing-side stop-line area, growing clearly larger as it nears the ego vehicle's left side instead of sliding along the crossing at unchanged size, briefly obscures the left workers' work area as it passes in front, and leaves the left edge at about 1.3 s, after the ego vehicle's creep has begun.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "First frame: Gray sedan over the left portion of the near crossing, front pointing toward the lower-left, between ego and the left work area.\n\nText: A gray sedan is already ahead-left, over the left portion of the near crossing, with the illuminated front angled toward the near-left. The gray sedan advances diagonally toward the recording vehicle's left side, growing larger while moving from the crossing toward the stop-line area on the opposing side. The gray sedan passes in front of the left-side workers and briefly obscures the nearby work area before leaving through the left edge at about 1.3 seconds. The recording vehicle remains behind the stop line as the gray sedan passes, with the very slow forward creep beginning before the gray sedan has completely left the view."
+        },
+        {
+          "id": "CP021",
+          "criterion": "During about 4.6-8 s, a dark sedan with bright headlights becomes distinct left of the distant white work truck around 5 s and approaches diagonally through the far-left junction toward the near-left. It passes the unattended upright-handled machine near the far-left kerb, travels on the carriageway side of the raised left kerb rather than on the sidewalk or verge, stays well left of the ego vehicle's straight route, and is nearly outside the left edge at the end.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: During the same forward movement, a dark sedan with bright headlights becomes distinct to the left of the distant white work truck around 5 seconds. The dark sedan approaches diagonally through the far-left portion of the junction toward the recording vehicle's left side, passing the small upright-handled machine near the far-left kerb and remaining well to the left of the recording vehicle's straight path.\n\nFirst frame: Left roadside pavement and raised kerb bordering the approach and the junction work area."
+        }
+      ]
+    },
+    {
+      "id": "RB_M13",
+      "title": "Junction Control and Warning Illumination",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "The two circular through indications facing ego stay green throughout 0–8 s. Side-approach signals are red during 0–about 7.2 s while visible, with the left side approach still red in about 7.2–8 s. The separate indication at the left end of the far overhead support is red during 0–about 4.6 s and again in the final 7.2–8 s section; this checkpoint makes no additional state claim for that head in the intervening section.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two green circular signals face the straight-ahead route, a separate red indication shows farther left on the far overhead support, and red signals face the side approaches.\n\nText: The through signals remain green, the leftmost overhead indication and side-facing signals remain red, and the orange pedestrian hand stays lit on the nearer right corner.\n\nText: The overhead through signals remain green and the side-facing signals remain red as the recording vehicle approaches the gap between the near workers.\n\nText: The overhead through signals stay green, red remains visible at the left end of the signal support and on the left side approach, and the small white walking-person indication remains illuminated on the far-right pole."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During 0-about 4.6 s the nearer right-corner pedestrian indication glows orange and stays visible from the approach, and the farther right-pole pedestrian indication glows white; the far white indication is also lit during about 7.2-8 s. No uninterrupted state is required across the unasserted 4.6-7.2 s gap.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: An orange raised-hand pedestrian indication glows on the nearer right corner, while a small white walking-person indication is illuminated on the farther right pole across the junction.\n\nText: The through signals remain green, the leftmost overhead indication and side-facing signals remain red, and the orange pedestrian hand stays lit on the nearer right corner. The small white walking-person indication remains illuminated on the farther right pole.\n\nText: The overhead through signals stay green, red remains visible at the left end of the signal support and on the left side approach, and the small white walking-person indication remains illuminated on the far-right pole."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During 0–about 7.2 s, recurring red and blue warning illumination washes the approach roadway from the right and continues reaching the foreground in about 4.6–7.2 s after the parked police pickup leaves the right edge. No exact flashing cadence or hood reflection is required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.2
+          },
+          "input_basis": "Text: Streetlamps cast bright pools of light and broad halos beneath a black sky, while red and blue warning flashes repeatedly color the road and hood.\n\nText: Red and blue warning flashes wash outward from the right.\n\nText: Emergency colors continue sweeping across the mostly dry pavement.\n\nText: The stationary police pickup disappears beyond the right edge early in the interval, although red and blue flashes continue reaching the foreground."
+        }
+      ]
+    }
+  ]
+}

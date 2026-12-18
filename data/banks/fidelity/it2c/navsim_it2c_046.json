@@ -1,0 +1,393 @@
+{
+  "case_id": "navsim_it2c_046",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the source-described ego travel from 0–8 seconds, keep the rear-axle rig origin about 0.3 m above the corresponding local road surface, with a road-consistent attitude and without unsupported hovering, sinking or overturning. This is a local-road relationship, not an absolute world-Z requirement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame, and parent the camera to it with exactly the given camera-to-ego transform, so the camera height, pitch and mounting come from the calibration."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and structures avoid unintended solid-body interpenetration. Ordinary occlusion, legitimate support, holding or riding contact, and connections within one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During any source-supported normal travel within 0–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident hovering or sinking. Exclude the ego, parked phases and stationary machinery.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Vehicles and other road objects: every road user or object the text mentions or the first frame shows, with the correct category, count, position, size and orientation, including parked vehicles, cones, barriers and signs, and the motion relations between the vehicles.\n\nText: Movement of the smallest vehicles at the far end remains indistinct."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, applicable moving participants maintain continuous world positions, orientations and physical scales, including across occlusion, without unsupported teleportation, orientation snaps or abrupt resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates and projects consistently with the moving camera, without following the camera or toggling visibility without a scene-based explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Through Road: Cross-section, Bend and Side Openings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the narrow street has one travel lane in each direction, with the right-curb parked row beside, rather than replacing, the ego travel lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground road on both sides of the yellow center lines and the distinct right-curb parking row."
+        },
+        {
+          "id": "CP010",
+          "criterion": "The gentle right-hand bend continues through the stop-bar approach and main pedestrian crossing during about 1.7–7.5 seconds. It ends just beyond the crossing, leaving the final about 7.5–8 second road segment straight.",
+          "time_scope": {
+            "start_s": 1.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The rightward curve continues throughout the approach to the pedestrian crossing rather than ending before the crossing.\n\nText: The stop bar and crossing lie along the continuing curve.\n\nText: From about 6.8 to about 7.5 seconds, the recording vehicle maintains the same steady moderate city speed, clears the crossing, and continues around the final part of the gentle right-hand bend.\n\nText: From about 7.5 to 8 seconds, the recording vehicle travels straight at the same steady moderate city speed after the gentle right-hand bend ends just beyond the crossing."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 1.7–5 seconds, the paved left side-street opening beside the raised corner lift connects to the through road beside a rounded curb return. The white SUV beside this opening occupies off-road space, leaving both through lanes outside its footprint.",
+          "time_scope": {
+            "start_s": 1.7,
+            "end_s": 5
+          },
+          "input_basis": "Text: As the recording vehicle approaches the corner, a paved side-street opening becomes more exposed on the left beside the raised construction lift.\n\nText: Reddish paving between white boundary lines also marks the pedestrian route across the mouth of the left opening beside the rounded curb.\n\nText: The white SUV beside the left opening remains outside the through lanes."
+        },
+        {
+          "id": "CP012",
+          "criterion": "Beyond the right shopfront, a grass-bordered parking area with parked white vehicles begins to appear during about 5-6.8 seconds and becomes more exposed during about 6.8-8 seconds; farther back within it, trees partly screen a white work van with a roof rack, a further white vehicle and a darker parked vehicle, and all of these parked vehicles remain outside the through road.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A paved entrance beside grass and partly screened white vehicles begins to appear beyond the shopfront.\n\nText: The right-hand shopfront slides toward the edge and exposes more of a paved parking entrance beside a rectangular grassy area.\n\nText: The parking-area vehicles remain outside the through road.\n\nText: The right-hand grassy area and parked white vehicles become more exposed beyond the receding shopfront, but no parking-area vehicle enters the roadway.\n\nText: Farther back, trees partly screen a white work van with a roof rack, a white vehicle, and a darker parked vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Lane, Crossing and Side-opening Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, a pair of solid yellow center lines separates the ego and opposing lanes and follows the visible rightward bend.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Paired solid yellow lines from the lower-center foreground into the bend."
+        },
+        {
+          "id": "CP_09e49dbcb43f6b9ec728230b",
+          "criterion": "During about 1.7–6.8 seconds, the main pedestrian crossing across the through road has reddish brick-patterned paving bounded on its near and far sides by white border bands.",
+          "time_scope": {
+            "start_s": 1.7,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: From about 1.7 to about 5 seconds, the recording vehicle maintains the same steady moderate city speed and begins following a long, gentle right-hand bend in the right-hand lane.\n\nText: A reddish brick-textured pedestrian crossing lies farther ahead between white border bands.\n\nText: From about 5 to about 6.8 seconds, the recording vehicle continues at the same steady moderate city speed around the gentle right-hand bend, passes the broad white stop bar, and proceeds across the brick-textured pedestrian crossing without stopping or waiting.\n\nText: The near white crossing border reaches the bottom of the view at about 6.3 seconds, and the reddish paving passes beneath the camera before the far white border reaches the bottom around 6.8 seconds."
+        },
+        {
+          "id": "CP_9ca510b1989bf622083233a9",
+          "criterion": "During about 1.7–5 seconds, a broad white transverse bar spans the ego lane before the main crossing. Its counterpart spans the opposing lane beyond the crossing, with its center-line end beside the pedestrian-yield sign.",
+          "time_scope": {
+            "start_s": 1.7,
+            "end_s": 5
+          },
+          "input_basis": "Text: From about 1.7 to about 5 seconds, the recording vehicle maintains the same steady moderate city speed and begins following a long, gentle right-hand bend in the right-hand lane.\n\nText: The double yellow center lines lead around the bend toward a broad white transverse stop bar across the recording vehicle's lane. A reddish brick-textured pedestrian crossing lies farther ahead between white border bands.\n\nText: Beyond the brick crossing, the yellow-green pedestrian-yield sign stands on a low dark base beside the center lines. A separate broad white transverse bar spans the opposing lane on the far side of the crossing and ends beside the sign."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During about 2-4.5 seconds, a reddish paved pedestrian route bounded by white lines crosses the mouth of the left side-street opening beside the rounded curb return, connecting the near-left sidewalk to the frontage on the far side of the opening.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Reddish paving between white boundary lines also marks the pedestrian route across the mouth of the left opening beside the rounded curb.\n\nText: As the recording vehicle approaches the corner, a paved side-street opening becomes more exposed on the left beside the raised construction lift."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Traffic Signs and Control-device Identity",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_i3_ef1b1010ef7e889278a1",
+          "criterion": "At time zero, the white rectangular speed-limit sign beside the pale-gray right building faces the approaching ego vehicle with a recognizable 25 numeral, positioned nearer along the approach than the yellow diamond pedestrian-warning sign. That yellow diamond sign is itself already recognizable at time zero, farther along the right sidewalk and left of the speed-limit sign in the view, unobscured by the reddish-leaved roadside trees.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: White SPEED LIMIT 25 sign beside the right facade, with the yellow pedestrian diamond farther ahead.\n\nFirst frame: Yellow diamond warning sign on the right sidewalk just left of the SPEED LIMIT 25 sign and farther along (slightly right of image centre), standing clear in front of the dark reddish-leaved tree canopy.\n\nText: The distant buildings and the yellow diamond pedestrian-warning sign ahead on the right drift rightward across the view during the leftward alignment."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 1.7-5 seconds, the yellow diamond sign on the right sidewalk presents a pedestrian-warning symbol to the approaching recording vehicle, and a smaller white plaque is mounted beneath the diamond carrying the yield-to-pedestrians-in-the-crossing instruction. Judged on the diamond symbol, the plaque's presence and its position beneath the diamond; pixel-legible plaque text is not required.",
+          "time_scope": {
+            "start_s": 1.7,
+            "end_s": 5
+          },
+          "input_basis": "Text: On the right sidewalk, the yellow diamond pedestrian-warning sign and the smaller white plaque beneath the diamond become clearer; the plaque instructs drivers to yield to pedestrians in the crossing."
+        },
+        {
+          "id": "CP018",
+          "criterion": "The upright yellow-green pedestrian-yield sign stands on a low dark base beside the double yellow center lines beyond the distant crossing and is already part of the scene at time zero. During about 5-6.8 seconds, as the recording vehicle approaches, the sign presents a recognizable red-outlined yield triangle and a black pedestrian symbol.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: The recording vehicle remains on the right side of the center lines and approaches the upright yellow-green pedestrian-yield sign, which has a red outlined yield triangle and a black pedestrian symbol.\n\nText: A yellow-green pedestrian-yield sign stands near the center lines beyond the distant crossing.\n\nFirst frame: Small yellow-green vertical sign on a low dark base beside the center lines beyond the distant crossing."
+        },
+        {
+          "id": "CP032",
+          "criterion": "The tall black pole at the left corner is a street-lighting pole carrying a curved arm with a pendant street lamp over the sidewalk; during about 0-5 seconds, as it passes toward the left edge, neither it nor any other corner object shows an illuminated traffic-signal colour or a signal head facing the recording vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "First frame: Corner pole with curved arm, pendant lamp head and dark rectangular fixtures.\n\nText: The tall black pole at the corner carries a curved arm with a pendant street lamp and dark rectangular fixtures at the top and side of the pole. The precise function and facing direction of the dark fixtures are unclear, and no illuminated signal colour is visible.\n\nText: The corner lamp pole and dark rectangular fixtures pass toward the left edge without revealing a signal facing the recording vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Street-front Massing, Corner Frontage Fixtures and Sunlight/Shadow Pattern",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "At time zero, the tall pale-gray building bordering the right sidewalk has a curved upper facade above its broad lower window frontage, rather than a uniformly planar frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper-right pale-gray facade and projecting cornice curving above the broad lower windows."
+        },
+        {
+          "id": "CP020",
+          "criterion": "At time zero, a broad, open tree-lined paved frontage precedes the left tan-building corner. At that corner, scaffolding extends along the street-facing facade and an orange wheeled lift raises its pale boom toward the upper facade.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-left open paved frontage beneath trees leading to the tan corner, orange lift with raised pale boom, and scaffold line along the tan street-facing facade."
+        },
+        {
+          "id": "CP034",
+          "criterion": "From time zero through about 4 seconds, a white freestanding board with red lettering stands in the left corner work area in front of the scaffolding beyond the corner lift, marking the work area together with the rope and orange tape line.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "First frame: White A-frame board with red lettering in the left corner work area.\n\nText: Rope, orange tape, and freestanding boards mark the work area.\n\nText: a gray-haired pedestrian in a dark top and light trousers stands beneath the scaffolding beyond a white freestanding board with red lettering"
+        },
+        {
+          "id": "CP036",
+          "criterion": "The building shadow stays on the recording-vehicle side of the street: during 0-1.7 seconds a broad, sharply edged shadow covers much of the recording vehicle's lane while the left sidewalk and much of the opposing lane are sunlit, and from about 5 seconds to the end the right crossing edge, curb and lane remain in building shadow while the central roadway stays sunlit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Bright sunshine falls across the left sidewalk and much of the opposing lane, while a broad, sharply edged building shadow covers much of the recording vehicle's lane.\n\nText: Building shadow still covers the right edge of the crossing and lane, contrasting with the sunlit central roadway.\n\nText: shadows from buildings and lamp posts extending across the right-hand lane as the recording vehicle continues forward."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego Traversal and Conflict-free Traffic Context",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "The ego gently aligns left during about 0–1.7 seconds, easing that steering near the interval's end; follows the right-hand bend during about 1.7–7.5 seconds; then travels straight with slight rightward easing during about 7.5–8 seconds. It remains in the same lane to the right of the center lines.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.7 seconds, the recording vehicle travels at a steady moderate city speed in the right-hand lane of a narrow urban street and gently steers left to line up with the lane ahead.\n\nText: The recording vehicle remains to the right of the double solid yellow center lines, with no lane change, and the leftward steering eases near the end of the interval.\n\nText: From about 1.7 to about 5 seconds, the recording vehicle maintains the same steady moderate city speed and begins following a long, gentle right-hand bend in the right-hand lane.\n\nText: From about 5 to about 6.8 seconds, the recording vehicle continues at the same steady moderate city speed around the gentle right-hand bend, passes the broad white stop bar, and proceeds across the brick-textured pedestrian crossing without stopping or waiting.\n\nText: From about 6.8 to about 7.5 seconds, the recording vehicle maintains the same steady moderate city speed, clears the crossing, and continues around the final part of the gentle right-hand bend.\n\nText: From about 7.5 to 8 seconds, the recording vehicle travels straight at the same steady moderate city speed after the gentle right-hand bend ends just beyond the crossing. The recording vehicle eases slightly toward the right side of the same lane without changing lanes."
+        },
+        {
+          "id": "CP022",
+          "criterion": "Maintain the same steady moderate city speed throughout 0–8 seconds. Reach the stop bar around 5 seconds and proceed across the main crossing without stopping or waiting: the near white border reaches the image bottom at about 6.3 seconds, followed by the reddish paving and the far white border around 6.8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.7 seconds, the recording vehicle travels at a steady moderate city speed in the right-hand lane of a narrow urban street and gently steers left to line up with the lane ahead.\n\nText: From about 1.7 to about 5 seconds, the recording vehicle maintains the same steady moderate city speed and begins following a long, gentle right-hand bend in the right-hand lane.\n\nText: The recording vehicle stays on the through road and reaches the stop bar around the end of the interval without visibly slowing.\n\nText: From about 5 to about 6.8 seconds, the recording vehicle continues at the same steady moderate city speed around the gentle right-hand bend, passes the broad white stop bar, and proceeds across the brick-textured pedestrian crossing without stopping or waiting.\n\nText: The near white crossing border reaches the bottom of the view at about 6.3 seconds, and the reddish paving passes beneath the camera before the far white border reaches the bottom around 6.8 seconds.\n\nText: From about 6.8 to about 7.5 seconds, the recording vehicle maintains the same steady moderate city speed, clears the crossing, and continues around the final part of the gentle right-hand bend.\n\nText: From about 7.5 to 8 seconds, the recording vehicle travels straight at the same steady moderate city speed after the gentle right-hand bend ends just beyond the crossing."
+        },
+        {
+          "id": "CP023",
+          "criterion": "Pass the right-curb parked row in the described order: by about 1.7 seconds, pass the burgundy sedan and gray minivan and draw alongside the dark boxy SUV; during about 1.7–5 seconds, pass that SUV, the gray crossover and light squared-off sedan, then draw alongside the large white SUV. Next pass the gray compact minivan beyond it near the crossing, which leaves the right image edge by about 6.4 seconds. The opening vehicles face the ego travel direction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.4
+          },
+          "input_basis": "Text: A dark burgundy sedan is nearest along the right curb, followed by a gray minivan and a dark boxy SUV, all parked facing along the recording vehicle's direction of travel. The recording vehicle passes the burgundy sedan and gray minivan and draws alongside the dark boxy SUV.\n\nText: The recording vehicle passes the dark boxy SUV, a gray crossover, and a light-colored squared-off sedan parked along the right curb, then draws alongside a large white SUV. A gray compact minivan remains parked beyond the white SUV near the crossing.\n\nText: The large white SUV falls behind, and the recording vehicle passes the parked gray compact minivan. The rear and road-facing side of the gray compact minivan enlarge before leaving through the right edge by about 6.4 seconds.\n\nFirst frame: Opening burgundy sedan, gray minivan and dark boxy SUV along the right curb; image anchors their identity but not subsequent motion."
+        },
+        {
+          "id": "CP035",
+          "criterion": "Throughout 0-8 seconds no vehicle travels toward the recording vehicle in the opposing lane, and during the crossing approach and traversal (about 0-6.8 seconds) no pedestrian enters the main brick crossing and no vehicle crosses the recording vehicle's path; the only other road users are the parked rows and the stationary construction machinery.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: No nearby vehicle is moving toward the recording vehicle in the opposing lane.\n\nText: No pedestrian enters the crossing ahead, and no vehicle crosses the recording vehicle's path.\n\nText: no parking-area vehicle enters the roadway"
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Left Corner Walking Group",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_34a65e028bde62ab750d73dd",
+          "criterion": "During about 0–5 seconds, the three pedestrians beside the near-left construction lift make walking progress toward the benches and nearer corner relative to fixed sidewalk landmarks, continuing until the ego passes their location.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: Three pedestrians walk along the left paved frontage beside the corner lift toward the benches and nearer corner.\n\nText: The walking group remains on the left sidewalk.\n\nText: The three walking pedestrians continue toward the nearer left corner beside the construction lift and disappear through the left edge as the recording vehicle passes the opening."
+        },
+        {
+          "id": "CP_0d2ae3261731cb26c4674ac7",
+          "criterion": "Throughout the approximately 0–5 second left-corner walking event, the three pedestrians beside the near construction lift remain on the left sidewalk as the recording vehicle approaches and passes the side-street opening.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: Three pedestrians walk along the left paved frontage beside the corner lift toward the benches and nearer corner.\n\nText: The walking group remains on the left sidewalk.\n\nText: The three walking pedestrians continue toward the nearer left corner beside the construction lift and disappear through the left edge as the recording vehicle passes the opening."
+        },
+        {
+          "id": "CP033",
+          "criterion": "The three-pedestrian walking group at the left corner consists, in walking order, of a leader in a dark top and tan shorts, followed by a pedestrian in a light sleeveless top and pale shorts, then a pedestrian in a dark top and dark shorts; this clothing order stays consistent while the group is visible (about 0-4 seconds).",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "First frame: Three walkers left-to-right dark+tan, light sleeveless+pale, dark+dark.\n\nText: A pedestrian in a dark top and tan shorts leads a pedestrian in a light sleeveless top and pale shorts and a pedestrian in a dark top and dark shorts."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Sidewalk Pedestrian Events",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_ed5891a5c20f6e2ba92903f1",
+          "criterion": "From time zero through about 6.8 seconds, a gray-haired pedestrian in a dark top and light trousers stands beneath the left scaffolding beyond the white freestanding board, separate from the three-pedestrian walking group and partly obscured by scaffold braces. As the recording vehicle draws level during about 5-6.8 seconds the pedestrian remains standing there, with the visible posture consistent with a bent arm and hand beside the head where the scaffold rails allow, and leaves through the left edge near the end of that window.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: The gray-haired pedestrian in the dark top and light trousers remains beneath the scaffolding with a bent arm and a hand held beside the head as the recording vehicle draws level.\n\nText: Scaffold rails obscure parts of the arm and body.\n\nText: Separately, a gray-haired pedestrian in a dark top and light trousers stands beneath the scaffolding beyond a white freestanding board with red lettering, partly obscured by scaffold braces.\n\nFirst frame: Standing dark-top figure beneath the left scaffolding beyond the white board, separate from the walking trio."
+        },
+        {
+          "id": "CP027",
+          "criterion": "By about 3 seconds within the 1.7–5 second approach, a taller pedestrian in a light patterned dress and a child in a blue top become visible beside the dark parking-payment post near the right building entrance, with parked vehicles obscuring their lower bodies. They remain on the shaded sidewalk until leaving through the right edge as the ego passes.",
+          "time_scope": {
+            "start_s": 1.7,
+            "end_s": 5
+          },
+          "input_basis": "Text: By about 3 seconds, a taller pedestrian in a light patterned dress and a child in a blue top become visible on the shaded right sidewalk beside a dark parking-payment post near the building entrance. Parked vehicles obscure the lower bodies of the taller pedestrian and child.\n\nText: The taller pedestrian and child remain on the sidewalk and leave through the right edge as the recording vehicle passes."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Downstream Work Zone: Station, Worker and Coned Boundary",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_i3_627b8eaf85047aee963e",
+          "criterion": "The downstream second orange construction lift is visible ahead beside the continuing left scaffolding from 0-1.7 seconds and remains stationary beside the low metal-railed platform ahead of the recording vehicle through the rest of the clip; the recording vehicle does not reach or pass that machinery before the clip ends at 8 seconds. At time zero the lift's orange machine body itself, not just the nearby person in the yellow-orange top, is already in view there.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.7 seconds, the recording vehicle travels at a steady moderate city speed in the right-hand lane of a narrow urban street and gently steers left to line up with the lane ahead.\n\nText: Farther ahead along the left side of the road, a second orange construction lift and a small figure in a bright yellow-orange top are visible beside the continuing scaffolding.\n\nText: From about 1.7 to about 5 seconds, the recording vehicle maintains the same steady moderate city speed and begins following a long, gentle right-hand bend in the right-hand lane.\n\nText: The second orange lift remains stationary beside a low metal-railed platform, with the person in the yellow-orange top near the machinery.\n\nText: From about 6.8 to about 7.5 seconds, the recording vehicle maintains the same steady moderate city speed, clears the crossing, and continues around the final part of the gentle right-hand bend.\n\nText: The scaffolding and leafy trees on the left extend toward the stationary second orange lift, and white sheeting partly covers a high window in the tan facade.\n\nText: The orange lift and person in the yellow-orange top remain ahead beside the scaffolding; the recording vehicle does not reach the machinery before the end.\n\nFirst frame: Small orange machine body of the second lift ahead beyond the crossing on the far left side, beside the small figure in a yellow-orange top, showing just above the roofline of the right-curb parked vehicles slightly right of image centre."
+        },
+        {
+          "id": "CP_ac79e7c166ccdf715596c1ae",
+          "criterion": "During about 6.8–7.5 seconds, the person in the yellow-orange top at the low metal-railed platform has the upper body inclined toward the downstream construction machinery, as described for this stationary work activity.",
+          "time_scope": {
+            "start_s": 6.8,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: The person in the yellow-orange top and light-colored head covering remains at the low metal-railed platform, with the upper body inclined toward the machinery and the lower body partly obscured by equipment."
+        },
+        {
+          "id": "CP_7ede79828727051151e421f2",
+          "criterion": "During about 6.8-7.5 seconds, a row of orange cones with contrasting white bands runs beside the downstream construction machinery near the double yellow center lines, marking the work area's boundary along the through road.",
+          "time_scope": {
+            "start_s": 6.8,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: Orange cones with white bands run beside the machinery near the center lines.\n\nText: Ahead on the opposing side of the double yellow lines, the second orange lift, low platform, and person in the yellow-orange top remain within the coned work area."
+        }
+      ]
+    }
+  ]
+}

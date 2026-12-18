@@ -1,0 +1,386 @@
+{
+  "case_id": "navsim_it2c_013",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8-second ego travel, the rear-axle origin stays about 0.3 m above its corresponding local road surface, with a road-supported attitude rather than unexplained floating, sinking or overturning. A road slope does not require constant world height.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes"
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid structures must be free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal ground support, leaning, holding, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Do not infer an error solely from harmless mesh overlap, hidden contact or insufficient evidence. Distinguish any source-supported collision event from sustained passage through a solid caused by a modeling error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During source-supported normal travel within about 2–6 seconds, all applicable non-ego vehicles and two-wheelers have their wheels supported by the corresponding local road surface, including slopes, without evident floating or sinking. Parked phases and ego are excluded.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 6
+          },
+          "input_basis": "Text: Far along the continuation, a small silver car with a dark rear window travels away and begins bearing left near the distant buildings.\n\nText: The silver car in the far continuation turns farther left and disappears behind the left-side vegetation at about 6 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable motion, all participants including the ego rig maintain continuous world positions, orientations and physical scales without unexplained jumps, teleportation or rescaling, including across occlusion. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery remains fixed in world coordinates, producing camera-consistent parallax rather than following the camera, drifting independently or toggling without occlusion or a source-supported visibility change.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Ego Turn and Side-Street Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "From 0 to about 5.3 seconds, ego makes one slow left turn: during about 0–2 seconds it advances over the broad transverse white line and begins turning; during about 2–5.3 seconds it continues around the glass-building corner into the side street's open left lane, without a complete stop as the nearby pedestrians cross, and progressively straightens near 5.3 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.3
+          },
+          "input_basis": "Text: From 0 to about 2 seconds, the recording vehicle moves slowly forward over a broad transverse white line and begins turning left at a junction between tall modern buildings.\n\nText: From about 2 to about 5.3 seconds, the recording vehicle continues the slow left turn around the glass building and enters the open left lane of the side street, progressively straightening near the end of the interval.\n\nText: The recording vehicle remains in motion through the open left lane as the crossing pedestrians move towards the parked vehicles; no complete stop occurs."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 5.3–6.9 seconds, ego continues slowly forward without stopping, finishes aligning with the side street and passes in the open left lane to the left of the masked orange-red-shirted pedestrian and nearer parked grey truck, without contact.",
+          "time_scope": {
+            "start_s": 5.3,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: From about 5.3 to about 6.9 seconds, the recording vehicle proceeds slowly forward in the left lane, completing the alignment with the side street and drawing alongside the nearer truck and the masked orange-red-shirted pedestrian.\n\nText: The recording vehicle passes to the left of the masked pedestrian and the nearer parked truck without contact."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During about 6.9–8 seconds, ego continues slowly straight beyond the nearer truck toward the block-paved opening, without stopping or turning into the left access. At the end it is still moving forward as the block-paved surface reaches the foreground, and remains short of the overhead frame.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.9 to 8 seconds, the recording vehicle continues slowly straight ahead beyond the nearer truck, drawing close to the transition from dark asphalt to the grey block-paved opening.\n\nText: The recording vehicle does not turn into the left access or reach the overhead frame before the clip ends.\n\nText: The recording vehicle is still moving forward as the broad block-paved surface reaches the foreground."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Parked Flatbed Trucks and the Distant Silver Car",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "criterion": "The two compact grey flatbed trucks start parked nose-to-tail in the left side street, partly overlapping near the left image edge, with rear boards toward the junction and visible wheels supported on the road at time zero. As the turn reveals their right-kerb positions facing away down the side street, each remains parked during its supported visible interval; their movement toward the right image edge is caused by ego's passage, not truck driving.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Two overlapping grey flatbeds at the left image edge, with pale rear boards toward the junction and visible wheels meeting the side-street road.\n\nText: Two compact grey flatbed trucks are parked nose-to-tail in the left-hand side street, partly overlapping near the left edge of the view.\n\nText: Both grey flatbed trucks remain parked facing away along the right side, with silver side rails, dark upper coverings and broad pale rear boards.\n\nText: The nearer truck's rear bed, side and cab successively move out through the right edge because of the recording vehicle's advance.\n\nText: The farther grey truck remains parked against the right kerb; the recording vehicle draws closer to the truck's side and cab as the rear cargo area slips towards the right edge."
+        },
+        {
+          "id": "CP043",
+          "criterion": "Whenever the open cargo bed of the nearer parked grey flatbed truck faces the camera (at time zero and during the reveal to about 4 seconds), the bed contains a white bucket and yellow material, and yellow edging is present around the upper cargo frame.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "First frame: White bucket and yellow material inside the nearer truck's open cargo bed, with yellow edging around the upper frame.\n\nText: The nearer truck has yellow edging around the upper cargo frame, a white bucket and yellow material in the open bed."
+        },
+        {
+          "id": "CP033",
+          "criterion": "When the far continuation is revealed during the left turn, a small silver car with a dark rear window travels away, bears left near the distant buildings and turns farther left to disappear behind left-side vegetation at about 6 seconds, keeping its wheel path on a drivable road or access surface clear of visibly raised pedestrian pavement and planted roadside space.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 6
+          },
+          "input_basis": "Text: Far along the continuation, a small silver car with a dark rear window travels away and begins bearing left near the distant buildings.\n\nText: The silver car in the far continuation turns farther left and disappears behind the left-side vegetation at about 6 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Pedestrian Crossings, Walking Gait and Stationary People Off the Roadway",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "criterion": "During about 2–6.9 seconds, the nearer orange-red-shirted pedestrian, identifiable by dark trousers, pale shoes and the pale mask becoming clear on approach, walks diagonally across the open left lane toward the right and ego. Initially nearer than the grey-upper/orange-lower-shirted crosser, this pedestrian crosses the dashed divider at about 4.3 seconds, continues beside the cones in the truck-lined right lane and leaves the right image edge near 6.9 seconds.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: A nearer pedestrian in an orange-red short-sleeved shirt, dark trousers and pale shoes walks diagonally across the open left lane towards the right, also advancing towards the recording vehicle. A pale face mask becomes clear on the nearer orange-red-shirted pedestrian. The nearer pedestrian steps across the broken lane divider at about 4.3 seconds, then continues in the truck-lined right lane.\n\nText: The masked orange-red-shirted pedestrian continues walking diagonally towards the camera and the right edge, beside the cones rather than into the recording vehicle's left-lane path.\n\nText: The masked pedestrian remains on the roadway beside the trucks until the masked pedestrian leaves the right edge near the end of the interval."
+        },
+        {
+          "id": "CP037",
+          "criterion": "A separate light-topped pedestrian in dark trousers appears near the right pavement beyond the overhead frame during the about 2–5.3-second reveal, walks right-to-left across the distant road well ahead of ego and is near the carriageway middle at the clip end, without a completed crossing being visible.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A separate pedestrian in a light top and dark trousers becomes visible near the right pavement beyond the overhead frame and starts walking leftwards across the more distant road.\n\nText: The distant light-topped pedestrian continues crossing from right to left beyond the overhead frame, still well ahead of the recording vehicle.\n\nText: Farther ahead, the light-topped pedestrian continues walking leftwards across the road and is near the middle of the distant carriageway at the end, without a completed crossing being visible."
+        },
+        {
+          "id": "CP_30684c9042829631039c0508",
+          "criterion": "During applicable human-action phases, walking pedestrians whose legs and feet are resolvable at native resolution - the masked orange-red-shirted pedestrian during about 2-6.9 seconds and the grey-upper/orange-lower-shirted pedestrian during its visible walk - use a coherent weight-bearing stepping gait: leg and foot movement carries the body through successive supported steps, with a plausible relation between stance, swing and progression. Walkers too small or too occluded to resolve (including the distant light-topped crosser) are excluded from gait judgement; standing people retain planted support without requiring walking where locomotion is unclear.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A nearer pedestrian in an orange-red short-sleeved shirt, dark trousers and pale shoes walks diagonally across the open left lane towards the right, also advancing towards the recording vehicle.\n\nText: As the turn reveals the side street, a dark-haired pedestrian wearing a shirt with a light-grey upper section and an orange-red lower section walks from the left side of the road towards the farther parked truck.\n\nText: A separate pedestrian in a light top and dark trousers becomes visible near the right pavement beyond the overhead frame and starts walking leftwards across the more distant road.\n\nText: Farther ahead, the light-topped pedestrian continues walking leftwards across the road and is near the middle of the distant carriageway at the end, without a completed crossing being visible.\n\nText: The three people face generally towards the recording vehicle and remain together on the pavement; the brief, partly obstructed view does not clearly establish walking.\n\nText: The two small figures in mostly dark clothing remain visible near the sheltered glass entrance on the left behind the planting, with individual steps difficult to distinguish in the shade."
+        },
+        {
+          "id": "CP_i3_709462ba4ccf22ae4564",
+          "criterion": "At time zero, a short-haired person in a green top and dark shorts squats beside the grey wall on the corner pavement beyond the bollards, crouched on the feet with bent knees rather than sitting on a bench, step or raised block; the person keeps the same low squatting position clear of the roadway during the reveal (about 2-4 seconds) and is progressively hidden by the building corner instead of walking into the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "First frame: Short-haired person in a green top and dark shorts crouching low against the grey wall on the corner pavement beyond the bollards, knees bent and hips close to the pavement, with no visible seat or block beneath the person.\n\nText: On the pavement just beyond the corner, a short-haired person in a green top and dark shorts squats beside the grey wall with bent knees.\n\nText: The green-shirted person stays in the same low position, clear of the roadway.\n\nText: The squatting green-shirted person's head appears to change orientation as the recording vehicle turns, but an independent head turn is unclear.\n\nText: The building corner increasingly hides the green-shirted person."
+        },
+        {
+          "id": "CP045",
+          "criterion": "During about 6.9-8 seconds, as the nearer parked truck slips toward the right edge, a small group of standing people is progressively revealed together on the right pavement beneath the glazed canopy, facing generally toward the recording vehicle; they remain together on the pavement and do not enter the roadway. The exact head count and any pushchair-like wheeled frame are not required.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the parked truck moves towards the edge of the view, three people are progressively revealed on the right pavement beneath the canopy.\n\nText: The three people face generally towards the recording vehicle and remain together on the pavement; the brief, partly obstructed view does not clearly establish walking."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Junction and Side-Street Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, the original forward road has two visible same-direction lanes, separated by a broken white divider, with one recognisable white straight-ahead arrow inside each lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Original forward corridor, with a white dashed divider and two arrows pointing away from the junction on opposite sides of it."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At time zero, the junction markings place a broad transverse white line immediately ahead of ego and a partly visible white-striped zebra crossing across the right-hand roadway arm.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Broad white transverse band near the bottom edge and crossing stripes at the right edge beneath the raised pavement."
+        },
+        {
+          "id": "CP038",
+          "criterion": "At time zero, double yellow lines form one continuous paired run wrapping around the rounded foreground left corner kerb from the side-street mouth around the arc toward the transverse white line, and no double-yellow run continues across the junction mouth into the left side street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Paired double-yellow run wrapping the rounded foreground left corner kerb; no yellow pair crossing the side-street mouth.\n\nText: Double yellow lines wrap around the rounded left kerb, and short cylindrical grey bollards line the corner pavement."
+        },
+        {
+          "id": "CP_fca0d4e595ec1eb89caaa7ec",
+          "criterion": "During the side-street reveal and the following passage (about 2-6.9 seconds), double yellow lines follow the truck-lined right kerb beside the glass-building pavement, with the paired road-edge marking preserved in the exposed portions beside and behind the parked trucks, including the kerb gaps visible during the 5.3-6.9-second passage.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: The side street has two marked lanes separated by short white dashes.\n\nText: Double yellow lines follow the kerbs.\n\nText: Both grey flatbed trucks remain parked facing away along the right side, with silver side rails, dark upper coverings and broad pale rear boards."
+        },
+        {
+          "id": "CP040",
+          "criterion": "During the side-street passage (about 4-6.9 seconds), the side street carries two marked lanes: the open left lane has a forward arrow with a left-turn branch and the truck-lined right lane has its own separate forward arrow; each arrow stays within its own lane as the recording vehicle advances.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: The left lane carries a forward arrow with a left-turn branch, while a separate forward arrow lies in the truck-lined right lane.\n\nText: The forward-and-left arrow enlarges beneath the camera, while the dashed divider and the right-lane forward arrow lead past the cones."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Road-Space Connectivity and Defining Frontages",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_5f97d86e3287c391ef62d0c3",
+          "criterion": "At time zero, the ego approach, original forward road, left side street around the rounded corner, and right roadway arm form a connected drivable junction. Raised pavement edges bound these road connections without cutting across the carriageway openings as barriers.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: From 0 to about 2 seconds, the recording vehicle moves slowly forward over a broad transverse white line and begins turning left at a junction between tall modern buildings.\n\nFirst frame: The approach joins the road ahead, the left truck-lined side street around the foreground kerb, and the right arm beneath the zebra stripes across a continuous asphalt junction."
+        },
+        {
+          "id": "CP019",
+          "criterion": "At time zero, the original forward-road corridor lies between the tall grey-and-glass corner building with a deep ground-floor bay on the left and the long grey building with horizontal window bands, dark ground-floor recesses and a low pavement-side planted strip on the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Large left glass-and-grey corner building and recessed bay, opposite the long horizontally banded right façade with dark ground-floor openings and planted pavement edge."
+        },
+        {
+          "id": "CP_0b1f38acc7c0780187e61654",
+          "criterion": "During the side-street reveal at about 2–5.3 seconds, pale panelled walls form the left-hand building frontage. Preserve these broad wall surfaces along the street, distinct from the tall glazed frontage on the opposite side.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 5.3
+          },
+          "input_basis": "Text: The newly revealed street runs between pale panelled walls on the left and the tall glazed frontage on the right."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During about 5.3–6.9 seconds, the side street is framed by the pale left building's deep overhang, large slanting supports and narrow kerbside planting, opposite the right glass building's long glazed canopy with substantial sloping supports. The right canopy continues to shelter the pavement during about 6.9–8 seconds.",
+          "time_scope": {
+            "start_s": 5.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pale left-hand building has a deep ground-floor overhang, large slanting supports, narrow planting beds and trees beside the double yellow kerb lines.\n\nText: Across the road, a long glazed canopy and substantial sloping supports become clearer along the right-hand glass building.\n\nText: As the parked truck moves towards the edge of the view, three people are progressively revealed on the right pavement beneath the canopy."
+        },
+        {
+          "id": "CP_755e26e9a3eeec1cd47741dc",
+          "criterion": "During the side-street reveal and final approach, the broad block-paved opening beyond the parked trucks connects to the paved left access and a through road between the buildings. The through road remains open beneath and beyond the overhead frame, without a building face closing its continuation.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the trucks, the asphalt leads to a broad grey block-paved opening with a paved access branching left and the road continuing straight between the buildings.\n\nText: A rectangular grey overhead frame spans the continuing road.\n\nText: Double yellow lines curve around the left-side paved access, while the through route remains open beneath the rectangular overhead frame."
+        }
+      ]
+    },
+    {
+      "id": "RB021",
+      "title": "Roadside Signs and Traffic Control Devices",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_17e435baaf88b8244d5007e4",
+          "criterion": "At time zero, the orange directional sign panels beside the glass-building corner are mounted on the raised corner pavement at the side-street entrance. Their supporting post stands clear of the asphalt junction and left-turn space; readable destination wording is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Slender trees, slim streetlights and orange directional sign panels stand beside the glass building.\n\nFirst frame: Orange directional panels and their supporting post on the raised pavement beside the glass-building corner; asphalt lies below the kerb."
+        },
+        {
+          "id": "CP_ae607f4084b40c3d43de20a1",
+          "criterion": "During its visible approach (about 3-6.9 seconds), a circular blue-and-red restriction sign with a smaller blue panel stands beside the right covered pavement. The installation keeps its circular blue-and-red disc form, the smaller blue panel and its roadside position; a legible restriction symbol, lettering or jurisdiction-specific wording is not required.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: A circular blue-and-red restriction sign with a smaller blue panel stands beside the covered pavement."
+        },
+        {
+          "id": "CP039",
+          "criterion": "At time zero, small traffic-signal lamp heads among the trees far along the original forward road show green, one left and one right of the distant carriageway, distinct from the slim streetlight fixtures; they recede out of view to the right as the side street is revealed during about 2-5.3 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.3
+          },
+          "input_basis": "First frame: Two small green lamp heads among the trees far along the original forward road, left and right of the distant carriageway.\n\nText: Farther along the original forward road, small signal lights show green among the trees, with a pale high-rise building beyond."
+        },
+        {
+          "id": "CP041",
+          "criterion": "From about 4 seconds to the clip end, a tall orange directory sign board stands on the left side of the side street behind the low planting beds, clearly separate from the orange directional panels at the glass-building corner; it grows larger as the recording vehicle approaches and remains on the left through 8 seconds. Readable wording is not required.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall, narrow glass-fronted structure with brown vertical panels rises on the left, behind low planting and a tall orange directory sign.\n\nText: The orange directory sign grows larger beside a tree."
+        }
+      ]
+    },
+    {
+      "id": "RB022",
+      "title": "Work-Zone Cones and Their Linking Tape",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "criterion": "Orange traffic cones mark the parked and work side of the left side street: at time zero they stand along the truck-lined kerb and around the glass-building corner pavement without blocking the junction opening, and during the about 5.3-6.9-second passage they stand on the roadway beside the parked trucks along the right-lane edge, beside the masked orange-red-shirted pedestrian's path.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.9
+          },
+          "input_basis": "First frame: Orange cones along the truck-lined kerb of the left side street and around the glass-building corner pavement.\n\nText: Orange cones stand along the truck-lined kerb and around the building corner."
+        },
+        {
+          "id": "CP047",
+          "criterion": "During the junction approach and the side-street reveal (about 0-4.5 seconds), several of the orange traffic cones beside the parked trucks and the right pavement carry white reflective bands, so the cone set is a mix of banded and plain cones rather than uniformly plain cones.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Several orange cones, some with white reflective bands, stand beside the trucks and the right pavement."
+        },
+        {
+          "id": "CP048",
+          "criterion": "During the junction approach and the side-street reveal (about 0-4.5 seconds), a tape line links the work-area cones and the grey bollards around the shaded work area beside the parked trucks and the recessed glass-building frontage, so those cones read as one connected barrier rather than isolated cones.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Grey bollards separate the recessed building frontage from the roadway, and tape links cones around a shaded work area; the tape's colour pattern is indistinct in the shade."
+        }
+      ]
+    }
+  ]
+}

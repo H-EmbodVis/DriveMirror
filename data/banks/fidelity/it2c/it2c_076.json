@@ -1,0 +1,400 @@
+{
+  "case_id": "it2c_076",
+  "rubrics": [
+    {
+      "id": "RB001",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described travel from 0–8 seconds, the ego rig's rear-axle road-projection origin follows the corresponding local road surface with a road-supported attitude, without unexplained floating, sinking or overturning. The local road need not have world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame, and parent the camera to it with exactly the given camera-to-ego transform, so the camera height, pitch and mounting come from the calibration.\n\nTask instructions: Choose your own world frame (Blender world axes, Z up)."
+        }
+      ]
+    },
+    {
+      "id": "RB002",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and structures are free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, normal support, holding or riding, ordinary image occlusion, and intended component connections or assembly do not by themselves establish penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish any source-supported collision event from a persistent modelling error in which solid bodies pass through each other.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB003",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, following any road slope without evident floating or sinking. Ego support is assessed only by CP003.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white box truck is already beyond the tracks and continues away along the same lane, showing a tall pale ribbed cargo box, a dark chassis and small red rear lamps.\n\nText: The white box truck remains ahead between the concrete supports, continuing away without a visible turn.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, applicable moving participants maintain continuous world position, heading and physical scale, including across ordinary occlusion, without unsupported teleportation, pose jumps or sudden resizing. Genuine abrupt maneuvers are not by themselves numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Within 0–8 seconds, all source-fixed scenery and objects described as stationary remain fixed in world coordinates during their supported intervals. Visibility changes follow camera motion, ordinary occlusion or leaving view, rather than camera-following drift or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nText: Two toppled orange traffic delineators with dark weighted bases lie beside the kerb, clear of the travel lane; the fallen delineators remain fixed as the recording vehicle approaches."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Elevated Roadway Structure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "At t=0, broad, closely adjacent parallel concrete decks dominate the overhead view, supported by thick columns flanking the road. Only a narrow opening separates the decks in the upper view, rather than a broad open-sky gap.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper half of I0 showing the two adjacent decks and narrow sky slit, with substantial supports on both sides of the road."
+        },
+        {
+          "id": "CP_ff4653993e2662f99f6078f2",
+          "criterion": "During the visible drive, the elevated concrete roadways and their flanking support columns form a connected load-bearing structure. The columns supporting a deck meet that deck or an intervening support beam, rather than ending freely beside its edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Broad concrete decks cover most of the sky overhead, and thick support columns recede along both sides of the road.\n\nText: From about 6.9 to 8 seconds, the recording vehicle maintains slow forward travel and draws up to the near edge of the pedestrian crossing, still heading straight beneath the elevated roadway behind the white box truck."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Road and Rail Corridor Geometry",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_bb102c14520d44a3f5820989",
+          "criterion": "During the approach and passage through about 3.8 seconds, the two railway tracks and the road form a traversable at-grade crossing. The crossing panels integrate the rails with the roadway surface so that the rails do not form raised transverse barriers across the travel lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: Two railway tracks cross the road ahead, with steel rails continuing sideways through gravel ballast and wire fencing.\n\nText: From about 2.1 to about 3.8 seconds, the recording vehicle continues straight at the same slow pace across the railway, staying to the right of the faded double yellow center lines and following the white box truck without stopping.\n\nText: The two pairs of rails and the broad rectangular crossing panels pass beneath the hood.\n\nFirst frame: Initial paved road crossing and laterally continuing rails beyond the foreground separator."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During 0–about 3.8 seconds the railway line is physically present beside the paved crossing: steel rails in gravel ballast run transversely across the carriageway inside the crossing area and continue sideways beyond both road edges, on the right through the ballast in front of the parking fence and on the left toward the fenced rail area.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: Two railway tracks cross the road ahead, with steel rails continuing sideways through gravel ballast and wire fencing.\n\nText: Coarse ballast, rail fastenings and wire fencing remain visible beside the paved crossing.\n\nFirst frame: Right-hand rail pair with sleepers in ballast in front of the chain fence; left-hand rail band beyond the opposing lane."
+        },
+        {
+          "id": "CP_875f90a1e30121e77fef5178",
+          "criterion": "The opposing lane to the left of the center separator stays a traversable, empty corridor for 0–8 seconds: no columns or other structures stand in it and no oncoming or standing traffic uses it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.1 seconds, the recording vehicle travels straight at a slow, steady speed in the right-hand lane of a narrow two-way road beneath parallel elevated concrete roadways, approaching a railway crossing behind a white box truck.\n\nText: Broad concrete decks cover most of the sky overhead, and thick support columns recede along both sides of the road.\n\nText: The final yellow separator posts pass down the left side, revealing the double yellow center lines continuing along the road beyond the crossing.\n\nText: The opposing lane is empty on the left of the separator.\n\nFirst frame: Opposing lane left of the striped separator and thick columns flanking the road."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Center Separator and Center-Line Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "criterion": "At t=0 and during the 0–about 2.1 second approach, the upright black-and-yellow diagonal divider panels on the low yellow center separator include a middle group of panels whose paint is heavily worn and patchy, with large pale peeled areas, rather than uniformly crisp stripes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.1
+          },
+          "input_basis": "First frame: Separator row left of the ego lane: the middle panels (approx x 410-490, y 380-470) carry large white and pale peeled patches while the outer panels stay crisp.\n\nText: Closely spaced upright panels with diagonal black-and-yellow stripes stand on a low yellow center separator, interspersed with slender yellow posts."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During about 2.1–3.8 seconds, double yellow center lines are exposed across the railway track area between the interrupted physical separator sections.",
+          "time_scope": {
+            "start_s": 2.1,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: From about 2.1 to about 3.8 seconds, the recording vehicle continues straight at the same slow pace across the railway, staying to the right of the faded double yellow center lines and following the white box truck without stopping.\n\nText: The approach separator has ended, leaving the center markings exposed across the track area, while the next row of yellow posts and dark panels stands directly ahead beyond the rails."
+        },
+        {
+          "id": "CP_fa97ddb68d3772d3a94da86b",
+          "criterion": "During about 6.9–8 seconds, as the recording vehicle draws up to the near edge of the pedestrian crossing, the physical center separator with its upright divider panels and yellow posts terminates before the broad white crossing bars rather than extending across the pedestrian crossing.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: Broad white crossing bars emerge beyond the final divider panels.\n\nText: From about 6.9 to 8 seconds, the recording vehicle maintains slow forward travel and draws up to the near edge of the pedestrian crossing, still heading straight beneath the elevated roadway behind the white box truck.\n\nText: The final yellow separator posts pass down the left side, revealing the double yellow center lines continuing along the road beyond the crossing."
+        }
+      ]
+    },
+    {
+      "id": "RB023",
+      "title": "Kerb Edge Line and Crossing Bars",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "criterion": "During about 3.8–6.9 seconds, a thin white edge line is painted on the asphalt along the raised right kerb, following the kerb continuously from the railway exit toward the pedestrian crossing.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: A thin white edge line follows the raised right kerb.\n\nFirst frame: Raised right kerb along the near-right road edge with a thin light edge line on the asphalt beside it."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 3.8–6.9 seconds, broad white pedestrian-crossing bars become visible across the road. During about 6.9–8 seconds, double yellow center lines are revealed continuing along the road beyond that crossing as the final separator posts pass down the left side.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: Broad white crossing bars emerge beyond the final divider panels.\n\nText: The final yellow separator posts pass down the left side, revealing the double yellow center lines continuing along the road beyond the crossing."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During about 6.9–8 seconds, the broad white pedestrian-crossing bars span the whole two-way carriageway: they run from the right kerb across the double yellow center line and continue over the opposing lane to the left side of the road.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: Broad white crossing bars emerge beyond the final divider panels.\n\nFirst frame: Center separator and double yellow continuation fixing the two-way cross section; the crossing lies beyond the final divider panels."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Fenced Premises, Access Opening and Their Vehicles",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "At t=0 and through the approach, the right parked-car row lies inside the fenced lot beside the blue building rather than in the travel lane, with the pale equipment hut in front of part of the row near the tracks, and the row consists of recognizable passenger cars rather than vans or trucks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right background: blue building behind the fenced parked-car row, with a pale equipment hut near the rails in front of the row's left portion."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During about 3.8–6.9 seconds, white passenger rail cars with distinct dark rectangular side windows are revealed within the fenced rail area on the left between the passing columns.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: The passing columns reveal more of the fenced rail area on the left. White passenger rail cars with dark rectangular windows stand among overhead poles and wires, with a slender light tower and taller pale buildings farther away."
+        },
+        {
+          "id": "CP_9bc88b0f3fea9d68a1af3d0b",
+          "criterion": "During about 3.8–6.9 seconds, a yellow-framed gate stands closed across a paved access opening between the left-side columns, with short protective bollards and a small fire hydrant nearby on the left roadside.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: A yellow-framed gate closes a paved access opening between the columns, with short protective bollards and a small fire hydrant nearby."
+        },
+        {
+          "id": "CP_i3_1e0e5d5ddb613afb904f",
+          "criterion": "During about 3.8–8 seconds, the tall boxy white vehicle and the silver car parked farther along on the left stand inside the fencing that surrounds the stationary white rail cars, so that the fence lies between them and the road, rather than standing on the open roadside in front of the fence.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall boxy white vehicle and a silver car are parked close to the fence farther along.\n\nText: On the left, yellow reflectors punctuate the fencing around the stationary white rail cars and parked road vehicles.\n\nText: The passing columns reveal more of the fenced rail area on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Right Roadside Surfaces, Boundaries and Kerb-side Objects",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_8b00ba4c01df80fee4aff399",
+          "criterion": "During about 3.8–6.9 seconds, the roadside around the massive right-hand concrete column is an unpaved gravel verge behind the raised kerb. The gravel reaches the column-base area beside the road.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: Dry gravel, scattered weeds, a short orange marker post and a black streetlamp surround the base of a massive right-hand concrete column."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During about 3.8–6.9 seconds, a short orange marker post stands at the base of the massive right-hand concrete column, beside the black streetlamp and the gravel verge.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: Dry gravel, scattered weeds, a short orange marker post and a black streetlamp surround the base of a massive right-hand concrete column."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 6.9–8 seconds, two toppled orange traffic delineators with dark weighted bases lie beside the right kerb near the pedestrian crossing, clear of the travel lane.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two toppled orange traffic delineators with dark weighted bases lie beside the kerb, clear of the travel lane; the fallen delineators remain fixed as the recording vehicle approaches."
+        },
+        {
+          "id": "CP030",
+          "criterion": "The small rectangular electronic display on the street pole along the right sidewalk shows mostly red content before about 6.5 seconds and changes to bright turquoise and magenta bands around 6.5 seconds, remaining in that changed state until 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 6.5 seconds, a small rectangular electronic display on a street pole along the right sidewalk changes from mostly red content to bright turquoise and magenta bands; the lettering is too small to read.\n\nText: The turquoise-and-magenta pole display remains visible above the sidewalk."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Crossing Control Hardware: Signal Heads and Barrier Arms",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "At t=0, a separate slender pole immediately to the right of the near-right railway assembly carries a vertical road-traffic signal head facing image-left across the tracks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Vertical visor stack on the slender pole between the near-right railway lenses and the larger dark rectangular sign back, against the blue building."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During 0–about 2.1 seconds, the near-right and far-left railway barrier arms are raised almost vertically. During about 2.1–3.8 seconds, the far-left barrier remains upright as the near-right installation leaves view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: A mast beside the right kerb carries a white crossbuck reading \"RAILROAD CROSSING,\" a smaller plate indicating two tracks, two rows of round dark red signal lenses and a red-and-white striped barrier arm raised almost vertically. A corresponding raised gate and crossbuck stand across the tracks on the left. The red lenses show no discernible flashing, and the barriers remain upright.\n\nText: The near right crossing mast drops out at the right edge, while the far-left mast, crossbuck and gate mechanism become larger. The far-left barrier stays upright, the round signal faces remain dark red without visible flashing, and no train enters the roadway crossing."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Crossing Signage and Pedestrian Presence",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At t=0, white X-shaped railway crossbucks face the approach on both the near-right mast and the far-left mast across the tracks, and the near-right assembly identifies RAILROAD CROSSING with a separate 2 TRACKS plate below the crossbuck; the near-right mast carries four round signal faces in two horizontal pairs and the separate far-left mast carries one side-by-side pair.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-right crossbuck and track-count plate above the four lenses; smaller far-left crossbuck above the paired heads across the tracks.\n\nText: A mast beside the right kerb carries a white crossbuck reading \"RAILROAD CROSSING,\" a smaller plate indicating two tracks, two rows of round dark red signal lenses and a red-and-white striped barrier arm raised almost vertically."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 6.9–8 seconds, matching fluorescent yellow-green pedestrian signs flank the crossing, with a walking figure above a crossing-directed arrow panel on each side; the right-hand arrow points downward-left in the camera view.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: Matching fluorescent yellow-green pedestrian signs become prominent on both sides of the road, each showing a walking figure above a small arrow panel pointing toward the crossing.\n\nText: The pedestrian signs move outward on both sides, with the right-hand sign and downward-left arrow growing particularly large beside the kerb."
+        },
+        {
+          "id": "CP031",
+          "criterion": "No pedestrian appears anywhere in the scene during 0–8 seconds: the pedestrian crossing stays clear and nobody steps into or walks along the recording vehicle's lane or the sidewalks in view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: the white box truck continues straight beyond the pedestrian crossing, and no pedestrian steps into the recording vehicle's lane.\n\nText: The pedestrian crossing stays clear, and the recording vehicle is still moving straight"
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Following Through the Railway Crossing",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "From 0–8 seconds, the ego travels slowly and steadily straight in the right-hand lane, to the right of the center separator or markings. It approaches the railway during 0–about 2.1 seconds, crosses both tracks without stopping during about 2.1–3.8 seconds and reaches plain asphalt near that interval's end. It then approaches the pedestrian crossing and, during about 6.9–8 seconds, draws up to its near edge while still moving forward, with the nearest white bars immediately ahead at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.1 seconds, the recording vehicle travels straight at a slow, steady speed in the right-hand lane of a narrow two-way road beneath parallel elevated concrete roadways, approaching a railway crossing behind a white box truck.\n\nText: From about 2.1 to about 3.8 seconds, the recording vehicle continues straight at the same slow pace across the railway, staying to the right of the faded double yellow center lines and following the white box truck without stopping.\n\nText: The two pairs of rails and the broad rectangular crossing panels pass beneath the hood.\n\nText: Near the end of the interval, the final rail and crossing panels disappear beneath the hood, and the recording vehicle reaches the plain asphalt beyond the tracks.\n\nText: From about 3.8 to about 6.9 seconds, the recording vehicle continues straight at a slow, steady speed beyond the railway, following the white box truck toward a marked pedestrian crossing.\n\nText: From about 6.9 to 8 seconds, the recording vehicle maintains slow forward travel and draws up to the near edge of the pedestrian crossing, still heading straight beneath the elevated roadway behind the white box truck.\n\nText: The pedestrian crossing stays clear, and the recording vehicle is still moving straight as the nearest white bars reach the foreground immediately ahead of the hood at the end."
+        },
+        {
+          "id": "CP027",
+          "criterion": "The white box truck starts ahead beyond the railway in the ego-direction lane, rear toward the ego. Throughout 0–8 seconds it continues forward along that lane and remains ahead of the following ego with a clear gap; during about 3.8–6.9 seconds it proceeds straight beyond the pedestrian crossing, and it continues away without a visible turn in the final phase.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Pale box truck beyond the railway, rear visible, aligned with the ego-direction lane to the right of the renewed divider.\n\nText: The white box truck is already beyond the tracks and continues away along the same lane, showing a tall pale ribbed cargo box, a dark chassis and small red rear lamps.\n\nText: The white box truck continues along the shaded road beyond the railway, keeping a clear gap ahead of the recording vehicle.\n\nText: The white box truck continues straight beyond the pedestrian crossing, and no pedestrian steps into the recording vehicle's lane.\n\nText: The white box truck remains ahead between the concrete supports, continuing away without a visible turn."
+        },
+        {
+          "id": "CP028",
+          "criterion": "From t=0 through about 3.8 seconds, every railway warning lens face that is visible toward the camera retains its dark-red, unlit appearance without discernible flashing: both installations during 0–about 2.1 seconds, then whichever faces remain visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "First frame: Dark-red, non-emitting appearance of the near-right railway lenses and smaller far-left faces at the opening.\n\nText: The red lenses show no discernible flashing, and the barriers remain upright.\n\nText: The near right crossing mast drops out at the right edge, while the far-left mast, crossbuck and gate mechanism become larger. The far-left barrier stays upright, the round signal faces remain dark red without visible flashing, and no train enters the roadway crossing."
+        },
+        {
+          "id": "CP039",
+          "criterion": "Throughout 0–8 seconds, no train enters or occupies the roadway crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The far-left barrier stays upright, the round signal faces remain dark red without visible flashing, and no train enters the roadway crossing."
+        }
+      ]
+    }
+  ]
+}

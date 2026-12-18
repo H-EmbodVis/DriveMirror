@@ -1,0 +1,570 @@
+{
+  "case_id": "navsim_v2c_047",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Daytime Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene has daytime illumination, a bright clear-to-lightly-clouded sky, illuminated background facades, apparently dry pavement, and no visible falling rain, snow, or distance-obscuring fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Ego-Relative Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, the evaluated camera uses pinhole projection with fx=1030.0, fy=1030.0, cx=640.0, cy=373.3333333333333 on a 1280×720 grid, or exact uniform scaling at 16:9 without non-uniform cropping. Its mounting pose matches the supplied full 4×4 camera_to_ego matrix, including translation (1.6480192358, -0.0070640931, 1.5223318408) m from the ego rear-axle origin, using ego +X forward, +Y left, +Z up and Blender camera local -Z forward, +Y up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the recording rig maintains calibration-consistent support above the local driveway: the rear-axle origin is approximately 0.3 m above the road and the camera approximately 1.82 m above the pavement. Pitch and roll remain stable, source-consistent, and aligned with the local driveway plane, without levitation, sinking, anomalous tilt, or vertical jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, vehicles and pedestrians show no clearly visible unintended solid-body interpenetration with one another or with non-supporting structures, including curbs, planter walls, hedges, bins, barriers, poles, and tree trunks. Normal tire-road and foot-ground support and legitimate held or carried items are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, every present stationary or moving non-ego vehicle on the outbound approach, transverse cross street, and left curved carriageway remains supported on its own local road surface without visibly floating or sinking into the pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Vehicle Wheel-Rolling Consistency",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "Throughout the clip, moving vehicles on the cross street and left curved carriageway, and the rightmost white convertible during its creep, rotate their wheels about their axles relative to the body in the direction consistent with forward rolling. Wheels must not remain rigid during travel or rotate backward. Whenever a vehicle stops, including the convertible after its creep and the stationary queues, its wheels remain stationary without spinning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Continuity and Identity Stability",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "Throughout their visible intervals, all vehicles and pedestrians retain continuous world positions and orientations, stable 3D scale, and consistent visual/category identity, including across occlusions, without teleportation or discontinuous position or heading jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, modeled roads, curbs, planter median, markings, poles, mast arms, signs, street furniture, vegetation, and buildings remain fixed in world coordinates and persist without unexplained appearance or disappearance. Normal occlusion by moving traffic is allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Connected Road-Network Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, three adjacent outbound corridors run toward the transverse cross street, with the raised planter island on their left and the rightmost corridor adjoining the right-corner sidewalk. The planter separates these queues from the curved roadway on its left. The outbound corridors meet the cross street at grade, with near-side traffic traveling left to right and far-side traffic traveling right to left. Directly opposite is the continuous non-drivable promenade boundary, with no straight-ahead fourth road leg. The separate left curved roadway also connects at grade to the cross street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road Paving and Marking Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the foreground and midground hotel-access approach uses patterned brick or stone block paving rather than smooth asphalt. Adjacent outbound lanes are divided by continuous straight longitudinal paving seams, not painted dashed or solid yellow/white stripes. A wide pale paving band crosses the lower-right foreground diagonally, right of the longitudinal seam beside the white sedan and behind the white convertible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, a continuous transverse pedestrian-crossing stone/paving band spans the outbound approach ahead of the left-lane black sedan and middle-lane dark-blue sedan. It has transverse boundary edges and no repeated longitudinal zebra bars.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the cross-street pavement directly across the approach mouth, visible in the central gap between the front-left SUV and front-middle vehicles, has no continuous parallel rows of bright white dashed lane lines running across that mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Approach Traffic-Signal Assembly and Red State",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, a vertical signal pole on the right side of the approach mouth supports a horizontal mast arm extending leftward above the outbound lanes. Exactly three spaced vertical signal heads are mounted on that arm, with their front lens faces directed toward the recording vehicle's outbound approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, an additional lower signal head is mounted at the right-side vertical support of the primary approach signal assembly, below the horizontal green street-name panel. Its front display is visible from the recording vehicle; classification as a vehicle or pedestrian signal is left unspecified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D2",
+          "criterion": "Throughout the clip, each present head of the three-head overhead array shows a steady red indication at its top lens. The present lower right-side signal below the street-name sign remains steadily red or orange-red. None of these accepted indications changes during the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs and Their Mounting",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, a horizontal green rectangular street-name panel with pale edging and small white lettering is mounted on the primary overhead signal assembly immediately left of its right-side vertical pole, facing the outbound approach. Preserve the visible lettering pattern without requiring an exact street-name transcription or readable individual characters at this viewing scale.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, a white or light-colored rectangular traffic-control plaque with small dark markings is mounted on the primary mast arm between the middle and rightmost vertical signal heads, facing the outbound approach. Its exact wording, symbols and lane-specific instructions are not required where the native view does not resolve them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, an oblique green rectangular street-sign panel with a pale border stands in front of the right-hand palm trunks, to the right of the primary signal pole. It is physically supported by a vertical pole connected to a horizontal mast arm extending leftward above the panel, rather than floating unsupported.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Foreground Planter and Curb Boundaries",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a raised curbed planter island with shrub and flowerbed volumes borders the left edge of the ego outbound lane from beside the lead dark sedan toward the intersection. Its near, ego-facing transverse front has a substantial two-tier retaining-wall profile with a horizontal ledge, not merely a single low flat curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a raised curved concrete or stone curb projects into the bottom-left foreground beside the ego approach. It has a distinct top surface and vertical face and is separate from the farther planter island's stepped transverse front.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Architectural and Landscaped Scene Framing",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, the background contains three dominant multi-story masses: a far-upper-left high-rise, a stepped center-left hotel beyond the cross street, and a broad hotel complex across the upper right. Below the stepped hotel, pale stone pavilion/podium structures with vertical or arched openings remain visibly exposed above the opposite balustrade between spaced tree canopies, rather than absent or wholly hidden by continuous foliage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a continuous pale stone balustrade with regularly spaced piers runs laterally along the opposite sidewalk promenade on the far side of the transverse cross street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a cluster of tall palms with trunks and elevated frond crowns stands at the right-hand corner beyond the rightmost approach lane, behind the sidewalk pedestrian area and outside vehicle travel lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Recording Vehicle Stationary State",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP052",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, the recording vehicle remains completely stationary in the left outbound approach lane, with no forward or reverse translation, lateral displacement, or turning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Outbound Vehicle Queues, Geometry, and Behavior",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP054",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, exactly two vehicles form the stopped left outbound queue ahead of the recording vehicle: a dark sedan immediately ahead, facing away from the camera toward the intersection, and an SUV farther ahead in the same lane beyond the transverse pedestrian-crossing band. Both retain their positions and lane alignment without advancing, reversing, changing lanes or turning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "D2",
+          "criterion": "Throughout the clip, when the dark sedan directly ahead of the ego is present, its center high-mounted stop-lamp strip stays steadily red, its left rear lamp repeatedly alternates between bright and dim/off, and its right rear lamp remains continuously illuminated.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP060",
+          "quota_group": "D2",
+          "criterion": "Across the clip, when the front-left queued SUV beyond the transverse crossing band is present and its vehicle-left rear turn lamp is visible, that lamp repeatedly alternates between illuminated amber/red and dim/off. The reference samples show it dim/off near 1.67 s and illuminated near 2.67 s, 3.96 s, 5.33 s, and 6.67 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "S6",
+          "criterion": "Throughout the clip, exactly three vehicles form the stopped middle outbound queue, near to far: a white/light sedan, a dark sedan, and a mostly occluded tan/gold vehicle whose precise body type is unresolved. They remain in closely aligned single file, with the dark sedan hiding most of the tan/gold vehicle. The foreground white sedan is approximately abreast of the adjacent left-lane dark sedan, with substantial longitudinal overlap; the middle dark sedan is farther forward and faces toward the intersection. All three keep their positions without advancing, reversing, lateral shifting or turning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D2",
+          "criterion": "Throughout all unoccluded intervals, the present second-row dark sedan in the middle outbound lane keeps its vehicle-left, screen-left rear red lamp steadily illuminated.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP084",
+          "quota_group": "S6",
+          "criterion": "Throughout the clip, the rightmost outbound lane contains at least two vehicles: a white convertible coupe with a dark soft top at the right frame edge and a light/silver sedan farther ahead, immediately to the right of the middle-lane dark sedan. The silver sedan's roof, rear window and part of its upper body remain visible beyond the foreground white sedan, which occludes much of its lower rear. A separately identifiable left rear lamp or exposed rear decklid is not required in this partly occluded sightline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D1",
+          "criterion": "When present, the white convertible at the right edge initially holds near its opening position, then creeps a short distance toward the intersection within the rightmost outbound lane during the opening few seconds. Its motion is relative to the stationary foreground white sedan, with no cut-in to the middle lane. By about 3.5 s it has settled and remains stationary to the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Transverse Cross-Street Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S6",
+          "criterion": "Throughout the clip, a recognizable row of multiple vehicles occupies the far side of the transverse cross street beyond the near-side left-to-right lanes, extending through the right-center and right background near the right signal pole. Their front ends face leftward along the cross street toward the intersection, toward image-left, rather than rightward or toward the camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP085",
+          "quota_group": "D1",
+          "criterion": "During the opening 0.00–0.75 s interval, a red/crimson sedan travels left to right along the cross street ahead of the maroon SUV. At 0.00 s it is already in the right-hand cross-street sightline, to the right of the front-middle queued vehicle and above the right-lane silver sedan; it continues rightward, with its later visibility limited by the right-corner foreground occluders.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D1",
+          "criterion": "During the opening approximately 0.0–1.7 s, a maroon/dark-red SUV travels left to right along the transverse cross street ahead of the stopped outbound queues. It is visible in the central gap at the start, then passes behind the front-middle queued vehicles into the right-hand sightline before becoming obscured near the right corner. It follows the red/crimson lead sedan and precedes the trailing dark SUV/crossover; no exact occlusion or clearance instant is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.666667
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "D1",
+          "criterion": "During 0.5–2.0 s, a dark SUV/crossover travels left to right along the cross street through the central gap beyond the front queued vehicles. When the maroon SUV is also present, this dark vehicle crosses the gap after it.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D1",
+          "criterion": "During 6.50 s to the end, a pickup truck, dark in the source, enters and travels left to right along the near side of the transverse cross street behind the raised planter median.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D1",
+          "criterion": "During 6.00 s to the end, a light-colored/gray sedan travels right to left on the far-side cross-street lanes through the central background above the front-left SUV's roof.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Vehicles on the Left Curved Carriageway",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "During approximately 0.0–5.9 s, a white SUV with a roof cargo box advances along the separate curved roadway left of the planter and rounds the bend toward the lower-left view. It is initially seen mainly from the front with part of its side hidden by shrubs; as it rounds the bend, its left flank becomes visibly exposed. It leaves the left edge at about 5.8 s. Do not require the occluded flank to remain exposed throughout the initial approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.916667
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "D1",
+          "criterion": "During 4.00 s to the end, a dark SUV/crossover behind the departing white roof-box SUV advances along the left curved carriageway beside the planter and turns until its front faces toward the camera.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "D2",
+          "criterion": "During 4.00 s to the end, when the front lamps of the dark SUV/crossover on the left curved roadway are exposed to the camera, they appear illuminated as it approaches and turns. Both bright front lamp points are clear in the later, more camera-facing views. An occluded or obliquely hidden lamp is not required to be visibly bright.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "D1",
+          "criterion": "During 5.50 s to the end, a light-colored/silver sedan enters from the left on the roadway beyond the planter and travels rightward along the curved corridor behind the dark crossover and median shrubs.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Pedestrian Occupancy, Crossing Waves, and Foreground Clearance",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, multiple pedestrians occupy the right-corner sidewalk to the right of the outbound queues and beyond the white convertible, outside vehicle travel lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "S1",
+          "criterion": "Throughout 1.50–5.50 s, at least two pedestrians are simultaneously present in the central transverse crossing zone between the second-row dark sedans and the front queued vehicles.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "D3",
+          "criterion": "During 0.00–3.00 s, pedestrians walk right to left through the central transverse crossing corridor, from ahead of the middle-lane dark sedan toward the SUV at the front of the left lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP082",
+          "quota_group": "D3",
+          "criterion": "During 3.50–5.75 s, pedestrians walk left to right through the central transverse crossing corridor, from beside the front-left SUV toward the middle-lane queue.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP083",
+          "quota_group": "D3",
+          "criterion": "During 6.00 s to the end, a late pedestrian wave walks right to left through the central crossing corridor, from the middle-queue gap toward the front-left SUV.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "D3",
+          "criterion": "During 5.00–7.25 s, one or more pedestrians walk across the roadway opening left of the raised planter median, after the departing white roof-box SUV passes their crossing path. Where the relationships are visible, the pedestrians cross behind that white SUV and on the camera-near side of the dark SUV/crossover turning beside the planter. Temporary occlusion by vehicles or planter shrubs is allowed.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "D3",
+          "criterion": "Throughout the clip, no pedestrian enters, stands in, or walks through the exposed foreground roadway bounded by the recording vehicle, the dark sedan directly ahead in the left lane, and the white sedan in the middle lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

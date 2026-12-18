@@ -1,0 +1,409 @@
+{
+  "case_id": "navsim_it2c_042",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described approach and left turn, keep the ego rig supported with a plausible road-relative attitude and its rear-axle origin about 0.3 metres above the corresponding local road surface, without unsupported floating, sinking or overturning. Do not substitute a fixed world height for local-road support.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"\n\nText: From 0 to about 3 seconds, the recording vehicle advances slowly along the left lane of a short approach to a signal-controlled junction, following a silver compact people carrier while a boxy white van travels in the adjacent right lane.\n\nText: From about 3 to about 4.5 seconds, the recording vehicle continues at a slow pace across the stop line and over the junction's entrance crossing, initially advancing almost straight before beginning to steer left near the end of the interval.\n\nText: From about 4.5 to 8 seconds, the recording vehicle continues into a clear, slow left turn around the rounded corner, rolling past the entrance crossing and toward the side road without stopping."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, prevent obvious unintended solid-body interpenetration between applicable participants, between participants and solid environment structures, and between components of one entity, including accidental self-interpenetration. Legitimate contact, ordinary image occlusion, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental intersections. Do not infer penetration from harmless mesh overlap, hidden contact or insufficient evidence. Do not add unmentioned collisions, and distinguish any source-supported collision event from a persistent modelling error in which solids pass through one another. Road-support failures remain owned by B03 for ego and B05 for eligible non-ego travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking. Unresolved or occluded tyre contacts alone do not establish an error. Ego support is excluded and belongs to B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Both vehicles continue forward across the junction, and the white van gradually draws farther ahead of the silver people carrier.\n\nText: The silver people carrier and white van continue away along the forward road, with the white van still farther ahead in the right lane.\n\nText: The approaching silver compact car grows larger on the opposing roadway to the right. Behind the silver compact car, a small motorbike with a bright white headlamp approaches with a dark upright rider whose clothing is indistinct.\n\nText: The silver people carrier and white van keep receding along the original forward road rather than following the recording vehicle left.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable movement, participants maintain continuous world position, heading and physical scale, including across occlusion, without unsupported teleportation, orientation jumps or sudden resizing. A genuine abrupt manoeuvre is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery remains fixed in world coordinates. Rendered displacement and visibility must follow the moving camera and genuine occlusion, not camera-following geometry or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB_M06",
+      "title": "Junction Roads, Side-Road Lane Structure and Frontage Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "During the opening 0–about 3 second approach, the two approach lanes connect through the junction to the forward roadway, which follows a shallow rightward alignment. A side road opens left beside the corner building, and a narrow planted divider separates the forward away-going roadway from the opposing roadway on its right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: From 0 to about 3 seconds, the recording vehicle advances slowly along the left lane of a short approach to a signal-controlled junction, following a silver compact people carrier while a boxy white van travels in the adjacent right lane.\n\nText: Both vehicles continue forward across the junction, and the white van gradually draws farther ahead of the silver people carrier.\n\nText: A further green vehicle light stands beside the narrow planted divider beyond the junction. The forward road has dashed white lane divisions, with grass and trees separating the away-going lanes from the opposing roadway on the right.\n\nText: The forward road follows a shallow rightward alignment between the trees, while a side road opens to the left alongside the corner building."
+        },
+        {
+          "id": "CP010",
+          "criterion": "As the turn reveals the side road during about 4.5–8 seconds, it is a connected two-way roadway between the buildings: the ego vehicle's entering lane lies on the left and the opposing lane beside the corner building, separated by one long solid white centre line, and a transverse white stop line spans the opposing lane just behind the side-road pedestrian crossing.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The side road opens between tall grey buildings, with the recording vehicle turning toward the left-hand travel lane. A long solid white centre line separates the darker entering lane from the paler opposing lane beside the corner building.\n\nText: A transverse white stop line spans the opposing lane just behind the side-road pedestrian crossing."
+        },
+        {
+          "id": "CP_i3_6ad911c0d824f9a9d46b",
+          "criterion": "During the approximately 4.5–8 second side-road reveal, a paved driveway farther along that road rises from the roadway into the building frontage beside several orange cones. At the driveway mouth the roadside kerb is dropped or interrupted so the driveway starts at road level, rather than an unbroken raised kerb running in front of a ramp that begins behind it on the footpath.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther along the side road, a paved driveway rises into the building frontage beside several orange cones.\n\nText: A grey utility cabinet stands on the narrow grass verge beside the signal poles, with black-and-white kerbs edging the road."
+        }
+      ]
+    },
+    {
+      "id": "RB_M07",
+      "title": "Approach and Junction Markings with Their Block-Bordered Crossings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero, the broad white approach stop line lies immediately before an entrance crossing bordered by two rows of short white rectangular blocks. The double yellow lines along the left approach kerb terminate at this stop-line area rather than continuing through the crossing around the corner.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Broad transverse white line below the two vehicles; paired rows of short white crossing blocks immediately beyond it; two yellow kerbside lines ending at its left end."
+        },
+        {
+          "id": "CP_28b184482afba3d464b554d5",
+          "criterion": "During the opening 0–about 3 second approach, a large yellow box formed by boundary and diagonal lines occupies the junction beyond the block-bordered entrance crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: Thick yellow boundary and diagonal lines form a large box beyond the crossing."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During about 2.5–5 seconds, as the two lead vehicles move away, a further block-bordered pedestrian crossing formed by paired rows of short white blocks is exposed across the far end of the junction beyond the yellow box, spanning the forward roadway exit.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5
+          },
+          "input_basis": "Text: As the departing vehicles move away, a further block-bordered crossing is exposed across the far end of the junction."
+        }
+      ]
+    },
+    {
+      "id": "RB_M09",
+      "title": "Corner Building Massing, Facade and Street-Name Sign",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "At time zero, substantial grey buildings enclose the approach and opposite corner, with large square ground-floor columns and deep recessed frontage rather than a flat wall extending to the footpath.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Large grey building masses across the upper-left and centre, with square columns and deep ground-floor openings behind the near-left planting and opposite forecourt."
+        },
+        {
+          "id": "CP_0b4897551a793184e782cf56",
+          "criterion": "During about 4.5–8 seconds, the corner building revealed beside the side road has a recessed upper level above its columned ground-floor frontage, set back behind the projecting horizontal canopy.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The corner building increasingly fills the right side of the turning view, with dark ground-floor glazing beneath substantial columns, a recessed upper level and a projecting horizontal canopy."
+        },
+        {
+          "id": "CP_0cb3e71719dc7f1c8ac57dd3",
+          "criterion": "During about 4.5–8 seconds a green street-name sign plate is mounted above the revealed corner frontage beside the side road, carrying the text-named \"Biomedical Grove\" legend; presence, mounting position and green plate are required, and the lettering itself is only required where the render resolves it.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Large white lettering on the grey building reads \"Synapse\", and the green street-name sign above the corner reads \"Biomedical Grove\"."
+        }
+      ]
+    },
+    {
+      "id": "RB_M10",
+      "title": "Approach-Side Signal Assemblies and Their Indications",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "At time zero, the long curved grey arm over the approach carries an exposed vehicle-signal head at its outer end, with a separate lower vehicle head mounted on the same pole shaft.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Curved-arm pole left of the silver people carrier: horizontal head at the arm tip near image centre, and a separate dark vertical head lower on the shaft."
+        },
+        {
+          "id": "CP_2a98535e7193400bc1c04d9c",
+          "criterion": "At time zero, the near-left signal assembly includes a second vehicle-signal head beside the approach-facing green vehicle head on the same corner pole.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-left signal assembly: green approach-facing lamp stack and the separate dark lamp stack immediately to its right, with projecting hoods directed obliquely across the junction."
+        },
+        {
+          "id": "CP_c79677bd8000932bb8a364ec",
+          "criterion": "While visible during 0–about 4.5 seconds, the near-left approach-facing vehicle signal remains green.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: The near-left vehicle signal and a matching signal on a long curved grey arm over the road show green.\n\nText: The near-left vehicle light remains green, and an adjacent pedestrian head shows a red standing figure."
+        },
+        {
+          "id": "CP_73399560d96e8f1c94bf6462",
+          "criterion": "During the near-left close passage at about 3–4.5 seconds, the pedestrian head beside the approach-facing vehicle signal displays a red standing figure.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: The near-left vehicle light remains green, and an adjacent pedestrian head shows a red standing figure."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During 0–about 3 seconds, the overhead curved-arm vehicle signal and the vehicle signal beside the planted divider beyond the junction show green. During the approximately 4.5–8 second turn, these remaining forward-road signals are still green while visible, before moving rightward out of the turning view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The near-left vehicle signal and a matching signal on a long curved grey arm over the road show green. A further green vehicle light stands beside the narrow planted divider beyond the junction.\n\nText: The original forward road, the tree-planted divider and the remaining green vehicle signals move toward the right edge and out of view during the turn."
+        }
+      ]
+    },
+    {
+      "id": "RB_M12",
+      "title": "Near-Left Corner Footpath Edge and Its Pedestrian",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP_fa10173167802c9a1aefd10f",
+          "criterion": "While visible during 0–about 3 seconds, the red-and-white tape of the low temporary barrier beside the near-left footpath is supported by its orange uprights, forming a connected barrier assembly.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: Beside the near-left footpath, orange uprights support red-and-white tape along a low temporary barrier; loose cable hangs from the barrier, and a coil lies beside the grass.\n\nFirst frame: Near-left footpath boundary, with red-and-white tape carried by orange uprights beside the tree and grass strip."
+        },
+        {
+          "id": "CP027",
+          "criterion": "At time 0 the masked pedestrian in the dusty-pink top at the near-left corner is almost hidden behind the near-left signal pole and tree foliage; she becomes progressively clearer during 0–about 3 seconds as the ego vehicle approaches, and until she leaves the left edge of view during about 3–4.5 seconds she remains on the pavement facing the road and holds the small handheld item with its hanging strap near the chest.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A long-haired pedestrian at the near-left corner is initially almost hidden by the signal pole and foliage and becomes progressively clearer as the recording vehicle approaches.\n\nFirst frame: Near-left signal pole and foliage at about (683,296)-(760,430): no discernible pedestrian at t=0.\n\nText: The masked pedestrian in the dusty-pink top holds the small item with both hands near the chest, with the blue strap hanging below.\n\nText: The masked pedestrian faces the road but keeps both feet on the pavement as the recording vehicle draws alongside."
+        }
+      ]
+    },
+    {
+      "id": "RB_M13",
+      "title": "Side-Road Mouth Crossing and Forecourt Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_5def89a98645df5b42f4fc83",
+          "criterion": "During about 3–4.5 seconds, paired rows of short white blocks border the pedestrian crossing across the side-road mouth as the ego reaches the rounded corner and begins its leftward arc.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Paired rows of white blocks across the side-road mouth become clearer as the recording vehicle reaches the near corner and begins the leftward arc."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 4.5–8 seconds, the forecourt end of the side-road crossing connects to a lowered kerb ramp with yellow tactile paving, providing the access point approached by the five pedestrians.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The five pedestrians across the side-road mouth continue walking steadily across the paved forecourt toward the lowered kerb, closing the gap to the yellow tactile paving.\n\nText: The five masked pedestrians continue walking steadily at an unhurried pace across the broad forecourt toward the corner's kerb ramp and yellow tactile strip.\n\nText: The recording vehicle comes up to the white crossing blocks as the five pedestrians approach the crossing's far end from the forecourt."
+        },
+        {
+          "id": "CP_8bdce7222bc56ca0b028567a",
+          "criterion": "During about 4.5–8 seconds, the corner signal poles beside the side-road crossing stand outside the yellow tactile strip and kerb ramp, leaving the pedestrian crossing entrance unobstructed.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A grey utility cabinet stands on the narrow grass verge beside the signal poles, with black-and-white kerbs edging the road.\n\nText: The five masked pedestrians continue walking steadily at an unhurried pace across the broad forecourt toward the corner's kerb ramp and yellow tactile strip."
+        }
+      ]
+    },
+    {
+      "id": "RB_M14",
+      "title": "Vehicle Routes Through and Against the Junction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "The ego rolls slowly in the left approach lane during 0–about 3 seconds, reaching the junction entrance as its gap behind departing traffic opens. During about 3–4.5 seconds it crosses the stop line and entrance crossing nearly straight, beginning to steer left near the interval's end. During about 4.5–8 seconds it continues without stopping around the rounded corner toward the side road's left-hand lane, ending still in the leftward arc with the side road not yet fully aligned ahead.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3 seconds, the recording vehicle advances slowly along the left lane of a short approach to a signal-controlled junction, following a silver compact people carrier while a boxy white van travels in the adjacent right lane.\n\nText: The recording vehicle maintains a slow forward roll as the gap behind the departing vehicles opens, reaching the junction entrance near the end of the interval.\n\nText: From about 3 to about 4.5 seconds, the recording vehicle continues at a slow pace across the stop line and over the junction's entrance crossing, initially advancing almost straight before beginning to steer left near the end of the interval.\n\nText: From about 4.5 to 8 seconds, the recording vehicle continues into a clear, slow left turn around the rounded corner, rolling past the entrance crossing and toward the side road without stopping.\n\nText: The side road opens between tall grey buildings, with the recording vehicle turning toward the left-hand travel lane.\n\nText: The recording vehicle finishes still rolling through the leftward arc, with the side road not yet fully aligned ahead and the five pedestrians still visible on the corner pavement to the right."
+        },
+        {
+          "id": "CP021",
+          "criterion": "Starting with the silver compact people carrier ahead in the left approach lane and the boxy white van in the adjacent right lane, both vehicles continue across the junction and recede along the original forward road rather than following the ego left. The van gradually draws farther ahead during 0–about 3 seconds and remains farther ahead in the right lane during about 3–4.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Rear-facing silver people carrier in the centre-left approach lane and boxy white van in the adjacent right lane.\n\nText: Both vehicles continue forward across the junction, and the white van gradually draws farther ahead of the silver people carrier.\n\nText: The silver people carrier and white van continue away along the forward road, with the white van still farther ahead in the right lane.\n\nText: The silver people carrier and white van keep receding along the original forward road rather than following the recording vehicle left."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 2.5–5 seconds a silver compact car approaches on the opposing roadway at the right, on the far side of the grass-and-tree planted divider: it becomes visible as the white van draws away, grows steadily larger through about 4.5 seconds, and leaves the right edge of view early in the ego's left turn, staying in its own opposing lane and never entering the ego's path.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5
+          },
+          "input_basis": "Text: A silver compact car becomes visible approaching on the far side of the planted divider as the white van moves away.\n\nText: The approaching silver compact car grows larger on the opposing roadway to the right.\n\nText: The approaching silver compact car leaves the right edge early in the turn;"
+        },
+        {
+          "id": "CP031",
+          "criterion": "During about 3–5 seconds a small motorbike with a bright white headlamp and a dark upright rider approaches on the opposing roadway behind the silver compact car, remains well behind that car, never enters the recording vehicle's path, and disappears from the right as the camera turns left.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5
+          },
+          "input_basis": "Text: Behind the silver compact car, a small motorbike with a bright white headlamp approaches with a dark upright rider whose clothing is indistinct. The motorbike remains well behind the silver compact car and does not enter the recording vehicle's path.\n\nText: the more distant motorbike also disappears from the right as the camera turns away from the opposing roadway."
+        }
+      ]
+    },
+    {
+      "id": "RB_M16",
+      "title": "Forecourt Pedestrian Group Reveal and Crossing Approach",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "criterion": "At time 0, across the mouth of the left side road, the pedestrian group is only partially visible beyond the right-hand edge of the near-left tree's foliage, with most of it still hidden behind the tree and the near-left signal pole; during roughly the first second the ego vehicle's advance reveals the remaining pedestrians until a group of five is visible on the broad paved forecourt.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "Text: Most of the accompanying pedestrians are hidden by the tree and the near-left signal pole, with only a partial dark silhouette visible through the leaves.\n\nText: During roughly the first second, the recording vehicle's advance reveals the remaining pedestrians progressively, making a group of five visible on the broad paved forecourt in front of the columned building.\n\nFirst frame: Forecourt across the side-road mouth at t=0: the reference shows one clear light-blue-blouse figure plus a faint silhouette through the leaves; the retained clause checks only the group's partial visibility at t=0, not single-figure exclusivity."
+        },
+        {
+          "id": "CP_9d2e94e1451424a901562ffe",
+          "criterion": "From the opening reveal through the left turn, the group of five pedestrians walks steadily and unhurriedly from the building frontage across the forecourt toward the side-road crossing, with coordinated alternating strides; by the end of the clip the leading pedestrians are only a stride or two short of the yellow tactile strip and all five remain on the pavement, with no foot entering the marked roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: During roughly the first second, the recording vehicle's advance reveals the remaining pedestrians progressively, making a group of five visible on the broad paved forecourt in front of the columned building. The five pedestrians walk steadily at an unhurried pace from the building frontage toward the kerb ramp and yellow tactile paving of the side-road crossing, heading toward the recording vehicle's side of the junction.\n\nText: The five masked pedestrians continue walking steadily at an unhurried pace across the broad forecourt toward the corner's kerb ramp and yellow tactile strip.\n\nText: Alternating strides carry the five pedestrians closer to the crossing while the recording vehicle turns toward the same crossing. By the end, the leading pedestrians are only a stride or two short of the yellow tactile strip, with all five pedestrians still on the pavement and no feet entering the marked roadway."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Far-Corner Signal Displays at the Forecourt Crossing",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_b19ccdf51afe42e376663aff",
+          "criterion": "While visible during the approach and turn, the far-corner pedestrian signal presents its green walking indication as an upright, recognizable human walking figure, with the head above the body and legs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian signal at the far-left corner shows a green walking figure at the start and remains visibly green through most of the initial approach, then begins flashing regularly at about 2 seconds.\n\nText: The far-corner pedestrian signal keeps flashing a green walking figure, while the adjacent vehicle head facing back toward the original junction approach remains red."
+        },
+        {
+          "id": "CP028",
+          "criterion": "While visible from 0 to about 2 seconds the far-corner (forecourt) pedestrian signal shows a steadily lit green walking indication, then from about 2 seconds it begins flashing regularly (the indication alternately lit and unlit) and keeps flashing through the left turn to the end of the clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian signal at the far-left corner shows a green walking figure at the start and remains visibly green through most of the initial approach, then begins flashing regularly at about 2 seconds.\n\nText: The far-corner pedestrian signal keeps flashing a green walking figure, while the adjacent vehicle head facing back toward the original junction approach remains red."
+        },
+        {
+          "id": "CP029",
+          "criterion": "From 0 to about 4.5 seconds and while visible during the left turn, the vehicle-signal head mounted beside the far-corner (forecourt) pedestrian signal faces back toward the junction approach and shows red throughout; it never displays green for the approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beside the pedestrian signal, a red-lit vehicle head faces back toward the junction approach and remains red; the controlled movement is not apparent.\n\nText: the adjacent vehicle head facing back toward the original junction approach remains red\n\nFirst frame: Dark vehicle-signal head with a red lamp beside the forecourt pedestrian head, approx (930,262)."
+        },
+        {
+          "id": "CP_i3_a7fd8968127251b2522d",
+          "criterion": "Throughout the approach and turn, the tall curved-arm pole carrying the elevated pair of red-lit vehicle-signal heads stands on the pavement of the far-left (forecourt) corner, the same corner as the pedestrian signal, not in the side-road carriageway; the pair becomes clear high on the left as the ego vehicle passes the foreground foliage and shows red while visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian signal at the far-left corner shows a green walking figure at the start and remains visibly green through most of the initial approach, then begins flashing regularly at about 2 seconds.\n\nText: A further pair of vehicle heads, with red illumination visible, becomes clear high on a tall curved-arm pole at the same corner as the recording vehicle advances beyond the foreground foliage.\n\nText: The far-corner green walking figure continues flashing, while the adjacent vehicle head facing the approach remains red and the elevated pair of vehicle heads also continues showing red.\n\nText: The elevated pair of vehicle heads continues showing red high to the left during the early part of the turn before passing above the view."
+        }
+      ]
+    }
+  ]
+}

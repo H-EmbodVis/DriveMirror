@@ -1,0 +1,559 @@
+{
+  "case_id": "v2c_011",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Frame-Zero Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00s, depict overcast daytime with a cloudy sky, diffuse shadowless ambient illumination, and wet-looking dark pavement, rather than nighttime darkness or direct sunlight.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.00–7.958333s, implement the supplied f-theta fisheye projection, radial distortion polynomials, principal point (cx=637.2601726666667, cy=504.4014893333333 at 1280×720), and complete 4×4 camera_to_ego transform. The camera is approximately 2.1395 m forward, -0.0038 m left, and 1.5725 m up from the recording vehicle's rear-axle road projection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Rig Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.00–7.958333s, maintain a stable, source-consistent ego camera-rig support height and smooth pitch and roll relative to the local road, without levitation, sinking, or abnormal tilting spikes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.00–7.958333s, traffic participants must avoid unintended visible solid-body interpenetration with other vehicles and static roadside structures or vegetation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible spans, resolvable tires must rest on the local road without floating, sinking, or inner/rear-wheel air gaps: the crossing white SUV, large black SUV, and both left-branch vehicles within 0.00–5.00s; charcoal tall SUV within 3.75–6.35s; red midsize SUV within 3.75–7.38s; and grey sedan, dark crossover, and white sedan within 3.75–7.958333s. Contact must follow local slope and camber.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Axle-Relative Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B06",
+          "criterion": "During rolling travel, wheels must rotate forward about their axles relative to the vehicle body: the crossing white SUV, large black SUV, and departing left-branch dark crossover within 0.00–5.00s, and the charcoal SUV, red SUV, grey sedan, dark crossover, and white sedan in the oncoming queue within 3.75–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Traffic Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B07",
+          "criterion": "Throughout their visible spans within 0.00–7.958333s, the recording vehicle and all non-recording traffic participants must maintain continuous world positions and orientations and stable physical scales, without teleportation, instantaneous heading flips, or numerical scale jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.00–7.958333s, static road surfaces, painted markings, roadside structures, overhead cables, signs, buildings, and vegetation must remain fixed in world coordinates without drifting or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Network and Surface Geometry",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During 0.00–4.25s, form a connected four-arm at-grade junction: the ego approach joins a continuous left-right crossroad, and the opposite fourth arm continues straight ahead uphill.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "During 3.00–7.958333s, the right-hand branch must be a two-way road with one outbound lane for ego and one opposing lane toward the junction. Beyond the corner it follows a gradual rightward bend in the direction of ego travel. Where exposed during 4.00–7.958333s, the pavement must form a smooth continuous surface across the lane division, without an artificial step, ridge or wall between lanes.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "At the start of 0.00–1.00s, show the faint, worn double-yellow centerline strokes visible in the lower foreground of the ego approach, leading toward the junction. Preserve their subdued appearance where visible; their precise far endpoint at the junction mouth is not resolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "During 0.00–4.38s, where visible, a broad white transverse stop bar must span the right branch's incoming lane near the junction mouth. Its inner end must remain near the lane division, leaving the outbound receiving lane free of a transverse bar; exact paint-to-paint contact with the double-yellow line is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.38
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S2",
+          "criterion": "During 0.00–2.00s, a white transverse stop bar must cross the left-branch incoming lane ahead of the waiting dark passenger car.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "During 0.00–2.00s, the continuous solid white edge line and shoulder boundary must curve smoothly around the near-left flare from the ego approach into the left branch, without an outward step, gap, or angular hook.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "During 3.00–7.958333s, a continuous double solid yellow centerline must separate the outbound and opposing lanes along the right-hand branch.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.958333s, where visible, a solid white edge line must round the near-right corner and continue along the right boundary of the outbound lane. It must follow the local road edge smoothly, without an isolated gap, abrupt paint kink or artificial inward pinch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "S2",
+          "criterion": "During 0.00–4.00s, the opposite straight-ahead uphill arm's mouth must remain free of an invented bright white transverse stop bar.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Unsignalized Junction Control",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S3",
+          "criterion": "During 0.00–4.50s, the observed junction and overhead space must be unsignalized, without traffic signal heads, dedicated signal poles, or overhead signal mast arms.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Sign Installations",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S4",
+          "criterion": "During 0.00–1.75s, a grey octagonal sign back on a slender roadside post must stand on the grassy near-left corner beside the left branch's incoming lane, facing away from the ego view. Small upper attachments or lettering need not be specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "During 0.00–3.50s, a small grey-backed roadside sign must be present immediately beside the lower part of the far-left wooden utility pole, at the left edge of the opposite uphill arm. Preserve this close placement; its exact panel outline and whether its support is attached to the utility pole are unresolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S4",
+          "criterion": "During 0.00–4.25s, an elevated post-mounted sign assembly must stand on the far-right corner to the right of the bare deciduous tree. It must have upper horizontal/crossed street-name plates and a lower grey sign panel facing the right branch's incoming traffic, seen obliquely from behind by ego. Preserve the shared-post arrangement and orientation; the exact eight-sided outline of the lower panel and any lettering are not reliably resolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Utility Pole and Overhead Cables",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "During 0.00–3.75s, a tall wooden utility pole with a short upper crosspiece must stand at the far-left corner, immediately beside the left edge of the opposite uphill arm. Fine fixture details and the direction of any streetlight arm are not reliably resolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S5",
+          "criterion": "During 0.00–4.75s, several overhead utility wires must span from the left-side corridor into the far-left pole area, with a separate diagonal cable crossing the upper view above the junction. Preserve the main cable paths; small inline hardware and its engineering function need not be specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Trees, Shoulders, and Woodland",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "During 0.00–4.25s, a tall evergreen conifer and an adjacent bare deciduous tree to its right must stand on the far-right corner between the straight-ahead arm and right-hand branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333s, the visible ground outside the near-right corner and right-hand branch's white edge line must be an open gravel/grass shoulder, broader at the corner and narrower along the departure road. During 4.50–7.958333s, visible ground outside the opposing lane's edge must likewise be unpaved grass/gravel. These exposed roadside strips have no raised urban curbs, sidewalks or continuous walls/barriers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S5",
+          "criterion": "During 4.50–7.958333s, dense mixed evergreen conifer and bare deciduous woodland, including a tall bare snag on the left, must border both sides of the right-hand branch beyond the open shoulders.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Far-Right Residential Landmark",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "During 0.00–4.60s, a steep-roofed gable house must stand set back among trees beyond the far-right corner, behind the corner sign and partly occluded by foreground traffic where their images overlap.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Ego Approach, Right Turn, and Departure",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "During 0.00–1.25s, ego must move forward toward the junction on a nearly straight heading. Begin turning right around 1.25–1.50s, then continue the rightward turn through approximately 4.50–5.00s as the view aligns with the right branch. During the turn and departure, enter and follow the outbound lane to the right of the double-yellow centerline and left of the white right-edge line, continuing forward to 7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Junction, Left-Branch, and Opposite-Arm Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "D1",
+          "criterion": "At 0.00s, a white or light-colored SUV must be in the central intersection directly ahead of ego. During 0.00–2.75s, it must travel from right to left along the crossroad, continuing into the left branch's outgoing lane and disappearing through the left image edge around 2.50–2.67s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "D1",
+          "criterion": "During 0.00–0.50s, a large black full-size SUV must be at the head of the right branch's incoming lane, facing toward the junction. It approaches the junction during the early view. During approximately 2.67–4.75s, keep its visible body aligned with the incoming lane as ego turns into the adjacent outbound lane and the SUV comes close along ego's left, on the opposite side of the double-yellow centerline. Its rear disappears through the left image edge around 4.75–4.85s. The nose is still before the visible stop bar at 4.00–4.25s; neither a completed crossing of that bar, uninterrupted nonzero ground speed, nor a destination after the nose leaves view is established.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S1",
+          "criterion": "During 0.00–1.00s, two distinct vehicles must already occupy the left branch near the junction, separate from the crossing white SUV: a dark crossover in the far outgoing lane, rear facing the camera as it heads leftward away from the junction, and a dark passenger car in the near incoming lane, front facing rightward toward the junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP060",
+          "quota_group": "D1",
+          "criterion": "During 0.00–1.50s, the left branch's far-lane dark crossover with illuminated red rear lamps must travel leftward away from the junction and exit the left image edge around 1.25–1.42s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "D1",
+          "criterion": "During 0.00–2.00s, the left branch's near-lane dark passenger car must show illuminated front headlights and move forward on its incoming approach while remaining outside the central junction. Its image shifts left later as ego turns; that shift does not establish that the car reverses or departs leftward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "S6",
+          "criterion": "During 0.75–3.00s, while the opposite straight-ahead uphill arm is visible, a distant oncoming vehicle distinct from the five-vehicle right-branch queue must be present on that arm, facing toward the junction with paired illuminated white front headlights.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Right-Branch Oncoming Traffic Stream",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP064",
+          "quota_group": "S1",
+          "criterion": "During 4.00–5.88s, include these five identifiable followers behind the large black SUV on the right branch: a tall charcoal SUV, a red midsize SUV, a grey sedan, a dark crossover and a white/light-colored sedan. They are visible together as ego turns onto that road. The first follower is only partly visible at the far-right image edge during the early 0.00–2.125s view, before its full body becomes clear. This identifies the resolved group rather than asserting an exact total for any more distant lights.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.88
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "S6",
+          "criterion": "During 4.00–7.958333s, visible right-branch queue vehicles must occupy the opposing lane left of the double-yellow centerline relative to ego travel, with their fronts directed along that lane toward the junction. While visible during 4.50–7.958333s, the five right-branch followers behind the large black SUV (tall charcoal SUV, red midsize SUV, grey sedan, dark crossover and white/light-colored sedan) must form a single file that follows the road's curve within the opposing lane; they must not cross into ego's lane or form a separate staggered row on the shoulder. Exact centering on an inferred lane midline is not required. The vehicle descriptions identify the subjects only; this checkpoint assesses lane placement, heading and formation of present vehicles, excluding vehicle inventory and longitudinal order.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D1",
+          "criterion": "During 3.75–6.50s, the tall charcoal SUV must become progressively closer in ego's view as the first follower behind the large black SUV in the right-branch opposing stream. The close encounter occurs on ego's left around 6.00–6.42s; its rear is still partly visible at 6.42s and is out of the image by about 6.50s. These are ego-relative encounter times, without a prescribed independent ground speed.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D1",
+          "criterion": "During 3.75–7.50s, the red midsize SUV must follow the charcoal SUV in the visible opposing stream and become closer in ego's view. It reaches the close left-side encounter around 7.00–7.42s, with its rear still visible near 7.42s and fully out of the image by about 7.50s. Do not prescribe a separate measured ground speed.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "D1",
+          "criterion": "During 4.00–7.958333s, the grey sedan must remain behind the red SUV in the visible sequence and close in ego's view. During approximately 7.67–7.958333s, it must reach the immediate left foreground and still be partly visible at the clip end, rather than already being fully out of the image.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "During 4.00–7.958333s, the dark crossover and white/light-colored sedan must remain behind the grey sedan, in fourth and fifth positions respectively among the five right-branch followers led by the tall charcoal SUV, without overtaking or exchanging order. Both remain ahead in ego's view at the clip end as the gap to them closes.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Vehicle Lighting",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP054",
+          "quota_group": "D2",
+          "criterion": "During 0.00–4.75s, reproduce the large black SUV's visible lighting: white/warm front illumination, narrow vertical front-corner light elements with amber illumination visible in several views, and narrow red rear lamps when the rear quarter is exposed. Keep the lamps attached to the vehicle with proportions consistent with the close views, rather than duplicated or detached glowing bars. Apply these details only to exposed corners; an exact DRL function, hidden-side layout or upper-quarter-only rear-lamp shape is not established.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "D2",
+          "criterion": "Throughout its visible approach during 3.75–6.00s, the charcoal tall SUV must display illuminated front headlights and lower auxiliary/fog lamps.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D2",
+          "criterion": "Throughout its visible approach during 3.75–7.00s, the red midsize SUV must display illuminated front headlights.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "D2",
+          "criterion": "Throughout their visible approaches during 4.00–7.958333s, the trailing subgroup—the third grey sedan behind the red SUV, fourth dark crossover behind the grey sedan, and fifth white/light-colored sedan behind the dark crossover—must display illuminated front headlights. The white sedan's headlights must be cool-white.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Visible Roadway Clearance",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00–7.958333s, clearly visible unobscured paved roadway surfaces of the junction and traveled crossroad branches must remain free of pedestrians and cyclists.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S1",
+          "criterion": "During 3.50–7.958333s, the visible outbound lane ahead of the ego on the right branch, between the double-yellow centerline and white right-edge line, must remain free of vehicles and obstacles. This clearance check excludes pedestrian/cyclist occupancy and lane-placement errors of the right-branch oncoming queue.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

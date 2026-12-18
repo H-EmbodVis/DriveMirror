@@ -1,0 +1,425 @@
+{
+  "case_id": "it2c_070",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8 s travel, the ego rig's road-projected rear-axle reference follows the local road with supported height and attitude, without unsupported levitation, sinking or overturning; a slope does not require world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nText: From 0 to about 3.8 seconds, the recording vehicle is already rolling at walking pace and steering right through a wet urban junction toward the zebra crossing across the mouth of the right-hand road.\n\nText: From about 3.8 to about 7 seconds, the recording vehicle continues the right turn at walking pace, maintaining forward movement as the cleared zebra crossing approaches.\n\nText: From about 7 to 8 seconds, the recording vehicle continues slowly and straight along the right-hand lane toward the white panel van, passing close alongside the white coach on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid Intersections",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and solid structures remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid bodies caused by modelling errors. Harmless mesh overlap or unresolved hidden contact is not sufficient evidence of unintended solid-body penetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "Within 0–8 s, all applicable non-ego vehicles and two-wheelers maintain plausible wheel support on their local road surface during normal travel phases, including on slopes, without floating or sinking. This does not require stationary participants to move.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark crossover already ahead drives away into the narrower street. A dark compact hatchback, initially very close at the lower-left edge, moves across the foreground ahead of the recording vehicle and curves away behind the dark crossover into the same street.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, applicable moving participants preserve continuous world position, heading and physical scale, including through ordinary occlusion and view entry or exit, without unsupported teleportation or resizing. A real abrupt maneuver is not by itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery remains fixed in world coordinates; apparent movement and visibility changes follow camera motion and ordinary occlusion, not scenery following the camera, drifting or toggling without explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction and Receiving-road Corridor Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the foreground junction connects at grade to both the narrower street extending ahead-left between substantial red-brick building masses and the right-hand road following the larger right-corner building's long frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground junction and central narrower-street opening between the brick blocks; right-hand road mouth beside the much larger brick corner frontage, crossing and coach."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During the opening approximately 0–3.8 s section, parallel tram rails cross the junction in front of the large brick building and continue into the right-hand road. In the approximately 3.8–7 s receiving-road reveal, that road has one motor-traffic lane in each direction, with the ego's receiving lane on the right, the opposing lane on the left, and the rail corridor farther left beside the brick frontage and shelter.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "Text: Several parallel tram rails cross the junction in front of the large brick building and continue along the right-hand road beneath overhead wires.\n\nText: The newly revealed road has a lane of road traffic in each direction, with the tram rails running along the left beside the brick frontage and the shelter.\n\nText: The recording vehicle follows the turn into the right-hand lane, close to the right kerb, and finishes aligning with the road at about 7 seconds."
+        },
+        {
+          "id": "CP_f22700ebfcfa5c0b776c2948",
+          "criterion": "During the visible receiving-road reveal and passage, the right-hand motor-traffic lane provides a continuous drivable connection from the zebra crossing toward the white panel van. The pavement boundaries preserve that route through the exposed road corridor.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The newly revealed road has a lane of road traffic in each direction, with the tram rails running along the left beside the brick frontage and the shelter.\n\nText: From about 7 to 8 seconds, the recording vehicle continues slowly and straight along the right-hand lane toward the white panel van, passing close alongside the white coach on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Crossing Markings, Their Worn Condition and Control Installations",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, white zebra stripes span the mouth of the right-hand road in front of the coach, connecting the near right pavement side to the refuge beside the rail corridor; and during the visible approach and passage in approximately 0-7 s the stripes remain markings on a traversable roadway surface, preserving a continuous crossing surface for pedestrians and vehicles rather than raised slab obstacles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "First frame: Lower-right zebra stripe field below the pedestrians and in front of the coach, extending toward the broad-pole refuge.\n\nText: Worn white zebra stripes cross the mouth of the right-hand road, with a narrow raised refuge, slim posts, and a broad signal pole near the rail corridor.\n\nText: The white stripes slide beneath the hood during the middle of the interval, after the red-bag carrier has cleared the roadway."
+        },
+        {
+          "id": "CP037",
+          "criterion": "The white zebra stripes across the mouth of the right-hand road keep an overall worn, faded and patchy painted condition rather than crisp, freshly painted uniform bars wherever the crossing is visible over approximately 0-5.5 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Worn white zebra stripes cross the mouth of the right-hand road, with a narrow raised refuge, slim posts, and a broad signal pole near the rail corridor.\n\nFirst frame: Lower-right zebra stripe field across the mouth of the right-hand road, faded and patchy bars in front of the coach."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At time zero, two distinct pedestrian-control installations serve the right-hand crossing: one below the elevated grey-backed direction board on the broad pole at the narrow raised roadway-side refuge, and another across the tram-rail corridor on the brick-wall side, not on that same refuge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Broad board-support pole and raised crossing refuge at image right, compared with the separate pedestrian-control pole nearer the brick wall to its left; the latter stands beyond the rails crossing the frontage."
+        },
+        {
+          "id": "CP_7d89a0b9955aed5f81cda435",
+          "criterion": "During its visible passage above the crossing in approximately 0–7 seconds, the large grey-backed direction board forms a supported installation, with a connected mounting path from the board to its pole or another fixed support.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "Text: A large grey-backed direction board stands high above the crossing.\n\nText: The long brick frontage rotates toward the left, the grey-backed direction board rises and moves left, and the narrower street with the departing dark cars disappears from the forward view.\n\nFirst frame: The elevated grey-backed board and its lower mounting structure beside the broad crossing pole."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Traffic-sign Meaning and Placement",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_9f602e48ba5be2bdbd379947",
+          "criterion": "At time zero, blue pedestrian-crossing signs identify the zebra crossing at the mouth of the right-hand road. The visible sign faces beside the crossing carry the light triangular pedestrian-crossing motif, preserving their traffic-control meaning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Blue pedestrian-crossing signs stand beside the stripes, and a blue keep-right sign marks a small island farther left.\n\nFirst frame: Native blue crossing signs above the brick-wall pedestrian signal and near the broad pole beneath the direction board."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During the approximately 3.8–7 s corner reveal, the right-pavement corner pole carries a red-bordered yellow triangular warning sign showing opposing arrows above a blue circular no-stopping sign crossed diagonally in red.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 7
+          },
+          "input_basis": "Text: At the corner, a red-bordered yellow triangular sign showing opposing arrows stands above a blue circular no-stopping sign crossed in red."
+        }
+      ]
+    },
+    {
+      "id": "RB013A",
+      "title": "Receiving-street Roadside Fixtures and Corner Steps",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_431e81aa1a958ad0be7fca8c",
+          "criterion": "During the approximately 3.8–7 second reveal, the short flights of steps beside the nearest right-hand grey building rise directly from the pavement. Their lower ends meet the pavement walking surface as connected stair approaches.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 7
+          },
+          "input_basis": "Text: The nearest building has rows of rectangular windows, a tall charcoal-coloured vertical section containing large round windows, dark ground-floor glazing with small red notices, pale graffiti low on the wall, and short flights of steps up from the pavement.\n\nText: Grey and beige buildings come into view along the right pavement."
+        },
+        {
+          "id": "CP_b17300dd38b34f79b6310cb9",
+          "criterion": "During the approximately 3.8–7 second receiving-road reveal, suspended street lamps hang from the overhead wires above the roadway. The exposed spans retain recognizable lamp fixtures as part of the street-lighting installation.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 7
+          },
+          "input_basis": "Text: Overhead wires and suspended street lamps extend along the road."
+        },
+        {
+          "id": "CP032",
+          "criterion": "From time zero through the receiving-road reveal to about 5.5 s, a short flight of steps with metal railings rises beside the brick corner between the large brick corner building's dark stone base and the junction, and a metal railing run continues along that dark stone base beside the corner steps, forming one connected stair-and-railing installation rather than a flat ramp or bare platform.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Steps and railings rise beside the brick corner.\n\nFirst frame: Stair flight with metal railings in front of the brick corner building's dark base, centre-right of the first frame."
+        }
+      ]
+    },
+    {
+      "id": "RB013B",
+      "title": "Receiving-street Transit Configuration",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "A low dark-roofed shelter with upright information panels stands beside the brick building and the rail corridor from time zero; as the coach occlusion clears during approximately 7-8 s, more of the long glazed shelter with a dark roof and an illuminated blue panel is revealed on the left, and in the final moments part of a long red tram-like vehicle is visible beyond the coach's rear beside that platform. Independent movement of the red vehicle is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Low dark-roofed shelter with upright information panels beside the brick building and rail corridor, right of centre.\n\nText: A low dark-roofed shelter with upright information panels stands beside the brick building and rails.\n\nText: As the recording vehicle advances past the coach, a long glazed shelter with a dark roof and an illuminated blue panel becomes more exposed on the left.\n\nText: In the final moments, a long red, tram-like vehicle with a rounded roof and a row of windows also emerges into view beyond the coach's rear, beside the platform and illuminated blue panel. Only part of the red vehicle is exposed, with no clear independent movement visible during the brief glimpse."
+        },
+        {
+          "id": "CP_fa9c94f15654e68ac321668c",
+          "criterion": "In the final approximately 7–8 second view, a green-and-white train is visible side-on across the far end of the street beyond the white panel van. Its exposed side includes a row of small dark windows; independent train movement is not required.",
+          "time_scope": {
+            "start_s": 7,
+            "end_s": 8
+          },
+          "input_basis": "Text: A green-and-white train with a row of small dark windows is visible side-on across the far end of the street beyond the white panel van; the distance and intervening traffic make the train's movement difficult to resolve."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Route and Lane Discipline on the Receiving Road",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_4170160d54c06d8937ed020e",
+          "criterion": "During approximately 0–8 seconds, the ego creeps forward into a right turn, gradually increases to a slow pace from about 4.5 seconds, and crosses the zebra stripes during the middle of the 3.8–7 second phase. It aligns with the right-hand lane near the right kerb at about 7 seconds, then continues slowly straight toward the white panel van.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.8 seconds, the recording vehicle is already rolling at walking pace and steering right through a wet urban junction toward the zebra crossing across the mouth of the right-hand road. The recording vehicle keeps creeping closer to the crossing throughout the interval, with the right turn well under way by the end.\n\nText: From about 3.8 to about 7 seconds, the recording vehicle continues the right turn at walking pace, maintaining forward movement as the cleared zebra crossing approaches. From about 4.5 seconds, the recording vehicle gradually increases to a slow pace while turning more tightly into the road beside the large brick building. The white stripes slide beneath the hood during the middle of the interval, after the red-bag carrier has cleared the roadway. The recording vehicle follows the turn into the right-hand lane, close to the right kerb, and finishes aligning with the road at about 7 seconds.\n\nText: From about 7 to 8 seconds, the recording vehicle continues slowly and straight along the right-hand lane toward the white panel van, passing close alongside the white coach on the left."
+        },
+        {
+          "id": "CP034",
+          "criterion": "From about 4.5 s to the end, a white panel van with illuminated red rear lamps stands or drives ahead in the ego vehicle's own right-hand lane near the next junction, and the ego vehicle stays behind it instead of passing it.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white panel van with red rear lamps becomes visible ahead in the recording vehicle's lane near the next junction, where a distant signal shows red.\n\nText: From about 7 to 8 seconds, the recording vehicle continues slowly and straight along the right-hand lane toward the white panel van, passing close alongside the white coach on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Departures and Opposite-approach Waiting",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "During approximately 0–3.8 s, the dark crossover already ahead drives away into the narrower street. The dark compact hatchback, initially close at the lower-left edge, crosses the foreground ahead of the ego and curves into the same street behind the crossover.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: A dark crossover already ahead drives away into the narrower street. A dark compact hatchback, initially very close at the lower-left edge, moves across the foreground ahead of the recording vehicle and curves away behind the dark crossover into the same street.\n\nFirst frame: Partly cropped dark hatchback at the lower-left edge and rear-facing dark crossover ahead near the narrower-street mouth."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During approximately 0-3.8 s, the silver compact car near the small island and the pale silver crossover farther back remain facing the junction near the opposite approach without a clear advance while the two dark cars depart; any further light-coloured car beyond them likewise shows no advance where it is discernible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: A silver compact car near the small island and a pale silver crossover farther back face the junction from the opposite approach, with a smaller light car beyond the pale silver crossover. The light-coloured cars remain near the opposite approach without a clear advance while the two dark cars depart."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Signal Phase Histories",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "The pedestrian signal below the large direction board initially shows a green walking figure. At about 0.9 s, shortly after the island vehicle signal changes, it starts alternating between illuminated green and dark periods; at about 3.8 s it changes to a red standing figure and remains red during its subsequent visible passage in the approximately 3.8–7 s section.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "Text: The pedestrian signal below the large direction board initially shows a green walking figure. At about 0.9 seconds, shortly after the vehicle signal changes, the green figure starts alternating between illuminated and dark periods rather than remaining continuously lit. The flashing green continues until the pedestrian signal shows a red standing figure at about 3.8 seconds.\n\nText: The pedestrian signal under the direction board remains red, while the separate signal beside the brick wall stays green for as long as the signal is clearly visible."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The separate pedestrian signal beside the brick wall remains steadily green during the opening approximately 0–3.8 s phase and continues green during approximately 3.8–7 s for as long as its display remains clearly visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "Text: A separate pedestrian signal closer to the brick wall remains steadily green.\n\nText: The pedestrian signal under the direction board remains red, while the separate signal beside the brick wall stays green for as long as the signal is clearly visible."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During the approximately 3.8–7 s passage of the right-pavement corner, the pedestrian signal on the corner pole shows an illuminated red standing figure while visibly exposed above the pavement.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 7
+          },
+          "input_basis": "Text: The same corner pole also carries a pedestrian signal showing a red standing figure, prominent close above the right pavement as the recording vehicle passes."
+        },
+        {
+          "id": "CP027",
+          "criterion": "The distant signal near the next junction shows red when revealed during approximately 3.8–7 s and remains red until amber illuminates beneath it near the end, leaving red and amber illuminated together.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white panel van with red rear lamps becomes visible ahead in the recording vehicle's lane near the next junction, where a distant signal shows red.\n\nText: The distant signal remains red until amber illuminates beneath the red near the end, adding a warmer orange glow to the reflection beside the right kerb."
+        },
+        {
+          "id": "CP031",
+          "criterion": "The vehicle signal on the small junction island shows green at time zero and has changed to amber by about 1 s (text: about 0.8 s); during the opening it is neither still green after 1 s nor red or absent.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "Text: The vehicle signal by the island initially shows green and changes to amber at about 0.8 seconds.\n\nFirst frame: Island vehicle signal head showing green at t=0, left-centre above the keep-right sign."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Pedestrian Crossing and Walking Structure",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "criterion": "Starting beside the multicoloured-umbrella carrier, the dark-coated red-bag carrier walks across in front of the waiting coach and the ego's turning path, reaching the near right kerb at about 3.8 s before the ego reaches the stripes. During approximately 3.8–7 s the person turns along the right pavement beside the grey building, and in the final 7–8 s interval has left view to the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Adjacent dark-coated red-bag carrier and blue-coated multicoloured-umbrella carrier on the right-hand crossing.\n\nText: The dark-coated pedestrian crosses in front of the standing white coach and ahead of the recording vehicle's turning path. The recording vehicle continues creeping toward the crossing, allowing the dark-coated pedestrian to reach the near right kerb at about 3.8 seconds before the recording vehicle reaches the stripes.\n\nText: The dark-coated pedestrian carrying the red bag turns along the right pavement beside the grey building and stays close to the right edge until the recording vehicle passes the corner.\n\nText: The red-bag carrier has passed out of view to the right."
+        },
+        {
+          "id": "CP030",
+          "criterion": "Starting beside the red-bag carrier, the blue-coated pedestrian walks in the opposite direction across the tram-rail area toward the brick-wall corner, carrying the multicoloured umbrella overhead with a maintained person–prop relationship. The person reaches the area below the separate green pedestrian signal by about 3.8 s, then remains nearby with only small further steps during the visible approximately 3.8–7 s phase.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "Text: Beside the dark-coated pedestrian at the start, a blue-coated pedestrian in very pale trousers and light shoes carries an umbrella with red, yellow, green, and blue panels.\n\nText: The blue-coated pedestrian walks in the opposite direction from the red-bag carrier, away from the near side and across the tram-rail area toward the brick-wall corner.\n\nText: The blue-coated pedestrian makes steady progress toward the separate green pedestrian signal and reaches the area below the signal near the refuge by the end of the interval.\n\nText: The blue-coated pedestrian with the multicoloured umbrella remains near the brick-wall signal and refuge, making only small further steps as the crossing recedes toward the left.\n\nFirst frame: Multicoloured umbrella held overhead by the blue-coated member of the overlapping crossing pair.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        },
+        {
+          "id": "CP_ad8c1829a104ccc1f29ba289",
+          "criterion": "During their visible crossing steps in approximately 0–3.8 seconds, the dark-coated red-bag carrier and the blue-coated multicoloured-umbrella carrier maintain connected lower-body structure. Each moving foot remains joined to the torso through its leg as the pedestrian progresses across the crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: A pedestrian in a long dark olive coat, a broad pale scarf, dark trousers, and dark footwear walks across the zebra crossing toward the near right pavement.\n\nText: Beside the dark-coated pedestrian at the start, a blue-coated pedestrian in very pale trousers and light shoes carries an umbrella with red, yellow, green, and blue panels.\n\nText: The blue-coated pedestrian walks in the opposite direction from the red-bag carrier, away from the near side and across the tram-rail area toward the brick-wall corner."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Opposing Coach Position, Front Lighting and Queue Orientation",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "The white coach heads the opposing queue and waits with its front bumper just beyond the crossing on its approach side during the opening and through most of the right turn; during the approximately 7-8 s ego pass-by, its front leaves the left edge followed by its flank, while part of its rear remains at the left edge at the end. Slight independent coach creep in the final moments is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white coach stands at the head of the opposing queue on the right-hand road, with the front bumper just beyond the far edge of the zebra crossing.\n\nText: The coach front remains beside the crossing and refuge rather than advancing across the stripes; the growing size of the coach is chiefly caused by the recording vehicle's approach and change of direction.\n\nText: The coach front holds the same position beside the far edge of the crossing through most of the turn.\n\nText: The coach has been standing at the crossing, and any slight forward creep during the last moments is difficult to distinguish from the recording vehicle's movement. The coach front leaves the left edge, followed by the long white flank, dark windows, large blue lettering, and the red-and-blue panel near the rear.\n\nText: The coach's rear portion still occupies the left edge at the end, while the recording vehicle remains in slow forward motion behind the white panel van."
+        },
+        {
+          "id": "CP036",
+          "criterion": "At the opening (time zero through about 2 s), the coach's front face shows an illuminated amber destination display above the broad dark windscreen and illuminated white headlamps low on the white front panel, and the dark windscreen area carries no red glowing lamp faces.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "Text: Headlights and an amber destination display are illuminated.\n\nFirst frame: Coach front at the right edge at t=0: amber destination display and lit white headlamps, dark windscreen without red glowing lamp faces, red livery mark beside the fleet lettering on the white panel."
+        },
+        {
+          "id": "CP_1c23059ce32d250677d169fb",
+          "criterion": "During the final approximately 7-8 seconds, the cars queued in the opposing lane behind the white coach face toward the crossing and the ego vehicle, with their front ends and headlamps on the ego-facing side.",
+          "time_scope": {
+            "start_s": 7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The opposing queue includes a dark car immediately behind the coach, a dark blue sedan, a pale car, and several more dark and silver cars extending toward the next junction.\n\nText: From about 7 to 8 seconds, the recording vehicle continues slowly and straight along the right-hand lane toward the white panel van, passing close alongside the white coach on the left."
+        },
+        {
+          "id": "CP_i3_f7b1953efa14059efa63",
+          "criterion": "During the final approximately 7–8 seconds, the opposing queue behind the white coach includes a dark car immediately behind the coach, a dark blue car and a pale car, with further cars extending toward the next junction.",
+          "time_scope": {
+            "start_s": 7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The opposing queue includes a dark car immediately behind the coach, a dark blue sedan, a pale car, and several more dark and silver cars extending toward the next junction.\n\nText: From about 7 to 8 seconds, the recording vehicle continues slowly and straight along the right-hand lane toward the white panel van, passing close alongside the white coach on the left."
+        }
+      ]
+    }
+  ]
+}

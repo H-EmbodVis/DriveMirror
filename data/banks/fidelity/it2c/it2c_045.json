@@ -1,0 +1,409 @@
+{
+  "case_id": "it2c_045",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8-second travel, the ego rig's calibration-defined rear-axle-projection origin remains on the corresponding local road surface, with a road-consistent attitude and no unsupported levitation, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 3.4 seconds, the recording vehicle travels slowly straight along the left of two same-direction through lanes, following a silver sedan toward a signal-controlled zebra crossing on a crowded city street at night.\n\nText: From about 3.4 to about 5.8 seconds, the recording vehicle continues slowly straight toward and onto the zebra crossing behind the silver sedan, maintaining the left through lane.\n\nText: From about 5.8 to 8 seconds, the recording vehicle keeps moving straight at the same slow pace, still following the silver sedan in the left through lane, and continues across the crossing toward the rear of the parked white coach."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and solid structures remain free of unintended solid-body interpenetration. Legitimate support, holding, riding and connections between parts of one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, every applicable non-ego vehicle or two-wheeler remains supported by its corresponding local road surface, including any slope, without floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver sedan's rear lights brighten around 1 second, including the small central brake light, while the silver sedan continues forward.\n\nText: The silver sedan and the low red car continue away along the straight street, with the pale vehicle and smaller distant vehicles still visible farther ahead.\n\nText: The silver sedan remains ahead in the left lane, the low red car continues in the right lane, and the more distant pale vehicle remains farther down the street."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, the ego rig and all applicable moving participants maintain continuous world position, heading and physical scale, including across occlusion, without unsupported jumps, teleportation or sudden resizing. A genuine abrupt maneuver is not by itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery and parked objects remain fixed in world coordinates, without independent drift, camera-following motion or unexplained appearance toggling. Normal occlusion and departure from the camera view are allowed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Road Corridor, Crossing Connectivity and Surface Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the straight, approximately level road has two same-direction through lanes between the left and right kerbside parking strips.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central roadway between the left parked sedans and right van/police SUV, continuing straight to and beyond the crossing.\n\nText: From 0 to about 3.4 seconds, the recording vehicle travels slowly straight along the left of two same-direction through lanes, following a silver sedan toward a signal-controlled zebra crossing on a crowded city street at night.\n\nText: The road ahead is straight and appears approximately level."
+        },
+        {
+          "id": "CP_e09b951f184bd2cde81c10b3",
+          "criterion": "At time zero, the zebra crossing connects the left and right pavements across the through street, with no transverse vehicle road clearly exposed beside the crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The broad white crossing stripes extend between the busy left pavement and the pale-columned right frontage, with a transverse white approach line in front of the crossing.\n\nText: No transverse vehicle road is clearly exposed beside the crossing.\n\nFirst frame: Crossing with crowds at the left pavement and the continuous colonnaded frontage and pavement on the right; no exposed transverse vehicle carriageway."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero, broad white zebra stripes span the carriageway between the left pavement and right colonnaded frontage, with a transverse white approach line immediately before the stripes along ego's direction of travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Zebra bars across the roadway beside and ahead of the lead sedan, with the transverse white line on their camera-facing approach side."
+        },
+        {
+          "id": "CP011",
+          "criterion": "Across the described 0–8-second passage, a broken white divider separates the two through lanes on exposed roadway before and beyond the crossing. During the opening 0–about 3.4-second approach and again during about 5.8–8 seconds beyond the crossing, solid white boundaries separate the through carriageway from both kerbside parking strips.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A solid white line separates the left through lane from kerbside parking, a broken white line divides the through lanes, and a further solid white line marks the right kerbside strip.\n\nText: The broken white divider continues beyond the crossing, separating the silver sedan's lane from the low red car's lane.\n\nText: The crossing lies progressively beneath the hood and recording vehicle, leaving the broken white lane divider and the solid parking boundaries visible ahead across the dry asphalt.\n\nText: A black-capped adult in dark padded outerwear and blue trousers stands slightly farther along the left edge, near the solid white parking boundary."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During about 3.4-6 seconds, where the zebra crossing meets the right side, the kerb in front of the illuminated right-hand colonnade is painted as a continuous red kerb strip.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 6
+          },
+          "input_basis": "Text: The crossing meets a red-painted kerb in front of the illuminated right-hand colonnade."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Crossing Signal Installations and Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, vehicle-signal heads are installed overhead above the carriageway and at the left and right roadsides, facing approaching through-lane traffic.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Vehicle heads at the left crossing entrance, overhead above the central carriageway and beside the right frontage; the right green face is enclosed by a dark directional housing."
+        },
+        {
+          "id": "CP_a02020899649efbb94c57069",
+          "criterion": "During the visible approach, the overhead traffic signal is physically attached to a supporting mast arm, pole or suspension assembly above the road, forming a supported traffic-control installation.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 6
+          },
+          "input_basis": "Text: The overhead traffic signal and the roadside vehicle signals remain green, while the pedestrian signal at the left crossing entrance shows an orange raised hand."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 4-8 seconds of visibility, the left roadside vehicle signal carries a white rectangular sign with dark lettering mounted above the signal head and a narrower white plate mounted below it, with the complete wording indistinct.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white rectangular sign with dark lettering is mounted above the left roadside vehicle signal, and a narrower white plate is mounted below the signal; the complete wording is indistinct."
+        },
+        {
+          "id": "CP022",
+          "criterion": "From the opening frame through ego's 0–8-second approach and passage, the overhead and roadside vehicle signals at the crossing display green without a visible colour transition, until each respective signal leaves view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The overhead traffic signal and the roadside vehicle signals remain green, while the pedestrian signal at the left crossing entrance shows an orange raised hand.\n\nText: The vehicle signals remain green, and the orange raised hand remains visible at the left crossing entrance until the near signal passes toward the left edge.\n\nText: The near green signal pole moves upward and outward as the recording vehicle passes, and the overhead green signal leaves the top of the view without a visible colour change."
+        },
+        {
+          "id": "CP023",
+          "criterion": "From the opening frame, the dedicated pedestrian signal at the left crossing entrance displays an orange raised hand and maintains that indication until the near signal passes toward the left image edge during about 3.4–5.8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: The overhead traffic signal and the roadside vehicle signals remain green, while the pedestrian signal at the left crossing entrance shows an orange raised hand.\n\nText: The vehicle signals remain green, and the orange raised hand remains visible at the left crossing entrance until the near signal passes toward the left edge."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Left Kerbside Parking and Pedestrian Placement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_407dfa38dd1fe939d469718e",
+          "criterion": "At time zero, the two sedans parked along the left kerb are aligned with the forward street direction, with their rear ends facing the approaching ego vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A dark sedan is parked close against the left kerb, with a silver parked sedan immediately beyond.\n\nFirst frame: Near dark sedan and immediately farther silver sedan parked at the left kerb, both viewed from behind."
+        },
+        {
+          "id": "CP_fb85377f0181b663b663dbf1",
+          "criterion": "During about 5.8–8 seconds, the three standing pedestrians beside the left dark blue parked sedan—in a dark short-sleeved top with pale trousers, a red patterned shirt with dark trousers, and a pale shirt with tan trousers—stand on the left kerbside pedestrian area rather than on the asphalt roadway or traffic-facing side of the parked sedan.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A solid white line separates the left through lane from kerbside parking, a broken white line divides the through lanes, and a further solid white line marks the right kerbside strip.\n\nText: A pedestrian in a dark short-sleeved top and pale trousers becomes prominent beside a dark blue parked sedan on the left, holding a small pale object close to the mouth or face. A pedestrian in a red patterned shirt and dark trousers stands alongside with folded arms, and a pale-shirted pedestrian in tan trousers stands just behind the dark-topped pedestrian and the red-shirted pedestrian.\n\nText: More dark and silver cars remain parked in a continuous row along the left kerb, with the warm strings of lights and leafy pedestrian area continuing behind the parked cars."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Left Sidewalk and Crossing-Entrance Pedestrian Groups and Encounters",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_i3_bab16e7afee8f17388fd",
+          "criterion": "During 0–about 5.8 seconds, the dense group at the left crossing entrance waits by the kerb and leaves the through lanes open, initially partly screened by the parked silver sedan. During about 3.4–5.8 seconds, the red-dressed woman and suited adults remain behind the black-capped adult on the pavement side, making only small stance and head-direction changes while staying by the kerb rather than following into the through lane, and stand close beside the crossing, not on its zebra stripes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A dense group of pedestrians stands near the left entrance, initially partly screened by the parked silver sedan.\n\nText: The parked silver sedan, the high-roof van and the flashing police SUV move out toward the margins as the recording vehicle approaches the crossing, while the pedestrians leave the through lanes open.\n\nText: The pedestrians make small changes of stance and head direction while remaining by the kerb.\n\nText: The red-dressed woman and the suited adults remain behind the black-capped adult rather than following into the through lane.\n\nText: The left-side crowd now stands close beside the crossing.\n\nText: The broad white crossing stripes extend between the busy left pavement and the pale-columned right frontage, with a transverse white approach line in front of the crossing."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During about 3.4–5.8 seconds, at the left crossing entrance, a shorter pedestrian in a dark top and loose pink-and-white patterned trousers stands beside a small dark wheeled frame carrying a pair of bright white points, while a dark-suited adult with a pale shirt leans forward from a low position behind the frame with hands held near it; all of them remain on the kerb side and do not enter the through lanes.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: Near the crossing entrance, a shorter pedestrian in a dark top and loose pink-and-white patterned trousers stands beside a small dark wheeled frame. A dark-suited adult with a pale shirt leans forward from a low position behind the wheeled frame, with hands held near the frame."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During about 3.4–5.8 seconds, the black-capped adult in dark padded outerwear and blue trousers faces approaching ego near the left solid parking boundary and raises a forearm. During about 5.8–8 seconds, the adult takes short steps toward ego along that boundary, bends both elbows and holds both hands outward around chest height with the left palm turning toward passing ego, remaining near the edge as ego passes without contact and leaving through the left image edge before the end.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A black-capped adult in dark padded outerwear and blue trousers stands slightly farther along the left edge, near the solid white parking boundary. The black-capped adult faces the approaching recording vehicle, shifts stance and raises a forearm.\n\nText: The black-capped adult takes short steps toward the approaching recording vehicle along the left lane boundary, bends both elbows and holds both hands outward around chest height. The black-capped adult's left palm turns toward the passing recording vehicle, and dark belt-mounted equipment remains visible below the padded outerwear.\n\nText: The recording vehicle continues past without a complete stop, a turn or contact, while the black-capped adult remains near the edge instead of crossing the lane.\n\nText: The black-capped adult also leaves the left edge before the end of the interval."
+        },
+        {
+          "id": "CP038",
+          "criterion": "From 0 to about 3.4 seconds, a dark-suited adult with a white shirt and bow tie walks toward the ego vehicle along the left pavement, separately from the waiting crowd, and passes out through the left image edge early in the 3.4-5.8 second interval instead of joining the group at the crossing entrance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: Apart from the dense group, a dark-suited adult with a white shirt and bow tie becomes clearer beyond the parked silver sedan, walking toward the recording vehicle along the left pavement.\n\nText: The separately walking adult in the dark suit and bow tie continues along the nearer left pavement and passes out through the left edge early in the interval."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Crossing Traversal and Coach-Side Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Throughout 0–8 seconds, ego proceeds slowly straight in the left through lane behind the silver sedan without stopping or changing lanes, maintaining the same slow pace during about 5.8–8 seconds. It approaches the zebra crossing during 0–about 3.4 seconds, advances onto it during about 3.4–5.8 seconds with its front not yet at the far edge at about 5.8 seconds, and is just clearing it when the view ends.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.4 seconds, the recording vehicle travels slowly straight along the left of two same-direction through lanes, following a silver sedan toward a signal-controlled zebra crossing on a crowded city street at night.\n\nText: The recording vehicle follows the traffic without stopping or changing lanes.\n\nText: From about 3.4 to about 5.8 seconds, the recording vehicle continues slowly straight toward and onto the zebra crossing behind the silver sedan, maintaining the left through lane.\n\nText: By about 5.8 seconds, the far ends of the crossing stripes disappear beneath the hood, although the front of the recording vehicle has not yet reached the far edge of the crossing.\n\nText: From about 5.8 to 8 seconds, the recording vehicle keeps moving straight at the same slow pace, still following the silver sedan in the left through lane, and continues across the crossing toward the rear of the parked white coach.\n\nText: The recording vehicle is still moving slowly straight ahead, just clearing the crossing and drawing level with the rear end of the parked white coach when the view ends.\n\nTask instructions: Do not model or render the ego vehicle's hood, bonnet, dashboard or any other part of the ego car: where the hood covers the first frame, your render shows the road and scene instead."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During about 3.4–5.8 seconds, the white coach is parked in the right kerbside strip with its rear just beyond the crossing's far edge. During about 5.8–8 seconds, ego draws alongside its rear portion: the rear face slips out through the right image edge, and near the end the rear wheel is near that edge, roughly level with ego's front, while the coach's long side and front still extend ahead.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white coach stays stationary in the right kerbside strip, with the rear just beyond the far edge of the zebra crossing.\n\nText: The white coach remains stationary as the recording vehicle draws alongside the rear portion of the long white body. The rear face slips out through the right edge, while the white side panels, shiny wheels, amber marker lamps and blue-and-gold stars fill the right-hand view. By the end, the coach's rear wheel is near the right edge, roughly level with the front of the recording vehicle; the long side and the coach's front still extend ahead along the right kerbside strip."
+        }
+      ]
+    },
+    {
+      "id": "RB021",
+      "title": "Right Kerbside Strip: Parked High-Roof Van, Police SUV, Coach Markings and Coach-Side Pedestrian",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "criterion": "From 0 to about 3.4 seconds, a black-and-white police SUV with white door panels stands parked in the right kerbside strip beyond the black high-roof van along the near right kerb, close to the crossing, while its roof lights flash repeatedly in alternating blue and amber and the vehicle itself remains stationary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "Text: A tall black high-roof van stands along the near right kerb, facing along the street. A black-and-white police SUV with white door panels is parked beyond the van, close to the crossing, with blue and amber roof lights flashing repeatedly.\n\nFirst frame: Right of centre: dark SUV body with white door panels and lit blue/amber roof bar; black high-roof van at the right edge."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During about 3.4–8 seconds of visibility, the parked white coach shows a tall rear face with large cursive lettering reading \"Royal\", vertical red rear lamps and a dark upper window band, with blue-and-gold sweeping graphics and stars extending along the white side body.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The rear carries large cursive lettering that reads \"Royal\", vertical red lights and low horizontal ventilation grilles. Blue-and-gold sweeping graphics and stars extend along the white body beneath the long dark window band, and amber lamps glow along the side."
+        },
+        {
+          "id": "CP032",
+          "criterion": "Across 0–8 seconds, a pedestrian in a dark burgundy top and pale blue jeans walks away from the ego vehicle along the road-facing side of the parked white coach, staying outside the ego vehicle's lane, with no boarding or crossing action at any time.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian in a dark burgundy top, pale blue jeans and white shoes walks away along the road-facing side of the white coach, staying outside the recording vehicle's lane.\n\nText: The burgundy-topped pedestrian in pale blue jeans continues walking away beside the right kerbside strip, with no boarding or crossing action visible."
+        },
+        {
+          "id": "CP035",
+          "criterion": "From 0 to about 2 seconds of visibility, a tall black high-roof van stands parked along the near right kerb, oriented along the street direction, and remains stationary while it leaves view only through the ego vehicle's forward motion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "Text: A tall black high-roof van stands along the near right kerb, facing along the street.\n\nFirst frame: Right edge at t0: dark high-roof van body along the near right kerb, in front of the police SUV."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Right-Pavement Occupancy and Coach Sightlines",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "During the opening 0–about 3.4-second approach, a smaller pedestrian group stands beside the right building entrance. During about 3.4–5.8 seconds, the group includes a pale-long-sleeved pedestrian in dark blue trousers beside dark-clothed people near the kerb, and the parked white coach increasingly screens portions of this group as ego approaches.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A smaller group stands beside the right-hand building entrance near a dark cylindrical bin.\n\nText: On the right pavement, a pedestrian in a pale long-sleeved top and dark blue trousers stands near the kerb beside several dark-clothed people around the entrance and cylindrical bin. The white coach increasingly obscures portions of the right-side group as the recording vehicle approaches."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 5.8–8 seconds, the sightline past the white coach's front reveals a long standing line of mostly dark-clothed people on the farther right pavement outside the illuminated pale-columned frontage.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the recording vehicle draws alongside the rear of the white coach, the sightline past the coach's front reveals more of the pavement farther ahead on the right. A long line of mostly dark-clothed people stands outside the brightly lit, pale-columned frontage beneath the pink upper facade."
+        }
+      ]
+    },
+    {
+      "id": "RB022",
+      "title": "Illuminated Streetscape and Roofline Scenery of Both Frontages",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "criterion": "Throughout 0–8 seconds, a broad leafy canopy overhangs the left pavement, strings of small warm lights hang between ornamental lamp posts above the open pedestrian area, and colourful upright panels stand behind the parked cars beneath the strings of lights.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A broad leafy canopy overhangs the left pavement, where strings of small warm lights hang between ornamental lamp posts above a crowded open pedestrian area. Colourful upright panels stand behind the parked cars beneath the strings of lights.\n\nFirst frame: Left third: leafy canopy top-left, warm light strings between ornamental posts, colourful upright panels behind the parked cars."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At time zero and through the passage, the right-hand frontage shows a pale illuminated building carrying a continuous turquoise-and-violet light strip beneath an upper row of windows, and a pink-lit gabled roof section continues farther along the same side.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The right-hand frontage has pale columns, dark recessed entrances and a continuous turquoise-and-violet light strip beneath an upper row of windows. A pink-lit gabled section continues farther along the same side\n\nText: Strong artificial light continues to illuminate the dry road, while the turquoise-and-violet strip and the pink gable remain prominent above the right pavement.\n\nFirst frame: Right side: turquoise light strip on the pale frontage beneath the upper window row; pink-lit gabled section farther along."
+        },
+        {
+          "id": "CP034",
+          "criterion": "At time zero, a tufted tree crown rises above the right-hand roofline between the pink-lit gabled section and the tall building with scattered illuminated windows.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A pink-lit gabled section continues farther along the same side, with a tall building containing scattered illuminated windows behind the lower roofline and a tufted tree rising above the roof.\n\nFirst frame: Right roofline between the pink gable and the tall lit building: tufted (palm-like) tree crown above the roof."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Onward Through-Lane Traffic and Lead Sedan Braking Indication",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Across 0–8 seconds, the silver sedan proceeds through the crossing and away along the left through lane, while the low red car proceeds along the right through lane, initially slightly farther ahead. The tall pale vehicle remains farther down the street than this nearer pair; its exact vehicle type is not specified.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A low red car travels slightly farther ahead in the right through lane, with a tall pale vehicle and more red rear lamps visible farther along the street. The distant pale vehicle's lower rear is partly hidden behind the red car, and the exact vehicle type is unclear.\n\nText: The silver sedan's brake lights return to a less intense glow shortly before 2 seconds, and the silver sedan continues across the crossing.\n\nText: The broken white divider continues beyond the crossing, separating the silver sedan's lane from the low red car's lane. The silver sedan and the low red car continue away along the straight street, with the pale vehicle and smaller distant vehicles still visible farther ahead.\n\nText: The silver sedan remains ahead in the left lane, the low red car continues in the right lane, and the more distant pale vehicle remains farther down the street."
+        },
+        {
+          "id": "CP020",
+          "criterion": "The lead silver sedan's rear lights, including its small central brake light, brighten around 1 second and return to a less intense glow shortly before 2 seconds.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 2
+          },
+          "input_basis": "Text: The silver sedan's rear lights brighten around 1 second, including the small central brake light, while the silver sedan continues forward.\n\nText: The silver sedan's brake lights return to a less intense glow shortly before 2 seconds, and the silver sedan continues across the crossing."
+        }
+      ]
+    }
+  ]
+}

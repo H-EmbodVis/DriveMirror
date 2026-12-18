@@ -1,0 +1,581 @@
+{
+  "case_id": "navsim_v2c_015",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene has daytime cloudy or overcast illumination and dry, matte pavement, without falling rain, snow, fog or wet specular pavement reflections.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use the supplied pinhole calibration: fx=1030.0, fy=1030.0, cx=640.0 and cy=373.3333333333333 at 1280×720, allowing uniform resolution scaling, together with the supplied column-vector 4×4 camera_to_ego transform and its stated Blender-camera matrix convention.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the ego rig maintains the source-consistent rear-axle origin height of approximately 0.30 m above the local road and an upright roll/pitch attitude consistent with the flat intersection and visible horizon.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, distinct moving or stationary traffic participants do not unintentionally interpenetrate one another or static roadside structures, including curbs, islands, poles, signs and trees. Normal rider seating, tire-road contact and foot-ground contact are allowed; image-space occlusion alone is not penetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Moving Vehicle Road Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During visible travel within 0.0–7.958333 s, moving passenger vehicles, the blue panel van, commercial goods trucks and the opposing motorcycle maintain front and rear tire contact with the local road, including sloped far-approach sections, without floating or sinking. Allow normal sub-centimeter motorcycle tire-edge compression during a slight turning lean.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Rolling Wheel Kinematics",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During rolling travel within 0.0–7.958333 s, moving passenger vehicles, vans, goods trucks and the opposing motorcycle rotate their wheels about their own axles relative to the body or steering assembly at rates consistent with travel distance and their respective modeled tire radii.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, traffic participants maintain continuous root positions and orientations, constant vehicle/body/anatomical limb dimensions, and uninterrupted visibility when unoccluded inside the camera frustum, without teleportation, angular snaps, dynamic mesh stretching or unexplained visibility flicker.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, static roads, curbs, islands, pavement markings, signal assemblies, signs, lamps, the bus shelter, trees and buildings remain fixed in world coordinates and relative to one another, without geometric drift or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Junction Connectivity and Islands",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the near approach connects at grade across the open junction to the far outbound corridor, with a raised central median separating outbound traffic on its image-left from opposing traffic on its image-right, and an open right crossroad through a break in the curb and footway. Across 0.0–6.0 s, the left crossroad's raised paved splitter island separates its approach lanes from an open asphalt receiving/slip-lane corridor on the island's near-left side; neither crossroad is sealed by continuous curb, sidewalk or grass.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the central intersection has yellow perimeter lines enclosing crossing diagonal yellow lines that form the box-junction marking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "From 0.0–3.5 s, two parallel transverse rows of separated white pedestrian-crossing squares span the near approach immediately before the near yellow box boundary.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "From 0.0–1.5 s, white longitudinal markings before the near pedestrian crossing separate the ego approach lane from its adjacent left and right lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a transverse row of white rectangular dashes spans the upper-left outbound receiving roadway immediately beyond the far-left yellow box boundary, to the image-right of the double-decker bus and splitter island.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, two parallel rows of separated white squares border the diagonal light-grey crossing/splitter strip on the left branch in front of the double-decker bus.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the upper-right turning corridor has a horizontal white line connected at its image-left end to the lower end of a short angled dashed white extension, to the right of the yellow box diagonal. Farther outward, to the right of the curved dotted boundary, white lane-divider and transverse holding-line segments delineate the outer opposing turning corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, white T-shaped and angular waiting-pocket markings occupy the foreground and middle of the yellow box. During 0.0–4.25 s, the right longitudinal pocket stem consists of separated dashes with asphalt gaps, and an outer L-shaped white corner to its image-right includes its horizontal segment and downward-angled right return leg.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "The white continuation and turning guides across the central box use separated dashes rather than continuous strokes spanning the box. Throughout 0.0–7.958333 s, three successive separated dashes curve forward-right between the foreground waiting pockets toward the central yellow diagonal intersection. During 0.0–4.5 s, two parallel diagonal rows of separated white dashes with asphalt gaps cross the left half of the box toward the far outbound corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, curved white guides flank the opposing grey MPV's waiting corridor: the image-left guide separates it from the red taxi's lane, and the image-right guide lies between it and the right yellow box diagonal. At the opposing approach mouth beside the keep-left sign, a solid transverse stop line and solid turn-bay channelization lines separate the right-turn bay from the through lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signal Assemblies and Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, the far-left curved cantilever pole, to the image-right of the double-decker bus's front cab, carries an ego-facing horizontal overhead signal displaying steady green and a lower vertical signal housing at mid-shaft directly in front of the bus windshield.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, a separate signal post on the far-left splitter island in front of the double-decker bus, left of the curved cantilever pole, carries two neighboring vertical signal housings. The near-frontal housing presents an upper and a lower aperture toward the junction and ego camera; the adjacent obliquely viewed housing has three vertically stacked hoods. At 0.0 s and 3.75 s, the near-frontal housing's lower aperture shows green. The native views do not establish that housing's precise vehicular-versus-pedestrian classification, readable symbols or countdown content, or an uninterrupted indication between observations. No lamp-state requirement is assigned to the neighboring obliquely viewed housing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, the far central median-nose post carries an upper vertical three-aspect vehicular head facing the ego approach and displaying steady green, together with a lower dark auxiliary/pedestrian housing on the shaft between that head and the low keep-left sign.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, an upright post-mounted vehicular signal immediately to the right of the opposing approach lanes at the far-right corner faces the ego approach and displays steady green.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, a second post-mounted signal stands on the far-right corner farther right than the inner vehicular signal. Its two-aperture front faces toward the junction and ego camera in resolvable, unobstructed later views; both apertures need not be discernible in the distant early views or during vehicle occlusion. In the sampled unobstructed views at 3.333333, 3.5, 4.0, 4.5, 5.5, 6.0, 7.0 and 7.958333 s, its upper aperture shows red. The lower aperture must be present, but its precise illumination state, symbol and any countdown content are not specified because they are not reliably resolved in the native reference views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, a tall curved cantilever signal pole stands on the far-right corner sidewalk to the right of the lower post-mounted signals and supports an overhead signal housing near the end of its curved arm.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Street Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a circular blue keep-left sign with a white downward-left arrow is mounted low on the far central median nose facing the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a post-mounted rectangular blue lane-direction diagram sign stands on the far-left outbound roadside to the right of the curved cantilever pole. Its diagram-bearing front face looks back toward the junction, facing traffic approaching the sign as it enters the far outbound corridor from the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a vertical post carrying a rectangular yellow/orange-and-blue bus-stop/marker sign stands along the far-left outbound roadside between the blue lane-direction sign and the distant bus shelter.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a horizontal green/teal street-name plate is mounted on a post on the far-right corner sidewalk to the right of the traffic signals.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Boundaries and Streetscape",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, raised curbs delineate the far-left corner beside the double-decker bus and the left crossroad approach, with alternating black-and-white blocks along the splitter-island edges. During 0.0–6.0 s, a raised alternating black-and-white park-edge curb extends from the left image border to the rear of the bus, separating crossroad asphalt from the park verge. A wholly absent left-crossroad splitter island is excluded from this curb-treatment assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, tall left-side streetlamp/utility poles stand on the verge behind the double-decker bus or on islands clear of the travel lanes, not in the crossroad roadway in front of the bus's side body.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, tall roadside trees with spreading canopies line the left crossroad and the far-left park corner behind the double-decker bus.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a blue-roofed roadside bus shelter stands along the left side of the far outbound corridor beside the distant single-decker bus.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a raised alternating black-and-white curb borders the far-right pedestrian sidewalk corner and separates the sidewalk from the roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, the far-right sidewalk has a vegetated building frontage: tall dense-canopied roadside trees stand in front of a light-colored building, low-hanging foliage screens its upper facade, and white vertical fence/walkway posts with a low covered-walkway boundary line the sidewalk's back edge beneath the trees.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Crossroad Queue and Background Transit",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, an orange/white/purple double-decker bus remains stationary on the left crossroad behind its entry and outside the yellow box. It is broadside along the crossroad, with a distinguishable front cab and directional features facing image-right toward the junction rather than image-left or a front-back symmetric hull.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "From 0.0–2.0 s, two stationary passenger cars, a bronze sedan and dark compact, are queued on the left crossroad to the image-left of the double-decker bus, facing the junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, a distant orange-and-purple bus is present in the far outbound corridor to the image-left of the central median near the bus shelter, viewed from behind.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Ego and Same-Direction Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle advances continuously across the near pedestrian crossing into the yellow box without stopping or reversing. From approximately 3.5 s onward, this forward travel develops a shallow rightward arc with a small clockwise change in heading, without completing a full right turn before the clip ends.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S6",
+          "criterion": "At 0.0 s, a white passenger car occupies the lane immediately to the ego vehicle's right at the lower-right image border, with its front-left headlight, bumper corner and wheel arch visible. Its body becomes progressively more clipped, remains partly visible at 0.75 and 1.0 s, and leaves the lower-right view after 1.0 s and by 1.5 s. The initial identifying features need not remain jointly visible until the car leaves view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "Between 4.0 and 4.5 s, a dark compact MPV enters the bottom-left of the view in the lane immediately left of the ego vehicle. From approximately 4.5–7.958333 s, it overtakes on the left and continues straight in its own outbound lane toward the far exit, with lane-aligned body heading rather than leftward yaw combined with rightward crabbing across the lane guide.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "From 0.0–7.958333 s, the silver station-wagon taxi starts in the near foreground ahead-left of the ego vehicle at the intersection entry and proceeds straight across the yellow box into the far same-direction outbound corridor left of the central median.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Opposing Traffic and Queue Configuration",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "A two-wheeled motorcycle with one rider advances from the far opposing approach into the central waiting area along the image-left of the grey MPV during 0.0–7.0 s. During 7.0–7.958333 s, it turns its heading toward image-left and moves diagonally forward-left to initiate its right turn behind the departing dark compact MPV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the opposing grey passenger MPV creeps within its central waiting pocket without entering the outbound through lanes to its image-left. The red passenger taxi on the MPV's image-left starts alongside the median-nose keep-left sign and makes only a short forward creep while remaining near that approach mouth, without lateral drift across the box. During 4.0–7.958333 s, the grey MPV remains longitudinally closer to the junction center than the red taxi.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, the opposing approach contains background commercial goods vehicles including a tall white-and-blue box truck, a shorter white cab-over light truck and a blue/teal heavy truck. During 6.0–7.958333 s, the tall box truck occupies the central corridor behind the grey MPV; the shorter white cab-over light truck is to the box truck's image-left, and the blue/teal heavy truck is to its image-right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D1",
+          "criterion": "From 0.0 s until its exit between 3.5 and 4.0 s, the opposing blue panel van travels straight through the right-hand opposing corridor and leaves the right image edge. Part of the van is still clipped at that edge at 3.5 s, and it is no longer visible at 4.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D1",
+          "criterion": "During 0.0–7.958333 s, the outer opposing corridor progresses in the order dark hatchback, silver MPV, then blue sedan taxi. The hatchback exits by approximately 2.5 s. During approximately 2.5–6.0 s, the silver MPV approaches through the outer corridor and passes toward image-right, changing from a mainly frontal view to an increasingly visible side view; it remains partly visible at the right edge at 6.0 s and has left view by 7.0 s. At approximately 7.25 s, the following blue taxi occupies the right image border and substantially occludes the group of a bicycle user and two long-trousered walkers on the far-right corner sidewalk. At 7.50 s and approximately 7.67 s, the walkers remain substantially partially occluded by the taxi while the bicycle user and bicycle are visible beside it: the taxi has not yet cleared the walkers in these late observations, and complete concealment of every person is not required. At 7.958333 s, a narrow clipped rear-body portion of the taxi remains at the extreme right edge. The sidewalk overlap requirements apply only to these sidewalk actors when present; their presence, composition and sidewalk motion are not independently assessed here.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Vehicle Lighting",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, if the opposing motorcycle is present, its front headlight remains continuously illuminated with a bright white appearance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Sidewalk People and Bicycle Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "S1",
+          "criterion": "From 0.0–4.5 s, a stationary adult in a rust/orange top stands on the left park-side footway to the image-left of the double-decker bus's rear without entering the roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During unobstructed observations within 4.0–7.958333 s, an ochre-top person with a bicycle and two light-shirted walkers in long trousers progress along the far-right corner sidewalk on the landward side of the raised curb, without stepping or riding into the active roadway.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D3",
+          "criterion": "A separate pedestrian in a light top and blue shorts walks rightward along the far-right sidewalk, ahead of and farther image-right than the bicycle user and two long-trousered walkers. This pedestrian is still visible at 2.0, 4.0, 4.5 and 5.25 s, then leaves the right edge after 5.25 s and by 6.5 s. During 6.5–7.958333 s, this separate pedestrian is no longer in view. The exit bracket does not require the whole body to remain visible while it is clipped or overlapped by a passing vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

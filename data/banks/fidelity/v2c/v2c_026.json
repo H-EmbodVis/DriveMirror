@@ -1,0 +1,579 @@
+{
+  "case_id": "v2c_026",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Daytime Overcast Weather and Wet-Road Lighting",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP101",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene has daytime illumination beneath an overcast gray sky, diffuse shadowless lighting, and wet reflective asphalt—not nighttime, clear-sky direct sunlight with sharp shadows, dry matte pavement, or visibility-obscuring fog or snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP102",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333s, camera projection and mounting match the supplied calibration: an ftheta fisheye model on a 16:9 1280×720 or uniformly scaled grid, principal point cx=639.885 and cy=501.038, the supplied polynomial distortion coefficients, and the exact supplied 4×4 camera_to_ego matrix. The mounting translation is x=2.130m forward, y=-0.042m right, z=1.627m up relative to the rear-axle road projection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Recording Vehicle Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP103",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333s, the recording vehicle's rear-axle rig remains supported by the local road, with its origin at local road-surface z=0 and camera height near 1.63m. Pitch and roll remain stable and level relative to the local road plane, without levitation, sinking, or tipping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP104",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333s, all moving and stationary vehicles—including the lead SUV, side-road red sedan, oncoming vehicles, emergency SUVs, and tractor-flatbed combination—and the standing officer maintain separate solid volumes. They do not unintentionally interpenetrate one another, cones, the central Keep Right/object-marker assembly, curbs, poles, or roadside structures.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Participant Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP105",
+          "quota_group": "B05",
+          "criterion": "During their respective visible intervals within 0.0–7.958333s, the lead dark SUV, waiting red sedan (0.0–7.0s), five oncoming vehicles (dark pickup, second crossover/car, white utility van, reddish SUV, and trailing dark passenger car), central emergency SUV, parked tractor-flatbed combination, and standing officer remain supported on their local surfaces. Tires or feet do not visibly float above or sink into pavement, curbs, sidewalks, or other supporting ground. This check assesses support of constructed participants only, not their presence or count.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Axle-Consistent Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP106",
+          "quota_group": "B06",
+          "criterion": "During their respective forward-travel intervals within 0.0–7.958333s, the lead dark SUV and the five oncoming vehicles—dark pickup, second crossover/car, white utility van, reddish SUV, and trailing dark passenger car—have wheels rotating forward about their axles consistently with vehicle motion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Pose and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP107",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333s, all instantiated moving and stationary vehicles maintain continuous world-space positions, orientations, and 3D scales. The standing officer likewise maintains continuous root position, body orientation, pose, and scale. Neither vehicles nor the officer teleport or exhibit sudden frame-to-frame jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Fixity and Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP108",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333s, road surfaces, curbs, cones, sign posts, and utility/streetlight poles remain fixed in world coordinates rather than drifting or following the camera. Roadside trees, buildings, and fixed commercial/street signs retain world-space visibility without unexplained popping or render-visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Connections and Physical Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP109",
+          "quota_group": "S2",
+          "criterion": "During the visible approach and pass within 0.0–7.5s, an open paved side road joins the main road from the right to form a T-junction with a broad paved mouth. The video does not establish a separate raised splitter island or two physically divided channels inside this mouth; those features are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP110",
+          "quota_group": "S5",
+          "criterion": "In the opening views within 0.0–3.5s, the near-right junction corner is a low open grassy verge inside a raised curb-and-gutter return that curves smoothly right into the side-road opening. The grass does not carry a wall, building or dense vegetation blocking the view across the paved mouth toward the waiting sedan. Evaluate this near corner while it is in view; do not require it to remain visible after ego passes it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP111",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333s, an active opposing corridor lies left of the ego vehicle's cone-channelized right-hand lane and the central incident space, carrying traffic toward the camera. During 4.0–7.958333s, the division between that opposing corridor and the central incident area near the Keep Right post and officer is flush pavement, allowing only a localized sign-post base—not a continuous raised curb or elevated median barrier.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP112",
+          "quota_group": "S5",
+          "criterion": "A continuous line of bare deciduous trees borders the far-left roadside behind the opposing corridor throughout 0.0–7.958333s. In exposed stretches beyond the parked flatbed during 3.75–7.958333s, the road transitions directly through a flat uncurbed shoulder into this wooded verge, without a raised concrete curb, paved sidewalk strip, or continuous row of large rounded boulder-like/dome-like barriers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road-Surface Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP113",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333s, the right boundary of the main-road travel lane across the right-hand side-road junction zone, from the near-right corner to the far-right corner of the side-road mouth, has a white dashed/dotted continuation guideline rather than a continuous solid white line or unmarked asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP114",
+          "quota_group": "S2",
+          "criterion": "The white divider along the left side of the ego vehicle's right-hand lane is continuous and solid beside the cone/flare row during 0.0–3.5s. Farther downstream beyond the stationary inner police SUV, the divider between the two same-direction lanes is white dashed during 6.5–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP115",
+          "quota_group": "S2",
+          "criterion": "During 5.75–7.958333s, a yellow longitudinal pavement line separates the opposing lane on the left from the central incident area beside the officer and stationary inner police SUV.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP116",
+          "quota_group": "S2",
+          "criterion": "During 0.0–4.0s, the wet opposing corridor between the yellow centerline and the parked flatbed/outer police SUV has no invented bright white dashed lane divider in the foreground or incident zone. Dark longitudinal repair or tar seams are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Cone and Warning-Flare Channelization",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP117",
+          "quota_group": "S3",
+          "criterion": "Across the approach within 0.0–6.0s, ego successively passes a row of five orange traffic cones on or immediately beside the painted divider along the left boundary of its open right-hand motor-vehicle lane. The row follows the boundary’s leftward bend, leaving the travel lane open to its right and staying clear of the right curb. Cones leave the foreground as ego passes; all five need not be visible simultaneously.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP118",
+          "quota_group": "S1",
+          "criterion": "During 0.0–5.25s, low illuminated orange-red warning flares/pucks sit on the pavement along the left boundary of the ego lane, interspersed with the traffic cones.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP119",
+          "quota_group": "S3",
+          "criterion": "During 0.0–6.5s, illuminated low orange-red flares mark the outer-left closure boundary outside the active oncoming lane. The white van and red crossover pass to the flares' image-right without driving over them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Roadside Sign Assemblies",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP120",
+          "quota_group": "S4",
+          "criterion": "The central roadway post stands image-left of the officer and carries an upper white rectangular Keep Right sign during 3.75–7.25s, facing the approaching camera and displaying a black arrow curving right around an obstacle. Directly below it, a diamond object-marker panel faces the approaching camera during 3.5–7.25s. During 3.75–7.25s, that lower face has a two-tone yellow-and-black marker pattern, such as yellow dots/reflectors on black or alternating markings, not a uniform single color.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP121",
+          "quota_group": "S4",
+          "criterion": "During 5.5–7.958333s, horizontal street-name sign blades are mounted on their own slender vertical post on the far-right grassy corner beyond the side-road opening. This post is separate from, and in the approach views image-left of, the tall cantilever streetlight. No readable street-name lettering is required.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP122",
+          "quota_group": "S4",
+          "criterion": "During 5.0–7.25s, a separate pole carrying a gray-backed, roughly polygonal road-sign panel stands on the far-right grassy corner by the side-road mouth, image-right of the street-name blade post and the tall streetlight. The camera sees the reverse of the panel; no face legend or signal indication is specified. The assembly leaves the right image edge as ego passes, and is not required to remain visible through the final frame.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP123",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333s, the open far-right grassy verge beyond the side-road opening contains both a tall dark commercial pylon sign with a red electronic display strip and a cream-and-blue roadside monument sign.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP124",
+          "quota_group": "S4",
+          "criterion": "In the opening views within 0.0–1.5s, a vertical blue rectangular roadside sign with a pale inset stands behind the blue tractor/front part of the flatbed on the left roadside. It is progressively cropped by the left edge as ego advances and is already outside the image at 1.5s; no readable wording is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP125",
+          "quota_group": "S4",
+          "criterion": "In the opening views within 0.0–3.5s, a separate road-sign assembly stands on the near-right grassy corner inside the curved curb return. A slender vertical pole supports an upright, roughly rectangular panel whose gray reverse faces the approaching camera. The assembly is visible in the 0.0–2.5s approach views, becomes cropped at the right edge as ego passes, and is outside the image by 3.5s. It is distinct from the polygonal road sign at the far-right corner of the side-road mouth. No front-face legend is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Poles and Set-Back Frontage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP126",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333s, a tall streetlight stands on the far-right grassy corner beyond the side-road mouth, with a long horizontal cantilever luminaire arm extending left toward the main roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP127",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333s, beyond the junction's foreground cantilever streetlight, multiple vertical utility poles and a secondary luminaire pole form a visible alignment along the right roadside and commercial frontage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP128",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333s, low-rise commercial and residential buildings stand set back from the road beyond the open grassy verge on the far-right side of the side-road intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Parked Tractor-Flatbed Combination",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP129",
+          "quota_group": "S6",
+          "criterion": "In the opening frames, a blue semi-truck tractor is at the image-left/front end of an attached long empty flatbed extending image-right along the far-left wooded roadside. The combination is aligned along the road outside the active oncoming lane, leaving the opposing passage open on its roadway side. The trailer remains visible through video time 2.5s, including after the cab leaves the left edge. During their respective visible intervals within 0.0–4.0s, the cab and trailer remain stationary relative to the roadside; their leftward image exit is due to ego passing, not the truck driving away.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP130",
+          "quota_group": "D2",
+          "criterion": "In opening views within 0.0–2.5s, exposed side-marker lamps along the flatbed rail emit amber/orange light. Judge only lamps whose faces are visible; do not require markers that have left the frame or are occluded to remain exposed. A rear-facing red marker is not an amber side-marker failure.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Emergency SUV Placement and Lighting",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP132",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333s, a stationary emergency SUV occupies the closed inner lane in the central roadway beside the standing officer. During 5.0–7.958333s, it faces head-on toward the approaching recording vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP133",
+          "quota_group": "S6",
+          "criterion": "During 0.0–6.25s, a second distinct stationary emergency SUV stands on the roadway’s outer-left side near the tree line, beyond the active oncoming lane. Its rear faces the approaching camera, unlike the frontal central emergency SUV. It displays flashing red/blue warning lights, and oncoming vehicles pass through the open corridor between the two SUVs.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP134",
+          "quota_group": "D2",
+          "criterion": "Across 0.0–7.958333s, the central emergency SUV displays red/blue emergency flashes, including its roof lightbar, with brief dark phases between flashes. During the close approach within 6.5–7.958333s, its white main headlights are unlit and amber front parking/marker lamps are illuminated when their faces are visible. Reproduce the flashing behavior and lamp states without requiring exact synchronization to particular source frames.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Traffic Officer Station and Arm Gesture",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP135",
+          "quota_group": "D3",
+          "criterion": "During 2.25–7.75s, a standing officer in high-visibility yellow-green upper-body clothing remains at a planted-foot post between the oncoming lane and central emergency SUV, image-left of that SUV, without walking into or across the ego lane. During 6.5–7.5s, he faces the approaching recording vehicle and raises his anatomical right arm, on his body's image-left, from waist/chest level to shoulder/head height. During 7.5–7.85s, he has no handheld STOP/SLOW paddle or sign and lowers that arm toward waist level. As ego passes, the officer is progressively cropped by the left image edge; complete disappearance before the end of the clip is not required.",
+          "time_scope": {
+            "start_s": 2.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Route and Same-Direction Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP136",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, the recording vehicle advances continuously along the main road, past the cone taper, right-hand side-road mouth, and officer, while remaining within the open right-hand lane between the left incident/cone boundary and right curb/edge line. It does not stop, reverse, turn into the side road, or swerve into the closed inner lane or opposing corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP137",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, the lead dark SUV travels continuously ahead of ego along the main road through the side-road intersection and incident zone, without stopping, reversing, or turning onto the side road. During 1.0–5.0s, it stays near the center of the open lane without a pronounced weave toward the cones or white boundary. During 4.0–7.958333s, its separation from ego increases.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP138",
+          "quota_group": "D2",
+          "criterion": "During 0.0–7.0s, both rear-corner tail lamps of the lead dark SUV remain continuously illuminated red.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP139",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333s, a blue-backed box-bodied commercial truck is farther ahead of the lead dark SUV in the same-direction corridor, traveling continuously away from the camera along the gently right-curving main road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP140",
+          "quota_group": "S1",
+          "criterion": "During 0.0–4.0s, at least one additional distant same-direction passenger vehicle with illuminated red rear lamps is present ahead of the immediate lead dark SUV, distinct from the blue-backed commercial truck.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Waiting Red Sedan at the Side-Road Mouth",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP141",
+          "quota_group": "D1",
+          "criterion": "The burgundy/red sedan remains stationary at the right-hand side-road threshold during 0.0–7.0s, without moving along the apron or entering ego's lane. During 0.0–5.0s, it faces along the side road toward the main roadway, seen in left-facing profile. During the late pass, its entire body is visible at 5.5s, its rear is already cropped by the right image edge at 6.0s, and progressively more of its body is cropped toward 7.0s as ego moves past.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP142",
+          "quota_group": "D2",
+          "criterion": "During 0.0–6.8s, the waiting burgundy/red sedan's front headlamp and rear tail lamp on the camera-visible side remain illuminated during their respective visible intervals, with red light from the rear lamp.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Oncoming Queue, Passes, and Visibility",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP143",
+          "quota_group": "S6",
+          "criterion": "During 0.75–2.25s, the opposing stream is ordered from nearest to farthest as a dark pickup, gray-blue crossover, white utility van, then reddish crossover SUV. During 5.5–6.25s, a fifth dark passenger car follows longitudinally behind the reddish crossover. These are distinct main-road vehicles; the reddish crossover is not the red sedan waiting at the right-side road mouth.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP144",
+          "quota_group": "D1",
+          "criterion": "During 0.0–2.5s, the first oncoming vehicle, a dark pickup, advances continuously toward the camera and exits completely through the left side of the image within 2.0–2.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP145",
+          "quota_group": "D1",
+          "criterion": "During 1.0–4.25s, the second oncoming vehicle, a gray-blue crossover SUV following the pickup, advances continuously toward the camera and exits completely through the left side of the image within 3.5–4.25s.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP146",
+          "quota_group": "S6",
+          "criterion": "During their visible intervals within 0.0–3.958333s, the first dark pickup and second gray-blue crossover stay in the active opposing corridor on the image-left/oncoming side of the yellow center division and central Keep Right assembly. They do not cross into the closed same-direction inner lane or travel along the central sign’s division.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.958333
+          }
+        },
+        {
+          "id": "CP147",
+          "quota_group": "D1",
+          "criterion": "During 1.0–6.5s, the third oncoming vehicle, a white utility van with a roof ladder rack, travels continuously toward the camera within the opposing lane and exits completely through the left image edge within 5.75–6.5s.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP148",
+          "quota_group": "D1",
+          "criterion": "During 6.25–7.5s, the fourth oncoming vehicle, a reddish crossover SUV, advances toward the camera past the central Keep Right sign and officer. It remains visible in the opposing corridor image-left of the central emergency SUV continuously from 6.25s through at least 7.25s.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP149",
+          "quota_group": "D2",
+          "criterion": "During 5.0–7.5s, the fourth oncoming reddish crossover SUV's front headlights remain illuminated while their faces are visible.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP150",
+          "quota_group": "D1",
+          "criterion": "During 6.0–7.958333s, the fifth oncoming dark passenger car behind the reddish crossover advances continuously toward the camera in the opposing corridor, rather than stopping or moving away. During 7.3–7.958333s, it remains partly exposed in the opposing corridor image-left of the central emergency SUV. An exposed portion of its front/grille and at least one lit headlamp remain visible through the final frame, while the nearer SUV overlaps and partially obscures the car's image-right front.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

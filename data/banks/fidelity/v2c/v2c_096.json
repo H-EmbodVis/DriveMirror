@@ -1,0 +1,394 @@
+{
+  "case_id": "v2c_096",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Nighttime and Wet-Road Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00s, the scene has a pitch-dark nighttime sky and rain-soaked, specular asphalt under localized artificial illumination from the left-side streetlights and the recording vehicle's forward headlights.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Across 0.00s–7.958333s, the camera uses the supplied f-theta projection and polynomial coefficients, preserves the 1280×720 proportions and calibrated principal point (639.7354736666666, 499.1928303333333) under uniform scaling, and maintains the supplied column-vector camera_to_ego transform. The transform uses Blender camera axes, looking along local −Z with local +Y up, and places the camera approximately 1.832 m forward, −0.057 m laterally and 1.279 m above the rear-axle road-surface origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Recording Vehicle Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Across 0.00s–7.958333s, the recording vehicle and camera rig maintain consistent support relative to the local road, with approximately 1.28 m camera elevation above the asphalt, without floating or sinking, and with upright roll and pitch aligned to the road surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Geometric Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Across 0.00s–7.958333s, no clearly visible unintended solid-body interpenetration occurs among the recording vehicle, road, roadside structures and vegetation volumes. The vehicle clears walls, poles, signs and buildings; rigid structures do not intersect one another; and bushes or hedges do not protrude through solid masonry wall or building faces. Ordinary occlusion, screen-space overlap, natural foliage overhang, foliage occupying open fence gaps and normal ground contact are not solid-body interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Recording Vehicle Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B07",
+          "criterion": "Across 0.00s–7.958333s, the recording vehicle's world position, yaw/pitch/roll and rig scale evolve continuously between consecutive frames without teleportation, positional jumps, angular snaps, abrupt horizon jitter or scale glitches.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Static World Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B08",
+          "criterion": "Across 0.00s–7.958333s, the road, verges, walls, gates, buildings, silos, poles, wires, signs and vegetation remain anchored in world coordinates with persistent geometry. Their apparent movement or visibility changes arise from camera travel, occlusion and illumination rather than drifting, moving with the camera or unexplained existence toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Corridor Occupancy and Temporary Obstructions",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00s–7.958333s, the visible carriageway, roadside accesses and immediate verges contain no additional traffic participants beyond the recording vehicle: no parked or moving motor vehicles, pedestrians, cyclists or two-wheelers, including in the lightning-illuminated reference frames.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP008",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00s–7.958333s, the paved carriageway, immediate grass verges and right residential driveway apron are free of temporary obstacles such as cones, work-zone barrels, movable barriers, wheeled bins, fallen tree limbs and storm debris.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Main-Road Geometry and Left Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00s–7.958333s, the main road is one narrow, continuous, undivided asphalt carriageway at local ground level, bordered closely by verges and roadside boundaries. Paved space remains to the left of the ego vehicle's right-side path. There is no raised median or central barrier, bridge or underpass, major cross-road, Y-fork, ramp or roundabout in the visible corridor. The small lateral accesses leave the main through-route continuous.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "The main-road edges curve gently left beside the initial left building and right residential frontage in the opening part of the clip, become predominantly straight through the middle corridor, and show a gentle rightward bend ahead beyond the left-side signs in the final views, particularly 6.50s–7.958333s. The distant bend remains ahead at the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During 5.75s–7.958333s, a pale lateral paved access or turnout breaks the left grass verge immediately before or beside the two-post rectangular sign and joins the main asphalt road flush and openly, rather than being sealed by uninterrupted grass, curb or wall.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Unmarked Pavement and Central Paving Seam",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00s–7.958333s, the wet asphalt is unpainted, with no centerlines, lane dividers, edge stripes, shoulder hatching, stop lines, crosswalks, arrows or road text. Its visible longitudinal division is a dark asphalt paving joint or crown seam near the carriageway middle, not a painted line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Unsignalized Corridor",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00s–7.958333s, the road corridor, roadside accesses and verges contain no vehicle or pedestrian signal heads, traffic-signal poles or overhead signal arms/gantries, pedestrian push-button posts or flashing warning beacons.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Roadside Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S4",
+          "criterion": "During 4.25s–7.958333s, a rectangular sign remains ahead on the left verge, clearly resolved from 5.50s. During 6.00s–7.958333s, its broad blank grey-green reverse faces the approaching camera and is supported by two pale vertical posts in an open inner-shoulder clearing in front of the shrubs, with the board and both posts unobstructed by foliage. During 5.50s–7.958333s, it lies longitudinally between the fourth and fifth left streetlights.",
+          "time_scope": {
+            "start_s": 4.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "During 5.50s–7.958333s, a smaller single-post sign assembly is visible farther along the left shoulder than the rectangular board, beyond the fifth left streetlight in the direction of travel. It presents the pale reverse of an apex-up triangular sign to the approaching camera, with a small rectangular auxiliary plate immediately below, clearly resolved at the end of the clip at 7.958333s.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00s–7.958333s, the visible corridor contains no additional overhead highway-sign gantries, cantilever destination boards, bridge-mounted direction signs, or clearly resolved front-facing speed-limit, stop/yield or colored regulatory/warning signs directed toward the recording vehicle. The appearance of the two left-side reverse-face assemblies—the two-post rectangular sign and the farther single-post triangular sign with a small rectangular plate below—is excluded from this additional-sign inventory.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Roadside Edges, Boundaries and Vegetation",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "During the opening residential section, approximately 0.00s–2.50s, a narrow pale paved gutter or drainage strip borders the right asphalt edge. Along the grass-bordered left stretches, the asphalt meets a soft grass shoulder without a continuous raised curb or pale constructed gutter ribbon. Neither side has a broad raised pedestrian sidewalk. The late left paved access beside the two-post rectangular sign is an exception to the grass-edge treatment, with its existence and road connection excluded from this assessment. The later right retaining edge beyond the residential frontage and its narrow irregular margin are also excluded from this assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "During approximately 0.00s–0.666667s, dense trees and overhanging foliage enclose the initial right roadside above the pale drainage margin. Grass and low bushes dominate the immediate near-right foreground, while portions of a low rough boundary are visible farther ahead. Vegetation obscures the near boundary's construction, so a particular hidden fence type, material or fully exposed wall face is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.666667
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S5",
+          "criterion": "Beside the right two-story house, most clearly around 1.00s–2.33s, a low masonry frontage wall with spaced substantial piers and dark upper railing or fence panels steps back to form a recessed gated entrance. A light paved apron joins this recess to the right edge of the main asphalt road, and a closed dark barred gate stands between the entrance piers. The opening serves the enclosed property rather than continuing as an open through-street. The frontage and entrance move out of view as the ego passes during the opening approximately 2.7 seconds.",
+          "time_scope": {
+            "start_s": 0.666667,
+            "end_s": 2.875
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "Beyond the right residential frontage, from approximately 2.67s to the end, the roadside remains raised and densely vegetated, with grass, low plants and overlapping broadleaf tree crowns above a low, rough, approximately continuous retaining face. The pale mottled face is partly exposed in the headlights, especially in the later views, with vegetation covering portions of its top and base. A narrow irregular drainage or edge strip lies between it and the asphalt; this is not a broad sidewalk or a wholly flat open grass verge. Exact masonry or other substrate is not specified.",
+          "time_scope": {
+            "start_s": 2.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "During 0.333333s–7.958333s, low shrubs and scattered deciduous trees occupy the left roadside behind the grass shoulder and streetlight row, remaining clear of the paved carriageway. During 3.25s–7.00s, a continuous low boundary follows the outer verge behind the pole bases, leaving open grass on the roadward side. The boundary has a roughly even top and vegetation on and around its continuous face, without conspicuous pale stepped blocks. This describes visible form and vegetation, not a required underlying material or uniformly dark coloration. During 6.00s–7.666667s, its termination is visible at the fourth streetlight encountered along the vehicle's route, before the rectangular-sign clearing.",
+          "time_scope": {
+            "start_s": 0.333333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Buildings and Industrial Complex",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "During 0.00s–0.25s, a small pale single-story building stands immediately beside the left road verge, with a projecting flat roof eave and dark rectangular road-facing windows. Its longitudinal extent near the starting viewpoint makes it exit the left image edge by 0.375s, exposing open grass. In the initial 0.00s–1.00s layout, it is closer than the first left streetlight and leaves view before that light passes overhead.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "During 0.666667s–2.00s, a pale two-story residential house stands on the right set back behind the roadside boundary. During 0.833333s–2.25s, its facade has rectangular windows on both stories beneath a flat/parapet roofline, with the road-facing windows dark and unlit. During 1.00s–2.333333s, the foreground wall and foliage partially occlude the lower facade while the upper story remains visible above them. The house passes out of the right image edge by 2.50s.",
+          "time_scope": {
+            "start_s": 0.666667,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "In the bright storm views around 3.00s–4.08s, the industrial complex beyond the left verge shows two prominent cylindrical silos with sloping conical caps and a narrow elevated framework between them. Low roofed structures and foreground foliage partly hide their lower sections, while the upper bodies and caps rise above them. The framework's mechanical function and unseen construction are not specified.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 4.083333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Lighting and Overhead Utilities",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00s–7.958333s, tall lit streetlights with arms extending over the road form a row along the left verge, illuminating the wet asphalt; there is no matching right-side row. Four nearby luminaire heads successively leave the upper-left view as the ego advances, around 1s, 3s, 5.5s and 7.5s. The first has one visible upright shaft; the second lamp-bearing shaft is seen near a slender inclined member whose connection is unresolved. Near the fourth lamp a separate unlit upright stands farther along the verge before the rectangular board. At least three lit lamps continue ahead beyond that board in the final views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "During the bright storm views around 3.00s–4.08s, several overhead wires or cables run along the left side of the road in longitudinal, gently sagging spans, silhouetted against the bright clouded sky. Their perspective convergence follows the roadside corridor. Exact crossarm shapes, cable count and attachment to nearby lamp supports are not resolved requirements.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 4.083333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Recording Vehicle Through-Route Motion",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.00s–7.958333s, the recording vehicle continues forward on the right-hand portion of the main paved carriageway without stopping, reversing or departing onto the verge. It follows the road past the right residential entrance during the opening approximately 2.7 seconds. In the final portion it approaches the left sign-side access while continuing along the main road; the left opening is still ahead-left in the last frame, and no completed passage of that opening or turn into it is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Recording Vehicle Headlight Illumination",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.00s–7.958333s, the recording vehicle's forward headlights remain on, illuminating the wet foreground asphalt and producing vehicle-following lateral spill that sweeps across the right-side bushes, wall/gate frontage, verge and low overhanging foliage as the vehicle advances.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Storm Illumination and Rain-Related Visibility",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP077",
+          "quota_group": "D3",
+          "criterion": "The dark nighttime scene undergoes a pronounced lightning-illumination episode around 3.0s–4.2s: the clouded sky brightens broadly, branching lightning is visible across the left and central sky in the middle of that interval, and distant silos, wires and trees become temporarily clearer before fading back toward darkness. A weaker sky glow is also visible through the right trees around 5.0s–5.2s. These are temporary changes in illumination, while the scene remains nighttime and the roadside structures persist.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "D3",
+          "criterion": "Across the rainy sequence, illuminated rain streaks and water on the windshield intermittently veil or distort the view, especially around the streetlights. A windshield wiper repeatedly sweeps through the near foreground and withdraws, producing temporary blade occlusion and changing water smears while the road remains visible between sweeps. Preserve this recurring clearing behavior without prescribing an exact sweep count, droplet pattern or blade trajectory.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "case_id": "v2c_032",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Opening Nighttime Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, a dark nighttime sky is visible between roadside buildings and trees. Streetlamps, vehicle headlights, and tail lights illuminate the dry asphalt and curbside yellow school buses, with no falling rain.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, implement the supplied f-theta polynomial fisheye calibration on a 16:9 grid: 1280×720 or a uniformly scaled equivalent, with correspondingly scaled off-center principal point cx=636.459, cy=507.918 and matching radial polynomial coefficients. Use the supplied 4×4 camera_to_ego transform, including translation [2.157, -0.012, 1.609] m and the specified 3×3 rotation relative to the ego rear-axle road-surface origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the ego origin remains supported on the local road surface without floating or sinking, maintaining approximately 1.61 m camera height above the local asphalt and an upright roll/pitch attitude aligned with the local road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, all scene participants and roadside structures remain free of unintended solid-body interpenetration, including the ego bounding volume, ambulance, curbside and yard school buses, parked passenger vehicles, pedestrian, refuse pile, raised stone curbs, scaffolding posts, yard fence, and building facades. Normal tire-to-road and foot-to-sidewalk support is excluded from this interpenetration assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, every present on-street motor vehicle—the ambulance, left- and right-curb school buses, and right-curb passenger vehicles—has both front and rear tires supported on the local asphalt without floating or sinking. This covers at least five passenger vehicles and the sixth if present.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP006",
+          "quota_group": "B05",
+          "criterion": "From 5.5s to 7.0s, each planted stance foot of the walking left-sidewalk pedestrian rests flush on the raised sidewalk surface without floating above or sinking beneath it.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Ambulance Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During the ambulance's forward-travel phase within 0.0s–6.0s, its wheels rotate forward about their lateral axles relative to the body, consistently with forward translation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0s–7.958333s, the ego vehicle's world position and 3D orientation evolve smoothly and continuously along the forward corridor without teleportation, sudden position jumps, or abrupt angular snaps. Throughout that same full interval, the lead ambulance maintains continuous world position and 3D orientation and fixed physical 3D scale, without teleportation, angular snaps, or sudden rescaling. During their visible intervals within the clip, the left-sidewalk pedestrian and all rendered parked school buses and passenger vehicles likewise maintain continuous world positions and orientations and fixed physical 3D scales, without teleportation, orientation snaps, or unexplained rescaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Scene World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, the asphalt, raised curbs, both sidewalks, roadside buildings, right-side overhead scaffolding, and rendered roadside fences or walls remain rigidly fixed in world coordinates without drifting, sliding, or unexplained visibility popping or toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "School-Bus Parking Layout and Curbside Gaps",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S1",
+          "criterion": "Four principal yellow school buses are encountered in order along the left roadway curb: the foreground bus at the opening; the next bus beyond the refuse-bag gap; the bus beyond the recessed yard entrance; and the farther bus at the final narrow section. They form one stationary, single-file curbside row on the roadway, with long axes roughly parallel to the curb and fronts pointing along ego travel. Their rear faces and corridor-facing right flanks become exposed as ego approaches and passes. The third bus has mirror hardware attached near its nose, distinct from a pedestrian or freestanding signpost.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S1",
+          "criterion": "Two principal yellow school buses bound the right-curb passenger-vehicle row: one at the opening foreground and one farther ahead beyond the passenger vehicles. Both remain parked on the roadway beside the right curb, roughly parallel to it, with fronts pointing along ego travel, rear faces toward the approaching ego, and left flanks facing the travel corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S1",
+          "criterion": "Around 2.9s–3.1s, two distinct yellow school-bus fronts are exposed side-by-side inside the recessed left-side off-street yard. Their hoods and windshields face outward toward the street; they remain in the yard, separate from the curb-parallel row. Partial occlusion and clipping are allowed as ego passes the opening.",
+          "time_scope": {
+            "start_s": 2.875,
+            "end_s": 3.125
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S1",
+          "criterion": "From 0.0s to 1.4s, a pile of dark refuse bags is visibly exposed in the left-curb gap between the front of the opening left bus and the rear of the second left bus.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Right-Curb Passenger-Vehicle Row",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "Between the two principal right-curb school buses, six distinct passenger vehicles form a stationary single-file row on the roadway beside the curb. In the order ego passes them, they are a gray/silver minivan, a black/dark SUV, a dark minivan/passenger van, a white SUV, a silver minivan, and a dark burgundy/maroon SUV. They are roughly parallel to the curb, with fronts pointing along ego travel and rears toward the approaching camera. Their changing image positions come from ego passing.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Lead Ambulance and Final Bottleneck",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, one recognizable white box-type ambulance with paired rear doors is ahead of ego in the central travel corridor, with its rear facing the approaching camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "The ambulance ahead of ego advances along the central corridor during the opening and middle portion, including continued forward progress while approaching the farther curbside bus pair around 2.0s–4.5s. Its motion diminishes near that pair; during approximately 6.0s–7.958333s it is stopped or moving very slowly while ego closes behind it. It does not turn into the yard, join curb parking, or change to a separate lane. The exact stopping instant and a distinction between a full stop and slight late creep are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S6",
+          "criterion": "During approximately 5.5s–7.958333s, the ambulance occupies the passage between the fourth principal left-curb school bus and the forward right-curb school bus. Their long bodies flank it on both sides and restrict lateral clearance; the three vehicles need not have aligned rear bumpers.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D2",
+          "criterion": "The ambulance shows illuminated red lower rear lamps throughout the visible approach. In the clearer 7.0s–7.958333s rear views, the central high-mounted red lamp and five small roof-edge red clearance lamps are also illuminated. Distinguish these small bright emitters from the larger upper rectangular emergency-lamp faces, which appear comparatively subdued, dark or reflective at 3.5s–4.0s and 7.5s–7.958333s. No emergency-lamp flash cadence or state outside those two intervals is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S4",
+          "criterion": "From 7.0s to 7.958333s, the paired ambulance rear-door panels show two pale Star-of-Life outlines on dark reddish patches. A red horizontal stripe carries 'AMBULANCE', with red 'KEEP' on the pale outer panel to the left and 'BACK' on the pale outer panel to the right. Preserve this medical/safety graphic layout without requiring an exact fleet number or a precise intrinsic shade for the dark patches.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Road Topology, Sidewalk Borders, and Yard Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP050",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the central paved corridor between the parked vehicle rows is physically undivided, without a raised median, physical barrier, bollard row, or traffic island. From 0.0s to 7.0s, the exposed frontage on both sides between the opening and forward school buses is continuous mid-block frontage without a public cross-street intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "S2",
+          "criterion": "A recessed off-street yard with a green roadside fence lies on the left between the opening brick frontage and a white end wall. As ego passes around 2.75s–3.25s, an opening between the second and third left-curb buses exposes paved access from the street across the sidewalk frontage into this yard. Treat it as a local yard entrance rather than a public cross street; the exact curb height and apron slope are not specified.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S6",
+          "criterion": "Throughout the clip, no additional moving motor vehicle intervenes between ego and the ambulance in the visible central passage, and no opposing vehicle passes ego there. This concerns traffic occupancy of the visible passage; it does not establish the street's legal one-way status or an unseen opposing lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "S5",
+          "criterion": "Raised curb and paved pedestrian-sidewalk borders run along both visible roadway edges: on the left between the buses and building frontage, and on the right beside the parked vehicles and beneath the scaffolding. Do not require an uninterrupted raised curb across the left yard entrance between the second and third buses; the yard access connection itself is outside this border assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Unmarked Road Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP051",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the exposed asphalt of the central travel corridor up to the ambulance rear has no painted solid or dashed longitudinal centerline, lane divider, transverse crosswalk stripes, or stop line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Building Frontages and Right-Side Scaffolding",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP057",
+          "quota_group": "S5",
+          "criterion": "The left frontage progresses from a brown brick building with pale trim near the opening, to a white end wall with a dark green lower band beyond the recessed yard around 2.0s–3.5s. Beyond it, a taller brick frontage with tall recessed window bays stands behind the third curbside bus, followed by a separate lower brick facade with several levels of windows behind the fourth bus in the late views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.2
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "S5",
+          "criterion": "Tall multi-story brick frontage with large gridded windows lines the right side. A projecting brown entrance canopy stands just before the overhead sidewalk scaffolding and is clear around 2.5s–4.0s. Its slender upright supports stand on the sidewalk behind the parked passenger-vehicle row; they are building/canopy structure rather than freestanding traffic-sign poles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "S5",
+          "criterion": "From 2.5s to 7.0s, a post-supported overhead sidewalk scaffolding/shed, with illuminated underside lights and green/white protective screening, covers the right sidewalk beside the forward parked passenger vehicles and second right-curb school bus.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Sidewalk Fixtures and Opening Tree Canopy",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP064",
+          "quota_group": "S5",
+          "criterion": "From 5.6s to 6.3s, a fire hydrant stands near the curb edge on the raised left sidewalk in the gap between the third and fourth left-curb school buses.",
+          "time_scope": {
+            "start_s": 5.6,
+            "end_s": 6.3
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "S5",
+          "criterion": "From 0.0s to 7.0s, illuminated white overhead streetlamps on bent-arm poles line the corridor, including the prominent left-side pole and luminaire near the second left-curb bus at 0.0s–2.8s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "S5",
+          "criterion": "From 0.0s to 0.8s, a large deciduous tree on the right sidewalk beside the opening right-curb bus has a broad branch-and-foliage canopy overarching the roadway across the upper-center and upper-right sky.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Distant Traffic Signals",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP069",
+          "quota_group": "S3",
+          "criterion": "From 3.0s to 6.5s, two elevated distant signal indications are visible beyond the ambulance, one to the upper left of its corridor and one to the upper right. The left appears higher in the image against the left frontage; the right lies near the right-side streetlamp poles. Their emitting faces are visible from ego and distinct from ambulance lamps. Exact head shape, backplate color, facing axis, shared-pole mounting and controlled approach are not specified.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D2",
+          "criterion": "From 3.0s to 6.5s, the distant traffic signals beyond the ambulance, to the upper left and upper right of its corridor, remain steadily red throughout their visible interval, without changing to green or yellow or turning off.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Roadside Signs, Supports, and Folded Bus Stop Arms",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S4",
+          "criterion": "The opening right-curb bus has two folded octagonal stop-sign arms stowed flat against its corridor-facing left side: a rear arm visible at 0.0s–0.125s and a forward arm at 0.8s–1.15s. Their red or muted-red faces contrast with the yellow body, and the forward arm bears white 'STOP' lettering. At 6.75s–7.625s, the forward right-curb bus's folded rear left-side octagonal stop arm has a reddish-orange, rust-red, or red-toned face visibly distinct from its yellow body.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.625
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "S4",
+          "criterion": "From 0.5s to 7.0s, neither exposed sidewalk segment between its opening and forward school buses contains a freestanding roadside octagonal stop sign or triangular yield sign facing through traffic.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "S4",
+          "criterion": "From 3.5s to 5.2s, a small rectangular red-and-white sign is mounted on a street-side vertical scaffolding post near the right curb in the gap between the silver minivan and dark burgundy SUV. Its marked face is visible obliquely from the ego approach. Exact words, numbers, units, arrows and regulatory applicability are not specified.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.2
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "S4",
+          "criterion": "In the later views from about 4.0s to the end, a small yellow marked panel is visible high on the right frontage beyond the scaffolding. At 5.0s it appears above the forward right bus roofline; at 6.0s it lies image-left of that bus. Its marked face is seen obliquely. Exact inscription, sign class, mounting construction and traffic-control applicability are not specified.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Ego Corridor Progression and Final Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "Ego travels forward along the central corridor behind the ambulance without turning into the yard, entering curb parking, reversing or overtaking. It passes the opening bus fronts first, then the second and third left buses alongside the right passenger-vehicle row, and finally enters between the fourth left and forward right buses. The final approach slows while ego continues closing the gap behind the ambulance. The ambulance's own motion is outside this ego-motion assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Left-Sidewalk Pedestrian",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP080",
+          "quota_group": "S1",
+          "criterion": "During approximately 5.5s–6.875s, one dark-clothed pedestrian is visible on the raised left sidewalk in the gap between the third and fourth principal curbside buses. The pedestrian is separate from the third bus's nose-mounted mirror hardware. Around 5.75s–6.0s, the person stands or steps on the building side of the curbside hydrant's longitudinal line, with pale sidewalk visible between the feet and the frontage. Count visible people, without asserting that no one exists behind occluders or outside the view.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 6.875
+          }
+        },
+        {
+          "id": "CP082",
+          "quota_group": "D3",
+          "criterion": "During the visible walking interval around 5.5s–7.0s, the pedestrian advances toward the approaching ego, opposite ego travel, with changing leg and foot poses. The observed path stays along the raised left sidewalk and does not enter the roadway. Throughout the clip, no pedestrian occupies the visible central roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

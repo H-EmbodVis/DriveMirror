@@ -1,0 +1,393 @@
+{
+  "case_id": "it2c_015",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described drive, keep the ego rig supported relative to the local road without unsupported floating, sinking or overturning, using the supplied rear-axle-projection origin convention rather than requiring a constant world elevation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.5 seconds, the recording vehicle travels steadily forward at a moderate city speed through a narrow construction passage on a wooded road.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle maintains a moderate city speed and begins a clear rightward lane change while leaving the temporary constriction.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues at a steady moderate city speed and steers gently back left while passing the white utility truck, becoming aligned with the right-hand lane at about 7 seconds before continuing straight."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid structures must avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration, but intended assembly does not exempt accidental self-interpenetration. Ordinary image occlusion is not penetration; harmless mesh overlap, hidden contact or insufficient evidence alone must not establish an error. Distinguish source-supported real collision events from persistent passage through solid bodies caused by modeling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every eligible normal-travel phase, all applicable non-ego vehicles and two-wheelers must remain supported by their corresponding local travel surfaces, including slopes, without evident floating or sinking. This does not require parked or waiting participants to move.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The facing cars remain closely spaced and appear to be waiting or creeping only very slowly, without a clear forward departure.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable motion intervals, the ego viewpoint and moving participants must avoid unsupported position or pose jumps, teleportation, sudden physical rescaling and inconsistent resets across occlusion. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "During each source-fixed interval, scenery and fixed worksite equipment must remain fixed in world coordinates, with apparent movement and visibility changes explained by the camera and ordinary occlusion rather than world drift, camera attachment or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing.\n\nText: Across the pavement, the large pale construction machine stands motionless on broad tracks, with heavy raised mechanical sections and bundled hoses."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Road Passage and Continuation",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, a single narrow, nearly straight construction passage runs between close white concrete barriers through wooded banks. Brown screening rises over the right barrier, while the left concrete barrier transitions to orange modular barriers.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central narrow asphalt corridor, close white barriers, brown screen along the right, orange barrier continuation on the left, and wooded banks enclosing both sides."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During the exit at about 2.5–5.5 seconds, the construction channel connects directly to the continuing two-way road with one lane in each direction, rather than terminating or feeding an intervening junction.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The road leads almost straight ahead through the work area rather than meeting a junction.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle maintains a moderate city speed and begins a clear rightward lane change while leaving the temporary constriction.\n\nText: The opening reveals a two-way road with a lane in each direction, worn yellow center markings, raised reflectors, white edge lines, and large white direction arrows."
+        },
+        {
+          "id": "CP011",
+          "criterion": "By about 6.5 seconds and through the final approach, the road beyond the parked red car visibly bends right around the projecting wooded bank, with the bank inside the bend and trees and terrain hiding the farther continuation.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: By about 6.5 seconds, the roadway beyond the parked red car can be seen bending right around the projecting wooded bank. The right bank and nearby pale roadside markers lie on the inside of the visible bend, while trees and the bank hide the farther continuation.\n\nText: The recording vehicle is still traveling forward in the right-hand lane toward the upcoming right-hand bend when the recording ends."
+        },
+        {
+          "id": "CP_db0b1cf9bb63ac4cad4f3545",
+          "criterion": "During the final approach at about 5.5–8 seconds, the right-hand travel lane remains physically clear for the recording vehicle. Tree trunks and other fixed roadside objects stay outside the usable lane between the center markings and the right shoulder.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Sunlit treetops and patches of blue sky remain above the shaded corridor, and the recording vehicle's lane stays clear.\n\nText: Double yellow centerlines clearly separate the opposing lane across the dry, shaded pavement, and a thin white edge line borders the narrow rough shoulder on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Lane Markings: Extents, Direction and Worn Condition",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, the thin white line along the left side of the available construction pavement has a visible near endpoint, leaving unmarked exposed asphalt nearer the camera; it does not continue through that exposed foreground.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-central exposed asphalt: the thin white line ends before a visible unmarked foreground patch above the hood occlusion."
+        },
+        {
+          "id": "CP_fecbc1d96567da9c6ac9bb32",
+          "criterion": "At the opening during about 2.5–5.5 seconds, yellow center markings separate the two traffic directions across the crossover area. During about 5.5–8 seconds, double yellow centerlines bound ego's right-hand lane on the left, and a thin white edge line bounds it beside the rough shoulder on the right.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The opening reveals a two-way road with a lane in each direction, worn yellow center markings, raised reflectors, white edge lines, and large white direction arrows.\n\nText: By about 4.5 seconds, the recording vehicle has moved diagonally right across the worn yellow center markings into the lane carrying the forward-pointing arrow, before reaching the start of the divider posts.\n\nText: Double yellow centerlines clearly separate the opposing lane across the dry, shaded pavement, and a thin white edge line borders the narrow rough shoulder on the right."
+        },
+        {
+          "id": "CP038",
+          "criterion": "At the opening during about 2.5-5.5 seconds, the yellow center markings read as worn, with faded broken segments and raised reflectors along them, and pale dusty patches mark the asphalt around the end of the construction passage.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The opening reveals a two-way road with a lane in each direction, worn yellow center markings, raised reflectors, white edge lines, and large white direction arrows.\n\nText: Pale dusty patches mark the asphalt around the end of the construction passage."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At the opening during about 2.5–5.5 seconds, large recognizable white arrows belong to their respective lanes: the opposing-lane arrow points toward the approaching ego vehicle, while the right-hand-lane arrow points forward along ego travel.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The opening reveals a two-way road with a lane in each direction, worn yellow center markings, raised reflectors, white edge lines, and large white direction arrows.\n\nText: The arrow in the opposing lane points back toward the recording vehicle, while the arrow in the right-hand lane points forward."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 2.5–5.5 seconds, a broad white stop line crosses only the opposing lane immediately in front of the facing white utility truck, leaving the right-hand travel lane outside its span.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A broad white stop line crosses only the opposing lane immediately in front of the white utility truck."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Construction-Exit Traffic Signs and Overhead Control Hardware",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "On the closer approach during about 2.5–5.5 seconds, the white sign on the left presents readable KEEP RIGHT text and a right-pointing arrow above a larger black symbol directing traffic around the right side of an obstruction.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A white sign on the left reads \"KEEP RIGHT\", with a right-pointing arrow above a larger black symbol directing traffic around the right side of an obstruction."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 2.5–5.5 seconds, farther along the left shoulder than KEEP RIGHT, a red-and-white DO NOT ENTER sign is mounted above a red WRONG WAY panel, with the two messages readable on approach.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A white sign on the left reads \"KEEP RIGHT\", with a right-pointing arrow above a larger black symbol directing traffic around the right side of an obstruction. Farther along the left shoulder, a red and white sign reads \"DO NOT ENTER\", above a red panel reading \"WRONG WAY\"."
+        },
+        {
+          "id": "CP_7b890a2b75cc3431125128c7",
+          "criterion": "Across 0-5.5 seconds the wooden roadside poles carry the overhead work-zone installation: rectangular signal housings with gray backs on projecting arms on both sides of the construction passage, including above the right screening, together with suspended overhead cable runs, and during the exit approach the nearby housings remain visible from behind above the left shoulder.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Wooden poles carry overhead cables and rectangular signal housings on projecting arms; the visible gray backs do not reveal a signal color.\n\nText: A small lamp on a projecting arm above the left shoulder glows pale yellow, while nearby rectangular signal housings remain visible from the back.\n\nFirst frame: Rectangular signal backs hang from projecting arms at the left worksite pole and above the brown screening on the right side of the passage."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Work-Zone Equipment Beside the Construction Boundaries",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "During the closer exit approach at about 2.5–5.5 seconds, the large pale machine on the left is recognizable by its broad tracked base and raised heavy mechanical sections with bundled hoses. Chain-link fencing continues behind it, on the side away from the road, not across its road-facing side.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Across the pavement, the large pale construction machine stands motionless on broad tracks, with heavy raised mechanical sections and bundled hoses. Rough, dusty ground and chain-link fencing continue behind the construction machine."
+        },
+        {
+          "id": "CP_73e3236f6280e4960972ce37",
+          "criterion": "During the construction-exit approach at about 2.5-5.5 seconds, the separate pale horizontal cylindrical tank (with the gray cabinet) stands along the left worksite fence on the road-away side, beside or behind the fence, and not in front of the fence on the road-facing strip.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A gray cabinet and a pale horizontal cylindrical tank stand beside and behind the left fence."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During the construction passage at about 0-2.5 seconds, an orange box-shaped machine with horizontal ventilation slots, a gray portable toilet with a pale rounded roof, and a bright yellow rectangular panel stand together behind the right-hand construction boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: An orange box-shaped machine with horizontal ventilation slots, a gray portable toilet with a pale rounded roof, and a bright yellow rectangular panel stand behind the right-hand construction boundary.\n\nFirst frame: Behind the brown screening on the right: orange vented box, gray portable toilet with pale rounded roof and bright yellow panel."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Temporary Delineator Furniture Along the Divider and Shoulders",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "During about 2.5–5.5 seconds, the right-hand passage lies between a short divider of orange flexible posts on dark bases on the opposing-traffic side and a separate row of orange posts on the right shoulder. The divider begins beyond the open crossover area across the worn yellow markings.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Orange flexible posts on dark bases form a short divider between the facing traffic and the right-hand lane. More orange posts line the right shoulder, where a fallen orange post lies beside the edge.\n\nText: By about 4.5 seconds, the recording vehicle has moved diagonally right across the worn yellow center markings into the lane carrying the forward-pointing arrow, before reaching the start of the divider posts."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 3.5-4.5 seconds, a fallen orange delineator post lies on the right gravel shoulder beside the white edge line, among the row of standing orange shoulder posts.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Orange flexible posts on dark bases form a short divider between the facing traffic and the right-hand lane. More orange posts line the right shoulder, where a fallen orange post lies beside the edge."
+        },
+        {
+          "id": "CP_i3_c8f806c6d6ef60bb3e8f",
+          "criterion": "During about 5.5-8 seconds, a few orange traffic cones with white bands stand among the receding work-zone items on the left side of the road: separate short, tapered cones at different spots along the left roadside, not just a single cone, and distinct from the tall cylindrical orange delineator posts of the divider.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The remaining work fencing, orange posts, a few orange cones with white bands, and disturbed earth recede on the left, while rocks, brown leaf litter, bare soil, low vegetation, and closely spaced tree trunks border the right shoulder.\n\nText: Orange flexible posts on dark bases form a short divider between the facing traffic and the right-hand lane.\n\nText: The remaining orange divider posts also fall behind on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Vehicle's Own Motion through the Construction Exit",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "During 0–about 2.5 seconds, ego advances through the channel initially aligned with the opposing lane and the distant facing white utility truck. Beginning around 2.5 seconds, it moves diagonally right across the worn yellow markings, reaching the forward-arrow lane by about 4.5 seconds and completing the crossover before the divider posts begin, so the posts lie to ego's left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "First frame: Distant facing white truck ahead between the construction boundaries, anchoring the initial travel direction.\n\nText: The recording vehicle continues toward the opening without stopping, initially aligned with the opposing lane of the wider road ahead.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle maintains a moderate city speed and begins a clear rightward lane change while leaving the temporary constriction. The initial path points toward the opposing lane and the facing white utility truck, rather than already following the right-hand lane.\n\nText: By about 4.5 seconds, the recording vehicle has moved diagonally right across the worn yellow center markings into the lane carrying the forward-pointing arrow, before reaching the start of the divider posts. The divider posts remain to the left of the recording vehicle as the white utility truck grows larger."
+        },
+        {
+          "id": "CP024",
+          "criterion": "After about 5 seconds, ego eases its steering back left, remains angled toward the right road edge around 5.5 seconds while drawing alongside the utility truck, and becomes aligned with the right-hand lane around 7 seconds before continuing straight.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: After about 5 seconds, the recording vehicle begins easing the steering back left, but the recording vehicle is still angled toward the right edge at about 5.5 seconds while drawing alongside the white utility truck.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues at a steady moderate city speed and steers gently back left while passing the white utility truck, becoming aligned with the right-hand lane at about 7 seconds before continuing straight."
+        },
+        {
+          "id": "CP034",
+          "criterion": "Across the whole 0-8 s drive the recording vehicle keeps a steady moderate city speed: it neither stops nor makes a marked speed change, including while leaving the constriction, crossing into the right-hand lane and passing the facing utility truck.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: the recording vehicle travels steadily forward at a moderate city speed through a narrow construction passage on a wooded road\n\nText: The recording vehicle neither stops nor makes a marked speed change.\n\nText: the recording vehicle continues at a steady moderate city speed and steers gently back left while passing the white utility truck"
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Facing Utility Truck and Queue Encounter",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "During the utility-truck pass in about 5.5-8 seconds, the truck's black work bed carries its stated working load: a recognizable pale tank and large coiled hose loops, visible on the left before the truck disappears.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The truck's pale tank, large loops of hose, silver storage boxes, and black work bed pass down the left side"
+        },
+        {
+          "id": "CP027",
+          "criterion": "During the closer approach around 4.5–5.5 seconds, the facing white utility truck stays behind the stop line in the opposing lane rather than departing across it.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The white utility truck stays behind the opposing stop line, with bright front lamps and amber roof markers illuminated."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During about 5.5–8 seconds, ego passes the white utility truck and then the dark blue compact sedan on the left, with both leaving view in that order. The closely spaced facing cars wait or creep only very slowly. At the final moment, the silver rounded crossover is the nearest facing vehicle still visible in the left foreground, with a separate dark crossover behind it in the opposing lane.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The truck's pale tank, large loops of hose, silver storage boxes, and black work bed pass down the left side, with a white bucket near the rear of the bed and amber side marker lights visible before the truck disappears.\n\nText: The dark blue compact sedan with illuminated headlights is next in the facing queue, followed by a silver rounded crossover with white front lights and a dark crossover with bright angular front lights. The facing cars remain closely spaced and appear to be waiting or creeping only very slowly, without a clear forward departure.\n\nText: The recording vehicle passes the dark blue sedan, bringing the front and then the side of the dark blue sedan close to the left edge before the dark blue sedan disappears near the end. The silver crossover becomes the nearest facing vehicle and remains visible in the left foreground at the final moment, with the dark crossover farther back in the opposing lane toward the distant opening."
+        },
+        {
+          "id": "CP029",
+          "criterion": "Preserve the facing-traffic illumination in its stated phases: during 0–about 2.5 seconds, the distant white truck has bright front lamps and smaller headlamp cues are visible beyond and to its left; around 4.5–5.5 seconds, the truck's visible front lamps and amber roof markers are illuminated; during 5.5–8 seconds, the blue sedan, silver crossover and dark crossover show illuminated front lamps as their fronts are revealed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white utility truck faces the recording vehicle in the distance, with bright front lamps visible between the construction boundaries. Small bright headlamps of further facing cars are already visible beyond and to the left of the white utility truck, although the distant car bodies are difficult to separate.\n\nFirst frame: Distant opening: bright front lamps on the white truck and smaller bright cues immediately beyond and to its image-left.\n\nText: The white utility truck stays behind the opposing stop line, with bright front lamps and amber roof markers illuminated.\n\nText: The dark blue compact sedan with illuminated headlights is next in the facing queue, followed by a silver rounded crossover with white front lights and a dark crossover with bright angular front lights."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Stationary Roadside Encounters",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "criterion": "The orange-vested worker initially stands behind the near-left concrete barrier beneath the blue CALL BOX sign, behind the upright pole on its red tripod-like stand with hands near the chest. The worker remains standing still, without walking or signaling, until ego's passage carries the worker out of view on the left within about the first half second.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0.5
+          },
+          "input_basis": "First frame: Near-left shoulder: orange-vested worker below CALL BOX, behind the concrete barrier and red tripod-supported upright pole.\n\nText: A construction worker wearing light-colored headwear, an orange high-visibility vest with yellow-green reflective bands, dark long sleeves, and light gray trousers stands on the dirt behind the near left concrete barrier, directly beneath a blue sign reading \"CALL BOX\".\n\nText: The construction worker stands directly behind an upright pole braced by a red tripod-like stand, with both hands raised near the chest; the exact hand-to-pole contact and headwear type are indistinct. The construction worker remains still without walking or signaling and leaves view on the left within about the first half second as the recording vehicle passes."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 2.5–5.5 seconds, the dark gray compact crossover remains parked off the travel lane on the right gravel shoulder, facing along ego travel, and disappears past the right edge as ego draws ahead.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The dark gray compact crossover is parked on the gravel, facing along the recording vehicle's direction of travel, with a rear hatch and tall red rear-light strips visible. The dark gray crossover remains stationary off the travel lane and disappears past the right edge as the recording vehicle draws ahead."
+        },
+        {
+          "id": "CP_8e98a342914237e6a2a729ca",
+          "criterion": "The red car is already faintly visible on the right shoulder beyond the facing white utility truck at time zero and remains parked against the wooded bank with its rear toward the recording vehicle for the whole clip; during about 5.5-8 seconds the recording vehicle approaches it and the recording ends before reaching the parked car or the upcoming right-hand bend.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The low red car with a dark roof remains parked beyond the white edge line, facing along the recording vehicle's direction of travel.\n\nText: The rear of the red car grows larger against the bank as the recording vehicle approaches, but the recording vehicle has not reached the red car before the end.\n\nText: The recording vehicle remains on the approach and has not reached the right-hand bend.\n\nText: A small red car is already faintly visible farther ahead on the right shoulder, beyond the white utility truck; the dark-red rear becomes clearer as the recording vehicle advances, and the red car remains parked against the wooded bank.\n\nFirst frame: Horizon band right of the facing truck: faint dark-red car rear above the cone/barrier line on the right shoulder."
+        }
+      ]
+    }
+  ]
+}

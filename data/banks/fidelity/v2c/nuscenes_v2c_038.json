@@ -1,0 +1,570 @@
+{
+  "case_id": "nuscenes_v2c_038",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Nighttime Lighting",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00s, the upper view has a dark nighttime sky, and artificial nighttime lighting illuminates the roadway environment rather than daylight or twilight.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.00–7.958333s, use the supplied 1280×720 pinhole intrinsics: fx=1013.133762, fy=1013.133762, cx=653.013616, cy=393.205653, allowing uniform resolution scaling. Directly apply the supplied 4×4 camera_to_ego matrix in Blender camera local axes (viewing along −Z, +Y up), without an additional optical-to-Blender axis flip. Relative to the rear-axle road-surface origin, the camera translation is approximately 1.701 m forward, 0.016 m left, and 1.511 m up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.00–7.958333s, the recording vehicle and camera rig maintain source-consistent support above the local road: the rear-axle origin lies on the road surface, the camera is approximately 1.511 m above local support, and pitch and roll remain stable, upright, and aligned with the local road grade.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.00–7.958333s, traffic participants maintain separate, non-penetrating 3D solid volumes, without unintended interpenetration with one another or with roadside and median structures, including black-and-white curbs, the green median railing, traffic-signal poles, and streetlamp posts.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.00–7.958333s, all applicable visible moving vehicles remain supported on their local paved road and slope, with front and rear axles on the pavement and no floating, sinking, or departure from the modeled road. Coverage includes the lead dark car, adjacent silver car, two preceding right-turning light cars, left-side bus, early oncoming bus, mid-clip opposing cars, and far-right opposing cars and buses.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rotation During Forward Travel",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During visible normal forward rolling phases within 0.00–7.958333s, the wheels rotate forward about their axles relative to their vehicle bodies. This applies to the lead dark car, adjacent silver car, two preceding right-turning cars, left-side transit bus, and opposing transit bus and passenger cars.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Participant Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.00–7.958333s, all applicable moving participants maintain continuous world-space positions and orientations and constant 3D body scale, without unsupported teleportation, spatial jumps, heading snaps, or scaling discontinuities. Include the ego vehicle, lead and silver cars, both preceding turning cars, early opposing bus and following road user, other opposing vehicles, and left-side bus.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.00–7.958333s, static road surfaces, black-and-white curbs, median railing, signal poles, traffic signs, tall streetlights, and the left service-station canopy remain fixed in world coordinates without drifting or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Topology, Boundaries, and Service-Station Forecourt",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "From 0.00–5.00s, the approach between the left black-and-white curb and raised central median has exactly three parallel same-direction lanes separated by two dashed white longitudinal dividers, with no fourth lane or third divider.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "From 0.00–7.40s, a continuous green vertical-bar metal railing stands on a raised alternating black-and-white median curb immediately right of the ego lane, terminating beside the near-right signal pole before the junction opening.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.4
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S2",
+          "criterion": "The junction has open paved branch connections: from 5.50–7.958333s, the near-side median ends to allow the right-turn lane to cross the opposing carriageway into the right-hand cross street; from 6.50–7.958333s, the left branch beyond the near-side crossing is open, with no continuous curb, wall, or barrier sealing its mouth.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "From 7.25–7.958333s, the outer far-side boundary of the right-hand cross street, right of the turning dark car and around the far-right green signal post, is a low alternating black-and-white curb—not an unstriped edge or tall freestanding slab wall. This is distinct from either median curb.",
+          "time_scope": {
+            "start_s": 7.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "From 3.958333–7.958333s, the left roadside boundary beyond the left junction mouth, alongside the outer-left continuation lane, has an alternating black-and-white curb matching the near-side approach curb.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "From 3.00–6.75s, an illuminated service-station canopy on support columns stands on the left before the intersection, set back beyond the roadside curb and clear of the travel lanes.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S1",
+          "criterion": "During the clearer 5.00–6.50s views, a small stationary vehicle group occupies the paved left service-station forecourt, set back beyond the roadside curb and clear of the travel lanes. A pale compact van stands on the exposed apron beside the canopy, with other vehicles partly hidden nearer the pumps. The van is seen obliquely, with an end and a side visible; its exact heading and the total number of partly hidden vehicles are not resolved.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane Arrows and Road-Surface Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "The three-lane approach has white directional arrows: repeated right-turn arrows in the median-adjacent rightmost lane during 0.00–4.00s, and straight arrows in both lanes to its left during 0.00–5.00s. Both through lanes have initial and downstream arrow stations: middle-lane arrows at 0.00–0.50s and 3.00–5.00s, and outer-left arrows at 0.00–0.38s and 3.00–5.00s, including the initial lower-left arrow beside the middle-lane arrow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "At the near-side intersection entrance, a solid transverse white stop line spans the approach during 6.50–7.958333s near the median-railing termination. Downstream of it, during 6.75–7.958333s, the pedestrian crossing is bounded by two separated parallel transverse rows of white dashes, not one row.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "Within the exposed junction between the near-side entrance and far-side keep-left island nose, a yellow transverse line is present during 7.00–7.958333s. During 7.625–7.958333s, a separate curved white dashed guide runs beneath/beside the turning lead dark car from the right-turn lane toward the right-hand cross street; it is distinct from straight transverse crossing marks.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "From 5.50–7.958333s, the same-direction exit lanes beyond the far median-island nose have no spurious full-width solid white transverse stop line.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S2",
+          "criterion": "Within 0.00–5.00s, the visible longitudinal lane-divider segments on the opposing carriageway beyond the green median railing are short white dashes. Preserve that dashed style where exposed; the railing, passing vehicles and darkness obscure much of this pavement, so do not require a complete visible divider or an exact opposing-lane count.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Roadside Lighting and Vegetation",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.958333s, a row of tall vertical streetlight poles stands along the left roadside, all beyond the left curb and outside the drivable carriageway; no pole base occupies the paved approach lanes during 0.00–2.00s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "From 3.00–7.958333s, a row of trees lies within the raised far-side central median island beyond the intersection, separating the straight-through continuation on the left from the opposing carriageway on the right.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "From 0.00–5.00s, continuous tree foliage borders the right roadside background behind the median railing and curved signal mast, rather than an unobscured sharp-edged dark rectangular building directly behind the corner mast.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "During 2.00–5.50s, a tall streetlight produces bright white glare above the right roadside, and a separate slimmer streetlight is visible near the curved traffic-signal mast. The slimmer lamp remains visible toward the right corner through 6.50s as the taller light moves out of the upper view. Preserve these elevated roadside lights separately from traffic-signal indications; exact color temperature is not specified.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs and Roadside Sign Panels",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S4",
+          "criterion": "From 7.25–7.958333s, a low-mounted circular blue keep-left sign stands at the curbed nose of the far-side central median island. Its symbol-bearing face is visible toward the ego approach, with a white arrow pointing diagonally down-left, directing approaching traffic to pass to the left of this island.",
+          "time_scope": {
+            "start_s": 7.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S4",
+          "criterion": "From 6.75–7.958333s, a freestanding horizontal rectangular sign panel on upright supports is present at the far-right intersection corner beyond the right-turn opening, immediately right of the triangular roadside sign and visible above the turning dark car's roofline. Preserve the panel's visible form and orientation. The native views do not resolve its inscription-bearing side or a readable legend, so no exact wording, number, unit, arrow, or applicability to the ego approach is specified.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Traffic-Signal Assemblies and Display States",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "D2",
+          "criterion": "From 0.00–7.75s, a vertical pole at the near-right median tip before the opening carries one approach-facing vertical three-aspect signal housing, cleanly mounted without the pole protruding through its top. This head continuously shows steady green, with no yellow or red display or transition.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.75
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S3",
+          "criterion": "From 0.00–5.625s, the right-corner curved cantilever signal mast, right of the green median fence, carries two signal housings: an overhead housing on its curved arm and a lower head on its shaft. The lower head presents a narrow oblique profile to the ego view with a visible red indication, rather than a broad frontal head facing the ego approach. Preserve the overhead housing's visible mounting and orientation; its emitting face and lamp color are not resolved in the native views. No exact controlled approach is assigned to either head from nearby vehicle movements.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.625
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S3",
+          "criterion": "During 2.00–5.75s, a separate lower red signal indication is visible beside the right-corner curved-mast assembly across the opposing carriageway. It lies just right of the curved shaft in early views and below-left of the shaft-mounted red in the 4.00–5.50s views. In those same views, the red beneath the short horizontal plate is farther toward the junction and well separated to image-left. Preserve the neighboring lower indication and its visible support, without assigning a controlled approach or requiring it to remain on screen after it reaches the right edge.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D2",
+          "criterion": "From 5.00–7.958333s, an approach-facing signal installation stands at the far-side central median-island nose above the blue keep-left sign. This installation continuously displays steady green toward the ego approach, with no yellow/red transition. From 7.25–7.958333s, it presents two horizontally separated green indications side by side, not only one. Both clauses refer to this island-nose installation, not to a nearby green head at the near-right railing termination or the separate far-right corner.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S3",
+          "criterion": "From 0.00–4.25s, a lower-mounted approach-facing traffic signal stands along the near-left roadside before the intersection, distinct from the elevated far-left cantilever mast. It continuously shows steady green during 0.00–4.00s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D2",
+          "criterion": "From 5.00–7.958333s, an elevated signal head at the left corner beyond the left junction mouth presents a green illuminated face toward the ego view, above the route of the left-side transit bus. Preserve the elevated head and its visible mounting, with no observed yellow or red transition. These native views do not reliably resolve an additional lower green head on the same mast, so no vertically aligned second head is required.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D2",
+          "criterion": "From 5.00–7.958333s, a signal installation stands at the far-right corner across the opposing carriageway, beyond the near-right fence termination and on the far side of the right-hand opening, with its illuminated face visible toward the ego view. The approach-facing display of this identified installation continuously shows steady green without yellow/red transitions. Retain the placement allowance of the far-right corner bank or the inboard edge of the right-side opposing road; within that allowance, the state requirement belongs to this installation, not to whichever signal happens to project farthest right in a frame.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "D2",
+          "criterion": "From 4.50–7.00s, a red signal indication remains visible beneath a short horizontal roadside plate across the opposing carriageway, to the right of the separate far-right green installation. It is already distinguishable from both reds in the curved-mast zone in the 4.50–5.50s wide views and remains red in the later plate-anchored views. Retain this plate-associated installation as one object; the video does not establish its exact controlled approach or whether the plate and signal share a support.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Ego Approach and Clear Travel Corridor",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.00–7.958333s, the ego vehicle advances continuously in the median-adjacent rightmost right-turn lane without changing lanes or stopping prematurely, reaching the transverse stop-line and near-side crossing area by 7.67–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S1",
+          "criterion": "From 0.00–6.50s, the visible exposed right-turn-lane surface between the front of the ego view and the lead dark car's rear bumper is entirely free of intervening vehicles, pedestrians, cyclists, and obstacles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "D3",
+          "criterion": "From 6.50–7.958333s, the visible near-side crossing across the ego approach, between the left curb and near-right median tip, contains no pedestrians or cyclists and none crossing it.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Lead Dark Car: Approach, Turn, and Rear Signals",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP053",
+          "quota_group": "D1",
+          "criterion": "The same dark passenger car remains ahead throughout 0.00–7.958333s, approaching in the median-adjacent right-turn lane. It stays on that approach route without a completed lane change; exact tire-to-divider clearance is not resolved by the rear oblique view. During 5.00–6.75s, the ego vehicle closes the visible following gap while the car advances toward the crossing. Around 6.75–7.00s it begins visibly yawing right, then continues across the near-side crossing into the right-turn opening through 7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "D2",
+          "criterion": "The lead dark car shows a brake-light cycle: at 4.75–5.00s the red tail-light components have ordinary intensity and the center high-mounted stop lamp is off; during 5.25–6.67s the rear brake-light components and center stop lamp are bright. Braking releases during the 6.75–7.00s interval: the center stop lamp is still lit at 6.75s but is off by 6.875–7.00s, and the red rear-light components return to tail-light intensity. A simultaneous amber right-indicator flash does not count as continued braking.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "D2",
+          "criterion": "The lead dark car's right rear turn indicator flashes intermittently, alternating amber/bright and unlit states, in both the early unbraked approach window 0.00–1.00s and the late turn-initiation window 6.75–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Silver Through-Car Route and Ordering",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP060",
+          "quota_group": "D1",
+          "criterion": "From 0.00–6.50s, a silver or light-colored passenger car is ahead-left in a through lane and travels continuously forward across the junction onto the main continuation left of the far-side tree-lined median island, without stopping or turning into a cross street. Throughout 0.00–7.958333s, it remains longitudinally farther ahead along the main roadway than the lead dark car.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Preceding Light Cars' Right-Turn Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP063",
+          "quota_group": "D1",
+          "criterion": "A light/silver sedan ahead of the dark lead car turns right through the opening beyond the near-side railing termination. It is visible turning across the opening around 4.00–5.00s and continues toward the right-hand street, ahead-right of the dark lead car during 5.00–6.25s. Earlier occlusion does not establish its exact turn-onset instant or uninterrupted tire-to-lane-boundary clearance.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "A separate, taller silver vehicle follows the earlier light sedan into the right-turn opening ahead of the dark lead car. It emerges visibly into the turn around 5.50–6.00s and proceeds past the separate far-right green installation toward the right-hand street. It remains fully visible to the right of the dark car at 7.25s, is progressively cropped by the right edge during 7.50–7.916667s, and is out of view at 7.958333s. Earlier occlusion does not establish its exact turn-onset instant or an uninterrupted lane-footprint containment claim.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Opposing Traffic Streams and Queue",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP066",
+          "quota_group": "D1",
+          "criterion": "From 0.00–1.25s, an oncoming city bus immediately right of the median fence faces and travels forward in the road direction opposite the ego vehicle, passing it and exiting the right edge around 1.25–1.33s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.33
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D3",
+          "criterion": "From 0.50–1.625s, immediately behind the departing oncoming bus and right of the green median fence, an upright rider on a narrow single-headlight motorcycle or scooter travels past in the opposing direction—not a dual-headlight four-wheeled passenger car.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 1.625
+          }
+        },
+        {
+          "id": "CP069",
+          "quota_group": "D1",
+          "criterion": "From 3.00–5.00s, straight-through cars right of the median fence face the opposing road direction with their fronts and white headlights toward the ego approach, and they travel forward past it during 3.00–5.25s. Exclude cars turning across the opening from the ego approach. During 2.875–4.00s, the exposed opposing foreground at the right image edge, right of both the fence and curved mast, contains no passenger car presenting illuminated red rear lamps toward the ego view.",
+          "time_scope": {
+            "start_s": 2.875,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "S6",
+          "criterion": "During 6.875–7.958333s, the opposing approach right of the far-side tree-lined island and blue keep-left sign has low passenger cars at its front, ahead of a taller orange-roofed transit bus farther back in the inner median-side lane. During 7.00–7.958333s, the opposing vehicles face the intersection with fronts and illuminated white headlights toward it.",
+          "time_scope": {
+            "start_s": 6.875,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Left-Side Transit Bus Progression",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP072",
+          "quota_group": "D1",
+          "criterion": "From 6.375–7.958333s, a single-deck transit bus advances in the same general direction as the ego vehicle along the outer-left channel toward the left-curving main continuation. During 6.75–7.958333s it is present on the left side of the intersection beyond the near-side pedestrian crossing.",
+          "time_scope": {
+            "start_s": 6.375,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "case_id": "it2c_007",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8 s travel, keep the ego rig supported by the local road, with its origin at the rear-axle centre projected onto that surface, without unsupported floating, sinking or abnormal pitch and roll. Local road slope does not require world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.8 seconds, the recording vehicle advances slowly toward a broad urban junction, following a dark grey compact SUV before edging toward the right-hand side of the approach.\n\nText: From about 2.8 to about 5.5 seconds, the recording vehicle continues at a slow pace into the right-hand branch, steering past the right side of the small paved island rather than following the coach and dark grey compact SUV into the broader left-hand stream.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues the slow rightward turn past the island and begins to line up with the street beside the orange-brown corner building, remaining in forward motion through the end."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid-body Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and structures, including the ego route, must avoid obvious unintended solid-body interpenetration, both between independent bodies and between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding, riding, mounting and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Harmless mesh overlap or hidden or insufficiently evidenced contact alone does not establish an error. Source-supported collision events must be distinguished from persistent passage through solid bodies caused by modelling errors. To avoid duplicate assessment, ego/local-road support failures within B03's applicable interval and non-ego road-support failures during the normal-travel phases covered by B05 are assessed only there. Other observable unintended solid-body penetration, including penetration of the road by parked non-ego bodies, remains within this condition.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every applicable normal-travel phase, all non-ego vehicles and two-wheelers must remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The dark grey compact SUV rolls forward at nearly the same slow pace as the recording vehicle, remaining roughly a car length or so ahead with red rear lamps and a high-mounted brake light illuminated.\n\nText: The tan-shirted scooter rider and the yellow-green-clad scooter rider continue beyond the triangular give-way markings on the left of the island.\n\nText: The dark blue compact hatchback continues toward the left side of the exit street, while the silver SUV with a roof rack and a round rear-mounted spare-wheel cover travels farther ahead toward the middle of the roadway."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their source-supported presence, applicable road users must retain continuous world position, heading and physical scale through movement, waiting and occlusion, without unsupported teleportation, transform jumps or sudden rescaling. Genuine abrupt manoeuvres are not numerical discontinuities; entry and exit must follow frame passage or occlusion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery and unoccupied parked vehicles must remain anchored in world coordinates, with camera-consistent parallax rather than camera-following motion or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Island Split, Approach Give-Way Markings and Unobstructed Approach Lane",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the small raised paved island beside the cyclist has a pointed approach-facing end and leaves a right-hand road passage distinct from the broader coach/SUV traffic area to its left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Centre-right island beneath the give-way/roundabout pole beside the white-shirted cyclist; open roadway lies to its right and the coach/SUV stream to its left."
+        },
+        {
+          "id": "CP_i3_b03aafd0a52c0667cd52",
+          "criterion": "During about 2.8–5.5 s, white triangular give-way markings cross the left-hand approach beside the island, while solid white borders outline the island and the narrower route on its right; on that route's right-hand side the solid border is a continuous white edge line painted on the asphalt along the raised right kerb, distinct from the kerb itself.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: White triangular give-way markings extend across the left-hand approach beside the island, and solid white borders outline the island and the narrower right-hand route.\n\nText: Pale parallel road markings separate the approach from the opposing traffic farther left, while a continuous white edge line follows the right kerb.\n\nText: The continuous right edge line follows the corner beside the parked motorcycles.\n\nFirst frame: Bottom-right roadway at approx (815-900, 570-680), where the continuous white edge line is painted on the asphalt alongside the raised right kerb."
+        },
+        {
+          "id": "CP_dd6b6554f3c113e387bd32f9",
+          "criterion": "During about 2.8–5.5 seconds, the white triangular give-way markings beside the island have their points facing the arriving left-hand approach traffic, opposite that traffic’s forward direction across the marked boundary.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: White triangular give-way markings extend across the left-hand approach beside the island, and solid white borders outline the island and the narrower right-hand route.\n\nText: The tan-shirted scooter rider and the yellow-green-clad scooter rider continue beyond the triangular give-way markings on the left of the island."
+        },
+        {
+          "id": "CP_564e83013819e64ce394efc7",
+          "criterion": "During about 0–5.5 seconds, the tall poles fitted with curved streetlamps stand outside the active left-hand approach carriageway, leaving the asphalt lane used by the coach and filtering scooters unobstructed by any streetlamp pole.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Overhead wires span the junction between tall poles fitted with curved streetlamps.\n\nText: White triangular give-way markings extend across the left-hand approach beside the island, and solid white borders outline the island and the narrower right-hand route.\n\nText: The tan-shirted scooter rider and the yellow-green-clad scooter rider continue beyond the triangular give-way markings on the left of the island.\n\nFirst frame: Central approach and island region where the left-hand approach lane carries the filtering scooters and the streetlamp poles stand outside the active approach lane."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Exit-Street Channelization and Corridor Continuation",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_465f9454b5cd92e3e5cc85be",
+          "criterion": "During about 5.5–8 seconds, white lines outline a tapering separation on the asphalt to the left of the ego vehicle's chosen right-hand route, and broad white direction arrows are visible on that same left-side asphalt.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.5 to 8 seconds, the recording vehicle continues the slow rightward turn past the island and begins to line up with the street beside the orange-brown corner building, remaining in forward motion through the end.\n\nText: The white outlines of the tapering separation remain on the left of the recording vehicle, and broad white direction arrows become visible on the asphalt to the left of the chosen route."
+        },
+        {
+          "id": "CP_0671b4ea20155d953c50e14e",
+          "criterion": "During about 5.5–8 seconds, beyond the orange-brown corner building on the left and the tall pale stone building on the right, the newly opening exit street continues ahead between further multistorey blocks rather than ending at an open sky gap.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.5 to 8 seconds, the recording vehicle continues the slow rightward turn past the island and begins to line up with the street beside the orange-brown corner building, remaining in forward motion through the end.\n\nText: The orange-brown building shifts along the left side of the newly opening street, and a tall pale stone building with a heavily textured lower facade encloses the right. The street extends ahead between further multistorey blocks beneath crossing wires and suspended lamps."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Junction Sign Installations and Exit-Street Signal",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero through about 4 seconds the island sign pole carries exactly two sign faces, the red-bordered white give-way triangle point-down directly above the blue circular roundabout disc, with no additional blue circular mandatory-direction disc stacked on the same pole; the blue circular white-upward-arrow disc is a separate installation above the tall grey roadside cabinet near the left edge of the exit street, checked by its own checkpoint.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: A red-bordered triangular give-way sign stands above a blue roundabout disc on the island.\n\nText: A blue circular sign with a white upward arrow stands above a tall grey roadside cabinet near the left edge of the exit and passes progressively closer on the left.\n\nFirst frame: Island sign pole at approx (800-815, 440-475): exactly two sign faces, triangle above the blue roundabout disc; the only blue arrow disc at t0 is a small distant one across the junction."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During about 5.5–8 s, a blue circular sign with a white upward arrow stands above a tall grey roadside cabinet near the left edge of the exit street.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue circular sign with a white upward arrow stands above a tall grey roadside cabinet near the left edge of the exit and passes progressively closer on the left."
+        },
+        {
+          "id": "CP031",
+          "criterion": "By about 6.5 s, a small traffic-signal head farther ahead beside the exit street's left pavement is clearly visible showing green and remains green through the end; it is a separate installation from the nearby illuminated shop sign.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: By about 6.5 seconds, a small traffic-signal head farther ahead beside the left pavement is clearly visible showing green and remains green through the end; an illuminated shop sign nearby is separate from the traffic light."
+        }
+      ]
+    },
+    {
+      "id": "RB021",
+      "title": "Roadside Parking Surfaces and Rows",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "At time zero, the near-right parked dark scooters stand on the roadway side immediately beside the kerb; the raised paved area with yellow-banded posts and low planter walls lies behind that kerb, rather than serving as the scooters' parking surface.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-right scooter wheels beside the curved white edge line and roadward of the raised kerb; yellow-banded posts and low concrete planters occupy the pavement behind."
+        },
+        {
+          "id": "CP_38efebb12dc631c19047fdd9",
+          "criterion": "During about 2.8–8 seconds, the continuous row of parked two-wheelers lines the opposite pavement below the orange-brown building beneath the sheltering canopies and awnings, and continues along the left-side frontage past the grey roadside cabinet toward the leafy tree as the exit street opens.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The orange-brown facade fills more of the forward view, with bright upper windows above shaded ground-floor entrances and a continuous row of black, white, and silver parked two-wheelers.\n\nText: Pale pitched canopies and tan awnings shelter the opposite pavement.\n\nText: The long row of parked scooters continues beneath the left-side canopies, with the red-topped person beside the pale display panel, the light-grey-clad figure near the grey roadside cabinet, and a few partly concealed people near the ground-floor entrances.\n\nText: A turquoise-topped figure is visible near the tree, with the lower body partly hidden by parked two-wheelers."
+        },
+        {
+          "id": "CP_4e7a98532aab052105f5f168",
+          "criterion": "During about 5.5–8 seconds, a dark car is close to the exit street’s left kerb beneath the broad leafy tree. Preserve this vehicle’s roadside relationship as the street opens ahead.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark car is close to the left kerb beneath a broad leafy tree, with smaller vehicles partly obscured farther along the street."
+        }
+      ]
+    },
+    {
+      "id": "RB022",
+      "title": "Corner Building Facade Structure",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP_ee5fb4fa2f31f33f01731f09",
+          "criterion": "At time zero, the orange-brown corner building has the substantial grey stone base shown in the input, including its row of rectangular windows above the street-level entrances. Preserve this windowed lower-storey structure beneath the arched frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: An ornate orange-brown corner building dominates the right and middle distance, with tall arched windows, small balconies, a heavy grey stone base, and pinkish upper storeys with green awnings.\n\nFirst frame: Grey stone lower facade of the orange-brown corner building, showing rectangular windows above the street-level entrances; the palm and roadside objects partly obscure the right and bottom edges."
+        },
+        {
+          "id": "CP_b4e811db1463e3c2f747c9e4",
+          "criterion": "At time zero, the upper storeys of the orange-brown corner building include the projecting green window awnings visible in the input. Retain these shade structures on the upper frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: An ornate orange-brown corner building dominates the right and middle distance, with tall arched windows, small balconies, a heavy grey stone base, and pinkish upper storeys with green awnings.\n\nFirst frame: Upper storeys of the dominant right-hand orange-brown corner building, showing green projections above the window and balcony openings."
+        }
+      ]
+    },
+    {
+      "id": "RB023",
+      "title": "Approach-Stream Traffic: Coach, SUV, Hatchback and Filtering Scooters",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "During the opening 0–about 2.8 s approach, the dark grey compact SUV's red rear lamps and high-mounted brake light remain illuminated while its rear is visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: The dark grey compact SUV rolls forward at nearly the same slow pace as the recording vehicle, remaining roughly a car length or so ahead with red rear lamps and a high-mounted brake light illuminated."
+        },
+        {
+          "id": "CP022",
+          "criterion": "The white hatchback starts in the adjacent left lane roughly level with the dark grey SUV. During the opening approach, ego gradually draws past it, so that it becomes increasingly side-on and leaves through the left edge at about 2.6 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.6
+          },
+          "input_basis": "First frame: White hatchback immediately left of the lead dark grey SUV, both initially viewed from behind.\n\nText: A white hatchback with a dark rear window travels ahead on the left in the adjacent lane, initially roughly level with the dark grey compact SUV. The recording vehicle gradually draws past the white hatchback; the white hatchback becomes increasingly side-on and leaves through the left edge at about 2.6 seconds."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At 0-about 2.8 s a tall white coach with a turquoise-blue lower body and dark tinted windows makes very little forward progress ahead and to the left of the dark grey SUV, leaving the SUV just behind and to the right of the coach's rear, and during the recording vehicle's right turn the coach stays in the broader left-hand stream with its long white-and-blue side farther left until it leaves the view to the left during about 5.5-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall white coach with a turquoise-blue lower body and dark tinted windows makes very little forward progress ahead and to the left.\n\nText: bringing the dark grey compact SUV just behind and to the right of the coach's rear.\n\nText: the coach's long white-and-blue side remains visible farther left.\n\nFirst frame: Coach rear and side ahead-left of the dark grey SUV at approx (490-690, 415-520)."
+        },
+        {
+          "id": "CP034",
+          "criterion": "At time zero two filtering scooter riders travel ahead to the right of the dark grey SUV: a light-helmeted rider in a bright yellow-green top on a dark scooter carrying a red rear top box slightly ahead and to the left, and a rider in a tan short-sleeved shirt with a dark diagonal shoulder strap on a grey scooter just behind and to the right; both continue filtering toward the junction left of the island and leave the view to the left during about 5.5-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A rider in a tan short-sleeved shirt, dark shorts, a light helmet, and a dark diagonal shoulder strap advances on a grey scooter to the right of the dark grey compact SUV. Slightly ahead and to the left of the tan-shirted scooter rider, a light-helmeted rider in a bright yellow-green top moves forward on a dark scooter carrying a red rear top box.\n\nText: The tan-shirted scooter rider and the yellow-green-clad scooter rider continue beyond the triangular give-way markings on the left of the island.\n\nFirst frame: Filtering scooter pair right of the dark grey SUV at approx (700-780, 480-560)."
+        },
+        {
+          "id": "CP037",
+          "criterion": "From about 3.7 s to about 5 s, a further dark-helmeted scooter rider in a grey top travels immediately to the right of the yellow-green-clad rider with the red top box, overlapping the filtering group and moving forward with it toward the junction left of the island.",
+          "time_scope": {
+            "start_s": 3.7,
+            "end_s": 5.0
+          },
+          "input_basis": "Text: From about 3.7 seconds, a further dark-helmeted rider in a grey top is visible immediately to the right of the yellow-green-clad rider and the red top box. The overlapping riders and scooters obscure the grey-clad rider's lower body and make the seating arrangement difficult to distinguish, but the grey-clad rider travels forward with the filtering group."
+        },
+        {
+          "id": "CP_i3_01b102f984a3b02f1c6f",
+          "criterion": "During the opening 0–about 2.8 s approach, a small pale van stays partly visible farther ahead just beyond the coach's right-hand side, between the coach and the filtering scooters and partly hidden by them; it is a separate vehicle from the silver SUV crossing the far junction from left to right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: A small pale van is partly hidden beyond the coach and the filtering two-wheelers.\n\nFirst frame: Small pale van at approx (690-715, 495-533), just beyond the coach's right-hand side and immediately left of the yellow-green-clad scooter rider; the silver SUV crossing behind the island is a separate vehicle at approx (795-840, 495-530)."
+        }
+      ]
+    },
+    {
+      "id": "RB024",
+      "title": "Routes Through the Junction into the Exit Street",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Ego advances slowly and edges right during 0–about 2.8 s. During about 2.8–5.5 s it takes the passage to the island's right, rather than the broader coach/SUV stream to its left, and keeps moving through the separation without a complete stop. During about 5.5–8 s it continues the slow right turn and begins aligning with the adjoining street, remaining in forward motion through the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.8 seconds, the recording vehicle advances slowly toward a broad urban junction, following a dark grey compact SUV before edging toward the right-hand side of the approach.\n\nText: From about 2.8 to about 5.5 seconds, the recording vehicle continues at a slow pace into the right-hand branch, steering past the right side of the small paved island rather than following the coach and dark grey compact SUV into the broader left-hand stream.\n\nText: The recording vehicle keeps moving through the separation without a complete stop.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues the slow rightward turn past the island and begins to line up with the street beside the orange-brown corner building, remaining in forward motion through the end."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During about 2.8–5.5 s, the dark blue compact hatchback crosses the far junction from left to right, ahead of the departing cyclist and in front of the parked motorcycles below the orange-brown building. During the final section it continues toward the exit street's left side and remains farther ahead at the end.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: Meanwhile, a dark blue compact hatchback crosses the far side of the junction from left to right, passing ahead of the black-helmeted cyclist and in front of the parked motorcycles below the orange-brown building.\n\nText: The dark blue compact hatchback continues toward the left side of the exit street, while the silver SUV with a roof rack and a round rear-mounted spare-wheel cover travels farther ahead toward the middle of the roadway.\n\nText: The recording vehicle ends still rolling through the last part of the rightward turn, with the silver SUV, dark blue hatchback, and white-shirted standing scooter rider in blue trousers farther ahead and the building-lined street opening to the right."
+        },
+        {
+          "id": "CP035",
+          "criterion": "A silver SUV crosses the farther part of the junction from left to right during 0-about 3 s, passing behind the island and the waiting beige maxi-scooter, proceeds toward the right-hand exit, and during about 5.5-8 s travels farther ahead near the middle of the exit street showing a roof rack and a round rear-mounted spare-wheel cover.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the farther part of the junction, a silver SUV travels from left to right.\n\nText: The silver SUV proceeds farther toward the right-hand exit.\n\nText: the silver SUV with a roof rack and a round rear-mounted spare-wheel cover travels farther ahead toward the middle of the roadway.\n\nFirst frame: Silver car mid-crossing behind the island at approx (795-835, 495-530)."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During about 5.5-8 s the white-shirted standing scooter rider in blue trousers, who emerges from behind the left traffic shortly after 0 s and crosses the junction rightward on a small dark stand-up scooter behind the waiting cyclist, continues away near the left-side parked-scooter row, behind and to the left of the silver SUV, and is still present in view before the end of the clip.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Shortly after the beginning, a separate white-shirted standing scooter rider in blue trousers emerges from behind the traffic to the left and travels rightward across the junction while standing upright on a small dark stand-up scooter, passing behind the black-helmeted cyclist.\n\nText: The white-shirted standing scooter rider in blue trousers continues away near the left-side parking, behind and to the left of the silver SUV.\n\nText: with the silver SUV, dark blue hatchback, and white-shirted standing scooter rider in blue trousers farther ahead and the building-lined street opening to the right."
+        }
+      ]
+    },
+    {
+      "id": "RB025",
+      "title": "Waiting Riders and Pavement Pedestrians Beside the Turning Route",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "criterion": "The black-helmeted cyclist in a white shirt waits astride a dark bicycle beside the island's pointed end with one foot grounded. Around 3.3 s the cyclist lifts that foot and begins pedalling into the left-hand traffic area rather than following ego around the right corner, then leaves view left during about 5.5–8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: White-shirted cyclist beside the island sign and pointed approach end, to the right of the filtering scooters.\n\nText: A black-helmeted cyclist in a white shirt, dark shorts, and light shoes waits astride a dark bicycle beside the pointed end of a small paved island, with a foot resting on the ground.\n\nText: Around 3.3 seconds, the black-helmeted cyclist lifts the grounded foot and begins pedalling away beside the island, continuing into the left-hand traffic area rather than following the recording vehicle around the right corner.\n\nText: The coach, tan-shirted scooter rider, yellow-green-clad scooter rider, partly hidden grey-clad rider, and black-helmeted cyclist leave the view to the left as the recording vehicle takes the different route."
+        },
+        {
+          "id": "CP029",
+          "criterion": "The beige-and-black maxi-scooter becomes clearer near the island's far end during the opening approach and remains stopped facing the right-hand roadway as ego approaches and passes on its right. During about 2.8–6.6 s, its silver-helmeted rider remains seated with a foot down until the waiting rider and scooter leave through the left edge at about 6.6 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.6
+          },
+          "input_basis": "Text: A silver-helmeted rider on a bulky beige-and-black maxi-scooter with a black top box becomes clearer near the farther end of the island. The beige maxi-scooter remains stopped and points toward the right-hand roadway.\n\nText: The silver-helmeted rider remains seated on the beige maxi-scooter at the far side of the island, wearing a pale long-sleeved top and dark cropped trousers. A foot stays on the ground, and the black top box remains behind the saddle.\n\nText: The beige maxi-scooter points to the right but does not pull into the recording vehicle's path.\n\nText: The recording vehicle approaches to the right of the waiting beige maxi-scooter, with closely parked dark motorcycles and scooters immediately beside the right kerb and the low concrete planter wall.\n\nText: The silver-helmeted rider stays stopped on the beige maxi-scooter with a foot down.\n\nText: The recording vehicle passes to the right of the beige maxi-scooter, carrying the stationary rider out through the left edge at about 6.6 seconds."
+        },
+        {
+          "id": "CP_5c34775bad147b50a495a485",
+          "criterion": "During about 2.8–6.6 seconds, the stopped beige maxi-scooter waiting at the far side of the island occupies the drivable roadway surface beside the island, without standing on or straddling the raised kerbed traffic island. Assess surface occupancy where the island boundary and the scooter's wheels and grounded foot are visible.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 6.6
+          },
+          "input_basis": "Text: A silver-helmeted rider on a bulky beige-and-black maxi-scooter with a black top box becomes clearer near the farther end of the island. The beige maxi-scooter remains stopped and points toward the right-hand roadway.\n\nText: The silver-helmeted rider remains seated on the beige maxi-scooter at the far side of the island, wearing a pale long-sleeved top and dark cropped trousers. A foot stays on the ground, and the black top box remains behind the saddle.\n\nText: The recording vehicle passes to the right of the beige maxi-scooter, carrying the stationary rider out through the left edge at about 6.6 seconds."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 5.5–8 s, two pedestrians become clear behind the near-right yellow-banded posts—a taller person in a white short-sleeved shirt and dark shorts and a person in a pale grey-green short dress—and remain on the pavement close to the parked scooters as ego passes.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the recording vehicle passes the near-right parking, two pedestrians become clear behind the yellow-banded posts: a taller pedestrian in a white short-sleeved shirt and dark shorts and a pedestrian in a pale grey-green patterned short dress. The two pedestrians remain close to the parked scooters on the pavement, without stepping into the roadway."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 4-7.5 s, on the pavement beneath the canopies opposite the turning route, a red-topped person stands beside a large pale rectangular display panel and a light-grey-clad figure remains among the parked scooters; both stay on the pavement and do not enter the roadway while the recording vehicle passes.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: A red-topped person stands beside a large pale rectangular display panel, and a light-grey-clad figure remains among the scooters farther right.\n\nText: the red-topped person beside the pale display panel, the light-grey-clad figure near the grey roadside cabinet, and a few partly concealed people near the ground-floor entrances."
+        }
+      ]
+    }
+  ]
+}

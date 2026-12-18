@@ -1,0 +1,17 @@
+# DriveMirror verifier environment: the format-only checker with Blender 5.2.2 and ffprobe. No model, no network use.
+FROM python:3.11-slim-bookworm
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    BLENDER_BIN=/opt/blender/blender \
+    PATH=/opt/blender:/usr/local/bin:/usr/bin:/bin
+# Background Blender (-b) only; the official build links the X11 / GL client libraries below.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash ca-certificates curl xz-utils ffmpeg procps \
+    libx11-6 libxi6 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY install_blender.sh /opt/drivemirror/install_blender.sh
+RUN bash /opt/drivemirror/install_blender.sh
+COPY test.sh verify.py check_submission.py render.json /tests/
+RUN chmod 755 /tests/test.sh && mkdir -p /workspace /logs/verifier
+WORKDIR /workspace
+CMD ["sleep", "infinity"]

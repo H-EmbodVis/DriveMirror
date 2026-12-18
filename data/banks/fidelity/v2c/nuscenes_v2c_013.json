@@ -1,0 +1,550 @@
+{
+  "case_id": "nuscenes_v2c_013",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Illumination and Weather",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP081",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene has daytime illumination under a cloudy or partly cloudy sky, with clear visibility and no rain, snow, or fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP082",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333s, the active render camera matches the supplied 1280×720 pinhole intrinsics: fx=1013.1338, fy=1013.1338, cx=653.0136, cy=393.2057, and 16:9 aspect ratio, allowing uniform resolution scaling. It uses the supplied 4×4 camera_to_ego mounting transform and axis conventions: camera +X right, +Y down, +Z forward; ego +X forward, +Y left, +Z up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP083",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333s, the recording vehicle rig maintains a stable, source-consistent support height and level roll and pitch relative to the local road surface, without levitating, sinking, or unphysical tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP084",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333s, moving and stationary pedestrians, vehicles, and two-/three-wheelers do not physically interpenetrate one another or construction barriers, signal poles, the excavator, or roadside structures. Seated riders and pedestrians' held bags or briefcases are excluded from this prohibition.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP085",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333s, all moving and stationary non-ego road vehicles and two-/three-wheelers remain supported on the local road surface without floating or sinking. This includes the dark SUV, silver panel van, blue covered trike, white sedan, orange bus, initial silver sedan, and the far-approach queued cars and motorcycles/scooters.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP086",
+          "quota_group": "B06",
+          "criterion": "During each vehicle's active travel within 0.0–7.958333s, the wheels of the dark SUV, silver panel van, blue covered trike, white sedan, orange bus, and initial silver sedan rotate about their axles relative to their bodies in the forward rolling direction, with wheel tops moving in the travel direction, rather than remaining locked or spinning backward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Traffic-Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP087",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333s, all moving vehicles and crossing, walkway, and background pedestrians maintain continuous world-space position, orientation, and scale, without teleportation, frame-to-frame jumps, or abrupt unphysical yaw flips. Real occlusion and off-screen exits are not discontinuities.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP088",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333s, road surfaces, steel road plates, pavement markings, construction barriers, temporary work-zone signs, signal poles, mast arms, signal housings, streetlights, roadside trees, and buildings remain fixed in world coordinates without drifting, sliding, or toggling visibility. Internal slewing of the foreground excavator's upper carriage or arm is excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Intersection and Continuation-Road Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP089",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333s, the road forms a four-branch intersection connecting the foreground ego approach, the far continuation road, the left branch behind the foreground barriers, and the right branch. The right and left cross-street branches have an open, continuous straight-through connection across the central junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP090",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333s, the far continuation road provides two-way passage: outbound traffic recedes on the viewer-left side, while the oncoming queue faces the junction on the viewer-right side. A narrow central division with exposed longitudinal white boundary portions separates these corridors immediately to the viewer-left of the queued dark car; another white longitudinal divider lies between that car and the red taxi. Preserve the visible boundary and marking arrangement, without requiring a raised median, an island height, or line continuity through occlusion and unresolved distance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Foreground Crossing Markings and Road Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP092",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333s, two parallel transverse rows of broken white dashes delimit the foreground crosswalk. Immediately beyond its farther dashed row lies a continuous transverse yellow boundary line; beyond that line, diagonals in both directions form a criss-cross yellow box-junction grid across the central intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP131",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333s, large gray rectangular temporary road plates/panels with visible straight seams cover the immediate foreground approach and extend into the nearer portion of the marked crossing. Preserve their broad placement and the continuous traversable surface; no exact plate count, thickness or small surface text is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Foreground Excavator and Visible Safety Panels",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP093",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, an orange construction excavator occupies the immediate left foreground behind the plastic work-zone barriers. Its visible upper body turns relative to the fixed barriers: the camera-facing side in the opening views gives way to a rear-facing view by 7.0–7.958333s. Preserve the prominent green safety-cross panel on the exposed early side and the white warning panel on the exposed late rear, allowing frame clipping. Exact model numbers, brand lettering and small notice text are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Construction Barriers and Pedestrian Access",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP095",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333s, alternating orange and white/ivory plastic barriers separate the left foreground work zone and protected pedestrian walkway from the roadway. The barrier rows end beside the left end of the crossing route, leaving an opening through which pedestrians enter the road. Preserve the inner and outer barrier rows, the protected passage and its usable opening. The native views do not reliably resolve a separate red-and-white striped horizontal rail, so that specific fitting and stripe pattern are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP096",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333s, alternating orange and white plastic construction barriers, including a pedestrian access gap, line the far-right roadway edge in front of the multi-story building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Traffic Signs and Roadside Sign Assemblies",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP097",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333s, an orange rectangular temporary pedestrian sign with a black border faces the ego approach from the near-left barrier beside the crosswalk opening. Its black walking-person pictogram faces left, and the horizontal arrow beneath it points left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP098",
+          "quota_group": "S4",
+          "criterion": "Within 0.0–7.958333s, an orange square hazard sign is mounted on the construction barrier beside the central-right traffic signal pole. Its marked front is visible from the ego viewpoint in unobscured views from about 1.0s onward and bears a black chevron pointing to the viewer's right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP099",
+          "quota_group": "S5",
+          "criterion": "From 2.0–7.958333s, the visible roadside sign area near the right frame edge includes a partly frame-clipped post carrying blue/red signs and a nearby circular sign seen from its gray back. At road level, a white rectangular notice is attached to a red/orange plastic construction-barrier segment, with low white plastic barriers continuing to its viewer-right. Preserve these visible supports and placements rather than substituting a railing-mounted banner. No exact wording or arrow is specified for the unreadable signs or the back-facing circular sign.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Building and Tree Corridor",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP100",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333s, a multi-story building with olive-green facade bands and recessed window ribbons stands on the right side of the intersection behind the far-right barriers and signal poles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP101",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333s, mature roadside trees line the far-left corner and continue along both sides of the far continuation road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Traffic Signal Assemblies and Visible Aspects",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP102",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333s, the left corner beyond the foreground barriers and waiting pedestrians has a signal pole with a horizontal overhead mast arm carrying an outboard signal head, plus a second, lower head mounted on the vertical post below the arm. The lower housing is seen obliquely from the side; the nearby white warning board is on a separate post to its viewer-right, not beneath that lower head on the gantry post.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP103",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333s, a separate lower roadside traffic/pedestrian signal pole carrying a signal head stands on the far-left side behind the excavator and foreground barriers, distinct from the overhead mast-arm gantry.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP104",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333s, a vertical traffic-signal assembly stands at the central-right barrier end beside the tall curved streetlamp and above the right-pointing chevron sign. Preserve the camera-visible signal head and the compact adjoining dark housing/support silhouette at its upper section. The attached views do not reliably separate that silhouette into an exact number of independent heads or establish a separate companion emitting face.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP105",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333s, the far-right signal assembly in front of the green building has an elevated head on an upper-right mast arm, above and to the viewer's right of its lower shaft-mounted head. The elevated head is seen obliquely and has a different facing direction from the lower head; it must not be given the lower head's shaft mounting and frontal presentation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP106",
+          "quota_group": "D2",
+          "criterion": "At the sampled times 0.0, 1.0, 2.0, 2.5, 3.5, 4.5, 5.5, 6.0, 7.0 and 7.958333s, the left overhead mast-arm signal head facing the foreground ego approach shows red on its visible light-emitting face. This requirement concerns this identified head only; it does not establish an uninterrupted phase between samples or assign other heads the same controlled approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP134",
+          "quota_group": "D2",
+          "criterion": "At the sampled times 0.0, 1.0, 2.0, 2.5, 3.5, 4.5, 5.5, 6.0, 7.0 and 7.958333s, the primary head on the separate far-left roadside pole, visible from the camera viewpoint shows red on its visible light-emitting face. This requirement concerns this identified head only; it does not establish an uninterrupted phase between samples or assign other heads the same controlled approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP135",
+          "quota_group": "D2",
+          "criterion": "At the sampled times 0.0, 1.0, 2.0, 2.5, 3.5, 4.5, 5.5, 6.0, 7.0 and 7.958333s, the identifiable head at the central-right barrier end beside the curved streetlamp shows red on its visible light-emitting face. This requirement concerns this identified head only; it does not establish an uninterrupted phase between samples or assign other heads the same controlled approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP136",
+          "quota_group": "D2",
+          "criterion": "At the sampled times 0.0, 1.0, 2.0, 2.5, 3.5, 4.5, 5.5, 6.0, 7.0 and 7.958333s, the far-right lower shaft-mounted head facing the foreground/left-front side shows red on its visible light-emitting face. This requirement concerns this identified head only; it does not establish an uninterrupted phase between samples or assign other heads the same controlled approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP107",
+          "quota_group": "D2",
+          "criterion": "At the sampled times 0.0, 2.5, 4.0, 5.5, 7.5 and 7.958333s, the elevated head on the upper-right mast arm of the far-right signal assembly in front of the green building shows green on its visible emitting portion. This is the oblique elevated head, not the lower red shaft-mounted head. No uninterrupted phase between these observations or precise controlled approach is inferred.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Far-Approach Stationary Queue",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP108",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333s, the viewer-right oncoming side of the far road has a stopped front-row queue: a dark car on the viewer-left of a red taxi, both facing the junction, with a motorcycle/scooter and rider between or beside them. The cars hold side by side behind the far-approach stop line without entering the junction; the rider likewise holds the queue position whenever visible. Preserve this group's membership, relative order, facing and stopped location together. Passing vehicles and pedestrians may temporarily occlude its members.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Hold and Foreground Crossing Clearance",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP111",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, the recording ego vehicle remains completely stationary before the foreground pedestrian crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP112",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, vehicles keep clear of the visible foreground strip between the two dashed white crossing-boundary rows. During the late white sedan passage at 5.5s and 6.0s, the sedan remains on the far, junction side of the transverse yellow boundary. This checkpoint assesses only vehicle clearance from the foreground crossing; the route and progress of the white-shirted man carrying a briefcase and his dark-clothed companion are outside its scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Cross-Street Vehicle Movements and Passage Order",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP114",
+          "quota_group": "D1",
+          "criterion": "At the opening, a silver sedan on the left cross-street branch faces and travels leftward away from the intersection, behind the foreground barriers and waiting pedestrians. It is visible at 0.0s and 0.25s, then clears the exposed gap beside the excavator during the opening second; it is out of view by 1.0s. This opening departure is a different vehicle event from the white sedan entering from the right late in the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP116",
+          "quota_group": "D1",
+          "criterion": "The orange transit bus on the farther side of the right branch, behind the far-right barrier row, travels rightward away from the junction. During its early overlap with the entering silver panel van, the bus and van face opposite directions, with the leftward-entering van on the nearer roadway. The bus is partly visible at 0.0s and 1.0s, reduced to a right-edge portion at 2.0s, and out of view by 2.5s and 3.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP117",
+          "quota_group": "D1",
+          "criterion": "At 0.0s, the dark SUV is already in the central-right junction after entering from the right approach. It turns to its own right into the far continuation road and is receding by 3.5s. After the turn it follows the viewer-left outbound corridor between the visible left road edge and central division, without entering the oncoming queue’s corridor or crossing the left road edge. This is a junction right turn, not a cut-in into the stationary ego approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP132",
+          "quota_group": "D1",
+          "criterion": "Following the dark SUV, the silver panel van enters from the right approach by the 1.0s view, turns to its own right into the far continuation road and is receding by 4.5s. After completing the turn, it remains in the viewer-left outbound corridor between the visible left road edge and central division, clear of the oncoming queue’s corridor. This checkpoint does not assess the opposing near/far relationship between the van and the orange bus.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP133",
+          "quota_group": "D1",
+          "criterion": "After the silver panel van, the blue covered trike appears partly at the right frame edge around 2.5s and follows a right turn into the far continuation road. At 5.5s and later it is rear-facing and receding along the viewer-left outbound corridor, between the visible left road edge and central division and outside the oncoming queue’s corridor. The trike’s canopy, rider and wheel/cargo construction are outside this checkpoint’s scope.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP118",
+          "quota_group": "S1",
+          "criterion": "Between 2.5–7.958333s, the third vehicle entering from the right approach is a covered three-wheeled delivery scooter/trike with an arched rain canopy, one rider, two separated rear wheels, and a blue rear cargo box.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP120",
+          "quota_group": "D1",
+          "criterion": "After the blue covered trike, during the late passage around 5.0–7.0s, the white sedan enters from the right approach, is crossing leftward through the central junction in the 5.5s and 6.0s views, and continues straight into the left branch behind the foreground barriers. It is out of view by the 7.0s view, rather than turning into the receding continuation road.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP137",
+          "quota_group": "D1",
+          "criterion": "In the later views from about 6.25–7.958333s, a separate light-colored car is partly visible behind the far-right construction-barrier row. Its visible roof and window/body portion move rightward along the farther side of the right branch, from beside the central-right signal/chevron area to farther viewer-right by 7.5–7.958333s. It is distinct from the nearer white sedan traveling left through the junction. Preserve the visible rightward motion and barrier-relative depth; the obscured lower body, exact model, earlier approach and entry lane are not specified.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Foreground Pedestrian Crossings and Interactions",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP121",
+          "quota_group": "D3",
+          "criterion": "During the opening to about 4.5s, the lead woman walks continuously left to right along the foreground crossing route, close to its junction-side dashed white boundary, and exits the right frame edge around 4.5s. Her hand is lowered at 1.0s, raised beside her head/face at 2.0s and 2.5s, and lowered again by 3.5s while she continues walking. No purpose is assigned to the brief gesture.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP122",
+          "quota_group": "D3",
+          "criterion": "The man in a white long-sleeved shirt carrying a briefcase and his dark-clothed companion approach behind the left inner barrier during 0.0–1.5s, with the companion largely occluded. They emerge through the opening around 2.0–2.5s and walk closely together left to right through the end of the clip. Their route follows the junction-side edge of the foreground crossing, close to the transverse yellow boundary and mostly beyond the farther dashed white row; do not require both people to walk inside the dashed strip. From about 4.5s onward, the white-shirted man is nearer the camera and partly occludes the companion. When the lead woman exits around 4.5s, the pair is still left of the midpoint of the visible crossing span between the left opening and the right frame edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Protected-Walkway and Barrier-Side Pedestrians",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP126",
+          "quota_group": "D3",
+          "criterion": "Throughout 0.0–7.958333s, a group of three women remains in the protected walkway behind the left foreground barriers. During the early and middle views they progress rightward toward the crossing opening, then gather and hold near the barrier end in the later views, without entering the active crossing route. Preserve all three group members; other walkway pedestrians may also be present. The women need not stop at one shared instant.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP128",
+          "quota_group": "D3",
+          "criterion": "Around 4.5–5.5s, a man in a short-sleeved white shirt comes into view beside the foreground excavator's right edge. He walks rightward behind the left barriers, passes the separate far-left signal-pole alignment, and approaches the three waiting women through the end of the clip at 7.958333s.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP129",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333s, a pedestrian with a light-colored tote bag stands in or beside the far-right construction-barrier gap in front of the green building. When visible, the pedestrian stays at the roadside barrier line and does not enter the active junction roadway. Preserve this person's gap-relative placement and holding behavior as one roadside event; passing traffic may briefly occlude the person.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

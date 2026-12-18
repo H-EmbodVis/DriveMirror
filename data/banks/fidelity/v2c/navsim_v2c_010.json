@@ -1,0 +1,577 @@
+{
+  "case_id": "navsim_v2c_010",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the urban street canyon has diffuse overcast daytime illumination, with no visible falling rain or snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the camera uses the supplied pinhole intrinsics fx=fy=1030.0, cx=640.0 and cy=373.3333333333333 at 1280×720, accounting for uniform resolution scaling, and the exact supplied 4×4 camera_to_ego mounting transform relative to the rear-axle ego origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the ego rig maintains source-consistent ground support height, with its rear-axle origin approximately 0.30 m and nominal camera height approximately 1.833 m above the local road, and stable upright roll and pitch relative to that road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, distinct vehicles and road users do not unintentionally interpenetrate one another or curbs, raised sidewalks, concrete Jersey barriers, delineator posts and roadside structures. This includes the crossing semi-truck near the work/service truck and the merging white SUV near the lead SUV and PRO CUT truck.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, the lead SUV, white SUV, silver queue sedan, PRO CUT truck and dark flatbed have their tires supported on the local asphalt without floating or sinking. The three left parked passenger vehicles, blue scooter, left white heavy work truck when present, and crossing semi-truck and sedan likewise have all visible wheels supported on their local ground, including roadside tires beside a raised curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rolling Kinematics",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During forward rolling motion, the lead SUV, white merging SUV, silver queue sedan, crossing white sedan, and both the tractor and trailer of the articulated semi-truck rotate their wheels about their axles relative to their bodies in the direction of travel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Participant Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all moving vehicles and pedestrians, including ego, follow continuous world-position and yaw, pitch and roll trajectories with constant physical body dimensions, without artificial teleports, sudden positional or orientation jumps, or abrupt rescaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, road surfaces, painted markings, concrete barriers, delineators, signs, signal supports, left high-rise buildings, the right open-frame construction building, any modeled tower crane, and construction fencing/hoarding remain fixed in world coordinates without camera-attached drift or unexplained visibility popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Topology and Curb Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "The divided street has two forward approach lanes to the right of the central median and an open parallel opposing carriageway to its left. The forward carriageway lies between the median and the right curbside frontage. Beyond the median termination, an asphalt cross-street opening connects on the left through a break in the raised curb and sidewalk; the crossing tractor-trailer and later light sedan use this opening.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "The far-left raised curb and concrete sidewalk follow a substantially straight alignment past the parked passenger row, scooter and surveyor toward the intersection corner, without a raised curb-extension island projecting into the roadway at the scooter location. On the right, a raised curb and narrow sidewalk separate the roadway/curbside truck area from the construction hoarding and entrance frontage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "A continuous solid yellow edge line follows the median side of the left forward lane, immediately beside the right base of the concrete barriers. A broken white longitudinal line separates the left and right forward lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During 0.0–4.0 s, white longitudinal lane-divider and parking-bay segments mark the opposing roadway between the median barriers/delineators and far-left parked vehicles, including in front of the silver pickup. A green-backed bicycle sharrow lies in the outer opposing travel lane immediately beside the pickup and dark blue/grey crossover, well left of the central barriers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During approximately 1.5–3.75 s, the right forward lane behind the white SUV exposes green-backed shared-lane bicycle markings with white bicycle symbols and forward chevrons. Partly occluded white pavement lettering is also visible farther ahead between the silver sedan and white SUV, including around 4.333333–5.0 s. Preserve the markings and their roadway placement without requiring an exact exposed letter string or a complete word. The green symbol is a shared-lane marking within the motor-traffic lane, not evidence of a separate exclusive cycle lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "A continental pedestrian crosswalk, consisting of a transverse row of longitudinal white bars, spans the left opposing carriageway approach just before the distant cross-street mouth beyond the central barriers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Intersection Traffic Signals",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S3",
+          "criterion": "Two distinguishable vertical signal heads with lamp faces toward ego share a far horizontal mast arm, supported on the right side of the forward approach beyond the cross-traffic path. Crossing vehicles pass in front of this installation. A separate nearer arm extends rightward from the left over the opposing carriageway and carries two away-facing vertical housings near its middle and right end, seen as dark rear/side shells. Early views also show a smaller lower lamp-facing signal above the work-vehicle corridor, left of the PRO CUT truck's upper-left corner. Its support is partly obscured; a separately resolved post, exact lane assignment and phase sequence are not required for this smaller head.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "D2",
+          "criterion": "The two primary forward-facing overhead signal heads operate synchronously: green from 0.0–1.958333 s, amber from 2.0–4.958333 s, and red from 5.0–7.958333 s, with inactive aspects dark.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Wayfinding Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "During 0.0–2.0 s, an orange diamond construction warning sign with a black leftward reverse-bend/lane-shift arrow is mounted on a post at the right construction boundary, facing approaching traffic.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "In the opening approximately 0.0–1.5 s, the right entrance beyond the orange warning sign has a white GATE 1 panel and a red-and-white EXIT panel below it, initially readable above the dark fence cloth. A blue canopy with large white lettering is above the entrance; the warning sign partly hides its lettering, and ego's advance progressively clips the entrance at the right image boundary. Preserve this entrance/sign arrangement without requiring a complete canopy-title or small-subtitle transcription.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "Two adjacent blue rectangular BOATS, FERRIES boards with white right-pointing arrows below the text are mounted on the recessed right hoarding between the box-truck area and Gate 1. Early and middle views establish the pair; later views may partly hide or clip them behind vehicles or at the image boundary.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "During 4.666667–7.958333 s, a post near the distant median termination supports three vertically stacked white rectangular plates with their fronts facing approaching traffic. The upper plate displays a black U-turn arrow inside a red prohibition circle-and-slash; a middle plate with dark lettering and a lower supplementary plate are mounted beneath it. The exact wording and directional details of the middle and lower plates are not specified from the available native views.",
+          "time_scope": {
+            "start_s": 4.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, a post-mounted Interstate 93 shield stands at the distant right work-zone edge, visible left of the PRO CUT truck's upper side, with a red header and a blue lower shield bearing white '93' numerals.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Median and Left Streetscape",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, white concrete Jersey barriers form a continuous solid median wall beside the left forward lane, from the end of the foreground delineator gap toward the distant intersection. Near the intersection, the concrete ends before the median regulatory sign post, with a short dark open metal railing continuing along the terminal median segment. The long concrete run is not replaced mid-corridor by an extended open post-and-rail fence. During 0.0–0.5 s, three orange-and-white flexible delineator posts linked by a striped horizontal rail or strap bridge the foreground gap between the near concrete segment and main barrier row.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "Tall multi-story high-rises and a row of leafy street trees border the far-left sidewalk beyond the opposing roadway, including a pale-gridded tower with a lower commercial podium and adjacent dark-glass towers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Right-Side Construction Site",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Continuous construction fencing and hoarding enclose the right frontage behind the curb and sidewalk, accompanied by a stationary orange portable A-frame barricade near Gate 1.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "A multi-story open-frame concrete building rises behind the right construction hoarding, with exposed horizontal floor slabs, vertical structural columns and yellow perimeter safety railings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "A tall red lattice tower-crane mast rises visibly along the right side of the open-frame construction high-rise, unoccluded by any opaque building volume.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Stationary orange construction cones line the right-lane work-zone edge beside the dark flatbed and distant service vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Ego and Foreground SUV Queue",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "D1",
+          "criterion": "Across the clip, ego advances slowly along the left forward lane beside the central barriers, passes the foreground delineator posts and approaches the curbside PRO CUT truck. Its path stays in the same lane without visible reversal or lane change. Preserve the progressive forward creep; exact speed and the exclusion of every brief stationary interval are not specified from the images.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "D1",
+          "criterion": "A brownish-grey/taupe compact SUV remains immediately ahead of ego in the left forward lane, between the median-side yellow line and broken white divider. It makes slow forward progress relative to the fixed median while queued before the intersection, maintaining a broadly straight heading along the lane and presenting its rear toward ego.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "D1",
+          "criterion": "The distinct white compact SUV starts ahead and to the right of ego, behind the curbside box truck in the right forward lane, with its body angled left. Through the early and middle views, including around 4.5–5.0 s, it remains predominantly right of the broken divider while edging toward it. Around 5–6 s it moves diagonally forward-left across the divider into the gap behind the taupe lead SUV and ahead of ego. By about 6.0 s and through 7.958333 s it straddles the divider, still angled left, behind and slightly right of the lead SUV; the lane change is incomplete and it does not overtake the lead SUV. No exact first wheel/body crossing instant is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Right-Corridor Queue and Work Vehicles",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S6",
+          "criterion": "A white PRO CUT box truck remains parked along the far-right curbside strip beside the construction hoarding, to the right of the silver sedan's travel corridor. It faces the same direction as ego and presents a tall rear roll-up cargo door with recognizable red PRO CUT branding. Its fixed relation to the curbside frontage persists as ego approaches.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "D1",
+          "criterion": "The silver queue sedan starts ahead of the white SUV in the right forward corridor and moves slowly forward relative to the parked PRO CUT truck. It trends left as it approaches the right-side work vehicles, remaining behind the dark flatbed and to the right of the taupe lead SUV while its path is visible. Preserve this separate sedan's identity, forward progression and ordering; do not require a completed lane change into the left lane or its complete disappearance behind the foreground SUVs.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D1",
+          "criterion": "A dark open work flatbed obstructs the right lane ahead of the PRO CUT truck and remains stationary in world coordinates throughout the clip. During 0.0–4.0 s, it is present in the right forward corridor ahead of the white SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "A work/service truck or equipment vehicle supporting an elevated work platform is present in the forward right-side work zone, distinct from and ahead of the dark flatbed, adjacent to the distant lime-clothed construction workers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "Additional distant same-direction passenger vehicles are queued in the forward corridor ahead of the lead SUV and silver sedan toward the signalized intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Left Curbside Vehicles and Opposing Occupancy",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "S1",
+          "criterion": "During 0.0–1.0 s, three parked passenger vehicles face toward the camera in a longitudinal row along the far-left opposing curb: a black/dark SUV nearest, a silver pickup in the middle, and a dark blue/grey crossover beyond it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S6",
+          "criterion": "A stationary blue motorized scooter is parked on the lower asphalt against the far-left curb just beyond the dark crossover, while the adjacent surveyor and yellow tripod stand on the raised concrete sidewalk above the curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S1",
+          "criterion": "A white heavy work truck remains stationary in the far-left curbside/access area, close behind the surveyor and tripod in the camera view, with its front visible toward the camera. The cab and portions of white bodywork are visible, but foliage and foreground objects partly hide its rear structure; an exact rear-box/utility-body subtype is not required. This fixed curbside truck is distinct from the long articulated tractor-trailer that moves behind it across the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S1",
+          "criterion": "The foreground and midground opposing travel lanes between the far-left parked vehicles/scooter and the central barriers/delineators remain completely empty of oncoming or stopped motor vehicles upstream of the distant intersection crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Distant Cross-Traffic Traversals",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "A white articulated semi-truck, comprising a white tractor and a long enclosed white box trailer, is visible from 0.0 s through at least 4.0 s and travels continuously right-to-left across the distant intersection into the left cross street. Its cab passes behind the parked left white work truck, followed by the trailer. The trailer continues leftward across the opening; at 6.5 s its rear is visible farther left near the parked white work-truck area, clear of the central intersection gap near the median-end sign behind the lead SUV. No exact instant of clearing that central gap is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "Late in the clip, a light-colored/white passenger sedan becomes visible in the open intersection gap left of the lead SUV by 5.333333–5.666667 s and travels continuously leftward across the opposing carriageway toward the left cross street through 7.958333 s.",
+          "time_scope": {
+            "start_s": 5.333333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Surveyor, Sidewalk Pedestrians and Work Crew",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "D3",
+          "criterion": "A surveyor wearing high-visibility clothing and a white hard hat stands beside a yellow surveying tripod at the far-left curb. Throughout the clip, the surveyor remains stationary without entering active motor-vehicle lanes or making traffic-directing hand or paddle gestures.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D3",
+          "criterion": "Several dark-clothed pedestrians, distinct from the surveyor, use the far-left sidewalk between the parked white work truck and the building corner. At least three are separately visible in the late views, clearly at 6.5 s: two nearer the truck/tall lamppost and a third farther toward the short corner lamppost. One nearer pedestrian walks rightward past the tall lamppost, while the farther pedestrian moves leftward toward the short lamppost and truck area. They stay on the sidewalk; no road crossing is visible. Exact walking-onset times and fine gait details are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D3",
+          "criterion": "Two high-visibility lime-clothed construction workers remain with the distant service equipment ahead of the dark flatbed. One is higher, behind the raised work-platform rails, and the other is at a lower level beside the equipment. They remain within this work area without a visible entry into the left forward through-lane. Exact headwear color and obscured foot/support details are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Vehicle Rear Lighting",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "D2",
+          "criterion": "The lead SUV's left and right outer rear brake strips and high-mounted centre brake lamp are illuminated during 0.0–2.875 s, dark during 2.958333–7.583333 s while it creeps forward, and illuminated again during 7.625–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D2",
+          "criterion": "The silver queue sedan's visible rear-light elements change brightness while it advances. Bright red rear elements are visible at 0.0 s; the visible clusters are subdued at 3.0, 3.625 and 4.333333 s; the visible right rear element and centre brake-light area are bright again by 4.916667 s and at 5.0, 6.0 and 6.5 s. Intermediate early views show asymmetric element brightness, so do not impose one synchronized on/off interval on every rear lamp. These times are observed anchors, not exact switch instants; no hidden lamp state or turn-indicator function is inferred.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D2",
+          "criterion": "Preserve the white SUV's distinct centre-strip and visible outer-lamp brightness sequences. The centre strip is dark initially and at 1.375 s, bright at 1.416667–2.875 s, dark at 2.916667 and 3.083333 s, and bright again at 3.125 and 3.458333 s. It is dark at 3.5, 4.0 and 5.25 s, bright in the 5.291667–5.75 s observations, dark at 5.791667 s and in the 6.0–6.75 s observations, and bright again at 6.791667 s and the end. The camera-left outer ring is still dim at 1.416667 and 1.458333 s, bright by 1.5 s and in the 2.0–3.5 s observations, dim at 4.0 and 5.333333 s, bright at 5.458333–5.75 s, dim at 6.0 and 6.833333 s, and bright at 7.0 s and the end. Treat these as ordered visible-state anchors, without requiring frame-exact switching, synchronized centre/outer states, an obscured opposite-side state or a turn-indicator function.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D2",
+          "criterion": "Throughout the clip, the stationary PRO CUT truck displays illuminated red/amber upper rear clearance or marker lamps along the top header of its cargo box.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

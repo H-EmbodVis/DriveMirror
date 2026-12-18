@@ -1,0 +1,579 @@
+{
+  "case_id": "v2c_028",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00s, depict an overcast gray daytime sky and soft diffuse daylight across the roadway, buildings, vegetation, and vehicles, without clear blue sky, nighttime darkness, harsh direct-sun shadows, falling precipitation, or snow cover.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, implement the supplied 1280×720 f-theta fisheye projection, including the ascending-order forward/backward distortion polynomials and principal point cx=635.8926, cy=361.8168 within approximately 6 pixels (|shift_x|≤0.005, |shift_y|≤0.01), with uniform aspect scaling and no non-uniform stretching or cropping. Apply the supplied 4×4 camera_to_ego mounting matrix using camera axes +X right, +Y down, +Z forward; Blender local axes −Z forward, +Y up; and ego axes +X forward, +Y left, +Z up, with the ego origin at the rear-axle ground projection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, maintain the ego rig at a source-consistent ground-supported height on the local approach road, upright and aligned with its local road plane, without levitation, pavement sinking, vertical jumps, or unnatural roll, pitch, or overturning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, moving and stationary vehicles, pedestrians, and static roadside or intersection structures must avoid unintended solid-body interpenetration with one another, excluding ordinary wheel-to-ground and foot-to-ground support contact.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout their observable intervals, all non-ego vehicles—including the foreground utility truck, both fire engines, cross-street traffic, the opposing queue, and parked vehicles—must maintain consistent wheel-to-ground support on their local road or parking surfaces without visibly floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During forward travel, the wheels of both moving fire engines and moving cross-street vehicles must actively rotate about their axles relative to their vehicle bodies in the forward-rolling direction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving Participant Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout observable intervals, all moving vehicles and pedestrians—including both fire engines, the utility truck during its creep, and cross traffic—must retain continuous world positions and orientations and consistent 3D scale, category, and identity, without teleportation, unphysical heading snaps, sudden scale jumps, or mid-trajectory category swaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, modeled static structures—including road surfaces, curbs, markings, the near-left fence/enclosure, buildings, signal poles and mast arms, the near-right utility cabinet, cones, and trees—must remain fixed in world coordinates rather than drifting or following the camera, and must not inexplicably pop into or out of existence. Normal occlusion and permanently omitted objects are excluded from the visibility-popping test.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Foreground Approach Queue",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, a recognizable utility/service flatbed truck carrying rear equipment or ladder cargo must be present on the near approach ahead of ego.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S6",
+          "criterion": "Throughout the clip, the utility truck must occupy ego's forward approach lane between the double solid yellow centerline on its left and the broken white curbside-corridor boundary on its right, facing away toward the intersection with its rear tailgate and bumper toward the camera. Assess this placement and orientation whenever the utility truck is identifiable, even if its category or cargo differs from the reference; complete omission of the truck leaves these properties unassessed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "D1",
+          "criterion": "Ego must advance slightly in its approach lane during the opening approximately 1.5–2.5 seconds, then remain stationary behind the utility truck from at least 2.50s through the end. Assess ego's motion independently of the truck's presence; only the behind-truck relation requires an identifiable utility truck and is left unassessed if the truck is wholly omitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "D1",
+          "criterion": "The utility truck must wait upstream of the cross street throughout the clip and make a small forward creep around 3.8–6.0s without entering the active cross-street traffic stream. Assess this waiting and creep whenever the utility truck is identifiable, even if its category or cargo differs from the reference; complete omission of the truck leaves this event unassessed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "D2",
+          "criterion": "The utility truck's rear lamps must show active red illumination across the clip. Individual lamps may vary in recorded brightness or briefly appear dim; do not require both to remain equally bright in every frame or infer a specific brake, turn-indicator, or flasher program. Assess this rear-light behavior whenever the utility truck is identifiable, even if its category or cargo differs from the reference; complete omission of the truck leaves the light behavior unassessed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Two Fire Engines and the Lead Right Turn",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "S1",
+          "criterion": "During the clip, two distinct large red fire engines, recognizable as heavy emergency pumper trucks, must be present on the left-hand cross-street approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S6",
+          "criterion": "During 6.25–6.958333s, the approaching lead fire engine must progressively occlude the second engine along the camera sightline. At approximately 6.25s, the second engine's frontal cab face and windshield must still be exposed to image-left of the lead engine. As the lead engine approaches, it must overlap and hide those frontal parts, with neither exposed to image-left by approximately 6.75s through 6.958333s. This does not require the second engine's side-cab panels or rear body to be hidden throughout the entire interval. Assess this inter-engine occlusion only when both engines are identifiable; complete omission of either engine leaves the relation unassessed.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 6.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "D1",
+          "criterion": "The lead fire engine must enter from the left cross street, turn right into the opposing approach lane left of ego, and pass alongside ego so its cab front exits the left image edge while its rear body remains visible at the end. During the opening 0.00–2.50s, its emerging body must be seen mainly from its right side, with only a modest change from its entry heading before 2.00s. Its main rightward heading rotation must occur around 2.00–5.50s, reaching a three-quarter or head-on front aspect by 4.50–5.50s. Assess this route whenever the lead engine is identifiable, even if the trailing engine is missing; complete omission of the lead engine leaves its route unassessed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "D1",
+          "criterion": "During 3.75–7.25s, the second fire engine must advance along the left cross-street approach behind the lead engine and begin angling right toward the corner before becoming occluded. Assess the second engine's motion whenever it is identifiable, even if the lead engine is missing; only its position behind the lead requires both engines to be identifiable. Complete omission of the second engine leaves its motion unassessed.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "D2",
+          "criterion": "While the lead fire engine's front is visible, its white headlights must actively illuminate during 3.75–7.50s, either steadily or in alternating wig-wag operation; the front amber warning lamps beside them must flash intermittently during 5.50–7.50s.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Junction Topology and Roadside Space Use",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the road network must form an at-grade four-way intersection connecting the near approach to left and right cross-street branches and a straight-ahead opposite leg. In exposed views during 0.00–6.00s, the near road must have one motor-vehicle lane in each direction: ego and the utility truck use the intersection-bound lane, while the opposing motor-vehicle lane lies between the centerline and the left curbside bicycle corridor. Raised curbs separate the roadway corridors from corner sidewalks on both sides, with grass/verge space beyond them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S1",
+          "criterion": "Throughout exposed views, the right curbside roadway corridor beside the waiting utility truck, between the broken white boundary of ego's lane and the near-right curb, must remain free of additional vehicles and obstructions. The utility cabinet and surrounding traffic cones on the near-right corner sidewalk in the reference are excluded from this occupancy check, including their reconstructed placement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S1",
+          "criterion": "At 0.00s, at least two distinct parked passenger cars must be partly exposed as a side-by-side row in the off-street parking area to the right of the large foreground tree trunk, near the right image boundary. Keep the row set back behind the roadside grass and curb, with the oblique, partly obscured vehicle profiles visible in the reference; no exact stall angle or nose-in/nose-out direction is established.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Lane and Road-Surface Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S2",
+          "criterion": "Throughout exposed intervals, a painted double solid yellow centerline must separate ego's approach lane from the opposing traffic lane on the near road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S2",
+          "criterion": "During 0.00–6.00s, the solid white boundary of the left curbside bicycle corridor must curve smoothly and continuously outward around the near-left corner radius, without a sharp polygonal kink or an unflared straight termination. During 0.00–5.25s, before fire-engine occlusion, a white bicycle stencil must be painted within that corridor between the curb and this boundary.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S2",
+          "criterion": "Throughout exposed views, a sequence of short, closely repeated white dashes must mark the right edge of ego's approach lane, separating it from the right curbside roadway corridor. Multiple dashes must be visible behind and beside the utility truck; no calibrated dash length, gap ratio, or spacing in meters is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S2",
+          "criterion": "During 0.00–6.00s, before approaching-fire-engine occlusion, parallel transverse white pedestrian-crossing lines must span the near approach immediately upstream of the cross-street junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S2",
+          "criterion": "During unoccluded views from 0.00–6.625s, white transverse pedestrian-crosswalk boundary lines must span the left cross-street throat between the near-left corner island and the far-left commercial corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.625
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, paired white transverse pedestrian-crosswalk boundary lines must span the right cross-street throat, to the right of the utility truck and beside the near-right signal pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, cross-street longitudinal yellow centerlines and white lane-divider dashes must stop across the central four-way intersection conflict box rather than continue through the conflicting approach lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Traffic Signal Assemblies and Ego Red State",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, a near-right corner pole between the utility truck and the roadside utility cabinet must carry a vertical three-aspect vehicle signal whose active front face, lenses, and visors face ego's approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D2",
+          "criterion": "Throughout the clip, the separate near-right corner vehicle signal facing ego, located in the reference between the utility truck and the roadside utility cabinet, must continuously display a steady red light in its top aspect. Assess this light state only from an identifiable exposed front; omission or a back-facing reconstruction leaves the light state unassessed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, the right-side signal mast must extend a horizontal arm leftward over the roadway carrying two suspended vertical vehicle signal heads facing the cross-street approach, showing narrow side/oblique housings rather than ego-facing fronts. Its vertical shaft must also carry a three-lamp vehicle head below the arm attachment and above the utility cabinet, plus a lower rectangular pedestrian-signal housing just above cabinet height.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S3",
+          "criterion": "During 0.00–6.375s, before fire-engine occlusion, a mast-arm signal pole at the far-left corner in front of the commercial building must carry two suspended vertical three-lamp vehicle signal heads along its horizontal arm.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.375
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S3",
+          "criterion": "During 0.00–6.375s, before fire-engine occlusion, a vertical signal post with top-mounted vehicle signal hardware must stand on the near-left curb island beside the left cross-street throat. During 0.00–6.25s, its upper housing must face away from or obliquely to ego, presenting a dark back or side rather than an illuminated front directed toward ego.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.375
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Traffic and Street-Name Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP053",
+          "quota_group": "S4",
+          "criterion": "During 0.00–6.25s, the near-left curb-island signal post must carry a small white or pale vertical rectangular regulatory/control sign plate midway down its shaft below the upper signal heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, the right mast assembly must carry a small white or pale vertical rectangular traffic-control sign plate between its two overhead signal heads, presented at a narrow oblique angle from ego rather than as a broad ego-facing panel. It must also have one broad green street-name panel suspended between the inner overhead head and the vertical shaft, accompanied by a smaller cross-street sign plate on the shaft—not two broad coplanar green panels side by side on the arm, and not a main panel outboard of both heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Near-Right Corner Fixtures and Foreground Tree",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP056",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a box-shaped rectangular utility cabinet must stand on the near-right sidewalk near the intersection corner, behind the curb and clear of the active roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, at least two orange traffic cones with pale or reflective bands must be present on the near-right corner sidewalk immediately around the utility cabinet location.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP058",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a large broadleaf tree with a thick trunk and overarching canopy must stand on the grassy roadside slope to ego's right in the foreground.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Left-Side Built Environment Anchors",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP060",
+          "quota_group": "S5",
+          "criterion": "During unoccluded views from 0.00–6.50s, a screened roadside fence/enclosure with exterior access steps and handrails must stand behind the near-left curb and grass verge, clear of the opposing lane. During unoccluded opening views from 0.00–2.00s, a white peaked tent/canopy roof must rise above the structure behind that enclosure.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "S5",
+          "criterion": "Throughout unoccluded views, a single-story commercial retail building with raised corner parapet towers must stand at the far-left intersection corner behind the cross street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Cross-Traffic Depth and Selected Traversals",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP065",
+          "quota_group": "S6",
+          "criterion": "Throughout the clip, visible straight-through cross-street vehicles must traverse on the intersection side beyond the waiting utility truck, farther from ego along the approach-road axis, rather than between ego and the truck. Excluded from this depth check are four reference actors: the opening white passenger sedan traveling left-to-right from near the intersection center, the opening dark-gray passenger car traveling left-to-right from the intersection's left side, the white compact SUV traveling right-to-left during approximately 2.00–4.75s, and the silver pickup with a matching bed canopy traveling left-to-right during approximately 3.00–6.25s. These descriptions identify the excluded vehicles; their presence, paths and timing are not assessed here. The truck-relative depth requires an identifiable utility truck; complete omission of the truck leaves that relation unassessed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "D1",
+          "criterion": "During 0.00–1.50s, the white passenger sedan initially near the intersection center must travel straight left-to-right, become hidden behind the waiting utility truck around 0.6s, and emerge onto the right branch to the truck's right around 1.2–1.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D1",
+          "criterion": "During 0.00–2.50s, the dark-gray passenger car initially on the intersection's left side must travel straight left-to-right across its center and pass behind the waiting utility truck.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D1",
+          "criterion": "A white compact SUV must travel straight right-to-left across the cross street beyond the waiting utility truck. It must emerge to the truck's left around 2.2–2.5s, continue leftward and become hidden by the turning lead fire engine by about 3.5s, then reappear moving leftward in the gap between the lead and trailing engines around 4.1–4.6s before the trailing engine hides it. It is distinct from the silver canopy pickup moving left-to-right on the lead engine's other side.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "D1",
+          "criterion": "During 2.833333–3.50s, the silver pickup with a matching bed canopy must already be in the left cross-street throat immediately behind the lead engine's rear, close behind the engine rather than starting far back and racing across. At approximately 3.50s, its exposed body must still lie image-left of the near-left island signal post. It must travel straight left-to-right behind the turning engines during approximately 3.00–6.25s, reappear to the lead engine's right around 4.50–5.25s, and pass behind the utility truck onto the right branch around 5.25–6.25s.",
+          "time_scope": {
+            "start_s": 2.833333,
+            "end_s": 6.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Opposite-Approach Waiting Queue",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S1",
+          "criterion": "During unoccluded views from 0.00–6.00s, at least two waiting motor vehicles must be visible on the straight-ahead opposite road leg beyond the cross street, to the utility truck's left. A lead passenger car and a white van farther behind must face the intersection/camera and form a front-to-back queue along the same lane, rather than a side-by-side row; they remain stationary relative to that approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Corner Pedestrians and Sidewalk Progression",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "S1",
+          "criterion": "During 0.00–1.25s, a pedestrian wearing dark upper clothing and light-colored trousers must be visibly present at the near-left intersection corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "D3",
+          "criterion": "During approximately 0.00–4.3s, the pedestrian at the near-left intersection corner, wearing dark upper clothing and light-colored trousers in the reference, must walk leftward along the corner sidewalk, remaining behind the curb and clear of the fire engines' roadway path. The pedestrian must still be visibly exposed to the right of the screened roadside fence behind the near-left curb and grass verge at 1.5s, 2.0s and 3.0s, reach its right edge around 4.0s, and disappear behind it around 4.2–4.5s, without reappearing through 5.0s. Assess this event whenever the pedestrian is identifiable, even with different clothing; complete omission of the pedestrian leaves this event unassessed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "D3",
+          "criterion": "During 4.00s to the end, a dark-clothed pedestrian must progress leftward on the near-right corner sidewalk from beside the landscaping around 4.00–4.33s, reaching the open sidewalk space left of the utility cabinet with their full upper body clearly exposed by 7.50s to the end, while remaining behind the right curb.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

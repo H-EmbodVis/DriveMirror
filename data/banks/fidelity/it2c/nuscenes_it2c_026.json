@@ -1,0 +1,384 @@
+{
+  "case_id": "nuscenes_it2c_026",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the 0-8 s stopped interval, the render shows the stopped ego vehicle correctly supported on the level access aisle: the horizon and the aisle surface stay level and fixed, ground contact of nearby objects remains consistent, and no floating, sinking or attitude inconsistency of the stopped vehicle is visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 4.8 seconds, the recording vehicle remains stationary in a broad, level parking access aisle while two men walk toward the front of the recording vehicle.\n\nText: From about 4.8 to 8 seconds, the recording vehicle remains stationary and keeps the same forward orientation while the two nearby men angle across the front of the recording vehicle toward the right-hand parking row."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid structures remain free of unintended solid-body penetration. Ordinary image occlusion, surface support, held-object contact and contact between parts of one entity are not penetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every eligible normal-travel phase, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding road surfaces without evident floating or sinking. Stationary phases and ego support are outside this check.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Later in the interval, a white minivan travels from left toward right along the distant transverse roadway, intermittently hidden by the trees and blue sign tower.\n\nText: The white minivan becomes visible again through tree gaps farther to the right and continues along the distant transverse roadway rather than entering the foreground parking aisle.\n\nText: Late in the interval, a separate white passenger vehicle is visible moving leftward along the same transverse roadway behind and to the left of the parked panel van, opposite the rightward-moving white minivan."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "During their applicable movement intervals, participants maintain continuous world positions, orientations and physical scales, including coherent continuation across occlusion, without unsupported numerical jumps or sudden scale changes. A genuine abrupt maneuver is not itself a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery and parked objects retain their world positions and orientations without unexplained drift, deformation or visibility toggles, allowing ordinary occlusion by moving participants.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nText: The nearby parked cars, kerbs, and blue structures stay fixed as the recording vehicle continues waiting.\n\nText: The dry pavement, pale parking lines, rounded left island, and shaded row of parked vehicles remain fixed throughout the crossings.\n\nText: The white panel van and gray sedan still occupy the far side of the open area beneath the blue entrance structure and the long cream building."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Paved Openings and the Transverse Road",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the rounded kerbed island beside the cropped front of the dark pickup on the near left is separated from the farther island at the blue tower by an open paved crosswise gap.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-left pickup front and rounded island, and the exposed crosswise pavement separating this island from the farther blue-tower island."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero, a distinct crosswise roadway lies beyond the landscaped strip and in front of the background parked-car rows visible on both sides of the blue tower; it is spatially distinct from the foreground parking aisle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Beyond the landscaped strip, a crosswise roadway passes in front of rows of parked cars.\n\nFirst frame: Far pavement and parked cars through the vegetation on both sides of the blue tower, behind the foreground landscaped boundary."
+        },
+        {
+          "id": "CP_60a8ce05ec23bfd43365b0de",
+          "criterion": "At time zero, an open paved pedestrian approach leads from the access aisle toward the blue entrance between low pale rectangular planters and blocks. Those boundaries leave a visible pedestrian passage toward the entrance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A paved pedestrian approach runs toward the entrance between low pale rectangular planters and blocks, with short metal handrails near the van.\n\nFirst frame: Open ground-level path between low pale blocks in front of the parked panel van, leading toward the blue entrance."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Right-Hand Row Markings and Parked-Vehicle Placement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, the pale bay divisions and faded alphabetic pavement lettering belong to the right-hand parking row rather than crossing the pedestrians' open aisle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The access aisle has no painted center divider, and pale parking-bay lines and faded pavement lettering extend along the right-hand row of parked cars.\n\nFirst frame: Lower-right foreground parking-bay boundary and oblique pavement words EV CHARGING running toward the bottom edge."
+        },
+        {
+          "id": "CP_a6b6a61d8a8998b173518ac5",
+          "criterion": "At time zero, the parked vehicles in the right-hand row are positioned within the individual parking bays bounded by the visible pale bay-division lines. Adjacent bay-division lines separate successive parked vehicles rather than running beneath or across the vehicle bodies.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The access aisle has no painted center divider, and pale parking-bay lines and faded pavement lettering extend along the right-hand row of parked cars.\n\nText: On the right, a large dark vehicle is partly cropped at the near edge, beside a dark compact hatchback with a short upright nose, a rounded dark minivan, and a gray sedan farther ahead.\n\nFirst frame: Right-hand parked vehicle row and the pale bay-division lines separating successive parked cars along the aisle margin."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At time zero, the right-hand row contains four distinguishable vehicles in near-to-far order: an edge-cropped large dark vehicle, a dark compact upright-nosed hatchback, a larger rounded dark minivan and a gray sedan. The three nearer vehicles face obliquely into the aisle, while the gray sedan presents its side and rear.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: On the right, a large dark vehicle is partly cropped at the near edge, beside a dark compact hatchback with a short upright nose, a rounded dark minivan, and a gray sedan farther ahead.\n\nText: The nearer parked vehicles face obliquely into the open aisle, while the gray sedan presents more of the side and rear.\n\nFirst frame: Right parked row from the cropped foreground vehicle through the upright compact hatchback and rounded high-cabin minivan to the side/rear-view gray sedan."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Crossing Control and the Pedestrian-Warning Sign",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_0cf27c98dac8d574f98dd767",
+          "criterion": "At time zero, the pedestrians' route through the open parking aisle has no visible governing traffic signal, stop line, or painted pedestrian crossing. The distant transverse roadway is outside this local crossing-control check.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: No visible traffic signal, stop line, or painted pedestrian crossing governs the pedestrians' route through the aisle.\n\nFirst frame: Pedestrians in the open parking aisle between the rounded left island and right-hand parked row; parking lines remain at the right bays."
+        },
+        {
+          "id": "CP_916ba55ce2792194a14b37a0",
+          "criterion": "At time zero, the yellow diamond pedestrian-warning sign left of the blue tower presents an upright warning face toward approaching traffic in the access aisle. Its mounting preserves the roadside warning function without prescribing an exact face angle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A yellow diamond pedestrian-warning sign stands among the trees to the left of the blue sign tower.\n\nFirst frame: Yellow diamond face on a roadside support among the trunks left of the blue tower; its broad upright face is visible from the access aisle."
+        },
+        {
+          "id": "CP027",
+          "criterion": "At time zero, the yellow diamond sign standing among the trees to the left of the blue sign tower carries a pedestrian-warning symbol, a dark walking-figure glyph, on its diamond face.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A yellow diamond pedestrian-warning sign stands among the trees to the left of the blue sign tower.\n\nFirst frame: Yellow diamond face among the trunks left of the blue tower; a dark walking-figure glyph is visible on the face at native resolution."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Frontage Structures, Entrance and Their Signage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the long cream-colored building recedes along the right side, with a raised railed walkway above the parked row beneath its dark canopy and an open blue entrance structure at the far end of the aisle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The long building recedes toward the center background, with repeated rows of dark rectangular windows above a dark canopy and a raised walkway edged by metal railings.\n\nText: Blue corrugated structures mark the frontage, including a large open entrance structure on the right and a freestanding tall rectangular sign beside a planted island on the left.\n\nFirst frame: Dominant cream building on the right, its dark canopy and higher railed walkway above the parked vehicles, and blue entrance opening beside the white van."
+        },
+        {
+          "id": "CP016",
+          "criterion": "At time zero, a white panel van stands side-on at the far end of the aisle beside the blue entrance, with its cab toward image-left; a smaller pale vehicle is partly concealed beyond its rear on the entrance side.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A white panel van stands side-on across the far end beside the blue entrance structure, with the cab toward the left and a smaller pale vehicle partly concealed beyond the rear of the van.\n\nFirst frame: White panel van left of the blue entrance and the small exposed pale vehicle portion beyond its rear."
+        },
+        {
+          "id": "CP030",
+          "criterion": "At time zero, a freestanding tall rectangular blue sign tower with a large white circled '23' high on its face stands beside the planted island on the left of the access aisle, clearly detached from the building frontage, and it remains fixed in place through 0-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Blue corrugated structures mark the frontage, including a large open entrance structure on the right and a freestanding tall rectangular sign beside a planted island on the left.\n\nText: A large white circled \"23\" is visible high on the left sign, while the entrance structure has a square projecting sign with an orange outline graphic.\n\nFirst frame: Freestanding blue corrugated sign tower beside the left planted island with the white circled '23' high on its face."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At time zero, the raised walkway above the right-hand parked row is edged by an open metal railing of slender horizontal bars with visible gaps between them, and the railing keeps this open construction through 0-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The long building recedes toward the center background, with repeated rows of dark rectangular windows above a dark canopy and a raised walkway edged by metal railings.\n\nFirst frame: Raised walkway edge above the right-hand parked row: open railing of slender horizontal bars with visible gaps, beside the blue entrance and farther right behind the parked row."
+        },
+        {
+          "id": "CP_i3_2509c9eefce329021448",
+          "criterion": "At time zero, the pale horizontal plate on the front face of the blue sign tower, below the circled '23', carries a small dark triangular logo mark at its left end followed by a short word of dark lettering.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Blue corrugated structures mark the frontage, including a large open entrance structure on the right and a freestanding tall rectangular sign beside a planted island on the left.\n\nText: A large white circled \"23\" is visible high on the left sign, while the entrance structure has a square projecting sign with an orange outline graphic.\n\nFirst frame: Pale horizontal plate on the lower-middle front face of the blue sign tower left of the aisle, well below the circled '23': a small dark triangular logo mark at its left end followed by a short word of dark lettering."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Background Boundary, Open Span and Central Landmark",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "At time zero, a landscaped strip of young trees in kerbed islands, plus a row of slender poles between the trees, runs along the far side of the open paved area, separating the access aisle from the transverse roadway and intermittently screening distant traffic on it; the strip remains fixed in place through 0-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Young trees grow in the kerbed islands and along the far side of the open paved area, with slender poles between the trees.\n\nText: Beyond the landscaped strip, a crosswise roadway passes in front of rows of parked cars.\n\nFirst frame: Kerbed island with young tree at the near left and the tree-and-pole row across the far side of the open paved area."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At time zero, the background behind the distant parked cars between the blue tower and the cylindrical beige building in the central distance is open to trees and sky, rather than enclosed across that span by a continuous tall opaque wall.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Tree-filled background and sky gaps above and behind distant parked cars, between the blue tower's right edge and the cylindrical beige building near the van's cab."
+        },
+        {
+          "id": "CP032",
+          "criterion": "At time zero, a tall plain beige building with a broad cylindrical silhouette and a rounded dark-reddish upper rim rises in the center distance beyond the open paved area, between the tree line and the long cream building, and it stays fixed in place through 0-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall plain beige building with a broad cylindrical silhouette and a rounded dark reddish upper rim rises in the center distance.\n\nFirst frame: Cylindrical beige building with rounded dark-reddish upper rim in the center distance beyond the open paved area."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Waiting Ego and Distant Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Throughout 0-8 seconds, the ego vehicle remains stopped with unchanged forward orientation and does not advance into either pedestrian route.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 4.8 seconds, the recording vehicle remains stationary in a broad, level parking access aisle while two men walk toward the front of the recording vehicle.\n\nText: From about 4.8 to 8 seconds, the recording vehicle remains stationary and keeps the same forward orientation while the two nearby men angle across the front of the recording vehicle toward the right-hand parking row.\n\nText: The recording vehicle does not advance into either pedestrian route and remains stopped through the end."
+        },
+        {
+          "id": "CP018",
+          "criterion": "Later in the opening 0–about 4.8 second interval, a white minivan travels left to right along the distant transverse roadway, intermittently screened by trees and the blue tower. In the about 4.8–8 second section, it reappears farther right and continues on that roadway rather than entering the foreground aisle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Later in the interval, a white minivan travels from left toward right along the distant transverse roadway, intermittently hidden by the trees and blue sign tower.\n\nText: The white minivan becomes visible again through tree gaps farther to the right and continues along the distant transverse roadway rather than entering the foreground parking aisle."
+        },
+        {
+          "id": "CP019",
+          "criterion": "Late in the about 4.8–8 second interval, a separate white passenger vehicle travels leftward along the transverse roadway behind and to the image-left of the parked panel van, opposite the white minivan's direction.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: Late in the interval, a separate white passenger vehicle is visible moving leftward along the same transverse roadway behind and to the left of the parked panel van, opposite the rightward-moving white minivan."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Pedestrian Crossings and Near-Pair Interaction in the Access Aisle",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "During 0-about 4.8 seconds, the white-shirted man in knee-length shorts and the coral-shirted man in long trousers walk steadily toward the ego vehicle, shifting from the aisle center toward image-left. Starting on the pair's image-right, the white-shirted man moves ahead across his companion's front, briefly obscures much of the coral shirt and emerges on the image-left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.8
+          },
+          "input_basis": "First frame: Central approaching pair: white shirt and knee-length shorts with exposed lower legs on image-right, coral shirt and long dark trousers on image-left, both facing the ego camera.\n\nText: The two approaching men take steady steps toward the recording vehicle, initially near the center of the aisle and gradually toward the left half of the forward view.\n\nText: The man in the white graphic shirt moves slightly ahead and across the front of the man in the coral-orange shirt, briefly obscuring much of the coral shirt before emerging on the left."
+        },
+        {
+          "id": "CP021",
+          "criterion": "From about 4.8 seconds, the nearer pair turns into an increasingly lateral rightward crossing toward the parked row, with the white-shirted man on the track nearer the ego vehicle. As they reach the right edge near the end, he turns away to expose his back with several lines of printed text across the white shirt and finishes partly cropped, while the coral-shirted man remains just inside the edge beside the cars.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 4.8 to 8 seconds, the recording vehicle remains stationary and keeps the same forward orientation while the two nearby men angle across the front of the recording vehicle toward the right-hand parking row.\n\nText: The pair's path becomes more lateral across the foreground, with the white-shirted man nearer the camera and the coral-shirted man slightly farther away.\n\nText: The white-shirted man turns progressively away from the camera as the pair approaches the right edge, revealing several lines of unreadable printed text across the back of the white shirt.\n\nText: By the end, the white-shirted man is partly cut off by the right edge, while the coral-shirted man remains just inside the right side beside the parked cars.\n\nTask instructions: 3. Output format: `render.mp4` has 1280x720 pixels (the size of the first frame), 24 fps and exactly 192 frames (8 s), and output frame f (1-based) shows clip time (f − 1)/24 s; frame 1 shows the moment of the first frame."
+        },
+        {
+          "id": "CP_969af56ecbe53bc2804a6e9b",
+          "criterion": "During 0–8 seconds, the blue-green-shirted leader and mauve-shirted follower walk diagonally toward the left foreground behind the nearer pair. The follower appears late in the opening interval; the leader passes in front of the cropped pickup and exits around 7 seconds, followed by the mauve-shirted man shortly before the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Behind and to the left of the approaching pair, a man in a dark blue-green collared shirt, tan trousers, and brown open-toed sandals walks diagonally toward the left foreground.\n\nText: Toward the end of the interval, a man in a muted mauve short-sleeved collared shirt and dark trousers becomes clearly visible through the opening behind the nearer men and follows a similar leftward diagonal.\n\nText: Farther behind, the man in the dark blue-green collared shirt and tan trousers and the man in the muted mauve shirt and dark trousers continue diagonally leftward across the aisle with steady alternating steps and swinging arms.\n\nText: The dark-shirted man is ahead and passes in front of the cropped dark pickup beside the left island, reaching the left edge first. The mauve-shirted man follows across the same open pavement. The dark-shirted man disappears off the left side around 7 seconds, followed by the mauve-shirted man shortly before the end.\n\nText: The two pairs pass through different depths of the open parking aisle without contact, with the nearer pair crossing rightward as the following pair continues leftward."
+        },
+        {
+          "id": "CP022",
+          "criterion": "The coral-shirted man carries the small black rectangular object low in his right hand during the opening approach and retains that hand–object relationship during the passage. Around 5.5 seconds, while walking rightward, the white-shirted man turns toward him and briefly raises his open left hand palm-up between them, then lowers it as his companion brings the right hand and object slightly forward.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white-shirted man swings relaxed arms, while the coral-shirted man carries a small black rectangular object low in the right hand.\n\nText: The man in the white graphic shirt turns toward the bearded man in the coral-orange shirt and briefly lifts the left hand palm-up between the pair around 5.5 seconds, opening the fingers while continuing to walk.\n\nText: The white-shirted man lowers the left hand again as the coral-shirted man brings the right hand and the small black object slightly forward.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During the about 4.8-8 s rightward crossing, the white-shirted man walks with his right hand placed in his shorts pocket while his back turns toward the ego vehicle.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The coral-shirted man keeps the left hand in a trouser pocket, and the white-shirted man later walks with the right hand in a shorts pocket."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Frontage Pedestrian Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "Through its source-visible intervals across 0-8 seconds, the pale-shirted pedestrian remains at the waiting position beside the entrance railing, with the gray sedan screening the lower body.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pale-shirted pedestrian remains beside the entrance railing, with the gray sedan obscuring the lower body.\n\nText: The pale-shirted pedestrian remains partly concealed beside the entrance railing.\n\nTask instructions: Keep people still where the text describes stillness; do not invent gestures or walking to make the scene look busy."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During the opening interval, the slim pedestrian identified by a dark top and long striped lower garment walks rightward in front of the white panel van, reaches its rear and becomes difficult to distinguish in the narrow gap beside the blue entrance column around 3 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.8
+          },
+          "input_basis": "Text: Much farther away, a slim pedestrian in a dark top and a long horizontally striped lower garment walks rightward along the frontage in front of the white panel van, reaches the rear of the van, and becomes difficult to distinguish in the narrow gap beside the blue entrance column around 3 seconds."
+        }
+      ]
+    }
+  ]
+}

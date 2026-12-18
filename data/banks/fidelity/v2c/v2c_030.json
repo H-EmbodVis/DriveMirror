@@ -1,0 +1,401 @@
+{
+  "case_id": "v2c_030",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Nighttime Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the residential scene is nighttime, with a dark sky, no visible falling precipitation or snow cover, and active streetlights, residential windows, and vehicle lamps providing localized roadway illumination.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Intrinsics and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, the camera matches the supplied f-theta fisheye model: 1280×720 base resolution, principal point (636.5734, 361.1632), supplied polynomial distortion coefficients, and permitted uniform resolution scaling. It also matches the supplied 4×4 camera_to_ego transform, including translation [1.7515, 0.0133, 1.4229] m and the forward-looking rotation relative to the rear-axle ground-projected ego origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the ego vehicle and camera rig maintain source-consistent support height and stable upright pitch and roll relative to the local road. Natural grade and mild attitude variation are allowed, but visible levitation, pavement sinking, nose-diving, rearing, or roll-tipping are absent.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Avoidance of Solid-Body Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, modeled vehicles and human figures avoid clearly visible unintended solid-body interpenetration with one another and with solid roadside structures, including raised curbs, planting verges, trees, shrubs, poles, fences, and buildings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Contact",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, every present non-ego vehicle has its visibly exposed tires in vertical contact with its local road or driveway surface, without floating above or sinking below that supporting surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Stationary Vehicle Wheel State",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "Throughout the clip, whenever a vehicle is stationary in world space, its visible wheels do not rotate about their axles relative to the vehicle body.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Transform and Identity Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, the ego rig, vehicles, and human figures maintain continuous world-space positions and orientations without teleportation or sudden yaw, pitch, or roll snaps. Vehicles and human figures also retain constant 3D physical dimensions and visual category identity, without abrupt scaling or category changes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, modeled roads, curbs, sidewalks, driveways, vegetation, poles, signs, fences, and houses remain fixed in world coordinates. While inside the unoccluded camera frustum, these structures remain visibly persistent without popping in, disappearing, or flickering.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Parked Non-Emergency Vehicle Groups and Lighting",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S1",
+          "criterion": "In their visible opening views during 0.0–1.75 s, two vehicles are parked parallel to the initial left curb on the roadway: a silver/champagne minivan nearest the ego starting position and a dark blue sedan farther along the ego approach. Both face toward the approaching ego, opposite its travel direction, and remain fixed relative to the curb and frontage while ego passes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S1",
+          "criterion": "At 1.125–1.75 s, a partly occluded white crossover/SUV is parked off the roadway in the left residential driveway, set back behind the dark blue sedan in the view and image-left of the large bare tree. Its rear hatch faces outward toward the street.",
+          "time_scope": {
+            "start_s": 1.125,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S1",
+          "criterion": "In their visible opening views during 0.0–3.25 s, the initial right-curb parked row consists of a silver compact sedan nearest the ego starting position and a white utility service pickup farther ahead toward the bend. Both are on the roadway beside the curb, approximately parallel to it, facing away from ego. The sedan rear and pickup utility bed face the approaching camera. Their positions remain fixed relative to the curb and frontage as ego passes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S1",
+          "criterion": "From about 5.5 s to the end, a dark compact SUV is revealed beyond the inside-corner vegetation, parked on the roadway beside the outgoing street’s right curb. It is aligned along the street and faces away from ego, exposing its rear window and tailgate to the approaching camera. It stays fixed relative to the curb and nearby trees as ego approaches; it does not pull out into ego’s path.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "D2",
+          "criterion": "In the sampled opening views at 0.0, 1.0, 1.5, 2.0, 2.5 and 3.0 s, and the outgoing-street views at 5.5, 6.0, 7.0, 7.5 and 7.958333 s, the visible non-emergency parked vehicles—including both initial curb rows, the left-driveway crossover and the post-bend dark SUV—show no active headlights, taillights, brake lights or turn signals on their exposed lamp faces. Passive reflections from external lighting are allowed. This describes the exposed lamp faces in those views, not hidden lamps or uninterrupted states between samples.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Aerial-Ladder Fire Truck",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S1",
+          "criterion": "During its visible encounter from the opening to about 7.25 s, a red-and-white three-axle fire truck with a stowed roof-mounted lattice ladder is stopped on the outer/left side of the bend. Its front cab faces back toward the approaching ego, with the compartment body and tandem rear axles extending along the outgoing street. It remains fixed relative to the nearby frontage and curb while ego passes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "D2",
+          "criterion": "The fire truck shows bright white lower-front headlights in the approach views at 0.0, 1.5, 3.0, 3.75, 4.25 and 4.5 s; illuminated pale/white lamps along its lower road-facing flank in the 3.0, 4.5, 5.0, 5.5 and 6.0 s side views; and small amber-appearing lamps along the cab roof’s front edge in the close 3.75 and 4.25 s views. These requirements apply to exposed lamp faces in those views; exact endpoint hue, separate warning-lamp identity, flashing cadence and uninterrupted emission are unspecified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Box-Bodied Ambulance",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S1",
+          "criterion": "During its exposed views from about 2.25 s to the end, a white/light-grey box-bodied ambulance with blue and yellow livery and a blue Star of Life on the patient-module side is stopped along the outgoing street’s left/outer edge, farther along ego’s route than the fire truck’s rear. Its cab faces back toward the approaching ego and its patient-module rear points along the outgoing street. It stays fixed relative to the streetlight pole, tree and frontage while ego approaches and draws alongside.",
+          "time_scope": {
+            "start_s": 2.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "D2",
+          "criterion": "Within the ambulance's encounter from 2.25 s to the end, the views at 2.5, 3.0, 3.5, 4.5, 5.0, 5.5, 6.0, 7.0 and 7.5 s show its two bright white front grille/bumper headlights illuminated wherever the corresponding lamp faces are exposed. In the views at 3.5, 5.0, 7.0, 7.5 and 7.958333 s, the exposed patient-module lighting includes illuminated amber clearance markers along the upper front roof edge and an illuminated red marker at the upper rear corner of its road-facing side. These are sampled visible states, without a specified flashing cadence or an assertion of uninterrupted emission between samples.",
+          "time_scope": {
+            "start_s": 2.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Off-Street Human Presence and Non-Entry",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S1",
+          "criterion": "Around 1.0–1.75 s, an upright dark human-like figure is visible off the roadway on the left sidewalk/driveway-apron area, in front of the illuminated open garage and image-left of the large bare tree. It is behind the rear of the ego-facing blue sedan, farther along the ego approach. Visible human figures remain in the roadside residential/sidewalk area; no pedestrian enters or crosses the asphalt carriageway in the clip. Fine identity, pose and activity are unspecified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Road Connection, Passage Space and Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S2",
+          "criterion": "The approach and outgoing street form one physically undivided residential roadway without a median or dividing barrier. Parked vehicles along both approach curbs leave an open central passage for ego. Houses and front yards occupy the apparent straight-ahead continuation; the roadway bends right into the outgoing street. Through the bend, a usable corridor remains between the emergency vehicles on the outer left and the inner right road edge, then between the ambulance and right-curb SUV. No fixed lane count, lane boundary or right-of-way assignment is inferred from this unmarked roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "Raised curbs and sidewalks border the residential road, with a narrow planting strip between them where visible. During the bend views around 2.5–7.0 s, the inside-right curb and sidewalk curve into the outgoing street; rounded corner shrubs occupy the roadside planting area and partly screen the right-curb SUV until the view opens. The left residential driveway apron near the fire truck’s front and the later driveway beyond the ambulance’s rear connect directly to the roadway through open/lowered entrances: no raised curb crosses either driveway mouth. The curb remains raised beside these openings.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, exposed asphalt on the approach and outgoing street has no painted yellow or white longitudinal centerline or lane-divider stripes. The exposed corner pavement also has no painted pedestrian crosswalk markings during 2.0 s to the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Traffic Signs, Signals and Shared Streetlight Pole",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S3",
+          "criterion": "No vehicle or pedestrian traffic-signal heads are visible along the approach or at the right-hand bend. The glowing overhead fixtures in these views are streetlights; the small roadside panels are signs rather than signal heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S4",
+          "criterion": "From 2.0 to 3.5 s, a vertical post with a pale rectangular sign panel stands on the right just beyond the white utility pickup at the start of the corner. Its base is in the grass planting strip between the raised curb and concrete sidewalk, not in the roadway or sidewalk.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S4",
+          "criterion": "A tall streetlight with a glowing luminaire stands at the outer/left side of the bend behind the emergency vehicles. As the pole becomes clear during roughly 3.5–7.5 s, two stacked green horizontal street-name blades with white markings are mounted directly to its vertical shaft. They share the streetlight pole; their lettering is not required to be legible or transcribed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Residential Frontage and Driveway Rail",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "The opening residential frontage has low-rise detached houses, pitched roofs and open front yards behind the sidewalks. The left/outer frontage continues behind the parked vehicles and fire truck; the right frontage behind the sedan and pickup has low planting and bare trees rather than a tall continuous solid boundary wall. In the opening approach views, a warm-lit rectangular open garage is visible on the left near the large bare roadside tree.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "In the late views, especially 6.5–7.958333 s, the left residential driveway beyond the ambulance’s rear appears to rise away from the street toward the garage. A low white two-rail fence follows the side of this driveway into the property. Its alignment recedes from the street rather than forming a long barrier along the sidewalk; no exact slope is specified.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Initial Left Streetlight",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S5",
+          "criterion": "From 0.0 to 1.35 s, a tall metal streetlight pole stands in the left roadside verge just beyond the silver minivan and alongside the dark blue sedan, with a curved overhanging luminaire arm and an active warm-glowing lamp.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Ego Passage, Turn and Forward Illumination",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "D1",
+          "criterion": "During the opening 0.0–3.5 s, ego advances through the passage between the initial parked rows. The left minivan is partly visible at 1.0 s and out of view by 1.5 s. The blue sedan on the left and silver sedan on the right remain partly visible at 1.5 s and are both out of view by 2.0 s, while the white pickup is still ahead/right. The pickup remains partly visible at 3.0 s and is out of view by 3.5 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D1",
+          "criterion": "From about 2.5 s to the end, ego continues through the right-hand bend into the outgoing street without a visible full stop. It passes on the roadway to the right of the stopped emergency vehicles, keeping them on its left and the inside curb and later parked dark SUV on its right. It passes the fire truck from front cab through body and tandem rear axles to rear: the tail is still at the left edge at 7.0 s and is out of view by 7.25 s. Around 6.75–7.25 s it also approaches the ambulance’s cab as the truck’s tail clears. At 7.958333 s the ambulance front has passed out of view but its patient-module side remains in the left foreground, so the ambulance passage is incomplete.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D2",
+          "criterion": "Across the approach, right turn and outgoing-street views at 0.0, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.5, 5.0, 5.5, 6.0, 7.0, 7.5 and 7.958333 s, the ego vehicle's forward headlights provide visible illumination on the foreground asphalt and nearby objects ahead. This requires the observable forward-lighting effect in those ordered views, without asserting uninterrupted emission between sampled times.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

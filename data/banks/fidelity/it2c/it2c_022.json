@@ -1,0 +1,366 @@
+{
+  "case_id": "it2c_022",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8 s drive, maintain the ego rig's road-projected rear-axle origin and road-supported attitude without unsupported levitation, sinking or overturning. Local slopes do not require a fixed world Z coordinate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 3.5 seconds, the recording vehicle creeps straight ahead behind a silver-grey SUV on the approach to a broad urban junction, then gently accelerates to a slow speed by about 2 seconds.\n\nText: From about 3.5 to about 6.5 seconds, the recording vehicle continues at a slow speed and gently gains pace while bearing smoothly left across the junction behind the silver-grey SUV.\n\nText: From about 6.5 to 8 seconds, the recording vehicle straightens toward the single barrier-lined through lane to the right of the snow-covered island and continues following the silver-grey SUV."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and solid structures avoid unintended solid-body penetration. Ordinary occlusion, support, riding, holding and contact between parts of one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 s, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road or path surface, including slopes, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The silver-grey SUV and the recording vehicle are still moving forward through the constrained roadway at the end.\n\nText: The cyclist with the teal box continues forward along the separate right-hand path, passes the parked scooters and disappears through the right edge at about 4.5 seconds.\n\nText: At the right-hand end of the far crossing, a cyclist in a dark quilted jacket and a cyclist in a blue jacket roll or balance only a short way before waiting with the bicycles beside the red-and-white barriers."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, the ego rig and all applicable moving participants maintain continuous world positions, orientations and physical scales, including identity through occlusion, without unsupported teleportation, numerical pose jumps or sudden resizing. Genuine abrupt maneuvers are not prohibited.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery stays fixed in world coordinates and changes apparent position consistently with the animated camera, without following the camera or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Driving Space, Connections and Protected Edges",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At t=0, three traffic lanes approach the junction in ego's direction. The lane immediately right of ego is distinct from the building-side pavement/path beyond the snowy kerb; the snow bank, striped markers and railing separate that path from the carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground approach lanes and right snowy kerb, with striped markers and railing between the road and building-side pedestrians.\n\nText: Three marked lanes approach the junction in the recording vehicle's direction.\n\nText: The snow bank, striped markers and roadside railing separate the pavement from the carriageway."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During about 3.5–6.5 s, the approach connects across an at-grade cross street with left and right arms to an offset onward opening right of a snow-covered island. During about 6.5–8 s, that continuation is a single through lane bordered on both sides by red-and-white construction barriers separating it from snowy work areas and pedestrian routes.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The broad road crossing from left to right becomes fully exposed as the near right-hand facade and signal pole recede toward the right edge.\n\nText: A snow-covered island separates the left-hand portion of the junction from the entrance to the narrowed through route.\n\nText: The recording vehicle approaches the passage to the right of the island, following the silver-grey SUV between red-and-white plastic construction barriers.\n\nText: From about 6.5 to 8 seconds, the recording vehicle straightens toward the single barrier-lined through lane to the right of the snow-covered island and continues following the silver-grey SUV.\n\nText: Red-and-white barriers and yellow warning lamps continue along both sides, separating the dark wet lane from the snow-covered work areas and pedestrian routes."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During about 3.5–6.5 s, show a stationary yellow cabbed construction machine inside the far-right corner barriers, distinct from the farther yellow excavator boom and adjacent dark boxy machine behind the right-pavement pedestrians and worksite barriers. The farther boom-and-machine grouping remains visible through the final 6.5–8 s phase.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A stationary yellow construction machine with a cab is revealed inside the barriers at the far right corner of the junction. Farther along the street on the right, the yellow boom of an excavator-type machine becomes visible beside a dark boxy machine, behind the pavement pedestrians and worksite barriers.\n\nText: The stationary yellow excavator boom and adjacent dark machine remain visible behind the right-hand pavement pedestrians through the end."
+        },
+        {
+          "id": "CP043",
+          "criterion": "Throughout 0-8 s, uneven banks of compacted snow and dirty slush heap along the pavements, around the island, at barrier feet and at signal bases, while the travelled lanes remain mostly clear of snow.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Uneven banks of snow and dirty slush surround the pavements and roadwork equipment, while the travelled lanes remain mostly clear of snow.\n\nText: compacted snow remains heaped around the island, barrier feet and signal bases"
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Temporary and Retained Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At t=0, continuous solid yellow temporary lines bound the middle approach lane, which carries a yellow straight-ahead arrow. A separate large yellow arrow lies within the right lane and appears to indicate a right turn; the pale transverse stop-line band is farther toward the junction across the middle and right lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Exposed foreground paint beside and behind the SUV: middle-lane yellow boundaries, lane arrows and the pale band toward the junction.\n\nText: The recording vehicle follows a yellow straight-ahead arrow in the middle lane, between yellow temporary lane lines.\n\nText: An empty lane continues between the recording vehicle's right-hand yellow line and the snowy right kerb, with a separate large yellow arrow that appears to indicate a right turn. The recording vehicle passes the right-lane arrow on the right at about 2 seconds, then advances across a pale transverse stop-line band spanning the middle and right lanes."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At t=0, retain the crossed white bars overlapping the large yellow arrow in the right approach lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-right exposed roadway immediately above the hood boundary: crossed white paint over the large yellow right-lane arrow."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 3.5–6.5 s, yellow temporary lines and short painted dashes guide the offset path across the junction, with transverse crossing markings around the side-road openings. During about 6.5–8 s, yellow temporary edge lines guide the narrowed lane into the street ahead; an identical marking pattern across both stages is not required.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Yellow temporary lines and short painted dashes guide the path across the wet junction, with transverse crossing markings around the side-road openings.\n\nText: Yellow temporary edge lines and the bordering snow banks guide the lane into the street ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Traffic Signs and Route Meaning",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_6e81d944f546f969f539dfb6",
+          "criterion": "At t=0, the yellow diamond-shaped priority sign on the separate near-right corner pole presents its front face toward the forward junction approach. Its priority indication is exposed to drivers approaching in the ego vehicle's direction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A separate pole at the near right corner carries a yellow diamond-shaped priority sign, two street-name plates and a blue circular no-stopping sign crossed in red.\n\nFirst frame: The front face of the white-bordered yellow priority diamond above the street-name plates at the near-right corner; native image size 1280 by 720."
+        },
+        {
+          "id": "CP_08c4dbcd9ab4d32eaaea5442",
+          "criterion": "At t=0, the blue circular sign on a red-and-white striped support at the island nose, ahead-left of the lead SUV, presents a white down-right keep-right arrow toward approaching traffic. It retains that instruction during the described approximately 3.5–8-second approach and passage, until leaving view shortly before the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Island nose ahead-left of the lead SUV: blue sign with white down-right arrow over the striped marker, native source image 1280 by 720.\n\nText: A snow-covered island separates the left-hand portion of the junction from the entrance to the narrowed through route.\n\nText: A blue circular keep-right sign on a red-and-white striped support faces approaching traffic at the island nose.\n\nText: The recording vehicle approaches the passage to the right of the island, following the silver-grey SUV between red-and-white plastic construction barriers.\n\nText: The blue keep-right sign grows large on the left and slides out of view shortly before the end."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 3.5–8 s, a distinct roadworks warning triangle above a circular '30' speed-limit sign stands beyond the island on the left boundary of the narrowed channel and remains visible in the final phase, with '30' readable when approached.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the island, a red-bordered triangular roadworks warning sign stands above a circular speed-limit sign reading \"30\" on the left side of the channel.\n\nText: Farther ahead on the left boundary of the channel, the roadworks warning triangle and the circular sign reading \"30\" remain visible."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Driving Progression and Nearby Encounters",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "Ego creeps straight in the middle lane during 0-about 3.5 s, reaching a slow pace by about 2 s; during about 3.5-6.5 s it gently gains pace along a shallow leftward through alignment rather than turning fully into the side street. During about 6.5-8 s it straightens into the passage right of the island and continues without stopping or changing lanes, at the slow urban pace given by the supplied ego trajectory. The island-side signal base and the red-and-white striped panel beside it remain just ahead on the left at the end rather than being passed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.5 seconds, the recording vehicle creeps straight ahead behind a silver-grey SUV on the approach to a broad urban junction, then gently accelerates to a slow speed by about 2 seconds.\n\nText: The recording vehicle follows a yellow straight-ahead arrow in the middle lane, between yellow temporary lane lines.\n\nText: From about 3.5 to about 6.5 seconds, the recording vehicle continues at a slow speed and gently gains pace while bearing smoothly left across the junction behind the silver-grey SUV.\n\nText: The recording vehicle follows the offset forward route rather than making a full left turn into the intersecting side street.\n\nText: From about 6.5 to 8 seconds, the recording vehicle straightens toward the single barrier-lined through lane to the right of the snow-covered island and continues following the silver-grey SUV. The recording vehicle gains speed gently but remains at a slow urban pace, entering the constricted passage without stopping or changing lanes.\n\nText: The bulky grey island-side signal base and the red-and-white striped panel beside the base remain just ahead on the left at the end, rather than being passed."
+        },
+        {
+          "id": "CP024",
+          "criterion": "The silver-grey SUV starts close ahead of ego in the middle approach lane, gradually opens a gap during the approach, follows the same shallow leftward alignment across the junction, and continues forward in the narrowed route with a clear gap ahead of ego during the final 6.5–8 s phase.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Silver-grey SUV immediately ahead within the middle approach lane.\n\nText: The recording vehicle starts close behind the silver-grey SUV, which moves ahead with red rear lamps illuminated and gradually opens a gap.\n\nText: The silver-grey SUV follows the same shallow leftward alignment toward the barrier-lined opening beyond the crossing.\n\nText: The silver-grey SUV continues forward with red rear lamps reflected on the wet road and a clear gap remaining ahead of the recording vehicle."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During 0–about 3.5 s, ego passes the stationary white taxi in the left lane, which stays beside the same striped roadside marker. The dark sedan starts stopped immediately behind the taxi and partly alongside ego, leaves the left edge first, and is followed by the taxi leaving the lower-left edge toward the interval's end as ego draws alongside and passes it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "First frame: White taxi ahead of the dark sedan in the left approach lane; sedan partly alongside the camera.\n\nText: The dark sedan is stopped immediately behind the white taxi and partly alongside the recording vehicle at the beginning. The white taxi remains beside the same striped roadside marker as the recording vehicle advances. The dark sedan disappears through the left edge first. The recording vehicle draws alongside and passes the stationary white taxi toward the end of the interval, with the red advertising panel becoming broadside before the white taxi leaves the lower left edge."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Signal Installations and Sustained Indications",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "At t=0, the near-left corner installation presents two vertically separated illuminated red signal faces.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-left corner beside the stone building, above and behind the foreground dark sedan: two vertically separated red signal faces."
+        },
+        {
+          "id": "CP028",
+          "criterion": "From the opening approach until ego passes the near-right pole during about 3.5–6.5 s, its forward-approach vehicle signals remain green beside a separate illuminated red left-arrow face.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Green vehicle signals face the forward approach on the near right-hand pole, beside a separate illuminated red left-arrow face.\n\nText: The near approach signals remain green beside the separate red left-arrow face as the recording vehicle passes the right-hand pole."
+        },
+        {
+          "id": "CP029",
+          "criterion": "The small signal face at the right-hand end of the far crossing, initially beyond the lead SUV, remains green as ego approaches and until its pole leaves view shortly before about 7 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "Text: Farther ahead, just to the right of the silver-grey SUV, a small green signal face is visible on the pole at the right-hand end of the far crossing.\n\nText: The smaller green face on the pole at the right-hand end of the far crossing remains illuminated as the recording vehicle approaches.\n\nText: The small green face at the right-hand end of the far crossing remains green until the pole leaves shortly before 7 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Junction Crossing and Waiting",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "criterion": "During about 3.5–5 s, a dark-clothed cyclist pedals leftward across the left side-road area near a separate dark-clothed pedestrian walking across the same area. Both leave through the left edge by about 5 s while remaining outside ego's lane; synchronized movement is not required.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5
+          },
+          "input_basis": "Text: On the left side of the junction, the dark-clothed cyclist pedals leftward across the side-road area near a dark-clothed pedestrian walking across the same area. The left-side cyclist and crossing pedestrian disappear through the left edge by about 5 seconds without entering the recording vehicle's lane."
+        },
+        {
+          "id": "CP034",
+          "criterion": "From about 3.5 s, the quilted-jacketed and blue-jacketed cyclists at the right end of the far crossing roll or balance only a short way before waiting beside the barriers with both bicycles pointing left toward the crossing. A separate dark-clothed pedestrian stands near the signal base facing the junction. As ego passes, the blue-jacketed cyclist leaves view first; the quilted-jacketed cyclist and standing pedestrian leave right around 7 s.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7
+          },
+          "input_basis": "Text: At the right-hand end of the far crossing, a cyclist in a dark quilted jacket and a cyclist in a blue jacket roll or balance only a short way before waiting with the bicycles beside the red-and-white barriers. Both bicycles point left toward the crossing rather than along the recording vehicle's route.\n\nText: A separate pedestrian in a dark jacket and dark trousers stands by the barriers near the signal base, facing the junction.\n\nText: The blue-jacketed cyclist has passed out of view on the right, while the quilted-jacketed cyclist remains beside a bicycle near the crossing pole. The recording vehicle passes the quilted-jacketed cyclist and the separate dark-clothed pedestrian standing by the barriers; the bicycle and nearby people disappear through the right edge around 7 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Right-side Pedestrians: Junction Arm and Final Pavement",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "criterion": "During about 3.5-6.5 s a pedestrian in a long grey-blue coat and a companion in a dark hooded coat walk together across the right-hand arm of the junction toward the near right corner, passing to the right of the waiting cyclists without entering the ego vehicle's path.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A pedestrian in a long grey-blue coat and a companion in a dark hooded coat walk together across the right-hand arm of the junction toward the near right corner, passing to the right of the waiting cyclists without entering the recording vehicle's path."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 6.5–8 s, the nearest right-pavement pedestrian beyond the barriers, identifiable by a dark coat, black cap and light blue trousers, walks toward ego and approaches the right image edge.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark-coated pedestrian in a black cap and light blue trousers is nearest on the right-hand pavement beyond the barriers, walking toward the recording vehicle and approaching the right edge."
+        },
+        {
+          "id": "CP_3e4b09a57885d9b1a54343cb",
+          "criterion": "During about 6.5-8 s a dark-jacketed adult in pale blue jeans stands near the snowy right-pavement edge beside the farther dark-coated pair, with a small child in an orange-red coat and a pale hat held high at shoulder level beside the adult. Barrier and pole occlusion of the exact grip is treated as unknown, not as missing support.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark-jacketed adult in pale blue jeans stands near the snowy pavement edge beside the farther dark-coated pair.\n\nText: The dark-jacketed adult appears to carry a small child in an orange-red coat and a pale hat high at shoulder level, although the precise carrying position is partly obscured."
+        },
+        {
+          "id": "CP_i3_880b1b54238b20ed0e45",
+          "criterion": "During about 6.5-8 s, on the right-hand pavement beyond the barriers and a little farther along than the nearest capped pedestrian, a pedestrian in a pale knee-length coat beneath an open pinkish umbrella carries a dark bag at the side.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A little farther along, a pedestrian in a pale knee-length coat walks along the pavement beneath the pinkish umbrella, carrying a dark bag at the side, although the umbrella and oblique view leave the direction of travel unclear.\n\nText: A dark-coated pedestrian in a black cap and light blue trousers is nearest on the right-hand pavement beyond the barriers, walking toward the recording vehicle and approaching the right edge.\n\nText: The umbrella remains open"
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Near Right Corner: Parked Scooters, Arriving Person and Passing Delivery Cyclist",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "criterion": "At t=0 at least three upright parked e-scooters stand clustered around the base of the dark ornamental lamp post beside the near right-hand signal pole, on the pavement behind the snow bank and striped markers: a pale grey scooter, a teal scooter with a small illuminated display and a pale scooter with a reddish element near the base.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right pavement at the ornamental lamp-post base at t=0: three upright scooter stems with decks resolved.\n\nText: At least three upright e-scooters stand around the base of the dark ornamental lamp post beside the near right-hand signal pole: a pale grey scooter, a teal scooter with a small illuminated display and a pale scooter with a reddish element near the base."
+        },
+        {
+          "id": "CP_i3_feda2f06d2bdc2abc04e",
+          "criterion": "No person stands at the lamp-post scooter cluster at t=0, nor anywhere on the open right pavement between that lamp post and the two dark-coated pedestrians walking beside the stone building; only as the ego vehicle draws closer (about 2-4.5 s) does a dark-clothed person, separate from the walking pair beside the building, walk toward the pale scooter at the lamp-post base and become partly obscured by the lamp post and scooter stems.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: As the recording vehicle draws closer, a dark-clothed person walks toward the pale scooter at the lamp-post base, separate from the walking pair beside the building.\n\nText: The dark-clothed person reaches the scooter and becomes partly obscured by the lamp post and scooter stems\n\nText: Two dark-coated pedestrians walk together along the near right pavement toward the corner, close to the stone building and behind the roadside railing.\n\nFirst frame: Lamp-post base at t=0: scooter cluster without any person, fixing the not-yet-arrived start state.\n\nFirst frame: Right pavement behind the railing between the ornamental lamp post and the two dark-coated pedestrians beside the stone building (around the near-right sign poles carrying the street-name plates, no-stopping sign, roadworks triangle and '30' sign): open and unoccupied at t=0; the only people on it are that walking pair."
+        },
+        {
+          "id": "CP027",
+          "criterion": "A bicycle enters from behind through the right edge at about 2 s, revealing a dark-clothed rider with a large teal box behind the shoulders by about 2.5 s. The rider comes alongside and slightly ahead on the separate path beyond the right snow bank and markers, passes the parked scooters while roughly level with ego, and exits right at about 4.5 s rather than riding in the right traffic lane.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: At about 2 seconds, a bicycle begins entering through the right edge from behind the recording vehicle. By about 2.5 seconds, the dark-clothed cyclist and a large teal box carried behind the shoulders are clearly visible. The cyclist with the teal box comes alongside and draws slightly ahead of the slowly accelerating recording vehicle on the right-hand pavement or cycle path beyond the snow bank and striped markers, rather than riding in the empty right-hand traffic lane.\n\nText: The cyclist with the teal box rides toward and past the parked scooters at the corner, remaining roughly level with the recording vehicle near the right edge.\n\nText: The cyclist with the teal box continues forward along the separate right-hand path, passes the parked scooters and disappears through the right edge at about 4.5 seconds."
+        }
+      ]
+    }
+  ]
+}

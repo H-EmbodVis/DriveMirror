@@ -1,0 +1,418 @@
+{
+  "case_id": "nuscenes_it2c_016",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During ego's described travel over 0–8 s, its rear-axle rig origin retains the supplied relationship to the local supporting road, without unsupported floating, sinking or overturning. This does not require a globally flat road or world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle on the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 4.6 seconds, the recording vehicle drives slowly forward in the right-hand lane of a straight, two-way industrial-looking street while a hand-holding pair crosses diagonally toward the right curb ahead.\n\nText: From about 4.6 to 8 seconds, the recording vehicle continues straight at a slow speed in the same right-hand lane, passing the crossing location and approaching the junction without stopping or beginning a turn."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and structures avoid obvious unintended solid-body interpenetration with other entities or the environment, including accidental intersections between components of the same entity. Legitimate contact, ordinary image-plane occlusion, normal support, holding, hand-holding, sitting on a rock, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid bodies caused by modeling errors. Normal white-model assembly, harmless mesh overlap, hidden contact or insufficient evidence alone does not establish an error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 s, all applicable non-ego vehicles and two-wheelers maintain wheel-to-road support on their corresponding local surfaces, including slopes, without evident floating or sinking. Ego support and parked intervals are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The turning pickup moves from right to left across the far end of the road while swinging the front toward the recording vehicle, then progressively straightens into the opposing lane during the opening few seconds.\n\nText: The dark blue pickup continues directly toward the recording vehicle in the opposing lane."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion and Pose Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, applicable moving participants maintain continuous position, heading, physical scale and coherent pose evolution, including through occlusion, without unsupported numerical jumps, teleportation or sudden scaling. People described as walking use stepping during their walking phases rather than rigid pose-frozen sliding. A genuine abrupt maneuver is not itself a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nText: The hand-holding pair walks diagonally away and right, then follows the road edge beside a parked silver SUV.\n\nText: Several separate pedestrians approach along the left frontage.\n\nText: A pedestrian in a pale blue shirt and beige trousers walks toward the recording vehicle along the right sidewalk, close to the silver SUV."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery and parked vehicles remain fixed in world coordinates. Their rendered displacement follows camera motion, not independent drift, camera-following movement or unexplained visibility toggles; ordinary occlusion and leaving the view are allowed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing.\n\nText: The parked vehicles remain stationary and grow larger before sliding toward the right edge with the recording vehicle's approach."
+        }
+      ]
+    },
+    {
+      "id": "RB101",
+      "title": "Approach Lane Structure, T-Junction Topology and the Stop Sign",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At 0 s, the straight approach street has one travel lane in each direction, with ego's direction on the right and opposing traffic on the left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Straight roadway between the sidewalks on both sides of the double yellow lines, with the ego viewpoint on the right.\n\nText: Double solid yellow center lines separate the opposing lane, with one travel lane in each direction and concrete sidewalks along both sides."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During about 4.6–8 s, the junction becomes recognizable as a T-junction: a cross street connects left and right across ego's approach, and the broad brick frontage closes the view straight ahead rather than a continuing road.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The junction becomes clearly recognizable as a T-junction, with the cross street running left and right across the recording vehicle's path and the broad brick building closing the view straight ahead."
+        },
+        {
+          "id": "CP_c7b0927a34c0c074b909fe7d",
+          "criterion": "During about 4.6–8 s, a red octagonal stop sign stands at the near-right junction corner with its control face directed toward the recording vehicle's approach. It is recognizable as the approach's stop control when exposed; ordinary partial occlusion is allowed.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A red octagonal stop sign stands at the near-right corner, facing the recording vehicle's approach."
+        }
+      ]
+    },
+    {
+      "id": "RB111",
+      "title": "Pole-Mounted Equipment and Signal Absence on the Approach",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_i3_ddc2d59336921a1511e5",
+          "criterion": "Throughout 0-8 s the junction and the approach carry no traffic-signal heads: the lamp units on the wooden utility poles are ordinary street lighting. At 0 s, the nearest left wooden utility pole also carries a second, lower crossarm with insulators mounted just below its top crossarm.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Wooden utility poles with crossarms and lamps support several overhead cables along the street.\n\nFirst frame: Pole-mounted lamp arms on the left utility poles; no signal heads anywhere at the junction.\n\nFirst frame: Top of the nearest left utility pole (upper left of the view, rising above the low gray building): an upper crossarm and a second, lower crossarm just beneath it, both carrying insulators."
+        },
+        {
+          "id": "CP039",
+          "criterion": "Throughout 0-8 s the wooden utility poles along the street carry only crossarms with insulators, lamp arms and overhead cables; no pole carries an added dark rectangular board or sign panel mounted below its crossarm.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Wooden utility poles with crossarms and lamps support several overhead cables along the street.\n\nFirst frame: Nearest left utility pole: two crossarms with insulators and two gray lamp heads, no board or red plate below the crossarm."
+        }
+      ]
+    },
+    {
+      "id": "RB102",
+      "title": "Approach Road Markings, the Finite Right-Margin Line, Crossing Absence and Worn Surface State",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_7044d347b759c4e245d0fd3a",
+          "criterion": "Throughout the 0–8 s approach, two continuous solid yellow center lines separate ego's right-hand travel lane from the opposing lane and extend toward the junction. Their visible continuation preserves this lane boundary as the recording vehicle advances.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Double solid yellow center lines separate the opposing lane, with one travel lane in each direction and concrete sidewalks along both sides.\n\nText: The double yellow lines continue toward the junction, and the dry, patched asphalt and round utility covers move down through the foreground.\n\nFirst frame: Paired solid yellow center lines run from the lower-left foreground toward the junction between the two travel directions."
+        },
+        {
+          "id": "CP_2e3cf8f3fc5e53d6c922dc84",
+          "criterion": "At 0 s, the white marking along the right road margin is a short foreground segment with a visible far endpoint. It does not continue as a white edge line all the way toward the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: The short white right-margin line begins at an exposed far endpoint near the foreground resurfaced strip and extends down-right out of the view.\n\nText: The dry gray asphalt has cracks, irregular patches, and circular utility covers; a darker resurfaced strip and a short white line along the right road margin pass down out of view early in the approach."
+        },
+        {
+          "id": "CP034",
+          "criterion": "At the place where the hand-holding pair crosses during about 0-4.6 s, the asphalt carries no painted pedestrian crossing: no zebra stripes, ladder bars or crossing-only paint appear there, and the pair crosses an unmarked stretch of the two-lane road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.6
+          },
+          "input_basis": "Text: No painted pedestrian crossing marks the crossing location.\n\nFirst frame: Plain cracked asphalt under and around the crossing pair; only the double yellow center lines and the short right-margin white line are painted."
+        },
+        {
+          "id": "CP040",
+          "criterion": "Throughout 0-8 s the approach asphalt shows its described worn state: visible crack lines, irregular darker patches and several circular utility covers moving down through the foreground with ego vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dry gray asphalt has cracks, irregular patches, and circular utility covers\n\nText: the dry, patched asphalt and round utility covers move down through the foreground.\n\nFirst frame: Foreground carriageway: crack lines, darker patch polygons and circular utility covers on the gray asphalt."
+        }
+      ]
+    },
+    {
+      "id": "RB103",
+      "title": "Left Frontage: Fence Continuity, Industrial Massing and the Red Truck in the Enclosure Opening",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_073d751aa1ddfda88984cbbf",
+          "criterion": "Along 0-8 s on the left frontage, the blue advertising fence forms the continuous left roadside boundary past the orange traffic cone and past the low gray flat-roofed building set back behind it, up to its end near the left-corner shelter; the building's bare windowed wall never replaces the fence as the edge of the left sidewalk.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the left, a low gray flat-roofed building with small windows stands behind a long blue advertising fence bearing large white lettering.\n\nText: The blue fence and low gray building recede along the left; the white industrial framework and crane remain partly visible above and behind the trees, with cables crossing the sky overhead.\n\nText: Near the opposite corner, a similar framed shelter stands beyond the end of the blue fence. A pale-shirted person sits low near the left fence and leans forward.\n\nFirst frame: Left frontage at 0 s showing the low gray flat-roofed building standing behind the blue advertising fence, with the fence continuing past the low building and orange cone toward the far left corner."
+        },
+        {
+          "id": "CP_i3_097e90b0b546a5ec6a9e",
+          "criterion": "At 0 s, a large white ship-like industrial structure with a tall rectangular upper framework rises behind the low gray flat-roofed building on the left frontage. After about 4.6 s, as the blue fence and low gray building recede along the left, that white framework is still partly visible above and behind the left-side trees rather than having already passed out of view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Behind the low building rises a large white ship-like industrial structure with a tall rectangular framework, while a narrow lattice crane extends above the roofs farther back.\n\nFirst frame: Large white ship-like industrial mass and rectangular upper framework rising behind the low gray building on the left.\n\nText: From about 4.6 to 8 seconds, the recording vehicle continues straight at a slow speed in the same right-hand lane, passing the crossing location and approaching the junction without stopping or beginning a turn.\n\nText: The blue fence and low gray building recede along the left; the white industrial framework and crane remain partly visible above and behind the trees, with cables crossing the sky overhead."
+        },
+        {
+          "id": "CP021",
+          "criterion": "At 0 s, the gray roadside enclosure beside the nearer end of the left blue fence has an opening at its far end in which the red truck's nose and front wheel stand visible toward the adjacent left sidewalk and roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Gray enclosure at lower left with an open gap at its far end, and the red truck cab, windshield and front wheel visible in that gap toward the sidewalk.\n\nText: A red truck is parked beside a gray roadside enclosure near the closer end of the fence."
+        }
+      ]
+    },
+    {
+      "id": "RB105",
+      "title": "Right Parking Shelf: Boundary, Building Enclosure and Parked Orientations",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_dd4c83732011dec7ec13ba01",
+          "criterion": "At 0 s, grass and large pale landscaping rocks separate the right sidewalk from the slightly raised parking area edged by low posts and ropes. This landscaped boundary defines the pedestrian space beside the parked vehicles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The right sidewalk runs beside a grassy strip with large pale landscaping rocks, mature tree trunks, and low posts and ropes bordering a slightly raised parking area.\n\nFirst frame: Right sidewalk, grass-and-rock separator, and low posts and ropes in front of the near parking group."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At 0 s, broad brown brick frontage with rows of dark windows frames the right side and junction background, with a long, taller white window-grid building rising behind it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Brown brick frontage at the road end and right side, with the long white gridded building above and behind."
+        },
+        {
+          "id": "CP_472fe114d9e1c30c862225f9",
+          "criterion": "At 0 s, in the inner half of the near right parking group, both the silver SUV and the adjacent dark blue pickup parked behind the landscaping rocks are oriented with their fronts facing toward the approaching recording vehicle rather than presenting a rear tailgate or side-on profile.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A silver SUV faces toward the approaching recording vehicle, a dark blue pickup is parked behind the rocks, a white crossover shows the rear of the body, and a gray-green SUV stands farther right.\n\nFirst frame: Inner pair of the near right parking group at 0 s: front-presenting silver SUV and adjacent front-presenting dark blue pickup behind the landscaping rocks."
+        },
+        {
+          "id": "CP_96a91598619a3c6613a733e4",
+          "criterion": "At 0 s, in the outer half of the near right parking group, the white crossover presents the rear of its body toward the camera while the gray-green SUV farther right stands angled with its flank and rear quarter to the camera and its nose toward the right side of the view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A silver SUV faces toward the approaching recording vehicle, a dark blue pickup is parked behind the rocks, a white crossover shows the rear of the body, and a gray-green SUV stands farther right.\n\nFirst frame: Outer pair of the near right parking group at 0 s: rear-presenting white crossover and outer gray-green SUV with its nose pointing toward ego right."
+        }
+      ]
+    },
+    {
+      "id": "RB108",
+      "title": "Roadside People and Figures During the Approach",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "criterion": "During about 0–4.6 s, the eight nearer left-frontage walkers approach ego along the roadside in three initially nearest-to-farthest groups: two by the gray enclosure, two by the red truck and four farther along the blue fence. They leave through the left edge in that group order, continuing along the roadside rather than crossing toward ego's lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.6
+          },
+          "input_basis": "First frame: Left frontage from the nearest enclosure pair past the red-truck pair to four farther walkers.\n\nText: Several separate pedestrians approach along the left frontage. Closest to the recording vehicle, a pedestrian in a dark open jacket over a pale shirt and gray trousers walks beside a pedestrian in a black top and off-white trousers; the nearest pair quickly passes beyond the left edge.\n\nText: Beside the red truck, a pedestrian in a light blue top and beige trousers follows a pedestrian in a mint-green top and dark trousers, with the green-clothed pedestrian nearer the curb. Farther along the fence, a tall walker in a dark jacket over a pale shirt approaches beside a shorter walker in a dark gray top and black trousers. A gray-shirted walker in dark trousers and a pale-blue-shirted walker in beige trousers accompany the farther group.\n\nText: The shorter dark-gray-clothed walker and the beige-trousered walker sometimes step just onto the asphalt beside the curb, but the left-side pedestrians continue along the roadside rather than crossing toward the recording vehicle's lane. The red-truck pair and then the farther group pass out through the left edge as the recording vehicle advances."
+        },
+        {
+          "id": "CP_1a5013fa6ac6d399aa9a7c06",
+          "criterion": "During the visible opening encounter within about 0–4.6 s, the small tan-brown dog walks ahead of the pale-blue-shirted pedestrian along the grass-and-rock edge of the right sidewalk and stays outside the travel lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.6
+          },
+          "input_basis": "Text: A pedestrian in a pale blue shirt and beige trousers walks toward the recording vehicle along the right sidewalk, close to the silver SUV.\n\nText: A small tan-brown dog walks ahead along the grass-and-rock edge, briefly lowering the head near the landscaping rocks.\n\nText: The dog stays on the sidewalk edge rather than crossing into the lane.\n\nText: As the recording vehicle advances, the rock, seated person, dog, and pale-blue-shirted dog walker disappear beyond the right edge before the hand-holding pair leaves the forward view."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During the opening approach (about 0-3 s), the person in a blue top with a bright yellow-green vest and light blue jeans remains seated on a large pale landscaping rock at the right sidewalk edge near the silver SUV, generally facing the road with hands low near the knees, and never stands up or walks during this interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: Beside the dog, a person in a blue top, bright yellow-green vest, light blue jeans, and dark shoes remains seated on a large rock, generally facing the road with hands resting low near the knees.\n\nFirst frame: Seated high-visibility-vest figure on the pale rock between the silver SUV and the dark blue pickup."
+        },
+        {
+          "id": "CP018",
+          "criterion": "By about 6 s and through the end, an additional person is discernible and partly visible beside the tree immediately beyond the right-hand bench, to the right of the transparent shelter. Precise clothing, posture and small movements are not required.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: By about 6 seconds, an additional person is discernible beside the tree immediately beyond the right-hand bench, to the right of the transparent shelter. The person beside the tree appears to have a pale or mottled top and dark lower clothing, but shade and partial occlusion make the precise clothing, posture, and any small movements difficult to resolve. The person beside the tree remains partly visible through the end."
+        },
+        {
+          "id": "CP038",
+          "criterion": "Near the end of the clip (about 7-8 s), the approaching dark blue pickup in the opposing lane increasingly overlaps and obscures the farther left-corner figure (the pale-topped person beside the left framed shelter): the pickup's growing body passes in front of that figure from the camera's view, while the nearer seated left figure stays visible.",
+          "time_scope": {
+            "start_s": 7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The approaching pickup increasingly obscures the farther figure near the end.\n\nFirst frame: The left shelter figure lies beyond the opposing lane, so a near opposing-lane vehicle must pass in front of it late."
+        },
+        {
+          "id": "CP_i3_cd277cb67b0b660ec327",
+          "criterion": "During about 4.6-7 s, the left corner where the blue fence ends shows two separate, discernible people: the seated pale-shirted person near the fence and a further pale-topped person beside the framed shelter beyond the fence end.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 7
+          },
+          "input_basis": "Text: From about 4.6 to 8 seconds, the recording vehicle continues straight at a slow speed in the same right-hand lane, passing the crossing location and approaching the junction without stopping or beginning a turn.\n\nText: Near the opposite corner, a similar framed shelter stands beyond the end of the blue fence. A pale-shirted person sits low near the left fence and leans forward. A further pale-topped figure with tan lower clothing remains beside the left shelter, although the shelter framing makes the stance and any small movements difficult to resolve.\n\nText: The approaching pickup increasingly obscures the farther figure near the end."
+        }
+      ]
+    },
+    {
+      "id": "RB107",
+      "title": "Crossing Pair Route, Hand Contact and Lateral Arrangement",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_5f7d386408c24baaa63bd0b7",
+          "criterion": "During about 0–4.6 s, the crossing pair starts within ego’s lane, walks diagonally away and right, and then follows the asphalt immediately beside the right curb near the silver SUV. The pair leaves through the right edge near the end of this interval while still ahead of ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.6
+          },
+          "input_basis": "Text: The crossing pair is already within the recording vehicle's lane at the start.\n\nText: The hand-holding pair walks diagonally away and right, then follows the road edge beside a parked silver SUV.\n\nText: Near the end of the interval, the hand-holding pair is still walking on the asphalt immediately beside the right curb and leaves the forward view through the right edge while still ahead of the approaching recording vehicle."
+        },
+        {
+          "id": "CP_113577a28dd9a74603d06dc2",
+          "criterion": "During the crossing pair’s visible walk within about 0–4.6 s, the patterned-dress pedestrian and the blue-gray-shirted pedestrian maintain hand-holding. Their joined hands form the described connection while they walk together toward the right road edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.6
+          },
+          "input_basis": "Text: The patterned-dress pedestrian and the blue-gray-shirted pedestrian hold hands, with the blue-gray-shirted pedestrian closer to the curb.\n\nText: The hand-holding pair walks diagonally away and right, then follows the road edge beside a parked silver SUV."
+        },
+        {
+          "id": "CP035",
+          "criterion": "Within the crossing pair during about 0-4.6 s, the patterned-dress pedestrian walks on the left and the blue-gray-shirted pedestrian on the right (curb side), and the curb-side pedestrian carries a large black shoulder bag hanging at the right hip; this lateral arrangement holds while they cross.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.6
+          },
+          "input_basis": "Text: A short-haired pedestrian in a blue-gray short-sleeved shirt and light knee-length shorts walks to the right of the patterned-dress pedestrian, carrying a large black shoulder bag at the right hip.\n\nText: The patterned-dress pedestrian and the blue-gray-shirted pedestrian hold hands, with the blue-gray-shirted pedestrian closer to the curb.\n\nFirst frame: Centre of frame: dress figure left, shirt figure right with a dark bag at the right hip."
+        }
+      ]
+    },
+    {
+      "id": "RB109",
+      "title": "Ego and Opposing Pickup Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "criterion": "Across 0-8 s, ego vehicle continues slowly and straight in the same right-hand lane without stopping, changing lanes or beginning a turn, and is still moving forward short of the T-junction and the stop sign when the clip ends.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 4.6 seconds, the recording vehicle drives slowly forward in the right-hand lane of a straight, two-way industrial-looking street while a hand-holding pair crosses diagonally toward the right curb ahead.\n\nText: From about 4.6 to 8 seconds, the recording vehicle continues straight at a slow speed in the same right-hand lane, passing the crossing location and approaching the junction without stopping or beginning a turn.\n\nText: The recording vehicle is still moving forward short of the junction and stop sign when the clip ends."
+        },
+        {
+          "id": "CP_47cb655aed18f8ec7180d78e",
+          "criterion": "Across 0–8 s, the dark blue pickup initially at the far junction beyond the crossing pair moves from right to left from the cross street into the opposing lane and continues approaching on the left side of the double yellow lines, remaining ahead of the camera at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Dark blue pickup at the far junction beyond the crossing pair.\n\nText: Meanwhile, a dark blue pickup at the far junction is already partway through a left turn from the cross street. The turning pickup moves from right to left across the far end of the road while swinging the front toward the recording vehicle, then progressively straightens into the opposing lane during the opening few seconds. The dark blue pickup continues approaching on the left side of the double yellow lines, well beyond the crossing pair.\n\nText: The dark blue pickup continues directly toward the recording vehicle in the opposing lane.\n\nText: The pickup stays left of the yellow lines and remains ahead of the recording vehicle at the end; the pickup has not yet passed the camera."
+        },
+        {
+          "id": "CP_a9665dc5827bd425221d014d",
+          "criterion": "During about 4.6–8 s, as the dark blue pickup approaches in the opposing lane, its body heading stays aligned with its forward travel toward the recording vehicle, presenting its front grille and windshield ahead of the cab and bed rather than translating sideways with a perpendicular heading.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The turning pickup moves from right to left across the far end of the road while swinging the front toward the recording vehicle, then progressively straightens into the opposing lane during the opening few seconds.\n\nText: The dark blue pickup continues directly toward the recording vehicle in the opposing lane. The pickup's dark grille, windshield, cab, and open load bed become increasingly clear as the pickup grows larger on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB110",
+      "title": "Nearer Bird: Opening Landing and Grounded Encounter",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_9faba7ee1e7cb8faf53867ab",
+          "criterion": "Within roughly the opening half-second (about 0–0.5 s), the nearer gray-brown bird begins with its wings extended just above the opposing side of the double yellow center lines, flaps down, and settles onto the asphalt.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0.5
+          },
+          "input_basis": "Text: Closer to the recording vehicle, a gray-brown bird begins with wings extended just above the opposing side of the center lines, flaps down, and settles onto the asphalt within roughly the opening half-second.\n\nFirst frame: Nearer gray-brown bird with extended wings just above the opposing side of the double yellow center lines"
+        },
+        {
+          "id": "CP_734ddf3f56873904cb2a0788",
+          "criterion": "After settling within roughly the opening half-second, the nearer gray-brown bird remains on the asphalt just left of the yellow center lines until ego passes to its right. The bird leaves the forward view around 6.3 s without a visible takeoff.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: The gray-brown bird folds the wings and remains near the yellow lines as the recording vehicle approaches.\n\nText: The gray-brown bird remains on the asphalt just left of the center lines. The recording vehicle passes to the right of the gray-brown bird, causing the bird to enlarge and move toward the lower-left edge before disappearing at about 6.3 seconds, without a visible takeoff."
+        }
+      ]
+    }
+  ]
+}

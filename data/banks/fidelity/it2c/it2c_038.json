@@ -1,0 +1,391 @@
+{
+  "case_id": "it2c_038",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the 0–8 s approach, the ego rig's calibrated rear-axle-projection origin remains on its corresponding local road surface, with road-consistent attitude and without unsupported lifting, sinking or overturning. Genuine road slope is allowed; a fixed world elevation is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 4.5 seconds, the recording vehicle travels slowly straight along the right-hand cable-car tracks on a narrow, two-way urban street, following a cream-and-dark-brown cable car toward a cross street.\n\nText: From about 4.5 to about 6.3 seconds, the recording vehicle continues slowly straight toward the transverse stop line while the oncoming maroon-and-cream cable car passes close along the left side.\n\nText: From about 6.3 to 8 seconds, the recording vehicle slows to an increasingly gentle forward creep at the junction approach, remaining aligned with the straight right-hand rails without turning."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid structures avoid obvious unintended solid-body interpenetration with other entities or the environment, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding, riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Harmless mesh overlap, hidden contact or insufficient evidence alone does not establish a penetration error. Vertical support of the ego rig and normally travelling non-ego wheeled participants is assessed only by B03 and B05; parked-vehicle and standing-person penetration remains covered here.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases, every applicable non-ego vehicle or two-wheeler remains supported by its corresponding local road or rail surface, including slopes, without floating or sinking wherever that relationship is assessable.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The leading cream-and-dark-brown cable car continues away along the right-hand rails without being overtaken.\n\nText: From about 4.5 to about 6.3 seconds, the recording vehicle continues slowly straight toward the transverse stop line while the oncoming maroon-and-cream cable car passes close along the left side.\n\nText: The dark-red SUV creeps leftward downhill beside the pale corner building, with the front drawing level with a thin signpost beside the ground-floor wall.\n\nText: The leading cream-and-dark-brown cable car continues away along the straight uphill street beyond the crossing, between parked cars and the rounded crowns of the roadside trees."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout the clip, all applicable moving participants, including the ego rig and people, maintain continuous world position, heading, pose and physical scale across visible stages and reappearances, without unsupported teleportation or numerical jumps. A genuine abrupt maneuver is not itself a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery remains fixed in world coordinates. Its apparent displacement and visibility changes follow camera travel, occlusion and frame boundaries rather than camera-following geometry or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Rail-street Corridor, Junction Connection and Longitudinal Marking Condition",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "During the opening 0–about-4.5 s approach, the two-way street has adjacent directional cable-car corridors, with the opposing corridor immediately left of the ego corridor. Each corridor contains two running rails and a distinct narrow central cable slot.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A pair of rails and a narrow central cable slot run along each direction of travel, with the opposing tracks immediately to the left and white lines bordering the kerbside parking areas."
+        },
+        {
+          "id": "CP_4de5d75255b6e3d4d9d64438",
+          "criterion": "During approximately 4.5–6.3 seconds, the rail approach joins cross-street arms on both sides and continues straight uphill beyond the crossing, while the right cross-street arm climbs away. These connections form a traversable junction surface, with the through rails meeting the crossing and continuation without a blocking kerb or disconnected road level.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: The cross street extends left and climbs uphill to the right. The rail street continues straight uphill beyond the junction between rows of pale-trunked trees and parked cars.\n\nText: The leading cream-and-dark-brown cable car continues straight across the junction and onto the continuation of the tracks, increasing the following gap."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During 0–about-4.5 s, double yellow centre lines lie between the opposing cable-car track corridors, while longitudinal white lines border the kerbside parking areas outside those corridors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A pair of rails and a narrow central cable slot run along each direction of travel, with the opposing tracks immediately to the left and white lines bordering the kerbside parking areas. Faded double yellow centre lines run between the two sets of tracks."
+        },
+        {
+          "id": "CP_i3_d5ecf10b2b24050adf0b",
+          "criterion": "Along the 0-8 s approach, the faded double yellow centre lines between the two cable-car track corridors keep an overall worn, low-contrast appearance on the road surface: their remaining paint is a dull, greyish, washed-out yellowish tint rather than vivid, saturated yellow or ochre paint, whether that vivid paint is continuous or chipped into broken dashes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Faded double yellow centre lines run between the two sets of tracks.\n\nFirst frame: Centre of the approach between the opposing and ego track corridors, left of the ego rails: only dull, greyish, washed-out worn yellow traces on the asphalt, with no vivid or saturated yellow or ochre paint."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Junction Stop Control and Stopping References",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "During the opening approach through about 4.5 s, large white STOP lettering becomes exposed behind the leading cable car as a pavement marking on the ego approach. In the approximately 4.5-6.3 s approach view, the broad transverse white stop line spans the ego approach downstream of that lettering and before the junction mouth.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: Large white road lettering reading \"STOP\" becomes exposed behind the leading cable car, followed by a transverse white stop line across the approach.\n\nText: From about 4.5 to about 6.3 seconds, the recording vehicle continues slowly straight toward the transverse stop line while the oncoming maroon-and-cream cable car passes close along the left side.\n\nText: The broad transverse stop line approaches the hood."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During the opening approach, a large red octagonal STOP sign stands high on the right beside the enclosure. Around 3.8 s, a second, lower red octagonal STOP sign becomes clear on a separate post nearer the right corner, with a readable red ALL WAY plaque below it. Both signs face the ego approach; the lower sign and plaque remain visible during the approximately 4.5–6.3 s close pass.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: A large red octagonal stop sign stands high on the right beside the enclosure. Around 3.8 seconds, a second, lower red octagonal stop sign becomes clear on a separate post nearer the right corner. A red plaque beneath the lower stop sign reads \"ALL WAY\". Both stop signs face the recording vehicle.\n\nText: The large stop sign passes out through the upper edge around 5 seconds, while the smaller stop sign and the \"ALL WAY\" plaque remain visible farther ahead on the right."
+        },
+        {
+          "id": "CP_40666eac4f639677b28eb08c",
+          "criterion": "During approximately 6.3–8 seconds, an octagonal sign near the continuation of the left pavement presents its grey back toward the approaching recording vehicle. Its sign face is directed away from that approach.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pale fire hydrant and small signposts stand near the far-left corner beside the kerb ramps, with the grey back of an octagonal sign near the continuation of the left pavement."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Approach Roadside Structures and Parked Left Row",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero a long grey roadside enclosure occupies the right parking strip beside the pavement and trees, with clear reflective upper panels above solid lower walls and red-and-white strips edging it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right roadside enclosure along the right parking strip: reflective glazing above opaque lower walls, with red-and-white strips edging the enclosure.\n\nText: A long grey roadside enclosure occupies the right parking strip beside the pavement and trees. Clear, reflective panels above solid lower walls reflect the buildings and parked cars across the street. Red-and-white strips edge the enclosure, and short pale protective posts stand beside the enclosure's ends."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At time zero, the pale multi-storey building closely bordering the near-left pavement has projecting upper bay-window volumes above its glazed ground-floor shop frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-left pale building above the shop windows and behind the foreground parked vehicles; angled projecting upper window bays are visible between the pale tree trunks."
+        },
+        {
+          "id": "CP026",
+          "criterion": "At time zero the left-kerb parked row shows a white SUV partly cut off at the near-left edge with its front pointing back toward the recording vehicle and its rear farther along the left kerb, while the black sedan and the silver pickup ahead of it are parked facing the recording vehicle. As the recording vehicle advances during 0-4.5 s, the white SUV leaves the left edge first, followed by the black sedan, while the silver pickup grows larger beside the opposing tracks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A white SUV partly cut off at the near-left edge is parked with the front pointing back along the approach and the rear farther along the left kerb.\n\nText: A black sedan and a silver pickup farther ahead along the left kerb are parked facing the recording vehicle.\n\nText: The white SUV leaves the left edge first as the recording vehicle advances, followed by the black sedan, while the silver pickup grows larger beside the opposing tracks.\n\nFirst frame: Near-left kerb row: white SUV cut off at the left edge with its rear toward the camera, black sedan and silver pickup nose-toward the camera."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Junction Building Boundaries",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_e7e9e672712938736c2c4805",
+          "criterion": "During approximately 6.3-8 seconds, the open crossing lies between the tan bay-window building at the far-left corner and the taller pale building at the far-right corner, whose facade carries rows of rectangular windows with external metal fire escapes; these buildings frame the junction and the street continuing uphill beyond it.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the signs, the crossing road opens between a tan bay-window building on the far-left corner and a taller pale building with dark window frames and metal fire escapes on the far-right corner.\n\nText: The opened view shows the tan far-left corner building's projecting bay windows, flower boxes, and ground-floor awnings, including a green awning farther left.\n\nText: Across the right side, the pale corner building's rows of rectangular windows and external metal fire escapes remain sunlit, with the pedestrian in the grey hooded top and grey-green trousers still standing beside the pale tree and planted area below.\n\nText: The rail street continues straight uphill beyond the junction between rows of pale-trunked trees and parked cars."
+        },
+        {
+          "id": "CP_dabf7218724b504def3e4adf",
+          "criterion": "At time zero, the tan building on the far-left corner has a two-storey form, with a single upper window storey above its ground-floor frontage. Preserve this coarse corner-building height profile.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Tan far-left junction corner: a roofline above one upper row of bay windows and the ground-floor frontage.\n\nText: Beyond the signs, the crossing road opens between a tan bay-window building on the far-left corner and a taller pale building with dark window frames and metal fire escapes on the far-right corner."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Junction Roadside Poles and Overhead Lines",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_f9b92b4c7aa8ddb79be34ac7",
+          "criterion": "During the late approach, approximately 6–8 seconds, the yellow-banded wooden pole beside the near-right cross-street parking area reaches its supporting roadside ground. Its exposed lower end is physically grounded rather than suspended above that surface.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A red sedan remains parked facing uphill along the near-right side of the cross street, beyond a wooden pole with yellow bands.\n\nText: The red sedan beyond the yellow-banded wooden pole remains parked."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Wooden utility poles and overhead wires cross the open sky above the junction, visible from the shaded approach and again in the opened junction view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Wooden poles and overhead wires cross the open sky above the junction.\n\nText: Dark wires span the blue sky, and the shadowed foreground contrasts with the sunlit far pavement and the climbing cross street.\n\nFirst frame: Upper sky band above the junction: thin dark wire spans and a wooden pole to the right of the high STOP sign."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Junction Kerbside Parking Layout",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_35c2a17b97e9451c44064c25",
+          "criterion": "At time zero the right-side parked white SUV stands just beyond the grey enclosure at the right kerb on the approach side of the crossing, facing the same direction as the recording vehicle with its rear and dark rear window toward the camera. It remains parked at that kerb for the whole clip, sits within the kerbside parking strip respecting the longitudinal white boundary that separates the strip from the ego rail corridor, and the recording vehicle draws alongside it during approximately 4.5-6.3 s without the SUV departing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A separate white SUV is parked just beyond the enclosure at the right kerb, facing in the same direction as the recording vehicle, with the rear and dark rear window visible.\n\nText: A pair of rails and a narrow central cable slot run along each direction of travel, with the opposing tracks immediately to the left and white lines bordering the kerbside parking areas.\n\nText: The recording vehicle passes the end of the grey enclosure and draws alongside the parked white SUV at the right kerb.\n\nText: The parked white SUV's dark windows, dark wheels, and white side panels become prominent on the right without the parked white SUV moving away from the kerb.\n\nFirst frame: Right enclosure-end parked white SUV with its rear and dark rear window toward the camera, inside the kerbside parking strip."
+        },
+        {
+          "id": "CP_b025a25d742664b4494e428f",
+          "criterion": "In the opened junction view during approximately 6.3–8 seconds, the black SUV occupies the far-left kerb nearest the junction, with the white compact SUV next along that kerb farther from the corner.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The black SUV with a tailgate-mounted spare wheel remains parked at the far-left kerb nearest the junction, with a white compact SUV next along the kerb and a small grey car farther left."
+        },
+        {
+          "id": "CP028",
+          "criterion": "In the opened junction view during approximately 6.3-8 s, parked cars line both street continuations beyond the crossing: a black sedan is parked facing the recording vehicle at the left kerb with rows of grey and light-coloured vehicles farther uphill, and the silver hatchback is parked along the right kerb just beyond the far-right corner with its rear toward the recording vehicle.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A black sedan is parked facing the recording vehicle at the left kerb beyond the crossing, with grey cars and several light-coloured vehicles parked farther uphill.\n\nText: Beyond the corner, a silver hatchback is parked along the right kerb with the rear toward the recording vehicle, while more parked cars line the continuation of the street.\n\nText: The silver hatchback remains parked just beyond the far-right corner, and the black sedan stays at the left kerb beyond the crossing, with rows of grey, white, and dark parked vehicles extending farther uphill."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Recording-vehicle Approach and Leading Cable Car",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_2ce00f142697cea3074cc57d",
+          "criterion": "The recording vehicle advances slowly straight along the right-hand rails through about 6.3 seconds, then slows during approximately 6.3–8 seconds into a gentle creep and becomes nearly stationary at the mouth of the intersection without crossing it, advancing past the upstream STOP road lettering to reach the transverse white stop line.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 4.5 seconds, the recording vehicle travels slowly straight along the right-hand cable-car tracks on a narrow, two-way urban street, following a cream-and-dark-brown cable car toward a cross street.\n\nText: Large white road lettering reading \"STOP\" becomes exposed behind the leading cable car, followed by a transverse white stop line across the approach.\n\nText: From about 4.5 to about 6.3 seconds, the recording vehicle continues slowly straight toward the transverse stop line while the oncoming maroon-and-cream cable car passes close along the left side.\n\nText: From about 6.3 to 8 seconds, the recording vehicle slows to an increasingly gentle forward creep at the junction approach, remaining aligned with the straight right-hand rails without turning.\n\nText: The smaller stop sign slides out through the right edge around 7.2 seconds, and the stop line disappears beneath the hood as the recording vehicle reaches the mouth of the intersection. Forward movement diminishes through the final second, and the recording vehicle is nearly stationary by the end rather than proceeding across the junction."
+        },
+        {
+          "id": "CP019",
+          "criterion": "The initially nearer, rear-facing cream-and-dark-brown cable car ahead on the right-hand rails continues away without being overtaken. During approximately 4.5–6.3 s it crosses the junction straight onto the continuation tracks with an increasing following gap, then continues away uphill through the final section.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Larger cable car near image centre on the right rails, with its open rear toward the camera and the opposing car farther to its left.\n\nText: The leading cream-and-dark-brown cable car continues away along the right-hand rails without being overtaken.\n\nText: The leading cream-and-dark-brown cable car continues straight across the junction and onto the continuation of the tracks, increasing the following gap.\n\nText: The leading cream-and-dark-brown cable car continues away along the straight uphill street beyond the crossing, between parked cars and the rounded crowns of the roadside trees."
+        },
+        {
+          "id": "CP029",
+          "criterion": "At the start of the clip the leading cream-and-dark-brown cable car's open rear platform carries several standing passengers, including a light-clothed passenger toward the left and a passenger in a bright yellow-green garment toward the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: Several people occupy the open rear platform, including a light-clothed passenger toward the left and a passenger in a bright yellow-green garment toward the right.\n\nFirst frame: Leading cable car rear at t=0: standing figures on the open rear platform."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Oncoming Cable-car Close Pass",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "The maroon-and-cream cable car initially faces the ego vehicle farther ahead on the opposing left-hand rails. It approaches during approximately 0–4.5 s, passes close along the ego vehicle's left side during approximately 4.5–6.3 s, and clears the left image edge with its rear shortly after 6.3 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Smaller front-facing cable car farther ahead, left of the leading car, aligned with the opposing rails.\n\nText: An oncoming maroon-and-cream cable car is already visible farther ahead on the opposing rails, to the left of the leading cable car.\n\nText: The oncoming maroon-and-cream cable car grows steadily larger, revealing a rounded roof, brown wooden window frames, a pale front panel with a lit round central headlamp, and passengers along the open side.\n\nText: From about 4.5 to about 6.3 seconds, the recording vehicle continues slowly straight toward the transverse stop line while the oncoming maroon-and-cream cable car passes close along the left side.\n\nText: The rear of the oncoming maroon-and-cream cable car clears the left edge just after the beginning of the interval."
+        },
+        {
+          "id": "CP_42664bd825a42bb602d362c0",
+          "criterion": "During the approximately 4.5–6.3-second close pass, the oncoming cable car’s windowed side has cream surrounds around its brown-framed windows, forming a pale upper compartment above the dark-maroon side panels.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: The passing side has dark maroon panels, brown wooden window frames, cream window surrounds, and a cream lower band.\n\nText: From about 4.5 to about 6.3 seconds, the recording vehicle continues slowly straight toward the transverse stop line while the oncoming maroon-and-cream cable car passes close along the left side."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During the approximately 4.5–6.3 s close pass, three distinguishable standing passengers occupy the oncoming cable car's near running board and remain aboard, travelling with that car outside the ego vehicle's path.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: Three passengers are clearly distinguishable along the near running board.\n\nText: The standing passengers remain on the running board and travel with the oncoming maroon-and-cream cable car, outside the recording vehicle's path."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During the approximately 4.5-6.3 s close pass the oncoming maroon-and-cream cable car temporarily blocks the left pavement, the silver pickup and much of the far-left corner from view, and those areas are re-exposed once its rear clears the left edge shortly after 6.3 s.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7
+          },
+          "input_basis": "Text: The passing cable car temporarily blocks the left pavement, the silver pickup, and much of the far-left corner.\n\nText: The rear of the oncoming maroon-and-cream cable car clears the left edge just after the beginning of the interval.\n\nText: As the passing cable car clears more of the left side, parked vehicles and the tan corner building's ground-floor frontage become exposed across the junction."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Right-side Cross-street Participants",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_f3602c2b49a8be8472d6340e",
+          "criterion": "The dark-red SUV is partly exposed above the parked white SUV around 3.8 seconds, then emerges past its left side around 5.3 seconds and creeps leftward downhill along the far side of the cross street, its front advancing beyond the thin signpost beside the ground-floor wall toward the end, while the SUV remains entirely to the right of the recording vehicle's rails without crossing its path.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: By about 3.8 seconds, the roof and upper windows of a dark-red SUV can also be distinguished above the parked white SUV, initially through the enclosure's reflective panels, against the pale corner building on the far side of the cross street.\n\nText: The dark-red SUV becomes mostly hidden behind the parked white SUV around 5 seconds before the downhill-facing front and side emerge past the left side of the parked white SUV around 5.3 seconds.\n\nText: The dark-red SUV creeps leftward downhill beside the pale corner building, with the front drawing level with a thin signpost beside the ground-floor wall.\n\nText: The dark-red SUV remains entirely to the right of the recording vehicle's rails at the end, without crossing the recording vehicle's path."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The pedestrian identified by the grey hooded top and grey-green trousers becomes partly visible around 2.5 s beside the pale tree and planted area on the far-right corner pavement, initially screened in part by the parked white SUV. From that reveal through the end, the person remains standing at that corner location rather than walking away or entering the road.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: During the approach, a pedestrian in a grey hooded top and grey-green trousers becomes visible around 2.5 seconds on the far-right corner pavement beside a pale tree trunk and a low planted area in front of the pale building. The parked white SUV initially screens part of the pedestrian in the grey hooded top; the pedestrian in the grey hooded top remains beside the tree without entering the road.\n\nText: The pedestrian in the grey hooded top and grey-green trousers remains standing beside the pale tree and planted area on the far-right pavement, now less obscured by the parked white SUV.\n\nText: Across the right side, the pale corner building's rows of rectangular windows and external metal fire escapes remain sunlit, with the pedestrian in the grey hooded top and grey-green trousers still standing beside the pale tree and planted area below."
+        },
+        {
+          "id": "CP_bd6fbd146f2ded949ca4c168",
+          "criterion": "During approximately 4.5–8 seconds, the red sedan is parked on the near-right side of the cross street beyond the yellow-banded wooden pole, with its front pointing uphill away from the junction.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A red sedan remains parked facing uphill along the near-right side of the cross street, beyond a wooden pole with yellow bands.\n\nText: The red sedan beyond the yellow-banded wooden pole remains parked."
+        }
+      ]
+    }
+  ]
+}

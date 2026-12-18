@@ -1,0 +1,375 @@
+{
+  "case_id": "it2c_020",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego-Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the clip from zero to 8 seconds, the ego vehicle remains upright and supported by the roadway, without floating, sinking or tilting relative to the road surface.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 3 seconds, the recording vehicle remains stationary on the right-hand part of a narrow two-way residential street, short of a construction enclosure blocking the right side of the carriageway.\n\nText: From about 3 to about 5.3 seconds, the recording vehicle starts creeping straight forward at walking pace, still short of the front barrier, while the silver-gray estate car continues approaching and passes on the recording vehicle's left.\n\nText: The recording vehicle remains on the paved roadway between the left curb and the work area rather than turning into a side road.\n\nText: From about 6.9 to 8 seconds, the recording vehicle continues at a slow speed and eases the steering back toward the right to align with the street, remaining on the open roadway to the left of the construction enclosure."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, applicable participants and structures do not visibly interpenetrate unintentionally; image overlap, legitimate support or riding contact, and contact between parts of one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During all eligible normal-travel phases within zero to about 5.3 seconds, every applicable non-ego vehicle or two-wheeler remains supported by its corresponding local road surface, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.3
+          },
+          "input_basis": "Text: The silver-gray estate car grows larger and advances along the open portion of the road toward the recording vehicle.\n\nText: From about 3 to about 5.3 seconds, the recording vehicle starts creeping straight forward at walking pace, still short of the front barrier, while the silver-gray estate car continues approaching and passes on the recording vehicle's left.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across their applicable moving phases throughout the clip, participants maintain continuous world position, orientation and physical scale, including across occlusion, without unsupported teleportation, pose jumps or sudden resizing; genuine source-supported maneuvers are not numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery remains fixed in world coordinates; apparent movement and visibility changes arise from camera motion and occlusion, not camera-following transforms or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Initial Carriageway: Passage, Layout and Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the narrow two-way residential carriageway continues straight ahead, with a joined orange-red barrier front obstructing its right-hand portion and a usable paved through-passage between the barrier's exposed left corner and the left curb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central roadway beyond the hood, orange-red front barrier ahead-right, and exposed pavement running between its striped left corner and the left curb.\n\nText: From 0 to about 3 seconds, the recording vehicle remains stationary on the right-hand part of a narrow two-way residential street, short of a construction enclosure blocking the right side of the carriageway.\n\nText: The usable passage runs to the left of the barriers."
+        },
+        {
+          "id": "CP030",
+          "criterion": "Throughout the clip, the street remains a single undivided two-way carriageway without a median or an intersecting side road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle remains on the paved roadway between the left curb and the work area rather than turning into a side road.\n\nText: the recording vehicle remains stationary on the right-hand part of a narrow two-way residential street\n\nFirst frame: The whole exposed carriageway between the continuous left fence/sidewalk line and the right fence line; no median, lane markings or intersecting side road."
+        },
+        {
+          "id": "CP025",
+          "criterion": "At time zero, the gray asphalt carriageway reads as mostly dry and matte with visible darker patches and repair areas on its surface, rather than a perfectly uniform pavement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Illuminated asphalt in front of and left of the front barrier, with darker elongated patch and repair areas.\n\nText: The surface looks mostly dry and matte, with darker patches and repairs."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Residential Boundaries, Screening and Visible Massing",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "At time zero, a narrow paved sidewalk separates the left carriageway curb from a low pale picket fence, while a much taller pale solid-panel fence borders the right side behind the works and meets a slatted gate in the near-right foreground.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left foreground curb, narrow paved sidewalk and low picket fence, contrasted with the tall pale panel fence behind the right work area and its near-right slatted gate."
+        },
+        {
+          "id": "CP011",
+          "criterion": "From zero to about 6.9 seconds, tall leafy trees and dense hedges screen the low residential buildings behind the near left and right fences, so that no clearly readable multi-storey facade stands exposed behind those near fences.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.9
+          },
+          "input_basis": "First frame: Foliage masses enclosing the central street view immediately above and beyond the light gray van, approaching headlights and orange-red front barrier."
+        },
+        {
+          "id": "CP026",
+          "criterion": "At time zero, pale metal driveway gates are set into the low fence line bordering the left sidewalk, and the nearest left gate remains visible through the end of the clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Left sidewalk fence line beyond the no-stopping sign, with pale gate panels set among the low picket fence.\n\nText: A low pale picket fence and pale metal driveway gates border the left sidewalk.\n\nText: the nearest left gate shifts toward the left edge but remains visible through the end of the clip."
+        },
+        {
+          "id": "CP_f4d7e51f0f2d7c31b0a49922",
+          "criterion": "At time zero, dark building rooflines are visible together with trees behind the tall pale solid-panel fence and near slatted gate bordering the right side of the street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          },
+          "input_basis": "Text: A much taller pale fence with solid vertical panels and a near slatted gate borders the right side, with dark rooflines and trees behind the fence.\n\nFirst frame: Right-hand tall pale fence and near slatted gate with a dark residential building roofline and trees rising behind them at time zero."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Work-Zone Edge and Containment",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, red-and-white diagonally striped upright marker boards standing close together on heavy road-level bases mark the work enclosure's exposed front-left corner, with round yellow warning-lamp heads above the boards facing approaching road traffic and the diagonal bands descending toward the open passage on the left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Two narrow boards at the orange-red barrier's left end, their road-level weighted feet and two round heads above; visible bands run from lower-left to upper-right."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During approximately 5.3–6.9 seconds, a long connected orange-red barrier row becomes visible along the roadway side of the work area, enclosing it against the tall pale fence; during approximately 6.9–8 seconds, this boundary continues beside the ego vehicle with further red-and-white upright markers and yellow lamp housings along its exposed edge.",
+          "time_scope": {
+            "start_s": 5.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A long connected row of orange-red barriers becomes visible extending away along the right side of the street, enclosing the work area against the tall pale fence.\n\nText: The nearest yellow lamps and front corner panels pass toward the lower right, while the long side of the orange-red barrier and the yellow construction machine remain close on the right.\n\nText: Further red-and-white upright markers with yellow lamp housings stand along the exposed work-area edge."
+        },
+        {
+          "id": "CP_05ecff18868fc1f845b0086d",
+          "criterion": "At time zero, nothing of the stationary construction machine is exposed above or behind the front barrier; it first becomes visible during approximately 5.3-6.9 seconds as the view opens along the enclosure, when its yellow lower body and tall black-glazed cab emerge behind the right-hand barriers, and during approximately 6.9-8 seconds it stands between the barrier and the pale fence with its lower running gear hidden by the barrier and its upright arm and linkage visible beside the cab.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 8.0
+          },
+          "input_basis": "First frame: Front orange-red construction barrier and the shadowed enclosure/foliage behind it at time zero, where no yellow machine body, tall black cab, or upright arm is yet exposed above the front barrier.\n\nText: A stationary construction machine with a yellow lower body and a tall black-glazed cab emerges behind the right-hand barriers as the view opens along the enclosure.\n\nText: The construction machine stays motionless beside the pale fence, with the lower running gear hidden by the barrier and an upright arm and linkage visible above the barrier beside the black-glazed cab."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Roadside Sign Installations",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_0b3dcbdd55c7b2e8a687036d",
+          "criterion": "At time zero, a freestanding circular blue no-stopping sign with a red rim and red cross stands beside the left curb on a slender pole and weighted base, with its recognizable face visible to the approaching recording vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A freestanding circular blue no-stopping sign with a red rim and red cross stands on a slender pole and weighted base beside the left curb.\n\nFirst frame: Near-left circular restriction sign, slim support and pale weighted base beside the curb; face is readable as no stopping, lower white detail is unresolved."
+        },
+        {
+          "id": "CP_f252786dd86b9b62932302ed",
+          "criterion": "During approximately 6.9–8 seconds, a slim portable signpost stands beside the parked light gray van along the left curb beyond the construction narrowing, with its face content unspecified.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The light gray van remains parked facing the recording vehicle along the left curb, beside a slim portable signpost whose face is not readable.\n\nText: From about 6.9 to 8 seconds, the recording vehicle continues at a slow speed and eases the steering back toward the right to align with the street, remaining on the open roadway to the left of the construction enclosure."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Night Street Lighting and the Farther Street Corridor",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "criterion": "At time zero, a single white streetlamp glows above the roadway ahead, surrounded by a diffuse halo, and a line of smaller street lights continues into the distance along the same street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Bright lamp head with diffuse halo centred above the road ahead, with smaller light points receding into the distance below it.\n\nText: A white streetlamp glows above the road farther ahead, surrounded by a diffuse halo, with smaller lights continuing into the distance."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Throughout the clip, the street at night is lit by artificial light only: the ego vehicle's headlights illuminate the nearby pavement, fences and barrier front as a visible pool, while the carriageway and roadside fall into darkness away from the headlight and streetlamp pools.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: the recording vehicle's headlights illuminate the nearby pavement, fences, and obstruction\n\nText: The gray road remains unmarked and unevenly lit by headlights and street lighting under the dark cloud cover.\n\nFirst frame: Whole frame: bright headlight pool on the near carriageway and right fence, streetlamp glow ahead, dark tree and fence surrounds away from the pools."
+        },
+        {
+          "id": "CP_6e6d445e1ba775bfb56b4a75",
+          "criterion": "During approximately 6.9-8 seconds, thin overhead cables extend above the roadway against the sky as physically supported spans between the roadside poles and buildings.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: The farther street is now clearer, continuing straight between pale multi-storey building fronts, scattered illuminated windows, and successive streetlights, with thin overhead cables extending above the road."
+        },
+        {
+          "id": "CP_557295a96cba1bc511b4d64c",
+          "criterion": "During approximately 6.9–8 seconds, the continuing straight street beyond the construction narrowing is bounded by pale multi-storey building fronts. These farther residential fronts form the road corridor visible ahead of the parked van and work enclosure.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The farther street is now clearer, continuing straight between pale multi-storey building fronts, scattered illuminated windows, and successive streetlights, with thin overhead cables extending above the road."
+        },
+        {
+          "id": "CP_5ac28427f567930867798685",
+          "criterion": "During approximately 6.9–8 seconds, more distant vehicle silhouettes occupy the left side of the continuing street near the buildings, beyond the light gray van in the foreground.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: A black hatchback is parked nearest along the right curb beyond the works, with the rear facing the recording vehicle; several darker parked cars continue farther ahead along the same curb, and more distant vehicle silhouettes stand near the buildings on the left.\n\nText: The light gray van remains parked facing the recording vehicle along the left curb, beside a slim portable signpost whose face is not readable."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Oncoming Estate Car: Route, Lights and Motion",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "The silver-gray long-roof estate car starts beyond the enclosure near the front barrier's left end, to the right of the parked light gray van in the initial view, and approaches along the open roadway during approximately 0–3 seconds; it then passes on the recording vehicle's left, reaches the near-left foreground around 4.5 seconds and leaves through the left image edge by about 5.3 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.3
+          },
+          "input_basis": "First frame: Approaching white front lights and dark vehicle silhouette near the barrier's left end, to the image-right of the parked van.\n\nText: A silver-gray estate car approaches from beyond the work enclosure, initially recognizable mainly by a dark silhouette and white headlights near the barrier's left end, to the right of the parked light gray van.\n\nText: The silver-gray estate car grows larger and advances along the open portion of the road toward the recording vehicle.\n\nText: From about 3 to about 5.3 seconds, the recording vehicle starts creeping straight forward at walking pace, still short of the front barrier, while the silver-gray estate car continues approaching and passes on the recording vehicle's left.\n\nText: The silver-gray estate car's broad dark grille, bright white front lights, pale registration plate, elongated roof, and dark windows become clearer.\n\nText: Around 4.5 seconds, the silver-gray estate car reaches the near left foreground; the silver-gray side body and long rear cabin then sweep along the left edge, followed by a brief view of a red rear light. By the end of the interval, the silver-gray estate car has left through the left edge."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During the estate car's approach from zero to around 4.5 seconds, its single pair of white front headlights stays continuously lit as the only approaching vehicle light beyond the barrier; during the approximately 4.5-5.3 second passing phase, a brief red rear-light view follows the side-body and rear-cabin sweep before the car leaves the left edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.3
+          },
+          "input_basis": "Text: A silver-gray estate car approaches from beyond the work enclosure, initially recognizable mainly by a dark silhouette and white headlights near the barrier's left end, to the right of the parked light gray van.\n\nText: The silver-gray estate car's broad dark grille, bright white front lights, pale registration plate, elongated roof, and dark windows become clearer.\n\nText: Around 4.5 seconds, the silver-gray estate car reaches the near left foreground; the silver-gray side body and long rear cabin then sweep along the left edge, followed by a brief view of a red rear light. By the end of the interval, the silver-gray estate car has left through the left edge."
+        },
+        {
+          "id": "CP_5282eea620402e129e12787a",
+          "criterion": "During the visibly assessable approach and left-side pass, the silver-gray estate car advances in a direction compatible with its longitudinal body heading, maintaining ordinary forward vehicle motion through the narrowing.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.3
+          },
+          "input_basis": "Text: From about 3 to about 5.3 seconds, the recording vehicle starts creeping straight forward at walking pace, still short of the front barrier, while the silver-gray estate car continues approaching and passes on the recording vehicle's left."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Recording Vehicle: Wait, Bypass and Limited Advance",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "The recording vehicle waits stationary on the right-hand part of the street short of the enclosure from zero to about 3 seconds, then creeps initially straight forward at walking pace during approximately 3–5.3 seconds while staying short of the front barrier as the estate car passes; it begins easing left toward the gap as the estate car clears, rather than entering around the corner ahead of that clearance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.3
+          },
+          "input_basis": "Text: From 0 to about 3 seconds, the recording vehicle remains stationary on the right-hand part of a narrow two-way residential street, short of a construction enclosure blocking the right side of the carriageway.\n\nText: From about 3 to about 5.3 seconds, the recording vehicle starts creeping straight forward at walking pace, still short of the front barrier, while the silver-gray estate car continues approaching and passes on the recording vehicle's left.\n\nText: The recording vehicle advances cautiously during the pass and begins easing left toward the available gap as the silver-gray estate car clears."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During approximately 5.3–6.9 seconds, the recording vehicle gently increases from creeping to a slow speed while steering left around the enclosure's exposed front corner on the paved roadway between the left curb and the work area, drawing alongside the corner near the end of that interval.",
+          "time_scope": {
+            "start_s": 5.3,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: From about 5.3 to about 6.9 seconds, the recording vehicle increases gently from creeping to a slow speed and steers left around the exposed corner of the construction enclosure.\n\nText: The recording vehicle remains on the paved roadway between the left curb and the work area rather than turning into a side road.\n\nText: Near the end of the interval, the recording vehicle draws alongside the barrier's front corner."
+        },
+        {
+          "id": "CP021",
+          "criterion": "During approximately 6.9–8 seconds, the recording vehicle continues slowly on the open roadway left of the enclosure and eases its steering right to align with the street; at the clip end it is still advancing beside the barriers, short of the parked light gray van and not yet clear of the entire work area.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.9 to 8 seconds, the recording vehicle continues at a slow speed and eases the steering back toward the right to align with the street, remaining on the open roadway to the left of the construction enclosure.\n\nText: At the end, the recording vehicle is still advancing beside the barriers, short of the parked light gray van and without having cleared the entire work area."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Roadside Participants: Parked Vehicles and Absent Pedestrians",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "Throughout the clip, the light gray compact van remains parked on the roadway against the left curb beyond the narrowing, facing the recording vehicle, without independent driving or translation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Light gray compact van ahead-left beyond the barrier, with its front visible toward the camera on the asphalt side of the left curb.\n\nText: A light gray compact van with a dark windshield and dark front grille remains parked farther ahead against the left curb, facing the recording vehicle.\n\nText: The light gray van remains stationary beyond the narrowing, with the left driveway gates, overhanging foliage, and glowing streetlamp framing the road ahead.\n\nText: The light gray van remains parked facing the recording vehicle along the left curb, beside a slim portable signpost whose face is not readable."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During approximately 6.9–8 seconds, the black hatchback remains parked nearest along the right curb beyond the works with its rear facing the recording vehicle, and several darker cars remain parked farther ahead along that same curb.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: A black hatchback is parked nearest along the right curb beyond the works, with the rear facing the recording vehicle; several darker parked cars continue farther ahead along the same curb, and more distant vehicle silhouettes stand near the buildings on the left."
+        },
+        {
+          "id": "CP029",
+          "criterion": "Throughout the clip, no pedestrian or cyclist enters the carriageway or the passage beside the construction enclosure; the narrowing is negotiated between vehicles only.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Whole initial view: sidewalks, carriageway and the passage left of the barrier are empty of people.\n\nText: No clearly discernible pedestrian or cyclist enters the passage."
+        }
+      ]
+    }
+  ]
+}

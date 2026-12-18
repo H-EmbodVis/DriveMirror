@@ -1,0 +1,398 @@
+{
+  "case_id": "it2c_054",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8-second road travel, the ego rig's rear-axle-projection origin follows the local road surface, with a road-supported attitude rather than lifting, sinking or overturning relative to that surface. This is not a requirement that the road occupy world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when)\n\nText: From 0 to about 2.5 seconds, the recording vehicle travels straight at a steady fast road speed along a broad, divided freeway, in the third lane from the right-hand edge.\n\nText: From about 2.5 to about 4.3 seconds, the recording vehicle maintains a fast road speed and a straight course in the third lane from the right as the light-colored pickup ahead on the right continues shifting left from the outer lane.\n\nText: From about 4.3 to about 6.5 seconds, the recording vehicle continues straight at a fast road speed in the third lane from the right while faster vehicles pass on both sides.\n\nText: From about 6.5 to 8 seconds, the recording vehicle keeps travelling straight at a fast road speed in the third lane from the right while the white boxy SUV finishes pulling clear on the right and begins changing left into the space immediately ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable scene participants and structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, normal support, towing, holding or riding, ordinary projected occlusion, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Source-supported collisions must be distinguished from modeling errors in which solid bodies persistently pass through one another. Normal white-model assembly, harmless mesh overlap, hidden contact or insufficient evidence alone does not establish an error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During their eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles, trailers and two-wheelers remain wheel-supported by their corresponding local road surfaces, without evident floating or sinking where support is assessable.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: An oncoming white pickup towing a low orange trailer passes beyond the median early in the interval, moving toward the left edge among the white and dark opposing cars."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, applicable moving participants retain continuous world positions, orientations and physical scales across travel, view entry and occlusion, without unsupported teleportation, pose jumps or sudden rescaling. A genuine abrupt maneuver is not automatically a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nText: Around 7 seconds, the front of the white SUV crosses the dashed divider on the recording vehicle's right, followed progressively by more of the white SUV's body."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed road surfaces, markings and roadside scenery remain fixed in world coordinates, with camera-consistent parallax and geometrically explained occlusion or view exit rather than camera-following motion or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: 4. Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Freeway Cross-Section, Lane Markings and Road-Space Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the straight, nearly level freeway has six same-direction lanes, with two to the ego lane's right and three to its left. A low concrete median separates the opposing carriageway on the left, and a paved shoulder lies outside the outermost right through lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Full exposed road corridor from the left concrete median across the ego carriageway to the right shoulder; converging lane boundaries establish the ego lane's place in the cross-section.\n\nText: The carriageway has six same-direction lanes, with two lanes to the recording vehicle's right and three to the left. A low concrete median separates the opposing carriageway.\n\nText: A solid white edge line, paved shoulder, and short metal guardrail border the right side.\n\nText: The dry, pale concrete pavement extends along a nearly level, straight route"
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time 0, paired continuous white lines bound the median-side same-direction lane on its right. Dashed white dividers separate the five ordinary lanes to their right, including both sides of the ego lane, while a solid white edge line separates the outermost right lane from the shoulder.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Longitudinal white markings across the visible carriageway: paired lines near the left median, dashed ordinary-lane boundaries and the continuous right shoulder boundary.\n\nText: The median-side lane is bounded on the right by a pair of continuous white lines. Between the paired lines and the recording vehicle's lane are two ordinary lanes separated by a dashed white divider; further dashed white lines border the recording vehicle's lane and divide the two lanes to the right.\n\nText: A solid white edge line, paved shoulder, and short metal guardrail border the right side."
+        },
+        {
+          "id": "CP031",
+          "criterion": "The lane-marking scheme keeps the same boundary types along the whole route from 0 to 8 seconds: paired continuous white lines beside the median-side lane, dashed white dividers between the ordinary lanes including both sides of the ego vehicle's lane, and a solid white edge line at the right, with no segment switching type or ending abruptly.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The median-side lane is bounded on the right by a pair of continuous white lines. Between the paired lines and the recording vehicle's lane are two ordinary lanes separated by a dashed white divider; further dashed white lines border the recording vehicle's lane and divide the two lanes to the right.\n\nText: The sunlit concrete, central dark staining, dashed white lane dividers, and paired continuous lines beside the median-side lane continue uninterrupted; the recording vehicle neither stops nor changes lanes.\n\nText: A solid white edge line, paved shoulder, and short metal guardrail border the right side."
+        },
+        {
+          "id": "CP_f887663bd27682accbc16e2d",
+          "criterion": "At time 0 the metal guardrail outside the paved shoulder on the right is a short segment standing only beyond the open verge gap beside the farther right-hand tree cluster: the verge in front of the first right-side tree group and across the open gap carries no guardrail beam, and this short-segment layout holds while the ego vehicle passes the guardrail during about 0-2.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: A solid white edge line, paved shoulder, and short metal guardrail border the right side.\n\nFirst frame: Rightmost initial shoulder edge with the metal rail in front of roadside trees."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Right-Verge Road Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "During about 6.5–8 seconds, the green sign beside the right fence becomes readable: its upper panel reads 'WEIGH STATION NEXT RIGHT' and its middle panel reads 'NO PICKUPS'. A third lower panel carries smaller white lettering, without requiring wording that the source cannot resolve.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The green sign beside the right fence becomes readable and reads \"WEIGH STATION NEXT RIGHT\" on the upper panel. The middle panel reads \"NO PICKUPS\", and a third, lower panel carries smaller white lettering that is too blurred to read fully."
+        },
+        {
+          "id": "CP_bd0ccc28c6c419c53e113f77",
+          "criterion": "During about 4.3-8 seconds, a small yellow diamond warning sign stands farther along the right verge of the freeway, its symbol too distant to distinguish, and it remains ahead or beside the road through the final phase.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small yellow diamond warning sign stands farther along the right verge, with the symbol too distant to distinguish.\n\nText: The elevated advertising figure disappears off the right side, and farther trees, billboards, the yellow diamond sign, fencing, and low pale structures remain ahead or beside the road."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Right Roadside Advertising Displays and the Late Narrow Tree",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time 0, large elevated rectangular billboards flank the freeway: one beyond the median on the left and a dark billboard on tall supports above the substantial leafy tree group on the right. The right tree group screens much of the background behind it; advertising wording and portrait fidelity are not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Large upper-left roadside billboard beyond the median and the prominent upper-right dark billboard on tall supports above the dense roadside tree masses; the trees screen the land behind them."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During about 2.5–4.3 seconds, the right roadside has a tall stationary human-shaped advertising display on a raised support beside the fence, with an outstretched arm holding a pale rectangular placard.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: Farther along the right roadside, a tall, stationary human-shaped advertising figure becomes clearer above a raised support, with an outstretched arm holding a pale rectangular placard. The roadside figure remains fixed beside the fence rather than moving along the shoulder."
+        },
+        {
+          "id": "CP_540d7877bf0ee2c973b677e3",
+          "criterion": "During about 6.5–8 seconds, a tall, narrow tree is present along the right roadside near the green road sign, with the described slender upright overall form.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The green sign and tall narrow tree enlarge and pass toward the right edge as the recording vehicle continues along the main freeway.\n\nText: A green rectangular road sign and a tall narrow tree are visible farther ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Right-Hand Landscape Beyond the Wire Fence",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "During about 2.5–4.3 seconds, the first right-side tree group and billboard clear toward the right image edge, exposing a low wire fence with flat open ground beyond it and long rows of pale rectangular structures farther away.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: The first large right-side tree group and billboard pass out toward the right edge, revealing a low wire fence, rounded shrubs, a flat strip of open ground, and long rows of pale rectangular structures in the distance."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 2.5-4.3 seconds a red-topped white advertising board stands beside the low wire fence on the right verge, and during about 4.3-6.5 seconds it passes out of the near right-hand view, so the near right verge no longer shows it by the end of that phase.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A red-topped white advertising board stands beside the fence.\n\nText: The red-topped advertising board passes out of the near right-hand view."
+        },
+        {
+          "id": "CP025",
+          "criterion": "From about 2.5 seconds through 8 seconds, slender lattice electricity transmission towers stand above the flat open land to the right of the freeway and farther ahead, rising clearly above the fence line and the rows of pale rectangular structures.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Slender lattice electricity transmission towers rise above the open land to the right and farther ahead.\n\nText: Lattice electricity transmission towers stand above the open land and the distant horizon to the right and ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB021",
+      "title": "Pavement Staining and Daylight Shadow Appearance",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_de764c7924a4fa39284e0ba6",
+          "criterion": "At time 0, broad dark longitudinal staining follows the centres of the freeway lanes, including the recording vehicle's lane, forming surface bands distinct from the white lane dividers.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The dry, pale concrete pavement extends along a nearly level, straight route, with slab seams, scattered small dark surface marks, and a broad dark band of oil-like staining along the centre of the recording vehicle's lane.\n\nText: Similar central stained bands extend along the other lanes.\n\nFirst frame: Visible freeway pavement ahead of the hood, including the broad dark ego-lane band and the neighbouring lane interiors."
+        },
+        {
+          "id": "CP028",
+          "criterion": "The scene is bright daylight under a mostly clear blue-gray sky with haze softening the distant horizon; vehicles and roadside trees cast distinct shadows on the dry pavement, and during about 6.5-8 seconds broad tree shadows reach across the outer right-hand pavement while the ego lane stays sunlit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Bright daylight falls beneath a mostly clear blue-gray sky, with haze softening the distant horizon and vehicle shadows extending across the pavement.\n\nText: Broad tree shadows reach across the outer right-hand pavement, while the recording vehicle's lane remains mostly sunlit and dry."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Course and Pickup Lane Transfer",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "Throughout 0–8 seconds, the ego travels straight at a fast road speed in the third lane from the right, staying between the same dashed boundaries. Its initial speed is steady; during the white SUV's pass and cut-in at about 4.3–8 seconds, it maintains its course without abrupt braking or an obvious evasive swerve.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle travels straight at a steady fast road speed along a broad, divided freeway, in the third lane from the right-hand edge.\n\nText: while the recording vehicle continues between the same dashed lane boundaries.\n\nText: From about 2.5 to about 4.3 seconds, the recording vehicle maintains a fast road speed and a straight course in the third lane from the right as the light-colored pickup ahead on the right continues shifting left from the outer lane.\n\nText: From about 4.3 to about 6.5 seconds, the recording vehicle continues straight at a fast road speed in the third lane from the right while faster vehicles pass on both sides.\n\nText: No abrupt braking or evasive movement is apparent from the recording vehicle as the passing white SUV's rear draws ahead of the recording vehicle's front.\n\nText: From about 6.5 to 8 seconds, the recording vehicle keeps travelling straight at a fast road speed in the third lane from the right while the white boxy SUV finishes pulling clear on the right and begins changing left into the space immediately ahead.\n\nText: The recording vehicle holds the same lane without an obvious swerve or sharp deceleration."
+        },
+        {
+          "id": "CP016",
+          "criterion": "Initially, the dark gray crossover is ahead in the immediately right-adjacent lane and a light-colored vehicle is farther right in the outer lane. By about 2.5 seconds the outer-lane light vehicle begins edging left. During about 2.5-4.3 seconds it shifts toward the crossover's lane as the nearer crossover's gap to the ego narrows and it increasingly hides the light vehicle, almost completely. During about 4.3-6.5 seconds the light vehicle reappears beyond the crossover's left side, travelling ahead of it in the right-adjacent lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "First frame: Ahead-right dark crossover and separate light pickup in the next lane to its right, viewed with the ordinary-lane dividers.\n\nText: A dark gray crossover is ahead in the lane immediately to the right of the recording vehicle, while a light-colored pickup with an open cargo bed travels farther right in the outer lane.\n\nText: The light-colored pickup begins edging toward the dashed divider on the left of the outer lane\n\nText: The light-colored pickup moves toward the lane occupied farther back by the dark gray crossover. The nearer dark gray crossover increasingly blocks the light-colored pickup from view, leaving only parts of the pickup's cab and side visible around the crossover before almost completely hiding the pickup. The dark gray crossover continues forward to the right of the recording vehicle and grows larger as the gap narrows.\n\nText: The light-colored pickup reappears farther ahead beyond the dark gray crossover's left side, now travelling ahead of the crossover along the right-adjacent lane."
+        },
+        {
+          "id": "CP029",
+          "criterion": "The light-colored vehicle that travels in the outer right lane at time 0 is a pickup with an open cargo bed: the open bed with its dark interior is visible between the cab and the tailgate at time 0, and the same open-bed body type holds when the vehicle reappears ahead of the dark gray crossover during about 4.3-6.5 seconds. An enclosed van- or box-shaped body with a closed rear face does not satisfy this.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A dark gray crossover is ahead in the lane immediately to the right of the recording vehicle, while a light-colored pickup with an open cargo bed travels farther right in the outer lane."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "White SUV Overtake and Signaled Cut-In",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Around 4.3 seconds, a white boxy compact SUV with an enclosed rear body and dark side and rear windows enters from behind at the lower right, showing its front corner and then its left side. It overtakes in the immediately right-adjacent lane, pulling ahead toward the dark gray crossover, with its rear becoming visible around 6 seconds.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A white, boxy compact SUV enters from behind at the lower right edge, initially showing the front corner and then the left side.\n\nText: The white SUV has dark side and rear windows\n\nText: The white SUV advances in the immediately adjacent right lane, moving alongside the hood and then pulling ahead toward the dark gray crossover. As the white SUV's rear becomes visible around 6 seconds, the left rear indicator flashes red within the tall vertical lamp housing."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During about 6.5–8 seconds, the white SUV closes on the dark gray crossover and takes a shallow diagonal path left into the space ahead of the ego. Its front crosses the ego lane's right dashed divider around 7 seconds, followed progressively by more of its body. It briefly hides the crossover, which reappears to its right, and ends directly ahead of the ego while still offset toward the right-hand divider.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white SUV closes on the dark gray crossover in the right-adjacent lane and changes from parallel travel to a shallow diagonal path leftward.\n\nText: Around 7 seconds, the front of the white SUV crosses the dashed divider on the recording vehicle's right, followed progressively by more of the white SUV's body. The white SUV briefly obscures the dark gray crossover ahead-right; the dark gray crossover reappears to the white SUV's right as the leftward movement progresses.\n\nText: By the end, the white SUV occupies the space directly ahead, still offset toward the right-hand divider, while the recording vehicle continues following straight."
+        },
+        {
+          "id": "CP_49e70805ff362463bb909ac4",
+          "criterion": "From the white SUV's rear becoming visible around 6 seconds through its leftward lane change to 8 seconds, its left rear indicator flashes red.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the white SUV's rear becomes visible around 6 seconds, the left rear indicator flashes red within the tall vertical lamp housing.\n\nText: The white SUV's left rear indicator continues flashing red."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Left-Side SUV Overtakes",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "The maroon compact SUV, with an enclosed rear body and dark rear glazing, starts close alongside in the immediately left-adjacent lane with its rear clipped by the left image edge. It steadily overtakes without crossing the dashed divider during 0–about 2.5 seconds, its rear becoming fully visible ahead-left by the end of that phase, and continues pulling away in that lane during about 2.5–4.3 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.3
+          },
+          "input_basis": "First frame: Close maroon vehicle at the lower-left edge, with front-side body and front wheel visible and its rear outside the frame.\n\nText: A maroon compact SUV with silver wheels, dark rear windows, and tall red rear light housings is already alongside in the immediately adjacent left lane, with the rear portion initially outside the left edge. The maroon SUV steadily overtakes, changing from a close side view to a rear three-quarter view and pulling ahead without crossing the dashed divider.\n\nText: The maroon SUV's rear becomes fully visible ahead-left by the end of the interval.\n\nText: The maroon SUV remains ahead-left and continues pulling away in the adjacent lane"
+        },
+        {
+          "id": "CP021",
+          "criterion": "Around 4.4 seconds, just after the white SUV's front corner appears on the right, a large black SUV with a tall boxy enclosed body enters at the far left. It advances in the median-side lane beyond the paired continuous white lines, is alongside the ego by about 5 seconds and moves forward to the maroon SUV's left during about 4.3–6.5 seconds. During about 6.5–8 seconds it remains farther left near the median, with an ordinary lane between its lane and the maroon SUV's lane.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: At about 4.4 seconds, just after the white SUV's front corner appears on the right, a large black SUV with a tall boxy body and silver window trim enters at the far left. The large black SUV advances in the median-side lane beyond the paired continuous white lines and is alongside by about 5 seconds.\n\nText: The large black SUV moves forward to the left of the maroon SUV while the maroon SUV continues straight in the lane immediately beside the recording vehicle.\n\nText: The maroon SUV continues ahead in the adjacent left lane, and the large black SUV remains farther left near the median, partly overlapping the maroon SUV in the line of sight but separated from the maroon SUV's lane by the intervening ordinary lane."
+        },
+        {
+          "id": "CP_i3_f4ad4bd5539ae31ad588",
+          "criterion": "At time 0, the close maroon SUV at the lower left has silver wheels: inside the dark tyre, its visible front wheel shows a predominantly light, silver-coloured rim face rather than a mostly black wheel face.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A maroon compact SUV with silver wheels, dark rear windows, and tall red rear light housings is already alongside in the immediately adjacent left lane, with the rear portion initially outside the left edge.\n\nFirst frame: Front wheel of the close maroon SUV at the lower-left edge, just above the left end of the hood; it shows a bright silver multi-spoke alloy rim inside the dark tyre."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Distant Same-Direction Traffic Stream",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "The farther black SUV and smaller dark sedan remain two distinct ahead-left traffic participants over 0–8 seconds. In the opening 0–about 2.5-second phase, the black SUV is in the immediately left-adjacent lane and the sedan is one lane farther left. Both continue with the freeway traffic during about 2.5–4.3 seconds and continue straight in those separate lanes during about 4.3–8 seconds. Geometric occlusion is allowed, but omission of either vehicle is not occlusion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Two separate farther-ahead dark vehicles left of the ego corridor: the larger black SUV in the immediately adjacent lane and the smaller dark sedan in the next lane left.\n\nText: A black SUV travels farther ahead in the same left-adjacent lane, and a smaller dark sedan travels one lane farther left, between a dashed white divider and the paired continuous white lines.\n\nText: the more distant black SUV, smaller dark sedan, white van, and dark box truck continue with the freeway traffic.\n\nText: The more distant black SUV and smaller dark sedan maintain the separate lanes farther ahead to the left\n\nText: The more distant black SUV and smaller dark sedan continue straight farther ahead-left."
+        },
+        {
+          "id": "CP030",
+          "criterion": "A square-backed white van with dark rear windows travels farther ahead among the same-direction freeway traffic over the whole 0-8 second interval: visible at time 0 ahead-left of the dark gray crossover and still present among the distant traffic during about 6.5-8 seconds. It is distinct from the tall dark box truck and from the light-colored outer-lane pickup.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A square-backed white van with dark rear windows and a tall dark box truck travel farther ahead among smaller white, gray, and dark cars.\n\nText: The light-colored pickup continues farther ahead beyond the gray crossover, with the white van, dark box truck, and smaller cars extending toward the hazy horizon."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Opposing-Carriageway Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "Early in the 0–about 2.5-second interval, an oncoming white pickup towing a low orange trailer passes on the opposing carriageway beyond the median toward the left image edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: An oncoming white pickup towing a low orange trailer passes beyond the median early in the interval, moving toward the left edge among the white and dark opposing cars."
+        },
+        {
+          "id": "CP_087e73d2f681caba4ecf66df",
+          "criterion": "After the opening phase, opposing traffic continues to pass beyond the concrete median: white and dark opposing cars during about 2.5-4.3 seconds, a white box truck with large dark side lettering on the opposing carriageway during the two SUV overtakes about 4.3-6.5 seconds, and opposing cars, a white van and trucks during about 6.5-8 seconds.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Opposing cars and trucks approach and pass on the far side of the concrete median.\n\nText: White and dark opposing cars continue passing beyond the concrete median.\n\nText: A white box truck with large dark side lettering passes on the opposing carriageway during the two SUV overtakes.\n\nText: Opposing cars, a white van, and trucks continue past beyond the median."
+        }
+      ]
+    }
+  ]
+}

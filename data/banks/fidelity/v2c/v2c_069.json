@@ -1,0 +1,563 @@
+{
+  "case_id": "v2c_069",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Pavement",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene has clear, precipitation-free daytime weather, a clear sky, sunlit upper building facades, crisp street shadows, and dry asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied f-theta fisheye model and polynomial distortion on the 1280×720 grid, allowing uniform scaling, with principal point (641.573382, 363.282399) and the supplied 4×4 camera_to_ego transform. The ego origin is the rear-axle road-surface point, with +X forward, +Y left, and +Z up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the recording vehicle and camera rig maintain a consistent, source-supported height and level pitch/roll relative to the local road, without levitation, sinking, or severe tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, motor vehicles, the transit bus, cyclists, the stand-up scooter rider, pedestrians, and the wheeled cart avoid unintended solid-body interpenetration with each other and with bins, barriers, delineator posts, poles, parked cars, curbs, buildings, and other static geometry. Normal riding contact, hand contact with the cart or shopping bag, and wheel/foot ground support are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Participant Support on Local Surfaces",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Maintain correct local-surface support for the right-foreground bus during 0.0–1.25s and for moving bicycles, the stand-up scooter, and walking pedestrians throughout the clip. Wheels and planted feet must not float above or sink into their supporting surfaces. Pedestrian feet follow roadway elevation z=0 on asphalt and the raised sidewalk elevation on sidewalks, stepping between them at the curb rather than gradually ramping upward across the street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B06",
+          "criterion": "During forward rolling travel, wheels rotate forward about their axles relative to their supporting frames: both spoked wheels of the red-jacketed and left-to-right crossing cyclists during 4.5–7.958333s; both stand-up scooter wheels relative to its deck/fork during 2.833333–7.958333s; and the four-wheeled covered cart's wheels relative to its frame throughout its left-to-right crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Continuity and Scooter Heading",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B07",
+          "criterion": "Throughout their visible presence, all participants maintain persistent identity and consistent physical scale without sudden size changes, stretching, shrinking, or unexplained visibility popping. Moving participants, including the bus, scooter rider, cyclists, cart, and pedestrians, follow continuous 3D trajectories without teleportation or abrupt frame-to-frame position jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "B07",
+          "criterion": "During 2.833333–4.5s, as the scooter rider enters from the bottom-left and advances across the near crosswalk, the scooter deck and rider yaw align with instantaneous forward travel rather than crabbing sideways at a large angle to velocity.",
+          "time_scope": {
+            "start_s": 2.833333,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, roads, curbs, buildings, sidewalk sheds, trees, signal poles and mast arms, signal housings, signs, white delineator posts, bins, barriers, hydrants, callboxes, and bicycle docks remain fixed in 3D world coordinates with persistent geometry. They must not drift with the camera or toggle visibility without explanation; legitimate signal-lamp changes are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Intersection Topology and Curbside Parking",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "The road network is an open four-way at-grade junction with E 13 St: left and right cross-street branches connect between the corner buildings, and the main avenue continues straight beyond the far crosswalk toward a distant vanishing point. Curbs and raised sidewalks bound the road at the corners and along the avenue. The avenue approach and continuation form a one-way motor-vehicle corridor away from ego, with no opposing motor-vehicle lane visible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S1",
+          "criterion": "Beyond the far crosswalk, a distinct left-side parked-car row lies between the protected bicycle corridor and the motor-vehicle lanes. Its cars are arranged lengthwise, approximately parallel to the avenue; the nearest clearly visible car has its rear toward ego and its front pointing along the forward avenue. This row retains its position relative to the adjacent street features, with the bicycle corridor to its left and the marked through motor lanes remaining open to its right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP083",
+          "quota_group": "S1",
+          "criterion": "Beyond the far crosswalk, a distinct right-side parked-car row follows the right curb, to the right of the forward motor-vehicle lanes. Its cars are arranged lengthwise, approximately parallel to the avenue; the nearest clearly visible car has its rear toward ego and its front pointing along the forward avenue. This row retains its position relative to the right curb and buildings, leaving the marked through motor lanes open to its left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road Markings and Protected Bicycle Corridor",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "On the near approach, a solid white transverse stop line lies immediately upstream of the near zebra crosswalk during 0.0–1.666667s. At 0.0s, a white longitudinal divider left of ego center, but right of and distinct from the bicycle lane's double-white boundary, extends to that stop line. During 0.0–2.0s, the right-center divider between the central and right motor lanes is broken white with clear asphalt gaps, not solid.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "Beyond the far crosswalk, broken white longitudinal dividers form at least three forward motor-vehicle lanes between the left bicycle/parking corridor and right curb/parking zone. The rightmost forward lane is designated for bus use by the overhead bus-lane sign; exact operating hours are not specified. Between the near and far crosswalks, the central motor-vehicle intersection box has no longitudinal motor-lane dashes; left-side bicycle guide markings are excepted. No yellow centerline is visible on the avenue approach or its forward continuation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S2",
+          "criterion": "White zebra-striped pedestrian crosswalks span all four intersection legs: the near and far legs of the main avenue and both the left and right branches of E 13 St.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S2",
+          "criterion": "The left protected bicycle corridor has double-white approach boundary lines and exactly three upright white flexible delineator posts: one nearer the camera on the double-white separation, and two farther forward at similar longitudinal depth, laterally separated, with one of the forward pair on the bicycle-corridor side of that separation. Dashed white guides connect this approach alignment across the intersection to the far-side bicycle boundaries and longitudinal post row, which continue beyond the far crosswalk to the left of the left-side parked-car row.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signal Assemblies and Phases",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S3",
+          "criterion": "Two distinct vehicular signal housings hang side by side at the far-right overhead mast-arm tip, above and image-left of the blue-header/white-panel regulatory plaque. The right-hand housing is a vertical three-lamp head with its lamp face toward ego's approach. The adjacent left-hand housing is seen obliquely from the side/back, rather than presenting a second approach-facing lamp face.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S3",
+          "criterion": "A vertical three-lamp vehicular signal hangs from the far-left overhead mast arm beside the green E 13 St sign, with its lamp face toward ego's approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S3",
+          "criterion": "A compact vertical three-section bicycle-associated signal head is mounted on the far-left corner pole shaft below the horizontal mast arm and above its bicycle-signal plaque, facing ego’s approach. An individual bicycle glyph within its lenses is not resolved in the native video and is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "D2",
+          "criterion": "The approach-facing far-right overhead vehicle head, far-left overhead vehicle head, and lower far-left bicycle-associated head show red from 0.0 through 6.0s, change to green during 6.0–6.666667s, and remain green through the end; green is visible on these faces by 6.333333s. The near-left vehicle head above the stacked ONE WAY signs is vertical, three-section and approach-facing, and becomes partly clipped by the left frame edge as ego advances. Its visible upper-red portion remains illuminated through 6.0s and is dark by 6.333333s. Its later lower-lamp color is not established by the clipped view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D2",
+          "criterion": "The pedestrian heads facing across the near crosswalk continuously show illuminated orange/red don't-walk hands: the near-left head below the ONE WAY signs throughout the clip, and the near-right corner head during 1.333333–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S3",
+          "criterion": "During 1.333333–7.958333s, a vertical three-section vehicular signal housing sits above the ONE WAY sign on the near-right corner pole, with its hooded face in side profile along the cross street rather than angled toward ego.",
+          "time_scope": {
+            "start_s": 1.333333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D2",
+          "criterion": "The far-right pedestrian head facing the camera side across the right-hand crosswalk and the far-left pedestrian head below the bicycle signal facing across the left-hand crosswalk show orange/red don't-walk hands from 0.0 through 6.0s, change to white walk indications during 6.0–6.666667s, and remain on white walk through the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S3",
+          "criterion": "The far-right corner pole carries a second pedestrian signal housing on its inboard/left side, perpendicular to the avenue-facing pedestrian head and facing across the far crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Street Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S4",
+          "criterion": "During 1.333333–7.958333s, a horizontal black-and-white ONE WAY plaque is mounted below the vehicle signal on the near-right pole, with its arrow pointing image-left.",
+          "time_scope": {
+            "start_s": 1.333333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S4",
+          "criterion": "During 0.0–2.0s, the near-left signal pole in front of the green sidewalk shed carries two vertically stacked horizontal ONE WAY plaques between its vehicle and pedestrian signals: the upper arrow points image-right and the lower arrow image-left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S4",
+          "criterion": "A horizontal black-and-white ONE WAY plaque is mounted on the far-right corner pole shaft at the E 13 St junction, above the pedestrian-signal housings. On its camera-visible front face, the arrow points image-right, not image-left. This is the far-corner plaque, distinct from the image-left-pointing plaque on the near-right pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S4",
+          "criterion": "A readable horizontal green E 13 St street-name blade is physically attached to the far-left horizontal mast arm between the supporting corner pole and the suspended vehicle signal, image-left of that signal head, facing ego's approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S4",
+          "criterion": "The far-right overhead mast-arm assembly carries one approach-facing rectangular bus-lane regulatory plaque with a blue upper header, white lower panel and downward arrow. It also carries a separate obliquely facing green street-name blade farther toward the pole, lower and image-right of the blue/white plaque. There is no additional approach-facing green street-name blade beside the paired signal heads at the arm tip. Exact small lettering on the blue/white plaque and oblique green blade is not resolved in the native reference and is not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S4",
+          "criterion": "A fluorescent yellow-green pedestrian-crossing warning sign stands on the right sidewalk pole just beyond the far crosswalk, facing ego. Its outline is a five-sided pentagon with a pointed top and flat bottom, not a four-sided diamond.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Urban Streetscape",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP051",
+          "quota_group": "S5",
+          "criterion": "Tall, multi-story urban masonry buildings bound both sides of the intersection corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S5",
+          "criterion": "A green overhead sidewalk shed with vertical support posts covers the sidewalk on the left side of the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "S5",
+          "criterion": "A stationary bicycle-sharing docking row with docked blue bicycles occupies the near-left curbside beside the sidewalk, upstream of the left cross-street crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "S5",
+          "criterion": "Roadside trees line the right sidewalk of the forward avenue beyond the far crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Ego Approach and Lane Placement",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP062",
+          "quota_group": "D1",
+          "criterion": "During 0.0–4.0s, ego creeps forward in its approach lane and comes to a stop before entering the near zebra crosswalk. From 4.0s through the end it holds the same position, including after the forward signals turn green around 6.3s. The stop line becomes hidden by the hood, so an exact final bumper-to-stop-line relation is not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP064",
+          "quota_group": "S6",
+          "criterion": "Ego remains laterally within the motor-vehicle carriageway, to the right of the upright white posts separating the left bicycle lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Bus Presence and Intersection Occupancy",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP061",
+          "quota_group": "S1",
+          "criterion": "During 0.0–1.0s, a large blue/turquoise city transit bus is present in the right foreground immediately beside ego's approach, oriented forward along the avenue.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "D1",
+          "criterion": "As ego advances during 0.0–1.333333s, the right-foreground bus passes completely out of the camera's right image edge between 1.0 and 1.333333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.333333
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "D1",
+          "criterion": "During 1.5–7.958333s, the central intersection box between the near and far crosswalks remains free of cars, buses, and trucks; bicycles, the stand-up scooter, and pedestrians are allowed.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Stand-Up Scooter Crossing Event",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP067",
+          "quota_group": "D1",
+          "criterion": "A stand-up scooter rider enters partly clipped at the bottom-left beside ego around 3.0s. During roughly 3.2–4.0s, the visible scooter moves from beside the bicycle-side boundary onto the motor-vehicle side of the double-white separation, behind the nearest delineator post; the clipped entry does not establish an earlier complete lane assignment. It then advances forward through the left side of the motor-vehicle intersection area. During 4.5–6.0s it crosses the near zebra crosswalk while the approach signals are red. It continues toward the far crosswalk during 7.5–7.958333s, but remains upstream of the painted far stripes in the final frame.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Cyclist Routes and Spatial Ordering",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP070",
+          "quota_group": "S6",
+          "criterion": "At 0.0s, two distinct mounted two-wheeler riders occupy the continuing left protected bicycle lane just beyond the far crosswalk, longitudinally between the far-left red corner post and the nearest dark sedan in the left-side parked-car row and laterally left of that row. They ride forward away from the camera during 0.0–1.0s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D1",
+          "criterion": "During approximately 5.5–7.958333s, a red/pink-jacketed cyclist enters from the bottom-left in the protected bicycle corridor, initially behind the scooter, and rides forward across the near crosswalk along the intersection’s left bicycle alignment. This cyclist stays left of the scooter’s motor-side route. By the end it has passed all three approach delineator posts and is approaching the far-left corner and bicycle-lane continuation; completed arrival beyond the far crosswalk is not required.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D1",
+          "criterion": "During 4.5–7.958333s, a distinct cyclist emerges from the left side street/far-left corner area and rides left-to-right across the avenue into the central motor lanes. The route follows the painted far-crosswalk corridor, farther along the avenue than the cart-pusher’s crossing line. During the late encounter, the cyclist crosses ahead of the advancing scooter while the scooter is still upstream of the far crosswalk; no later scooter arrival is implied.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Pedestrian Routes, Crowd Occupancy, and Clearance",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "D3",
+          "criterion": "The pedestrian with the covered wheeled cart walks continuously left-to-right across the avenue just upstream of the far painted crosswalk, starting in the left-center roadway at 0.0s. The cart remains ahead of its pusher, image-right in their direction of travel. During 6.5–7.958333s, after the avenue signals turn green, both continue toward the far-right corner. By the end the cart is near the right-hand crosswalk approach while the pusher remains on the avenue roadway; the pair has not completed curb/sidewalk arrival and full clearance of the avenue lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, at least four pedestrians are simultaneously present on the right-hand crosswalk and adjacent far-right corner. During 5.666667–6.333333s, at least six separable pedestrians occupy the painted right-hand crosswalk stripes between the cart-pushing pedestrian and the reference position of the near-right curb trash can. The trash can is a reference-scene location marker for this counting region, not an additional required object in this checkpoint.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "D3",
+          "criterion": "Pedestrians actively walk along the right-hand crosswalk from the far-right toward the near-right corner throughout the clip, with active traversal continuing after 6.0s through the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "D3",
+          "criterion": "During 0.0–3.0s, the pedestrian with a small dog in the left cross-street crossing remains within that crossing and its adjoining left curb/corner area, without entering the avenue’s motor-vehicle lanes. Apply this to the visible early interval before the foreground scooter obscures the area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP082",
+          "quota_group": "D3",
+          "criterion": "The continuously visible central span of the near crosswalk directly ahead of ego remains free of walking pedestrians throughout the clip; scooter and bicycle riders passing on the left are excluded from this pedestrian-clearance test.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

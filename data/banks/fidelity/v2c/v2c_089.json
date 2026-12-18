@@ -1,0 +1,568 @@
+{
+  "case_id": "v2c_089",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Dry Road",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00 s, bright daytime lighting illuminates the scene beneath scattered white clouds, with no falling rain or snow. The asphalt carriageway is dry, without standing puddles or snow cover.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.00–7.96 s, the camera follows the supplied ftheta fisheye polynomial intrinsics, principal point (cx = 639.74, cy = 499.19 on the 1280×720 reference grid), uniform resolution scaling, and supplied 4×4 camera-to-ego mounting matrix, approximately 1.832 m forward, −0.057 m lateral, and 1.289 m above the rear-axle road projection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.00–7.96 s, the recording vehicle and camera rig maintain consistent road-supported height above the local asphalt, without levitating or sinking, and stable, smooth pitch and roll aligned with the local road, without erratic tipping or overturning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Absence of Solid-Body Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.00–7.96 s, all modeled traffic participants—including the right-edge cyclist, nearer lead dark car, distant passenger cars, blue-trailer articulated truck, and white-cab dark-body refuse/utility truck—avoid unintended 3D solid-body interpenetration with one another and with curbs, embankments, terrain mounds/slabs, guardrails, signs, poles, trees, and overpass piers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Participant Wheel-to-Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During 0.00–3.00 s, both bicycle wheels maintain vertical support contact on top of the local ground/road surface at the cyclist's XY trajectory, without floating above or sinking into the local pavement, curb, or embankment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP008",
+          "quota_group": "B05",
+          "criterion": "During 0.00–5.50 s, the nearer lead dark passenger car remains vertically supported at its wheel-contact coordinates on the local road/ground, without visible floating or sinking. Allow a contact tolerance of at most 0.05 m for anti-Z-fighting, independently of lateral lane placement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "B05",
+          "criterion": "During 2.00–5.50 s, the articulated truck with the blue box trailer remains vertically supported on the local main-carriageway road surface, without floating above or sinking below it.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "B05",
+          "criterion": "During 5.666667–7.96 s, all front and rear wheels of the right-side white-cab dark-body refuse/utility truck are vertically supported by local ground/pavement, without floating or overhanging a road-mesh edge above a vertical drop.",
+          "time_scope": {
+            "start_s": 5.666667,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During 0.00–3.00 s, as the right-edge cyclist advances, both bicycle wheels rotate forward about their axles relative to the bicycle frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP009",
+          "quota_group": "B06",
+          "criterion": "During 0.00–5.50 s, all four wheels of the nearer lead dark car rotate forward about their lateral axles relative to its body, corresponding to forward travel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "B06",
+          "criterion": "During 2.00–5.50 s, the tractor and trailer wheels of the blue-trailer articulated truck rotate forward about their lateral axles relative to their respective bodies, corresponding to forward travel.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant World-State Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "During 0.00–3.166667 s, the recording vehicle and right-edge cyclist have continuous world-space trajectories and orientations and stable physical scales, without teleportation, position jumps, abrupt orientation flips, or scale changes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.166667
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.00–7.96 s, the nearer lead dark car maintains continuous world-space position and heading and stable physical dimensions, without position jumps, teleportation, orientation flips, or abrupt scale changes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "B07",
+          "criterion": "During 2.00–7.96 s, the blue-trailer articulated truck maintains continuous world-space position and orientation and stable physical scale, without teleportation, position jumps, abrupt orientation flips, or scale changes.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "B07",
+          "criterion": "During 4.00–7.96 s, the white-cab dark-body refuse/utility truck on the right approach maintains continuous world-space position and orientation and stable physical scale, without teleportation, orientation flips, or scale jumps.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Infrastructure World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.00–7.96 s, all static roadway, terrain, and roadside infrastructure—including paved surfaces, curbs, bilateral embankments, the concrete overpass, W-beam guardrail, fork directional sign stack, other traffic signs, overhanging streetlamp poles, and lattice transmission towers—remains fixed in world coordinates, without camera-following drift or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Roadside Cutting and Physical Boundaries",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "During 0.00–3.00 s, raised sloping embankments on both sides form a cutting around the approach road. During 0.00–3.50 s, the lower slopes show stone/gravel surfacing with grass toward their upper edges. A raised concrete curb and narrow gutter follow the right asphalt edge; the space beside the travel surface is not a broad paved sidewalk or a flat, uncurbed dirt shoulder.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S5",
+          "criterion": "During 3.50–7.96 s, a metal W-beam guardrail starts at an exposed, unburied terminal nose in the fork gore ahead of the directional sign stack and runs continuously along the right edge of the left-curving main road to its downstream termination. During 7.00–7.96 s, that termination is just upstream of the white-cab dark-body utility truck, rather than forming an unbroken barrier across its front.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road Markings and Lane Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "On the initial approach before the fork, a continuous solid white line marks the outer right asphalt boundary and separates the travel lane from the right curb/shoulder during 0.00–2.50 s. During 0.00–2.00 s, any interior longitudinal lane markings are flush, faint and worn, not raised strips with dark shadow borders or bright, freshly painted high-contrast lines.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S2",
+          "criterion": "During 2.50–4.50 s, a broken white continuity line upstream of the gore separates the continuing left-curving main road from the right-exit entrance. During 3.00–5.166667 s, immediately ahead of the guardrail nose, the split contains a painted triangular gore with a white V outline, continuous solid white borders on both branch sides, and transverse/diagonal white infill stripes.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.166667
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S2",
+          "criterion": "During 3.50–7.96 s, the left-curving main carriageway beyond the fork has three marked travel lanes separated by two interior longitudinal broken white lines following the curve. The visible dividers are broken, not continuous solid lines. This describes the marked cross-section without prescribing an unverified legal direction for every lane.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Transmission and Streetlighting Infrastructure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "During 0.00–5.50 s, a tall steel lattice transmission tower stands on the left embankment crest against the sky until it normally exits the left field of view. During 0.00–3.50 s, overhead power lines span the road corridor toward a second distant tower visible beyond the right embankment crest.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, a recurring, interval-spaced row of tall streetlamp poles with overhanging luminaire arms lines the main carriageway's left roadside. During 2.50–5.50 s, tall poles with overhanging luminaire arms also line the outer right roadside of the Y-fork and diverging right exit.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Road Topology and Open Paved Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S2",
+          "criterion": "During 1.50–5.50 s, the road forms a Y-fork with the main carriageway continuing and curving left while a separate exit branch diverges right. During 2.875–5.20 s, the right exit is open, paved, unobstructed, and flush with the split, not buried beneath a raised earth/grass slab or blocked by a dark vertical step wall.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S2",
+          "criterion": "During 2.50–7.96 s, the main carriageway’s middle lane has continuous flush asphalt without raised rectangular patches or transverse steps. During 5.50–7.96 s, the left-bending main road remains an open paved through-corridor: embankments, grass banks, earth mounds, trees and shrubs remain outside its travel lanes and do not form a barrier across the main-road approach to the overpass.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S2",
+          "criterion": "During 7.00–7.96 s, an open paved slip-road/access surface adjoins and connects to the right edge of the left-curving main carriageway at the downstream junction where the white-cab dark-body utility truck approaches.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Downstream Concrete Overpass",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "During 5.50–7.96 s, a concrete overpass supported on piers spans transversely across the downstream main carriageway, leaving the visible roadway opening beneath it.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Traffic Signs and Their Placement",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S4",
+          "criterion": "During 2.50–5.50 s, a five-panel directional sign stack stands on two posts wholly within the fork gore, downstream of the guardrail nose, with neither post in the paved right exit or upstream of the nose. Two narrower blue panels sit above three wider green panels, with their marked fronts facing traffic approaching the fork from the recording vehicle’s side. During 4.00–5.25 s, the blue panels have right-pointing arrow/chevron ends toward the right exit and white destination lettering; the green panels have left-pointing ends along the continuing main road, white destination lettering and small route-number markings. Exact destination spellings and route-number strings are not reliably resolved in the native video and are not required.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S4",
+          "criterion": "During 4.25–5.50 s, a pole-mounted circular red-bordered restriction sign stands on the outer right roadside of the diverging right exit, to the right of both the directional sign stack and exit alignment, not on the ramp's left/gore side. Its visible red-bordered front is oriented toward traffic entering that exit from the fork.",
+          "time_scope": {
+            "start_s": 4.25,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S4",
+          "criterion": "During 7.00–7.96 s, a visible yellow diamond priority-road sign with a white border stands on a post at the main road's right-side guardrail termination, in front of the white-cab utility truck and unoccluded by trees or terrain, with its front face presented toward traffic approaching along the main road from the recording vehicle's side. During 7.25–7.96 s, another visible pole-mounted diamond-shaped sign stands by the left roadside curb, ahead of the nearer left streetlight pole and upstream of the concrete overpass, with its plain gray rear face visible to the camera.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R021",
+      "title": "Right-Edge Cyclist",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "S1",
+          "criterion": "During 0.00–3.00 s, exactly one cyclist riding a bicycle is present on the right side of the initial approach. During 1.50–3.00 s, the rider is an adult wearing a blue top/jersey, dark shorts, a backpack, and fluorescent yellow-green socks.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During 0.00–3.00 s, the mounted cyclist pedals forward along the right roadway edge with both hands on the handlebar and no hand turn signal. During the initial 0.00–1.00 s, the bicycle is on or immediately inside the solid white right edge line. The cyclist continues this right-side course without swerving or crossing leftward into the recording vehicle’s travel lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R023",
+      "title": "Ego Main-Road Progression and Cyclist Overtake",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP051",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.00–7.96 s, the recording vehicle travels continuously forward without stopping or reversing. During 2.00–7.96 s, it follows the left-curving main road past the fork rather than taking the right exit. During 0.00–3.50 s, it keeps its approach lane without crossing any longitudinal dashed divider; during 3.50–7.96 s, it stays within the middle lane of the three-lane main carriageway without crossing any longitudinal divider or edge line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "D1",
+          "criterion": "During 0.00–3.333333 s, the recording vehicle approaches and overtakes the right-edge cyclist on the cyclist's left, with the cyclist leaving the camera's right field-of-view edge during 3.00–3.333333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R025",
+      "title": "Nearer Lead Dark Passenger Car",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP056",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00–7.96 s, the same nearer dark passenger car is present ahead of the recording vehicle on the main-road approach, continuing toward the overpass late in the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S6",
+          "criterion": "During 3.50–7.96 s, the nearer lead dark car occupies the road-left lane, to the road-left of the left interior divider, while the blue-trailer articulated truck occupies the road-right lane, to the road-right of the right interior divider.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP058",
+          "quota_group": "D1",
+          "criterion": "During 0.00–5.50 s, the nearer lead dark car travels forward along the main road rather than stopping, reversing or taking the right exit. Across 2.00–7.96 s, it gains longitudinally relative to the blue-trailer articulated truck, progressing from behind the truck to alongside or farther along the main-road bend by the final interval around 7.00–7.96 s. A completed pass and a strictly higher speed at every instant are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R027",
+      "title": "Blue-Trailer Articulated Truck",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP061",
+          "quota_group": "S1",
+          "criterion": "During 2.00–7.96 s, an articulated truck pulling a box or curtain-sided semi-trailer is present ahead beyond the fork on the left-curving main corridor. Its white tractor cab and blue semi-trailer are discernible from 2.50 s onward; the same vehicle remains ahead through the end of the clip.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "S6",
+          "criterion": "During 4.00–6.00 s, the blue-trailer articulated truck is farther downstream along the main-road corridor than the white-cab dark-body utility truck at the separate right-side approach.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP064",
+          "quota_group": "D1",
+          "criterion": "During 4.00–7.96 s, the blue-trailer articulated truck advances around the main-road bend, with its orientation following the curve. It is seen broadly side-on/obliquely around 4.00–5.333333 s, and more of the trailer’s rear face is exposed by 7.00–7.96 s as the recording vehicle approaches around the bend. During 6.00–7.96 s, the recording vehicle remains longitudinally behind it and has not reached or overtaken it.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R029",
+      "title": "White-Cab Refuse or Utility Truck",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP067",
+          "quota_group": "S1",
+          "criterion": "During 2.00–7.96 s, a distinct medium/heavy refuse or utility truck with a white cab and dark rear compactor body is present beyond the fork on the right side of the left-curving main branch, separate from the blue-trailer articulated truck.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "S6",
+          "criterion": "During 6.00–7.96 s, the utility truck is side-on/oblique to the main carriageway, with its white cab toward image-left and the main road, and its dark rear compactor body extending toward image-right.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D1",
+          "criterion": "During 5.50–7.96 s, the utility truck remains at the separate right-hand approach by the guardrail termination; no entry into the main road’s travel lanes is visible. During 6.00–7.96 s, the recording vehicle approaches the junction but remains longitudinally upstream of the utility truck and does not pass it. Small utility-truck movement cannot be securely separated from camera parallax in this interval, so neither continuous forward creeping nor a stationary state is prescribed.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R031",
+      "title": "Context Traffic and Main-Road Participant Inventory",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "During 3.50–7.96 s, do not add extra motor vehicles, cyclists or pedestrians within the visible left-curving main-road travel lanes beyond the nearer lead dark car, the blue-trailer articulated truck and the distant passenger vehicle near the overpass. This is an extra-participant constraint, not a requirement for every named vehicle to be visible in every frame; traffic on the separate right-side access and beyond the grass berm is outside this inventory.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "S1",
+          "criterion": "At some point within 6.50–7.50 s, clearest around 7.00–7.50 s, at least two separate light-colored passenger-car upper bodies/roofs are simultaneously visible above the right-hand grass berm between the utility truck and the far-right frame edge. This includes the area image-left of the pale, graffiti-marked utility cabinet’s reference position. The cabinet is only a locator, not an additional required reconstruction object. Two clearly exposed light-colored roofs are not required throughout the whole interval, especially at 6.50 s when one is obscured near the cabinet.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "S6",
+          "criterion": "During 6.00–7.96 s, the right-side context passenger cars occupy the separated right-hand roadway corridor beyond the main-branch W-beam guardrail and raised grass berm, not the left-curving main carriageway.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "S1",
+          "criterion": "During 7.00–7.96 s, a second distant passenger vehicle, distinct from the nearer lead dark car and articulated truck, is visibly exposed on the main-carriageway approach near the overpass underpass opening, staggered image-left of and farther downstream than the nearer lead car.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

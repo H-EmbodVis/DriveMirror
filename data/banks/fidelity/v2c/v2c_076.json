@@ -1,0 +1,574 @@
+{
+  "case_id": "v2c_076",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Winter Weather and Ground State",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, depict an overcast winter dusk or nighttime environment, with packed snow covering the roadway and roadside curbs/snowbanks and no visible falling snow or rain.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use the supplied f-theta fisheye polynomial projection, principal point (cx=636.6123, cy=502.6123 on the 1280×720 grid), 16:9 aspect ratio, and camera_to_ego mounting transform: translation [2.1436, -0.0894, 1.6272] m with the supplied forward-looking orientation relative to the ego rear-axle road-projected origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Recording Vehicle Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle rig must remain supported on the local road, maintaining the calibrated camera height of approximately 1.63 m above the road beneath it and a smooth, upright, road-following pitch and roll attitude.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Across 0.0–7.958333 s, no unintended 3D solid-body interpenetration or solid-volume enclosure may occur between scene participants, including foreground and distant vehicles, or between participants and buildings, barriers, railings, railway gates, signal posts, or traffic signs. Normal tire-to-road support and ordinary 2D image-plane occlusion are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Crossing Vehicles Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During its visible traversal in 0.0–4.333333 s, the leading dark station wagon must remain supported by continuous tire contact with the local snow-covered cross street, without floating or sinking beneath the road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.333333
+          }
+        },
+        {
+          "id": "CP006",
+          "quota_group": "B05",
+          "criterion": "During its visible traversal in 2.0–7.0 s, the following dark compact MPV/SUV must remain supported by continuous tire contact with the local snow-covered cross street, without floating or sinking beneath the road.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Crossing Vehicles Forward Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During the leading dark station wagon's forward right-to-left traversal in 0.0–4.333333 s, its wheels must actively rotate forward about their axles relative to the translating vehicle body.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.333333
+          }
+        },
+        {
+          "id": "CP008",
+          "quota_group": "B06",
+          "criterion": "During the following dark compact MPV/SUV's forward right-to-left traversal in 2.0–7.0 s, its wheels must actively rotate forward about their axles relative to the translating vehicle body.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Vehicle Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "When present during 0.0–4.333333 s, the leading dark station wagon's world position, heading, and scale must evolve continuously, without teleportation, sudden position jumps, orientation snaps, or abrupt scale changes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.333333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "When present during 2.0–7.0 s, the following dark compact MPV/SUV's world position, heading, and scale must evolve continuously, without teleportation, sudden position jumps, orientation snaps, or abrupt scale changes.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle's world trajectory and orientation must evolve continuously, without teleportation, sudden position jumps, or abrupt orientation snaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment and Control-Facility Fixity",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, static roads, buildings, roadside barriers, the overhead truss gantry, railway barrier gates, railway signal posts, and traffic signs must remain fixed in world coordinates, without drifting, sliding with the camera, or popping in and out of visibility.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Junction and Railway-Crossing Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, provide an at-grade four-leg junction connecting the ego approach, both cross-street branches, and the forward road corridor through the railway level crossing. The rails cross that forward corridor immediately beyond the transverse street. The right branch is a connected two-way carriageway: its railway-side portion carries the observed right-to-left vehicles toward the left branch, while its near-side portion provides the opposing route into the right branch, including the ego right turn. As the right branch becomes exposed during 4.333333–7.958333 s, retain an open, undivided junction mouth and a usable turning corridor between the snowy roadside boundaries; the pedestrian/refuge area and railway gates lie beyond the transverse carriageway, not in its opposing-traffic passage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S2",
+          "criterion": "During 0.0–6.0 s, retain the snow-covered pedestrian/refuge areas between the transverse carriageway and the railway gates, with low snowbank margins and a central access opening between the refuge/railing sections. Much of the perimeter curb detail is concealed by snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Snow-Covered Road Wheel-Track Pattern",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "The snow-covered travel surface must show distinct darker tire ruts rather than uniform pale snow: longitudinal wheel-track strips along the approach lane during 0.0–5.0 s, and curved tracks sweeping across the junction apron into the right-hand branch during 4.0–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Road and Rail Occupancy",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S1",
+          "criterion": "During 0.0–5.333333 s, the visible foreground approach roadway between the left barrier/railing edge, the snow-covered right sidewalk margin, and the near edge of the cross street must be free of other vehicles, pedestrians, and cyclists; the unobscured adjacent approach sidewalks must also be free of pedestrians and cyclists. Across 0.0–7.958333 s, no person may actively cross or direct traffic by hand or paddle across or beside the junction’s vehicular paths. Treat these as one combined approach/junction human-clearance requirement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S1",
+          "criterion": "Across 0.0–7.958333 s, exactly two moving passenger vehicles must traverse the foreground junction across the recording vehicle’s approach: one dark station wagon/estate and one dark compact MPV/SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, no train, locomotive, or railcar may occupy or traverse the visible railway-crossing tracks, despite the lowered gates and active red warnings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S1",
+          "criterion": "At the beginning, around 4.0 s, and near the end of 0.0–7.958333 s, retain small distant road-level white light pairs consistent with road traffic in the open forward-continuation sightline between the flanking buildings beyond the lowered railway gates. These background lights lie below the elevated streetlamps and are separate from the two foreground crossing vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Railway Crossing Signals and Closure Equipment",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, a railway signal post must stand across the cross street to the right of the forward railway corridor. Its approach-facing assembly has a red-and-yellow double-track St. Andrew's crossbuck, comprising the main X and lower chevron arms, above a warning head with two horizontally aligned circular lamps. During 3.0–7.958333 s, the lower mast below the triangular lamp housing must carry multiple alternating horizontal yellow-and-black bands.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, the central-right railway signal's paired warning lamps must display an active alternating/flashing red warning state.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S3",
+          "criterion": "During 0.0–5.333333 s, a near-left railway signal post with a red-and-yellow double-track St. Andrew's crossbuck must stand on the left side of the crossing in front of the railside utility shelter.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.333333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D2",
+          "criterion": "During 0.0–5.333333 s, the near-left signal's lamp head below its crossbuck must display an active red warning state, allowing steady, flashing, or alternating red illumination.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.333333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, red-and-yellow striped railway barrier arms must remain lowered horizontally, physically blocking passage across the forward railway level crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D2",
+          "criterion": "During 0.0–7.0 s, warning lamps mounted directly on the lowered railway barrier booms must display an active red warning state, either steady or flashing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, no standard red-yellow-green vehicular traffic-signal heads may be present in any observed corner region of the foreground junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Traffic and Railway Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S4",
+          "criterion": "During 3.0–7.958333 s, a blue square pedestrian-crossing sign must stand immediately to the left of the central-right railway warning mast, on a separate post. A pale vertical rectangular panel is mounted directly below the blue sign on that same signpost; its face is seen obliquely as ego turns right.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S4",
+          "criterion": "During 0.0–4.0 s, a blue square pedestrian-crossing sign containing a white triangle and black walking-person figure must be mounted on a vertical pole in the near-right corner snowbank, facing the recording vehicle's approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S4",
+          "criterion": "During 3.0–6.333333 s, a pair of low portable triangular warning signs must stand on the near-right corner snowbank beside the cross street. Both have yellow fields and red borders: the roadworks sign has a black digging-worker symbol, and immediately to its left the road-narrowing sign has converging black lines indicating narrowing on the right.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.333333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S4",
+          "criterion": "During 0.0–0.666667 s, a circular yellow-field, red-bordered speed-limit sign reading '30' must be mounted on the near-right building facade below the restaurant fascia.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.666667
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S4",
+          "criterion": "During the late right turn, approximately 6.666667–7.958333 s, retain the small circular blue sign bearing a white directional marking beside the snow-covered worksite edge of the right-hand cross-street branch.",
+          "time_scope": {
+            "start_s": 6.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S4",
+          "criterion": "During 2.0–7.333333 s, an approach-facing circular red no-entry sign with a horizontal yellow bar must be mounted on the central-island post beside the overhead portal support, on the left side of the gated forward railway corridor. During 4.0–7.958333 s, a separate pale/white supplementary panel must be mounted directly beneath it on that same post, also facing the approach.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "S4",
+          "criterion": "During 0.0–7.333333 s, yellow rectangular electrical-hazard warning boards reading “LIVSFARLIG LEDNING” must be mounted on the slender overhead portal crossbar above the left/central railway-crossing approach, facing the recording vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.333333
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "S4",
+          "criterion": "During approximately 4.666667–5.083333 s, a separate circular yellow speed-limit sign with a red border and black “40” must be visible below the restaurant overhang at the near-right corner, beside the right-hand cross-street branch. This is a different sign from the “30” on the initially visible approach-side facade.",
+          "time_scope": {
+            "start_s": 4.666667,
+            "end_s": 5.083333
+          }
+        },
+        {
+          "id": "CP082",
+          "quota_group": "S4",
+          "criterion": "During approximately 3.625–5.791667 s, a no-stopping sign—a blue circular face with a red border and red diagonal cross—must stand on a separate slender post at the snowy near-right roadside, beyond the restaurant corner and beside the worksite railings. Yellow supplementary plates are stacked directly below it on the same post.",
+          "time_scope": {
+            "start_s": 3.625,
+            "end_s": 5.791667
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Railway and Roadside Infrastructure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP055",
+          "quota_group": "S5",
+          "criterion": "During 0.0–7.333333 s, retain the prominent overhead steel lattice structure along the left side of the approach, supported by the tall upright beside/above the near-left utility enclosure and extending forward toward the railway crossing. Its long cross-braced span recedes diagonally across the image with perspective.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.333333
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.333333 s, a low, sloping-roof railside utility shelter must stand on the near-left side of the railway crossing, immediately behind or beside the near-left crossing signal.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.333333
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S5",
+          "criterion": "During 0.0–2.0 s, a low snow-capped concrete barrier wall must line the left foreground edge of the approach road directly in front of the overhead truss support cabinet. During 0.0–0.5 s, an upright striped hazard-marker board or post must stand at the wall's near leading end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP064",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, metal tubular pedestrian chicane guardrails with vertical uprights and horizontal rails must stand in the railway-crossing refuge area on the near side of the lowered barriers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "S5",
+          "criterion": "During 3.5–7.958333 s, a temporary silver tubular metal worksite guardrail must run along the right curb/snowbank edge of the right-hand cross-street branch, behind the portable warning triangles.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, the railway catenary mast on the far side of the right-hand cross street, behind the central-right signal, must be a wide-base green steel A-frame lattice tower with two angled legs and cross-bracing, not a single thin cylindrical pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Junction Buildings and Sightline Framing",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP060",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.666667 s, a multi-story corner building with ground-floor restaurant frontage must stand immediately beside the right approach sidewalk at the near-right junction corner. Its corner must be close enough to the curb and cross-street edge to obstruct the camera's view into the right branch during 0.0–2.0 s, with that view progressively opening as ego advances through 5.666667 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.666667
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a multi-story red-brown brick building must stand across the cross street behind the central-right railway signal, bounding the right side of the forward continuation corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "S5",
+          "criterion": "During 0.0–7.0 s, a large multi-story brick building with arched lower-level windows must stand on the far-left side behind the overhead truss, bounding the far side of the left cross-street branch and the left side of the forward continuation corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Crossing Vehicles: Spatial Order, Passage, and Lights",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP070",
+          "quota_group": "D1",
+          "criterion": "At 0.0 s, the dark station wagon is at the right-hand cross-street entrance in a left-facing side profile. It then drives straight across the foreground junction into the left branch without stopping or turning, remaining at least partly visible at 3.75 s. By 4.333333 s it reaches the left frame border with only its rear still visible, and by 4.666667 s it has fully exited past the left edge. This is one initial-pose-to-exit passage event.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.666667
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "D2",
+          "criterion": "During its visible passage in 0.0–4.333333 s, the leading dark station wagon must show illuminated white front headlights and red rear tail lights, without turn-signal flashing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.333333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D1",
+          "criterion": "The following dark compact MPV/SUV must initially be fully hidden behind the near-right corner building, then begin emerging past its left corner edge at approximately 1.6 s. A small part of its front must already be visible by 1.666667 s, with progressively more of the vehicle exposed through 2.333333 s. During 2.0–7.0 s, it must drive continuously straight from the right branch into the left branch, without stopping, reversing, or turning. During 4.333333–6.333333 s, it crosses directly in front of ego and must clear left of ego's central forward sightline by 6.333333 s before ego progresses into the right branch. It remains partly visible at the left edge at 7.0 s and fully exits by 7.333333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.333333
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D2",
+          "criterion": "Throughout its visible front and side passage in 2.0–6.333333 s, the following dark compact MPV/SUV must display illuminated white front headlights.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 6.333333
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "S6",
+          "criterion": "Throughout simultaneous visibility during 2.0–4.333333 s, the leading dark station wagon must remain longitudinally ahead of the following dark compact MPV/SUV along the transverse street, farther toward the left-hand branch.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 4.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Recording Vehicle Rolling Approach and Right Turn",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP077",
+          "quota_group": "D1",
+          "criterion": "During 0.0–5.333333 s, ego must advance continuously toward the junction with minimal yaw, slowing noticeably from its initial 0.0–1.5 s speed to a lower rolling speed during 3.5–5.0 s while transverse traffic crosses, without fully stopping, reversing, or making a sharp turn. During 5.333333–7.958333 s, ego must progressively yaw clockwise toward the right-hand branch rather than continue straight toward the closed railway crossing or turn left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

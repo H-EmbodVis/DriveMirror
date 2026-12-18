@@ -1,0 +1,418 @@
+{
+  "case_id": "it2c_050",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the source-described 0–8 s travel, the ego rig's rear-axle reference origin stays on the corresponding local road support, with an attitude consistent with that surface rather than unsupported floating, sinking or overturning. The road need not have world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 1.6 seconds, the recording vehicle travels straight at a steady slow city pace along the right side of a narrow two-way town street, following a silver compact hatchback several car lengths ahead.\n\nText: From about 1.6 to about 4.3 seconds, the recording vehicle continues straight at a slow, fairly steady speed behind the silver compact hatchback, leaving the bus-stop area and catching up with the adult and child on the right sidewalk.\n\nText: From about 4.3 to 8 seconds, the recording vehicle continues straight at a slow, steady city pace through the more closely enclosed stretch of the same street, still following the silver compact hatchback."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Solid-body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and structures remain free of obvious unintended solid-body interpenetration with one another or the environment, including accidental intersections between components of the same entity. Legitimate contact, ordinary image-plane occlusion, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration; belonging to one entity or being intentionally assembled does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 s, all applicable non-ego vehicles and two-wheelers maintain wheel support on their corresponding local road surfaces, including surface-height changes, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver compact hatchback continues forward with red rear lamps illuminated. A blue compact hatchback approaches along the left half of the road with both headlights on, casting long yellow-white reflections across the wet asphalt.\n\nText: The silver compact hatchback continues ahead, with the recording vehicle still moving straight at the end of the interval.\n\nText: From about 4.3 to 8 seconds, the recording vehicle continues straight at a slow, steady city pace through the more closely enclosed stretch of the same street, still following the silver compact hatchback.\n\nTask instructions: Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their represented trajectories within 0–8 s, the ego rig and all applicable moving participants maintain continuous world positions, headings and physical scales, including across occlusion, without unsupported numerical jumps, teleportation or sudden rescaling. A genuine abrupt maneuver is not itself a continuity failure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery remains fixed in world coordinates and shows camera-consistent parallax rather than following the camera, drifting independently or toggling visibility without a geometric explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Left Side Access and Forecourt Parking",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "As the left shelter clears during approximately 1.6–4.3 s, a short side access connects the main street around a rounded pavement corner to the paved frontage of the projecting-window building as a traversable road-level opening, and short white dashes mark the edge of that opening on the carriageway.",
+          "time_scope": {
+            "start_s": 1.6,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: As the left shelter clears, a short side access opens around a rounded pavement corner into the paved frontage of the building with large projecting windows.\n\nText: As the left shelter clears, a short side access opens around a rounded pavement corner into the paved frontage of the building with large projecting windows. Short white dashes mark the edge of the opening."
+        },
+        {
+          "id": "CP022",
+          "criterion": "As the left frontage is exposed during approximately 1.6–4.3 s, the white hatchback and adjacent dark-gray hatchback remain parked diagonally beside the projecting-window building, within its paved frontage and oblique to the frontage rather than squarely aligned with it.",
+          "time_scope": {
+            "start_s": 1.6,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: A white hatchback and an adjacent dark gray hatchback remain parked diagonally beside the building, while a longer dark car sits at an angle farther across the frontage with red rear lamps glowing."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During approximately 1.6–4.3 s, the longer dark car parked at an angle farther across the left paved frontage shows glowing red rear lamps toward the recording vehicle while it remains parked.",
+          "time_scope": {
+            "start_s": 1.6,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: A white hatchback and an adjacent dark gray hatchback remain parked diagonally beside the building, while a longer dark car sits at an angle farther across the frontage with red rear lamps glowing."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Functional Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_62c78317642face53dfe724d",
+          "criterion": "During the opening approximately 0–1.6 seconds, the two-way street has no painted centre line separating opposing traffic. The carriageway centre remains unmarked between the kerbside bus-stop markings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.6
+          },
+          "input_basis": "Text: The roadway has space for opposing traffic but no painted centre line or central divider.\n\nFirst frame: Visible asphalt between the two kerbside bus-stop marking areas, before the ego hood occlusion."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During the opening approximately 0–1.6 s, large white bus-stop lettering is painted on the carriageway beside both kerbs, readable in the recording vehicle's lane and mirror-oriented in the oncoming lane, accompanied by angled white end markings near both kerb lines.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.6
+          },
+          "input_basis": "Text: Large white bus-stop lettering and angled white end markings lie beside both kerbs.\n\nFirst frame: Carriageway lower half at t0: 'BUS' letters in the ego lane, mirror-oriented letters in the oncoming lane and angled white end lines at the left kerb."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During approximately 4.3–8 s, the black van stands inside a white-edged parking bay along the left kerb: white bay boundary lines are painted on the carriageway around the van's stationary parking position while the recording vehicle passes it.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The black van remains stationary inside a white-edged parking bay along the left kerb, facing the recording vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Opening Bus-stop Setting and Left Frontages at Time Zero",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_i3_e53124b6aa9d5879874a",
+          "criterion": "At time zero, two wooden bus shelters with shallow roofs stand opposite one another: the left shelter is below the planted bank, and the right shelter is beside the low cream building with a broad steep pitched roof. The left shelter stands at the foot of the bank on the paved raised sidewalk, with the paving reaching its base, rather than set back on the bank's lawn behind shrubs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left wooden shelter under the planted bank and opposite right shelter immediately beside the low cream frontage under its broad steep roof.\n\nFirst frame: The left shelter's base and open front stand on the reddish paved sidewalk, with a young staked tree on the paving in front of it and the bank's tall grasses and shrubs rising behind and to its left.\n\nText: Orange-brown wooden bus shelters with shallow gray roofs and small seats stand opposite each other on the raised sidewalks. The right shelter is immediately beside a low cream building with a broad tiled roof; a yellow-green bus-stop board, a timetable panel, and a green litter bin stand nearby.\n\nText: The matching left shelter stands below a planted bank with shrubs and grasses, gray utility cabinets, and steps leading toward a higher frontage with dark parked cars."
+        },
+        {
+          "id": "CP016",
+          "criterion": "At time zero, the pale corner building beyond the left shelter has large white-framed projecting upper window bays overlooking the access and parking frontage, rather than only flat windows on that face.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper parking-facing facade beyond the left shelter, above the partly visible forecourt cars, with large projecting white-framed windows.\n\nText: Beyond the left shelter, pale buildings with large white-framed projecting windows overlook a paved access and parking area, where a white hatchback and dark cars are partly visible."
+        },
+        {
+          "id": "CP037",
+          "criterion": "At time zero the left sidewalk is backed by a planted bank carrying gray utility cabinets, with steps at its near end leading up to a higher frontage on which dark parked cars stand above sidewalk level.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The matching left shelter stands below a planted bank with shrubs and grasses, gray utility cabinets, and steps leading toward a higher frontage with dark parked cars.\n\nFirst frame: Left edge at t0: steps, gray utility cabinets on the bank and a dark car on the raised frontage above sidewalk level."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Right-side Frontage and Distant Street Enclosure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "During approximately 4.3–8 s, the long pale building directly beside the narrow right sidewalk has a gray lower frontage with small windows and broad gray garage-door openings.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the right, a long pale building runs directly along the narrow sidewalk, with small lower windows, larger upper windows, decorative curved metal balcony rails, a gray lower facade, and broad gray garage doors."
+        },
+        {
+          "id": "CP_f89922e7ca50f4e4fcbf54c5",
+          "criterion": "During the late passage, the metal balcony rails on the right building form upright barriers along the exposed outer edges of their balconies, with the railing above the balcony standing surface.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the right, a long pale building runs directly along the narrow sidewalk, with small lower windows, larger upper windows, decorative curved metal balcony rails, a gray lower facade, and broad gray garage doors."
+        },
+        {
+          "id": "CP_2479399272e4513052ac6922",
+          "criterion": "At time zero, the distant street backdrop includes a taller square tower whose upper wall section and pointed roof are visible above the surrounding lower roofs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A taller square tower with a pointed roof rises beyond the lower roofs in the distance.\n\nFirst frame: Distant tower above the lower roof cluster near the street vanishing region; its upper wall and pointed cap are visible."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During approximately 4.3–8 s, the distant pale building at the visible street opening has a broad steep roof, rows of windows and arched lower openings.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The street leads toward a more open area in front of a pale building with a broad steep roof, rows of windows, and arched lower openings, while the taller tower remains visible above the surrounding tiled roofs."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Bus-stop Boards, Stop Equipment and Regulatory Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_d44f2dad9e9a8a288375fe02",
+          "criterion": "At time zero, the bus-stop boards beside the two opposing shelters present their marked identification faces toward the approaching recording vehicle, as shown in the initial image. Assess the exposed board faces rather than fine lettering within their symbols.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left bus-stop board beyond the shelter, with its green circular identification marking visible on the yellow-green face.\n\nFirst frame: Right bus-stop board clearly exposes its marked face beside the right shelter.\n\nText: The right shelter is immediately beside a low cream building with a broad tiled roof; a yellow-green bus-stop board, a timetable panel, and a green litter bin stand nearby."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During approximately 1.6-4.3 s, a red-bordered white circular restriction sign stands by the left side access together with a smaller accompanying plate mounted below it; the legibility of the plate and the facing of the sign board are not prescribed.",
+          "time_scope": {
+            "start_s": 1.6,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: A red-bordered white circular restriction sign stands by the access; the smaller accompanying sign is too distant to read."
+        },
+        {
+          "id": "CP038",
+          "criterion": "From time zero a red-bordered circular speed-limit sign stands against the right-hand building line, small beside the right sidewalk at t=0, becoming clearer mid-clip and passing toward the upper-right edge late in the clip; it is on the right side of the street, distinct from the restriction sign by the left access, and its digits need not be readable.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A circular speed-limit sign becomes clearer against the right building, and a small green signal can be distinguished farther along the right side of the street.\n\nText: The red-bordered speed-limit sign on the right reads \"30\" and passes toward the upper-right edge.\n\nFirst frame: Small red-ringed circular sign on the right building front at t0."
+        },
+        {
+          "id": "CP041",
+          "criterion": "During approximately 0-1.6 s, the right bus stop carries a timetable panel on the same pole below the yellow-green bus-stop board, and a green litter bin stands at the shelter base beside the pole.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.6
+          },
+          "input_basis": "Text: The right shelter is immediately beside a low cream building with a broad tiled roof; a yellow-green bus-stop board, a timetable panel, and a green litter bin stand nearby.\n\nFirst frame: Left bus-stop board beyond the shelter, with its green circular identification marking visible on the yellow-green face.\n\nFirst frame: Right bus-stop board clearly exposes its marked face beside the right shelter."
+        },
+        {
+          "id": "CP_i3_2a1138f0333bc980f789",
+          "criterion": "During approximately 0–1.6 s, each of the two opposing wooden bus shelters, the left one below the planted bank and the right one beside the low cream building, has a small seat inside under its roof, visible in its open interior as ego approaches.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.6
+          },
+          "input_basis": "Text: Orange-brown wooden bus shelters with shallow gray roofs and small seats stand opposite each other on the raised sidewalks.\n\nFirst frame: Inside the open left shelter, a low small seat with short legs is visible along the base of its back wall.\n\nText: The matching left shelter stands below a planted bank with shrubs and grasses, gray utility cabinets, and steps leading toward a higher frontage with dark parked cars."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Far End of the Street: Opening and Distant Occupancy",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "During approximately 4.3–8 s, the street leads into a more open road space in front of the distant pale, broad-roofed building. Connections hidden beyond that opening are not prescribed.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The street leads toward a more open area in front of a pale building with a broad steep roof, rows of windows, and arched lower openings, while the taller tower remains visible above the surrounding tiled roofs.\n\nText: The exact connections beyond the distant opening remain obscured by buildings and vehicles."
+        },
+        {
+          "id": "CP_b947162c14422f342767b30f",
+          "criterion": "During approximately 4.3–8 seconds, a red car occupies the more distant right kerb of the street. Its placement is alongside the right sidewalk, distinct from the parked row on the left.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A red car and partially obscured vehicles line the more distant right kerb."
+        },
+        {
+          "id": "CP_e2eb791430a260c922892e05",
+          "criterion": "During approximately 4.3–8 seconds, a blue-gray vehicle near the far opening faces toward the recording vehicle. This requirement concerns its visible placement and orientation; the source does not establish whether it moves independently.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue-gray vehicle faces toward the recording vehicle near the far opening, although the distance makes any independent movement difficult to resolve."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Following and Vehicle Encounters",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "Throughout 0–8 s, ego proceeds straight along the right side at a slow, fairly steady city pace, following the silver compact hatchback that continues forward ahead. The silver car starts several car lengths away; ego remains behind it and is still moving forward at the end rather than stopping or completing a turn.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Silver compact hatchback showing its rear in the right road half ahead of ego.\n\nText: From 0 to about 1.6 seconds, the recording vehicle travels straight at a steady slow city pace along the right side of a narrow two-way town street, following a silver compact hatchback several car lengths ahead.\n\nText: From about 1.6 to about 4.3 seconds, the recording vehicle continues straight at a slow, fairly steady speed behind the silver compact hatchback, leaving the bus-stop area and catching up with the adult and child on the right sidewalk.\n\nText: From about 4.3 to 8 seconds, the recording vehicle continues straight at a slow, steady city pace through the more closely enclosed stretch of the same street, still following the silver compact hatchback.\n\nText: The silver compact hatchback stays ahead with red rear lamps illuminated, and the recording vehicle remains in forward motion on the right side of the street at the end, without stopping or completing a turn."
+        },
+        {
+          "id": "CP_i3_33edac03e7e19a4edf8a",
+          "criterion": "Starting at time zero facing ego in the left road half and closer than the silver hatchback, the blue compact hatchback approaches with both headlights on, casting long yellow-white reflections across the wet asphalt, passes close along ego's left side and leaves view beyond the lower-left edge by about 1.6 s. Its body is a short two-box hatchback, the roof running back to a steep rear hatch without a separate trunk deck.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.6
+          },
+          "input_basis": "First frame: Front-facing blue hatchback in the left road half, with nearer road-contact depth than the rear-facing silver hatchback to its right.\n\nFirst frame: The oncoming blue car is a small car with a short bonnet and a tall cabin.\n\nText: A blue compact hatchback approaches along the left half of the road with both headlights on, casting long yellow-white reflections across the wet asphalt. The blue compact hatchback grows rapidly larger, passes close along the recording vehicle's left side, and disappears beyond the lower-left edge by the end of the interval.\n\nText: A blue compact hatchback approaches along the left half of the road with both headlights on, casting long yellow-white reflections across the wet asphalt."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During the late approach, ego draws alongside and passes the black van by about 7.5 s while the van remains stationary beside the left kerb, facing ego. Its departure from view is caused by ego passing, not by the van pulling out.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: The black van remains stationary inside a white-edged parking bay along the left kerb, facing the recording vehicle. The recording vehicle draws alongside the black van and passes the black van by about 7.5 seconds without changing course.\n\nText: The black van's departure from view is caused by the recording vehicle passing the parking bay, not by the black van pulling out."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During approximately 1.6–4.3 s, a green signal becomes discernible farther along the right side. During approximately 4.3–8 s, roadside signal heads on both sides of the approach show green without a visible color change and remain ahead of ego.",
+          "time_scope": {
+            "start_s": 1.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A circular speed-limit sign becomes clearer against the right building, and a small green signal can be distinguished farther along the right side of the street.\n\nText: Farther ahead, roadside signal heads on both sides of the approach show green, with no visible color change, and remain ahead of the recording vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Sidewalk Walking and Ego Encounters",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "criterion": "During their visible passage in approximately 0–4.3 s, the adult carrying the open blue umbrella and the small child walk away with genuine steps along the right sidewalk, adult on the kerb side and child close on the building side. During approximately 1.6–4.3 s, ego draws level and overtakes them; the child becomes partly hidden beside the adult near the right edge before the pair and umbrella leave view at about 4.3 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.3
+          },
+          "input_basis": "First frame: Adult and smaller child under and beside the blue umbrella on the right sidewalk beyond the shelter; adult nearer the kerb and child nearer the wall.\n\nText: Meanwhile, an adult in a black-and-white checked jacket and light blue jeans walks away along the right sidewalk beneath an open blue umbrella. A small child in blue and dark clothing walks close beside the adult, on the building side of the pavement.\n\nText: The adult stays nearer the kerb, while the child stays nearer the cream wall, low windows, and recessed doorways.\n\nText: The blue umbrella covers the adult's head and extends over the pair. The recording vehicle draws level with and overtakes the walking pair; the child becomes partly hidden beside the adult near the right edge before the pair and umbrella leave the view at about 4.3 seconds. Neither pedestrian steps off the kerb.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        },
+        {
+          "id": "CP033",
+          "criterion": "Initially, the red-umbrella pedestrian is farther along the right sidewalk than the blue-umbrella pair. During approximately 1.6–8 s, this pedestrian walks away along that sidewalk; in the late 4.3–8 s phase the route stays beside the building wall, parallel to the road, with the open umbrella held overhead. Ego approaches during that late phase but does not reach or pass the pedestrian before the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Small red-umbrella figure along the right building line farther down the street than the nearer blue-umbrella pair.\n\nText: Farther along the same sidewalk, a small red-clad pedestrian is already visible beneath a red umbrella.\n\nText: Farther ahead, the red-umbrella pedestrian continues away along the right sidewalk.\n\nText: The red-umbrella pedestrian continues walking away parallel to the roadway, carrying the open umbrella above the head and staying beside the building wall. The recording vehicle approaches but does not reach or pass the red-umbrella pedestrian before the end.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        },
+        {
+          "id": "CP_i3_7b8aed15ff8b656ac7d4",
+          "criterion": "During approximately 1.6–4.3 s, while ego catches up with the adult and child walking under the blue umbrella, a dark mesh fence or gate panel with pale material hanging from it becomes visible on the right frontage directly beside the walking pair.",
+          "time_scope": {
+            "start_s": 1.6,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: A dark mesh fence or gate panel with pale material hanging from the panel becomes visible beside the walking pair along the right frontage.\n\nText: From about 1.6 to about 4.3 seconds, the recording vehicle continues straight at a slow, fairly steady speed behind the silver compact hatchback, leaving the bus-stop area and catching up with the adult and child on the right sidewalk."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Left Kerb Row and Left Sidewalk in the Late Stretch",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "During approximately 4.3–8 s, the left-kerb parked row beyond the black van holds a dark compact hatchback with round headlights facing the approaching recording vehicle and, behind it in the same row, a gray sedan; as they become visible both present their fronts, not red rear lamps, toward the recording vehicle.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the black van, a dark compact hatchback with round headlights and a gray sedan remain parked facing the recording vehicle in the same left-side row."
+        },
+        {
+          "id": "CP040",
+          "criterion": "During approximately 4.3–8 s, a dark-clothed pedestrian is discernible on the left sidewalk beyond the parked gray sedan and the planted containers, with the lower body partly hidden; presence, side and rough position are checked, while individual steps need not be resolvable.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark-clothed pedestrian becomes discernible on the left sidewalk beyond the gray sedan and planted containers, with the lower body partly hidden; small steps cannot be resolved clearly."
+        }
+      ]
+    }
+  ]
+}

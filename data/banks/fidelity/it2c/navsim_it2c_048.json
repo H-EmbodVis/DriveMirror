@@ -1,0 +1,400 @@
+{
+  "case_id": "navsim_it2c_048",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During ego travel from about 3.3–8 s, maintain height and attitude consistent with the local road and calibrated rear-axle origin, without unsupported floating, sinking or overturning. Road support is not a requirement for world Z=0.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nText: From about 3.3 to about 6.4 seconds, the recording vehicle pulls away at walking pace, gradually increases to a slow roll and continues straight ahead along the approach lane beside the grassy island.\n\nText: From about 6.4 to 8 seconds, the recording vehicle continues rolling slowly and straight across the near pedestrian crossing toward the near edge of the yellow box, without turning or stopping again."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and environmental structures avoid obvious unintended solid-body interpenetration, both between distinct entities and between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish any source-supported collision event from persistent passage through solid bodies caused by a modeling error; do not infer penetration from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During each eligible normal-travel phase within about 2–8 s, all applicable NON-EGO vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking. Waiting and parked phases are excluded; ego support belongs only to B03.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The orange-and-black motorcycle initially continues waiting with the silver-helmeted rider's left foot down, then begins moving forward at about 2 seconds.\n\nText: At about 3 seconds, the white compact MPV starts moving toward the near side of the junction as oncoming traffic.\n\nText: The recording vehicle is still rolling slowly straight ahead at the near edge of the yellow box, while the orange-and-black motorcycle remains visible continuing away along the road opposite.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, all applicable moving participants maintain continuous world positions, orientations and physical scales, including starts, pauses and occlusion transitions, without unsupported teleportation, pose jumps or sudden scaling. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "World-fixed Scenery",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed scenery stays fixed in world coordinates and changes in the render consistently with the camera, rather than following the camera, becoming image-locked or toggling without a visibility explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Road Connections, Islands and Carriageway Dividers",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_b51a82bd868f553be45b96cf",
+          "criterion": "At the initial view, the ego approach, left–right cross street and straight continuation form a connected, drivable junction. Their connecting road surfaces meet at grade and provide continuous support across the available driving paths.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The approach meets a street running across from left to right, with a tree-lined road continuing straight ahead.\n\nFirst frame: Junction road surface including the left-branch crossing below the worksite kerb and the opposite continuation."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At 0 s, the opposite road has two departing lanes and a separate pale oncoming carriageway to their right, divided by a narrow longitudinal black-and-white kerbed divider ending beside the far crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The straight continuation has two departing lanes separated by a broken white divider, with yellow edge markings along the left kerb. A black-and-white kerbed divider borders the departing lanes on the right and ends at a signal pole beside the far pedestrian crossing. Beyond the kerbed divider, the pale-surfaced oncoming carriageway leads toward the junction, bordered along the far right by planting and a metal fence.\n\nFirst frame: Road beyond the far crossing, with the receding divider between the departing road and pale MPV carriageway."
+        },
+        {
+          "id": "CP011",
+          "criterion": "At 0 s, the narrow grassy island immediately left of the ego approach has black-and-white kerbing interrupted by an open paved, sloped crossing ramp with yellow tactile paving connecting to the near crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The grassy island is edged with black-and-white kerbstones and has a sloped crossing ramp with yellow tactile paving.\n\nFirst frame: Lower-left island's paved cut-through and tactile surfaces leading through the kerb to the foreground crossing."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At 0 s, a separate raised black-and-white kerbed refuge occupies the left branch at the left end of its pedestrian crossing, between the foreground grassy island and the excavation-side roadside kerb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Small separate black-and-white raised island below the worksite kerb at the left endpoint of the diagonal left-branch crossing."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Junction and Lane Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At 0 s, the yellow box beyond the near crossing has a perimeter and diagonal lines spanning the broad junction past the divider alignment in front of the pale oncoming carriageway. Short white dividers and angular turning guides lie inside this box.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A yellow box occupies the junction beyond the near crossing, with short white lane dividers and angular white turning guides inside the box.\n\nFirst frame: Yellow perimeter and diagonals across the junction toward the right edge beyond the divider alignment, with white angular guides inside."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At 0 s, the near crossing, left-branch crossing and far crossing are each bounded by two parallel rows of small white rectangles rather than broad zebra stripes. The near crossing spans the approach from the island ramp; the far crossing spans both the departing carriageway and the front of the pale oncoming carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The pedestrian crossing is outlined by parallel rows of small white rectangles rather than broad zebra stripes. Similar crossing borders extend across the branch on the left and across the far side of the junction.\n\nText: The far crossing extends across the front of the pale carriageway as well as across the departing lanes.\n\nFirst frame: Paired foreground rectangular rows, diagonal rows across the left branch and far-side rows across both sides of the divider."
+        },
+        {
+          "id": "CP030",
+          "criterion": "At 0 s, the straight continuation's two departing lanes are separated by a broken white divider, and a continuous yellow edge marking runs along the left kerb of the departing carriageway, passing the stationary work vehicle and its cone group.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The straight continuation has two departing lanes separated by a broken white divider, with yellow edge markings along the left kerb.\n\nFirst frame: Centre-far left kerb of the straight continuation beside the parked work vehicle and cones, approx x 560-900, y 320-420."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Traffic Signal Control and Junction Release",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP_b16acc0bac8551c432639ed2",
+          "criterion": "At 0 s, the near-left island signal assembly has adjacent frontal and side-angled vertical three-lamp heads, with the side-angled head presenting its lamp openings toward image-right in the ego vehicle's initial view. A separate elevated head is seen obliquely above them on the curved silver support rising at the near-left island.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The near traffic light on the left, the overhead light on a curved silver support across the junction, and the smaller forward-facing lights on the far side show red.\n\nFirst frame: Near-left frontal and adjacent side-angled heads; the latter's visors and lamp openings project toward image-right, with a separate oblique elevated head above."
+        },
+        {
+          "id": "CP017",
+          "criterion": "At 0 s, the ego-facing signal layout across the junction includes a horizontal head on a silver support curving right from the far-left island, and two separate smaller heads at the divider tip and far-right roadside beyond the pale oncoming carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Far-left curved silver support and horizontal signal above the junction; smaller forward-facing heads at the divider tip and far-right roadside."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The near-left forward-facing, overhead horizontal and two far-side forward-facing vehicle signals show red from 0 to about 1.1 s, then change to green during about 1.1–3.3 s, with red extinguished when green is displayed. The overhead signal remains green through 8 s; the far-side pair remain green through about 6.4 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Red indications on the frontal near-left head, horizontal overhead head, divider-tip head and far-right roadside forward-facing head.\n\nText: From 0 to about 1.1 seconds, the recording vehicle remains stationary in the approach lane immediately to the right of a narrow grassy island, behind a pedestrian crossing at a broad signal-controlled junction.\n\nText: The near traffic light on the left, the overhead light on a curved silver support across the junction, and the smaller forward-facing lights on the far side show red.\n\nText: From about 1.1 to about 3.3 seconds, the recording vehicle remains stationary behind the crossing as the near-left, overhead and far-side vehicle signals change to green.\n\nText: The overhead and far-side vehicle lights remain green, and the pedestrian signal beside the excavation stays red.\n\nText: The near traffic-light pole disappears off the left edge as the recording vehicle passes the grassy island, while the green overhead signal remains visible above the junction."
+        },
+        {
+          "id": "CP022",
+          "criterion": "The pedestrian signal serving the left-branch crossing beneath the green Fusionopolis Way sign beside the excavation initially displays a red standing-person indication and continues showing red through 8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Pedestrian head beneath the green Fusionopolis Way sign beside the excavation, oriented across the left-branch crossing.\n\nText: The pedestrian signal beneath the street-name sign shows a red standing figure, and the workers remain beside the excavation rather than entering the crossing.\n\nText: The pedestrian signal beside the left worksite remains red.\n\nText: The overhead and far-side vehicle lights remain green, and the pedestrian signal beside the excavation stays red.\n\nText: The pedestrian signal beneath the street-name sign remains red."
+        },
+        {
+          "id": "CP023",
+          "criterion": "Ego waits behind the near crossing immediately right of the grassy island until about 3.3 s, then pulls away at walking pace and gradually reaches a slow straight roll. Around 6.4 s the nearer crossing row reaches the bottom of the view; ego continues across the crossing without another stop or turn, and by 8 s both rows have passed below view while the near yellow-box border reaches the bottom.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.1 seconds, the recording vehicle remains stationary in the approach lane immediately to the right of a narrow grassy island, behind a pedestrian crossing at a broad signal-controlled junction.\n\nText: From about 1.1 to about 3.3 seconds, the recording vehicle remains stationary behind the crossing as the near-left, overhead and far-side vehicle signals change to green.\n\nText: From about 3.3 to about 6.4 seconds, the recording vehicle pulls away at walking pace, gradually increases to a slow roll and continues straight ahead along the approach lane beside the grassy island.\n\nText: By the end of the interval, the recording vehicle is still rolling slowly straight ahead, with the nearer row of crossing rectangles reaching the bottom of the view.\n\nText: From about 6.4 to 8 seconds, the recording vehicle continues rolling slowly and straight across the near pedestrian crossing toward the near edge of the yellow box, without turning or stopping again.\n\nText: By the end, both rows of the near crossing have passed below the view and the near yellow border reaches the bottom of the view."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Roadside Guidance Signs and Crossing Marker Poles",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_cce40afbccdbf2e2747e2769",
+          "criterion": "At 0 s a blue circular sign stands on the near grassy island to the left of the near traffic-light pole, showing a blue circular face carrying white arrows pointing down to either side, judged on the portion of the face visible in the initial view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A blue circular sign on the island carries white arrows pointing down to either side.\n\nText: The black-and-white kerb and yellow tactile ramp enlarge, the blue direction sign passes out toward the left, and the near traffic-light pole approaches the left edge.\n\nFirst frame: Lower-left foreground on the grassy island to the left of the near traffic-light pole, showing the complete blue circular sign face with white arrows pointing down-left and down-right."
+        },
+        {
+          "id": "CP_507c9e462d4e29fb579686b0",
+          "criterion": "At 0 s, two slender poles topped by small yellow globes stand beside the excavation-side landing of the left-branch crossing, one near each end of the coned work area.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Curved silver streetlights, pale utility cabinets and small yellow globe-topped crossing poles stand around the islands and pavements.\n\nFirst frame: Two small yellow globes above slender poles, near the left worker and the blue coil at the excavation-side crossing landing."
+        },
+        {
+          "id": "CP036",
+          "criterion": "A green rectangular street-name sign with white lettering stands at the left corner above the pedestrian signal beside the excavation, and remains in that position while the ego vehicle waits and pulls away.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: A green street-name sign reads \"Fusionopolis Way\", and the pale freestanding lettering farther along the planted corner reads \"Fusionopolis Two\".\n\nFirst frame: Green street-name sign mounted above the pedestrian signal at the left corner beside the excavation."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Left-Corner Enclosure and Distant Corridor",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "At 0 s, the road is framed by a tall blue-gray glazed building with prominent sloping supports and recessed entrances at the left corner, and by planting and a metal fence beside the pale oncoming carriageway on the right, with trees screening a broad pale building behind.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left glazed corner building and sloping supports above dark recesses; right planted/fenced verge and tree-screened pale building behind the MPV."
+        },
+        {
+          "id": "CP_910c3d7f55f12d8bf91fc565",
+          "criterion": "At 0 s, the tree-lined straight continuation recedes into a densely vegetated background, with overlapping mature foliage enclosing the distant road corridor behind the dark open-backed work vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The approach meets a street running across from left to right, with a tree-lined road continuing straight ahead.\n\nFirst frame: The road continuing beyond the far crossing and work vehicle recedes between mature foliage into a densely vegetated background."
+        },
+        {
+          "id": "CP_ee4ed86349ebd5cd4bb0cfbe",
+          "criterion": "The glazed corner building’s prominent sloping gray supports form connected structural members. Their visible ends join the building, its base or another structural member, maintaining a physically coherent support relationship.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The left corner is dominated by a tall blue-gray glazed building with a regular window grid, prominent sloping gray supports and dark recessed entrances behind trees and low planting.\n\nFirst frame: Prominent diagonal gray building supports descending toward the ground-level frontage behind trees, signals and the excavation."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Far-Side Junction Vehicles",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_420f67641816e5cf18251cc1",
+          "criterion": "The dark-windowed white compact MPV initially waits by the far-right verge facing the junction. Around 3 s it approaches along the pale carriageway right of the divider, roughly parallel and opposite to ego’s route, apart from the motorcycle. From about 6.4 s it crosses the carriageway-front markings onto darker junction asphalt, then exits the right view front–cabin–rear around 7.3 s, still ahead and right of ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: A white compact MPV with dark side windows waits on the pale-surfaced carriageway at the far right of the junction, near the planted verge, with the front facing toward the junction and the recording vehicle.\n\nText: At about 3 seconds, the white compact MPV starts moving toward the near side of the junction as oncoming traffic. The white compact MPV advances along the pale carriageway to the right of the black-and-white kerbed divider, remaining well to the right of the recording vehicle's intended straight path. The orange-and-black motorcycle heads away toward the departing side of the same road, with a broad separation between the motorcycle and the approaching white compact MPV.\n\nText: The white compact MPV travels toward the near side of the junction, roughly parallel to the recording vehicle's route but in the opposite direction.\n\nText: The white compact MPV travels across the crossing markings at the front of the pale oncoming carriageway and onto the darker junction asphalt, continuing toward the near side well to the right of the recording vehicle. The front of the approaching MPV becomes cropped by the right edge, followed by the dark-windowed cabin and rear portion; the white compact MPV disappears from the forward view at about 7.3 seconds while still ahead and to the right.\n\nFirst frame: White compact MPV waiting beside the planted verge on the far-right pale oncoming carriageway."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Throughout 0–8 s, the small work vehicle with a dark open rear remains stationary near the left departing kerb beyond the far crossing, behind a short group of orange cones.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther along the departing side, a small work vehicle with a dark open rear stands near the left kerb behind a short group of orange cones.\n\nText: The dark open-backed work vehicle remains stationary beside the cones farther along the straight road.\n\nText: The dark open-backed work vehicle and surrounding cones remain farther along the left edge of the departing carriageway.\n\nText: The orange-and-black motorcycle clears the far pedestrian crossing at about 6.7 seconds and continues away in the open right-hand departing lane, to the right of the dark open-backed work vehicle and cones farther ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Excavation Crew Movement",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_340be9963ac9c285aa0cab72",
+          "criterion": "Among the three helmeted excavation workers, the pale-clothed yellow-hard-hat worker starts partly concealed by the blue coil and walks left behind the excavation during 0–about 3.3 s. During about 3.3–6.4 s, the worker reaches the A-frame’s left side, pauses facing the left-end worker, then turns and walks right behind the tape. During about 6.4–8 s, the worker returns toward the coil and bends over the excavation beside it near the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Three helmeted workers occupy the coned area.\n\nText: A yellow-hard-hat worker in pale work clothing and a fluorescent vest is initially partly concealed behind the upright blue coil near the rear of the excavation, then begins stepping left along the back of the work area.\n\nText: At the left worksite, the yellow-hard-hat worker in pale work clothing continues walking left along the rear of the excavation toward the metal A-frame and the left-end worker.\n\nText: The yellow-hard-hat worker in pale work clothing reaches the left side of the metal A-frame, briefly pauses facing the left-end worker, then turns back toward the blue coil and starts walking right behind the barrier tape.\n\nText: Behind the barrier tape, the yellow-hard-hat worker in pale work clothing continues back toward the blue coil, then bends forward over the excavation beside the coil near the end.\n\nFirst frame: Three helmeted workers inside the coned excavation, including the pale-clothed yellow-hard-hat worker partly hidden by the upright blue coil."
+        },
+        {
+          "id": "CP029",
+          "criterion": "The other yellow-hard-hat worker keeps the excavation's left-end station beside the coned work area from 0 s through 8 s: initially standing there, intermittently raising or extending one arm toward the work area during about 1.1-8 s, and remaining upright at that left-end station during about 3.3-8 s. The black-and-yellow striped post near that station is descriptive context only; its exact placement, and the similar striped shafts of the yellow-globe crossing poles, do not decide this checkpoint.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A yellow-hard-hat worker in a fluorescent vest, pale long sleeves and dark trousers stands at the left end beside a black-and-yellow post.\n\nText: The left-end worker intermittently raises an arm toward the work area, while the white-hard-hat worker remains beside the coil.\n\nText: The left-end worker remains upright and makes small arm gestures toward the excavation, while the white-hard-hat worker stays low at the right end beside the equipment.\n\nText: The left-end worker remains upright beside the black-and-yellow post, occasionally extending an arm toward the work area, and the white-hard-hat worker remains low beside the coil."
+        },
+        {
+          "id": "CP_4f2919d2ae7bff280b9da187",
+          "criterion": "During visible walking phases beside the excavation, the yellow-hard-hat worker in pale work clothing advances through plausible supported steps. The visible foot contacts and leg movement remain compatible with the body's travel along the work area.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: At the left worksite, the yellow-hard-hat worker in pale work clothing continues walking left along the rear of the excavation toward the metal A-frame and the left-end worker.\n\nText: The yellow-hard-hat worker in pale work clothing reaches the left side of the metal A-frame, briefly pauses facing the left-end worker, then turns back toward the blue coil and starts walking right behind the barrier tape."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Excavation Containment and Crew Stations",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "At 0 s, a rectangular recessed excavation is contained behind the left roadside kerb beside the left-branch crossing by orange-and-white cones and red-and-white tape. A pale metal A-frame stands over the work area, with a large upright blue hose or cable coil near its right end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A rectangular roadside excavation sits beside the left crossing, surrounded by orange-and-white cones and red-and-white barrier tape. A pale metal A-frame stands over the work area, and a large upright blue coil of hose or cable rests near the right end.\n\nFirst frame: Coned and taped recessed work area behind the left roadside kerb, pale frame over the excavation and upright blue coil at its right end."
+        },
+        {
+          "id": "CP032",
+          "criterion": "Throughout 0-8 s the white-hard-hat worker in a fluorescent vest remains low beside the upright blue coil at the right end of the coned excavation, facing the work area, without abandoning that station.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white-hard-hat worker in a fluorescent vest remains low beside the coil at the right end, facing the excavation, with the lower body partly obscured by the kerb and work equipment.\n\nFirst frame: Worksite right end beside the upright blue coil, approx x 300-360, y 340-400."
+        },
+        {
+          "id": "CP033",
+          "criterion": "Throughout 0-8 s the near crossing in front of ego and the left-branch crossing stay clear of people and work equipment: the three excavation workers, the cones, barrier tape, A-frame and blue coil all remain outside both crossings behind the worksite boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The crossing stays clear of pedestrians.\n\nText: The work equipment and workers stay out of the crossing.\n\nFirst frame: Near crossing rows approx x 380-1280, y 490-600 and left-branch crossing approx x 60-350, y 420-500, empty at 0 s."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Motorcycle Rider and Its Junction Crossing",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "One orange-and-black motorcycle with a silver-helmeted rider waits slightly ahead and right of ego near the near crossing until about 2 s. It then departs while ego is still waiting, proceeds nearly straight through the crossing and yellow box, and increases its separation from ego. It reaches the far crossing near 6.4 s, clears it at about 6.7 s and continues away in the right-hand departing lane, to the right of the work vehicle and cones.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Foreground-right orange-and-black motorcycle with one silver-helmeted rider facing into the junction.\n\nText: An orange-and-black motorcycle waits slightly ahead and to the right of the recording vehicle, close to the near edge of the crossing.\n\nText: From about 1.1 to about 3.3 seconds, the recording vehicle remains stationary behind the crossing as the near-left, overhead and far-side vehicle signals change to green.\n\nText: The orange-and-black motorcycle initially continues waiting with the silver-helmeted rider's left foot down, then begins moving forward at about 2 seconds. The motorcycle rolls toward and into the marked crossing, following a nearly straight course toward the road opposite and opening a gap ahead of the recording vehicle.\n\nText: The orange-and-black motorcycle continues straight across the yellow box, increasing the separation from the slowly advancing recording vehicle.\n\nText: The motorcycle heads toward the open right-hand departing lane of the tree-lined road opposite and reaches the far pedestrian crossing near the end of the interval.\n\nText: The orange-and-black motorcycle clears the far pedestrian crossing at about 6.7 seconds and continues away in the open right-hand departing lane, to the right of the dark open-backed work vehicle and cones farther ahead."
+        },
+        {
+          "id": "CP035",
+          "criterion": "After the motorcycle starts moving at about 2 s, the rider keeps the left leg extended low beside the motorcycle with the shoe close to the asphalt until about 3.8 s, and has drawn the foot up onto the motorcycle by about 4.5 s while rolling straight across the crossing.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: The silver-helmeted rider keeps the left leg extended low beside the motorcycle during the initial departure, with the left shoe close to the asphalt.\n\nText: Around 3.8 seconds, the silver-helmeted rider draws the extended left foot up beside the motorcycle."
+        }
+      ]
+    }
+  ]
+}

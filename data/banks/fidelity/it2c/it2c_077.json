@@ -1,0 +1,384 @@
+{
+  "case_id": "it2c_077",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the 0–8 second approach, the ego rig's rear-axle ground-projection origin and upright attitude remain supported relative to the local road, without unsupported floating or sinking. The calibrated camera offset does not substitute for rig support.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame, and parent the camera to it with exactly the given camera-to-ego transform, so the camera height, pitch and mounting come from the calibration.\n\nText: From 0 to about 2 seconds, the recording vehicle rolls straight toward a closed vehicle gate at a slow speed, progressively decelerating to a very slow creep.\n\nText: From about 2 to about 3.5 seconds, the recording vehicle continues straight at a near-standstill creep on the right half of the access road, making only a little progress toward the lowered right-hand arm.\n\nText: From about 3.5 to about 5.9 seconds, the recording vehicle picks up slightly to a walking-pace creep, continuing straight toward the right-hand barrier without entering the crosswise road.\n\nText: From about 5.9 to 8 seconds, the recording vehicle creeps closer to the right-hand pedestal, slows further and becomes almost stationary from about 7 seconds, still inching forward with the same straight heading."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid Intersections",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and structures are free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, normal support, holding or riding, intended component connections or assembly, and ordinary image-space occlusion do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish any source-supported collision event from a modeling error in which solids persistently pass through one another.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During applicable normal travel from time zero until about three seconds, all non-ego vehicles and two-wheelers remain supported by their corresponding road surface, including any local slope, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: A separate small light-coloured vehicle with a boxy silhouette travels from right to left along the farther roadway behind the left-hand boom.\n\nText: The small light-coloured vehicle continues leftward along the farther roadway and is no longer separately distinguishable near the left-hand cabinet by about 3 seconds.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, all applicable moving participants and animated mechanisms maintain continuous world position, orientation and physical scale, including across occlusion, without unsupported teleportation, pose jumps or rescaling; a genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nText: The free end rises from near the middle of the roadway as the arm rotates around the hinge on the right-hand yellow pedestal, moving from almost horizontal to a shallow diagonal and then sweeping steeply upward."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed roads, buildings, vegetation and roadside equipment remain fixed in world coordinates. Their image displacement and visibility changes follow camera motion and occlusion, not camera-following drift or unexplained toggling; the explicitly lifting boom is excluded from fixed scenery.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: 4. Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing.\n\nText: Only the right-hand boom begins to lift."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Access-Road Connection, Marking Allocation and Left Margin Boundary",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_b1cf3baca9612615d9bb997c",
+          "criterion": "At time zero, beyond the operating boom gate, the roughly two-lane-wide paved access road meets the wider left–right roadway through a usable vehicle junction. Fixed roadside rails leave this junction mouth open for vehicles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The recording vehicle occupies the right half of a roughly two-lane-wide paved access road without a painted centre divider.\n\nText: Dry, dark asphalt runs between low grassy verges, with a narrow brick-paved strip along the right edge, and connects beyond the gate to a wider road running left to right.\n\nFirst frame: Junction mouth beyond the gate between the grassy margins, opening onto the transverse carriageway."
+        },
+        {
+          "id": "CP011",
+          "criterion": "At time zero, the short white transverse marking lies beyond the gate across the left half of the access road and terminates before the ego vehicle's right-hand approach half.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Short white transverse line on the left-side pavement beyond the lowered gate, ending before the right-hand approach path."
+        },
+        {
+          "id": "CP_789fc6c578eaaa1bd7791434",
+          "criterion": "At time zero, the paved access road has no painted longitudinal centre divider between its two usable halves. The approach remains an undivided paved surface up to the gate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The recording vehicle occupies the right half of a roughly two-lane-wide paved access road without a painted centre divider.\n\nFirst frame: Visible centre of the access-road pavement between the gate and the hood; transverse white marking lies farther ahead on the left."
+        },
+        {
+          "id": "CP_d3ad55463082c53f416ea6bd",
+          "criterion": "At time zero, a low grassy verge borders the left side of the paved access road beside the left gate pedestal, with a distinct grass-to-pavement boundary, and the small white and faded-red plastic barriers beyond the gate follow that left grassy margin instead of forming a row across the interior of the left-half passage behind the short white transverse marking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Dry, dark asphalt runs between low grassy verges, with a narrow brick-paved strip along the right edge, and connects beyond the gate to a wider road running left to right.\n\nFirst frame: Left approach margin: grass extends along the left side of the asphalt up to the left yellow gate pedestal.\n\nText: Beyond the gate, small white and faded red plastic barriers border the grass on the left side of the junction, with white barriers and a red tapering marker along the right margin.\n\nFirst frame: Left grassy margin beside the left pedestal and the white/faded-red barrier blocks on the grass-to-pavement edge."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Right-Hand Approach Edge and Junction Right Margin",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_7976247f4cfbcd7fc293a366",
+          "criterion": "At time zero, a narrow brick-paved strip follows the right edge of the asphalt approach beside the gate equipment, forming a distinct roadside band between the vehicle pavement and the grassy verge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Dry, dark asphalt runs between low grassy verges, with a narrow brick-paved strip along the right edge, and connects beyond the gate to a wider road running left to right.\n\nFirst frame: Brick-paved right roadside band below the signal and alongside the pale cabinet, separating the dark approach from the grassy verge."
+        },
+        {
+          "id": "CP019",
+          "criterion": "As the ego vehicle approaches, the right-verge equipment leaves the camera view in the described progression: the streetlamp has largely passed the right edge during about 2-3.5 seconds; the small angled panel leaves during about 3.5-5.9 seconds; the large pale cabinet narrows to a remaining edge near 5.9 seconds and disappears right at about six seconds.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The streetlamp has largely passed beyond the right edge, but the cabinet and low scrub remain beside the brick-paved verge.\n\nText: The pale utility cabinet and the smaller panel pass toward the extreme right edge. The smaller panel leaves the view, while only a narrow portion of the utility cabinet remains near the end of the interval.\n\nText: The remaining edge of the large pale utility cabinet disappears to the right at about 6 seconds, leaving the yellow pedestal and pole-mounted red signal as the closest visible equipment on the right, backed by scrub and small trees.\n\nText: The right-hand cabinet, small pale panel and yellow pedestal change position only gradually, while the distant tree line stays nearly fixed."
+        },
+        {
+          "id": "CP_a493f1cfefa8e8db49f2ace0",
+          "criterion": "At time zero and again during about 5.9-8 seconds, white plastic barriers together with a red tapering marker stand along the right grassy margin of the junction beyond the gate, beside the junction mouth rather than inside it, and remain identifiable as roadside boundary barriers.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the gate, small white and faded red plastic barriers border the grass on the left side of the junction, with white barriers and a red tapering marker along the right margin.\n\nText: White and faded red plastic barriers continue to mark the grassy margins, and the short white transverse line remains ahead on the left beyond the gate.\n\nFirst frame: White barrier and red tapering marker along the right margin beyond the yellow gate pedestal; part of the white barrier is overlapped by nearby equipment."
+        },
+        {
+          "id": "CP_i3_1764f01e36f79dd6afb9",
+          "criterion": "Throughout 0–8 seconds, low brown scrub forms a broad, largely continuous band across the right grassy verge behind the pale cabinet, streetlamp and right gate equipment, with small green trees rising among it, rather than leaving that verge as open ground carrying only scattered trees and thin bare twigs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue sky with thin pale clouds and streaks hangs above a dark wooded background; bare branches, brown scrub and small green trees line the verges.\n\nFirst frame: Right verge beyond the brick strip, behind the pale cabinet and streetlamp: a broad, continuous band of low brown scrub with small green conifers rising from it, above a strip of green grass.\n\nText: The streetlamp has largely passed beyond the right edge, but the cabinet and low scrub remain beside the brick-paved verge.\n\nText: Brown scrub and small green trees remain behind the equipment, and the sunlit grass, brick verge and long shadows move gradually downward and outward as the recording vehicle approaches.\n\nText: The remaining edge of the large pale utility cabinet disappears to the right at about 6 seconds, leaving the yellow pedestal and pole-mounted red signal as the closest visible equipment on the right, backed by scrub and small trees."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Entrance Gate Installation and Closed Configuration",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP_i3_12764743c1e2cc993c86",
+          "criterion": "At time zero, two independent white-and-red boom assemblies are rooted at yellow pedestals on opposite road margins, each serving its own half of the access road; a round signal in a black housing is pole-mounted beside the right pedestal with its face directed toward the approaching ego vehicle. During about 3.5–5.9 seconds, that signal's own pole shaft stays visible beside the right pedestal down toward the ground rather than appearing to rise out of the pedestal's top.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.9
+          },
+          "input_basis": "First frame: Opposite yellow gate pedestals and their inward-extending booms, plus the round approach-facing signal on a slender pole beside the right pedestal.\n\nText: A round red signal shines from a black housing on a slender pole beside the right-hand pedestal.\n\nText: The right-hand yellow pedestal and red signal become prominent beside the path, and the face of the yellow pedestal reads \"19\".\n\nText: Both boom arms remain down until near the end of the interval, and the signal beside the right-hand pedestal stays red.\n\nFirst frame: Right gate: the signal's slender pole stands on the ground just right of the right yellow pedestal, its shaft visible beside the pedestal down to its base."
+        },
+        {
+          "id": "CP031",
+          "criterion": "On the left gate side, a pale cabinet stands behind the left yellow pedestal and a slender pole topped by a small angled fitting stands nearby, so the left margin carries gate-side furniture in addition to the pedestal and boom, visible from time zero until about 3 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: A pale cabinet stands behind the left-hand pedestal, with a slender pole topped by a small angled fitting nearby.\n\nFirst frame: Left gate: pale box immediately behind the left yellow pedestal and a thin pole with a small head above it.\n\nText: The small light-coloured vehicle continues leftward along the farther roadway and is no longer separately distinguishable near the left-hand cabinet by about 3 seconds."
+        },
+        {
+          "id": "CP032",
+          "criterion": "At time zero the two lowered white-and-red boom arms reach toward the middle of the access road so that together they appear almost continuous across the full road width, leaving only a small gap near the centre.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The lowered arms reach toward the middle of the access road and initially appear almost continuous.\n\nFirst frame: Gate line: striped arm line from the left pedestal to the right pedestal with free ends meeting near road centre."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 3.5-5.9 seconds, as the recording vehicle creeps closer, the number 19 is legible on the face of the right-hand yellow pedestal.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: The right-hand yellow pedestal and red signal become prominent beside the path, and the face of the yellow pedestal reads \"19\"."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Boom Opening Sequence and the Arm's Attached Fittings",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "Both boom arms remain lowered across their respective road halves until about 5.9 seconds. During about 5.9–8 seconds, only the right arm opens, pivoting upward about the right yellow pedestal from nearly horizontal through a shallow diagonal to a steeply raised position; by the end its upper end is beyond the top of the view but its visible shaft is not vertical. The left arm stays horizontal across the left half.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Both arms remain lowered and the signal remains red.\n\nText: Both white-and-red arms continue to block the separate halves of the road, and the round signal above the right-hand equipment remains red.\n\nText: Both boom arms remain down until near the end of the interval, and the signal beside the right-hand pedestal stays red.\n\nText: Only the right-hand boom begins to lift. The free end rises from near the middle of the roadway as the arm rotates around the hinge on the right-hand yellow pedestal, moving from almost horizontal to a shallow diagonal and then sweeping steeply upward.\n\nText: The left-hand boom stays horizontal across the left half of the access road and remains visible at the far left.\n\nText: By the end, the right-hand arm is steeply raised with the upper end extending beyond the top of the view, but the visible arm has not yet reached vertical."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During about 5.9-8 seconds, as the right-hand boom rotates upward about the right yellow pedestal, the red rectangular panels and the small red lamps stay attached to the arm and rise with it instead of remaining at the closed height.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: Only the right-hand boom begins to lift.\n\nText: The red panels and small red lamps rise with the arm."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Restrained Approach under a Red Signal",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "Throughout 0–8 seconds, ego follows a straight approach along the right half of the access road and finishes on the near side of the entrance without completing passage through the gate or entering the crosswise road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2 seconds, the recording vehicle rolls straight toward a closed vehicle gate at a slow speed, progressively decelerating to a very slow creep. The recording vehicle occupies the right half of a roughly two-lane-wide paved access road without a painted centre divider.\n\nText: From about 2 to about 3.5 seconds, the recording vehicle continues straight at a near-standstill creep on the right half of the access road, making only a little progress toward the lowered right-hand arm.\n\nText: From about 3.5 to about 5.9 seconds, the recording vehicle picks up slightly to a walking-pace creep, continuing straight toward the right-hand barrier without entering the crosswise road.\n\nText: From about 5.9 to 8 seconds, the recording vehicle creeps closer to the right-hand pedestal, slows further and becomes almost stationary from about 7 seconds, still inching forward with the same straight heading.\n\nText: The recording vehicle remains on the near side of the entrance without completing passage through the gate."
+        },
+        {
+          "id": "CP021",
+          "criterion": "Ego decelerates from a slow roll to a very slow creep during 0–about 2 seconds, continues at a near-standstill creep without a clearly completed stop during about 2–3.5 seconds, picks up slightly to walking-pace creep during about 3.5–5.9 seconds, then slows during about 5.9–8 seconds to almost stationary from about seven seconds while still inching forward.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2 seconds, the recording vehicle rolls straight toward a closed vehicle gate at a slow speed, progressively decelerating to a very slow creep.\n\nText: From about 2 to about 3.5 seconds, the recording vehicle continues straight at a near-standstill creep on the right half of the access road, making only a little progress toward the lowered right-hand arm.\n\nText: The recording vehicle remains almost at a standstill without a clearly completed stop.\n\nText: From about 3.5 to about 5.9 seconds, the recording vehicle picks up slightly to a walking-pace creep, continuing straight toward the right-hand barrier without entering the crosswise road.\n\nText: From about 5.9 to 8 seconds, the recording vehicle creeps closer to the right-hand pedestal, slows further and becomes almost stationary from about 7 seconds, still inching forward with the same straight heading."
+        },
+        {
+          "id": "CP022",
+          "criterion": "Throughout 0–8 seconds, the round pole-mounted entrance signal beside the right pedestal remains illuminated red, including while both booms are lowered and while the right-hand boom opens.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A round red signal shines from a black housing on a slender pole beside the right-hand pedestal. Both arms remain lowered and the signal remains red.\n\nText: Both white-and-red arms continue to block the separate halves of the road, and the round signal above the right-hand equipment remains red.\n\nText: Both boom arms remain down until near the end of the interval, and the signal beside the right-hand pedestal stays red.\n\nText: The round signal beside the moving arm remains red throughout."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Junction Regulatory Signs and the Masking Black Board",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "During about 3.5–5.9 seconds, the sign stack becomes increasingly exposed beside the black board across the junction: a red octagonal sign reads STOP, with a blue circular sign directly below displaying white straight-ahead and left-turn arrows.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: The black board increasingly separates visually from the signs beside the small pale building. An octagonal red sign reads \"STOP\", with a blue circular sign bearing white straight-ahead and left-turn arrows directly below."
+        },
+        {
+          "id": "CP_cfa08b2cc515723642fd36e8",
+          "criterion": "During about 3.5–5.9 seconds, a red circular no-entry sign with a white horizontal bar stands across the junction farther to the right of the pale building front, distinct from the sign stack beside the left edge of the black board.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: Red circular no-entry signs with white horizontal bars stand by the building front and farther to the right.\n\nFirst frame: Red circular no-entry sign with white horizontal bar on a post to the right of the pale building and exterior staircase."
+        },
+        {
+          "id": "CP017",
+          "criterion": "At time zero, the large blank black board stands across the crosswise road in front of the pale building and partly masks the roadside sign cluster beside it, with the red octagonal sign and the blue circular sign only partly visible at the board's left edge; during about 3.5-5.9 seconds the board increasingly separates visually from those signs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.9
+          },
+          "input_basis": "First frame: Black rectangle in front of the pale building with the red octagon and blue disc clipped by its left edge.\n\nText: A large blank black rectangular board stands in front of part of the building and partly masks a cluster of roadside signs.\n\nText: The black board increasingly separates visually from the signs beside the small pale building."
+        }
+      ]
+    },
+    {
+      "id": "RB_d481218717a5e1f4",
+      "title": "Far-Side Building, Frontage Structures and Far Roadway Rail",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "The small pale building across the wider road, slightly right of the approach centre, shows a recognizable exterior stair flight beside the right side of the black board at time zero, and its rooftop railings remain recognizable above and around the board during about 3.5-5.9 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.9
+          },
+          "input_basis": "First frame: Pale building across the junction and recognizable diagonal exterior stair structure to the right of the black board.\n\nText: The building's external staircase and rooftop railings remain visible around the dark board.\n\nFirst frame: Roof edge and thin external railings of the small pale building beyond the gate."
+        },
+        {
+          "id": "CP030",
+          "criterion": "A low horizontal rail with posts runs beside the farther roadway beyond the junction, visible along the left side behind the left gate area at time zero and remaining beside the crosswise road later in the clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A low horizontal rail runs beside the farther roadway.\n\nFirst frame: Left of and beyond the gate: long low horizontal rail line with posts along the far roadway."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 3.5-8 seconds, red-and-white striped posts line the pale building's frontage across the junction, beside the exterior staircase and the sign cluster.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Red-and-white striped posts line the building frontage, and a small round convex mirror stands on a slender post nearby.\n\nText: The large black board, the \"STOP\" sign and blue direction sign, the no-entry signs, striped posts and exterior stairs remain around the pale building across the junction.\n\nFirst frame: Red-and-white striped verticals at the pale building frontage across the junction."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Crossroad Traffic, Waiting Pedestrian and Gate-Line Occlusion",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_i3_1ecf03a719d55521fe1f",
+          "criterion": "From their initial left-facing arrangement beyond the gate—the yellow black-roof crossover to the left of the silver hatchback nearer the pale building—the two cars remain stationary in their respective roadside positions throughout 0–8 seconds. The crossover's roof itself is black rather than yellow: its top above the side windows shows black above the lowered boom at time zero and when the car is fully exposed after the right arm lifts.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Yellow dark-roof crossover left of the silver hatchback along the roadway beyond the gate, both with left-facing profiles; silver car nearer the pale building. Above the boom line the crossover's roof is black over its yellow body.\n\nText: A yellow crossover-style car with a black roof stands to the left of the building, while a small silver hatchback stands closer to the building front. Both cars face left and remain stationary, with portions of the cars hidden behind the lowered arms.\n\nText: The yellow crossover with the black roof and the silver hatchback remain standing in the same roadside positions behind the booms.\n\nText: The yellow crossover with the black roof and the silver hatchback remain stationary and face left along the roadway beyond the gate.\n\nText: The rising right-hand arm briefly passes across the distant pedestrian and the building before revealing more of the crosswise roadway. The dark-clothed pedestrian remains standing beside the front of the stationary silver hatchback, and the yellow crossover with the black roof remains stationary farther left."
+        },
+        {
+          "id": "CP024",
+          "criterion": "In the opening 0–about 3.5 second section, a separate small light-coloured boxy vehicle travels right to left along the farther roadway behind the left-hand boom, continuing leftward until it is no longer separately distinguishable near the left-hand cabinet by about three seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: A separate small light-coloured vehicle with a boxy silhouette travels from right to left along the farther roadway behind the left-hand boom.\n\nText: The small light-coloured vehicle continues leftward along the farther roadway and is no longer separately distinguishable near the left-hand cabinet by about 3 seconds."
+        },
+        {
+          "id": "CP025",
+          "criterion": "By about 4.5 seconds, a distant dark-clothed pedestrian is distinguishable on the far roadside just left of the silver hatchback's front, with the upper body above the lowered boom and part of the body obscured. The pedestrian remains standing beside that car through eight seconds; during about 5.9–8 seconds the rising right boom briefly overlaps the pedestrian in the camera view before clearing.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: By about 4.5 seconds, a small distant pedestrian in dark clothing becomes distinguishable on the far side of the crosswise road, just left of the front of the silver hatchback. The upper body is visible above the lowered boom, while the arm still obscures part of the dark-clothed pedestrian.\n\nText: The dark-clothed pedestrian stays beside the silver hatchback rather than entering the recording vehicle's approach.\n\nText: The rising right-hand arm briefly passes across the distant pedestrian and the building before revealing more of the crosswise roadway. The dark-clothed pedestrian remains standing beside the front of the stationary silver hatchback, and the yellow crossover with the black roof remains stationary farther left."
+        },
+        {
+          "id": "CP034",
+          "criterion": "From time zero until the right arm lifts, the lowered boom arms pass in front of the far-side participants: portions of the parked yellow crossover and silver hatchback, and of the passing boxy vehicle behind the left arm, are hidden behind the arms.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: Both cars face left and remain stationary, with portions of the cars hidden behind the lowered arms.\n\nText: A separate small light-coloured vehicle with a boxy silhouette travels from right to left along the farther roadway behind the left-hand boom.\n\nFirst frame: Boom line crossing in front of the yellow and silver cars beyond the gate."
+        }
+      ]
+    }
+  ]
+}

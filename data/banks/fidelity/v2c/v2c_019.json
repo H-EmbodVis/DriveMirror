@@ -1,0 +1,462 @@
+{
+  "case_id": "v2c_019",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Opening Weather, Illumination, and Surface Condition",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene has bright daytime illumination, a partly cloudy sky with white and grey clouds and visible blue-sky openings, and dry bridge asphalt without standing water, snow, or ice.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use the supplied f-theta projection and its forward and backward polynomials, the 1280×720 calibration grid and principal point (641.6645415384615, 361.8692163099631), or their uniform image scaling, and the exact supplied camera_to_ego matrix. The ego origin is the rear-axle centre projected onto the road, with +X forward, +Y left, and +Z up. Apply the matrix using its stated column-vector convention for a Blender camera looking along local -Z with local +Y up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the ego vehicle and camera rig maintain consistent road-supported height and stable upright pitch and roll relative to the local bridge deck, with the rear-axle origin on the road surface, without floating or sinking. Minor braking pitch settling is permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, vehicles, police officers, pedestrians, the portable sign, red tripod markers, luggage, and bridge structures remain free of unintended visible solid-body interpenetration. Normal ground contact and intended sign-to-stand attachments are permitted; ordinary image-plane occlusion is not interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, the red city bus, instantiated distant moving traffic, police van, and stopped grey hatchback have their tires supported on the local bridge asphalt without floating above or sinking into the pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Vehicle Wheel-Motion Consistency",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "Throughout 0.0–7.958333 s, the moving red bus's wheels rotate about their axles relative to its body in the forward rolling direction consistent with travel, while the parked navy police van's wheels and rims remain non-rotating relative to its body.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Transform and Proportion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, instantiated vehicles, officers, and pedestrians maintain continuous world positions and orientations and constant physical dimensions, including rigid anatomical limb-segment lengths, without teleportation, orientation snaps, non-physical scaling, or limb telescoping during articulation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Anchoring",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, the bridge deck and railings, right-side streetlight poles, palms and flanking tree masses, and far-end/left urban buildings remain anchored in world coordinates without camera-following drift or unexplained visibility popping. Normal perspective change, occlusion, and field-of-view exits are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Bridge Road Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the roadway up to the checkpoint is a straight, continuous elevated bridge span above the lower riverside park or embankment. Its motor carriageway has exactly two parallel lanes, both serving forward traffic, with no opposing motor lane or side-road branch, ramp, fork, or intersection opening on this span.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a narrow segregated paved bicycle corridor runs at roadway level between the right motor lane and the raised right sidewalk curb and railing, with low segmented physical separator blocks.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Bridge Lane and Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, visible portions of the right-side cycle corridor have an internal broken white line. Its motor-lane-side buffer is marked by parallel continuous white lines with short diagonal or transverse white hatch marks. An identifiable bicycle stencil is not required where the native images do not resolve one.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a broken white longitudinal divider separates the two motor lanes, with ego using the lane on its left. Retain this divider where visible alongside and beyond the checkpoint.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "The visible checkpoint markings include a white bent left-pointing arrow in the left motor lane ahead of the eventual ego stopping position, clear from about 2.5 s to the end, and a white oblique left-pointing arrow in the right motor lane ahead of the police van, between the foreground officer and the hatchback, clear from about 5.0 s to the end. These arrows do not establish an intersection or a side-road opening on the bridge span.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Bridge Railings and Pedestrian Promenade",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, continuous pale open tubular railings bound the left edge and the roadway side of the right pedestrian area. The left railing stands on a raised concrete curb; substantial horizontal tubes, slimmer horizontal members and inclined supports give the bridge its open boundary structure.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a pedestrian walkway runs along the right side outside the road-side railing and cycle strip. It is physically segregated from motor traffic, with a continuous pale railing containing closely spaced vertical pickets visible along the pedestrian area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Bridge Streetscape and Riverside Setting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, tall pale multi-arm streetlight poles form a receding longitudinal row along the right bridge edge. In the 0.0–4.5 s arm-detail scope, both upper luminaire arms extend inward toward the roadway, while the lower mid-shaft arm extends outward over the pedestrian side.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a longitudinal row of tall palms with slender trunks and recognizable frond crowns stands beyond the right bridge railing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, multi-story urban building massing is present at the far end of the bridge and rises above the trees on the left skyline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a low flat-roofed riverside building or wall structure with dark rectangular facade openings and a rooftop railing lies immediately outside and below the left bridge parapet.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Portable Police Checkpoint Sign",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "From 0.0–3.75 s, a portable police checkpoint sign on folding legs stands in the right motor lane directly behind the police van's rear doors, facing upstream toward approaching traffic. During the legible 2.0–3.75 s interval, its pale square or rectangular board bears a red circular border divided by a dark horizontal bar, with readable 'ALTO' above the bar and 'POLICIA' below.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Checkpoint Tripod Channelization",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S1",
+          "criterion": "The checkpoint uses small red three-legged markers with upright stems. During the opening approach (0.0–3.25 s), three upstream markers form a diagonal taper across the right motor lane toward the divider and the portable sign behind the van. In the later views (5.75–7.958333 s), four downstream markers extend along the divider-side boundary of the right-lane inspection area, from near the foreground officer to beyond the hatchback, leaving the left lane as the approach passage. These are counts of each physical section, not a requirement that every marker stay visible after ego passes it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Checkpoint Vehicles",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, a large high-roof dark navy police van is stopped in the right motor lane, facing downstream with traffic and with its rear doors oriented upstream. It stays fixed relative to the road, sign and bridge railing as ego approaches along its left side. In the available rear and left-side views during about 2.0–6.0 s, both surfaces show white POLICIA/POLICÍA lettering, and the left side near the front has red–yellow–red diagonal bands; the two lettering surfaces need not be simultaneously visible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S1",
+          "criterion": "A dark grey passenger hatchback/car with its rear liftgate raised is stopped ahead of the police van in the right motor lane, facing downstream. It is largely obscured by the van during the opening approach; as ego advances along the left lane during roughly 3.0–6.0 s, its rear and open hatch emerge past the van left side. In its visible period, approximately 3.25–7.958333 s, it remains fixed relative to the inspection area and road. This reveal is a changing line of sight to the same stopped car, not a moving vehicle entering the left lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Police Van Emergency Lighting",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "D2",
+          "criterion": "The police van's blue emergency-light system includes rear-facing warning lamps high on the rear body near the roofline, visible during 0.0–3.75 s, with a blue illuminated appearance in the visible upper-rear units during 0.0–3.958333 s. During 5.75–7.958333 s, an active blue rectangular side-facing warning lamp is visible on the exterior front-left fender immediately behind the black grille guard.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Bridge Traffic Flow and Ego Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S1",
+          "criterion": "The downstream traffic includes a red city bus throughout 0.0–7.958333 s. In the later approach views, an orange box-shaped van/utility vehicle is distinguishable near the bridge far end from about 3.5 s, and a small white/light passenger car from about 5.0 s. They appear farther toward the bridge end and to the image left of the bus, with the bus the nearer prominent vehicle. Preserve these distinct vehicles without imposing an exact mutual depth order or individual lane assignment on the two small distant vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, no intervening motor vehicle occupies the left-lane corridor from the ego front past the police van, officers, and hatchback to the downstream through-traffic beyond the inspection zone.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "D1",
+          "criterion": "Throughout the approach, ego advances within the left motor lane alongside the right-lane checkpoint without changing into the right lane. It slows in the latter part of the approach and comes to a stop around 6.5–7.0 s, abreast of the police van front cab and before the foreground officer and left-lane arrow. The final view remains substantially stationary through 7.958333 s; small camera settling is allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the red city bus moves continuously forward toward the far end of the bridge without stopping or reversing, including after the ego stops, while remaining wholly within the left motor lane without straddling or drifting across the broken divider.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Checkpoint Personnel and Inspection Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "S1",
+          "criterion": "From about 2.5 s to the end, the lane-divider-side checkpoint group consists of exactly two uniformed roadway officers: the foreground officer beside the police van front-left and a second officer near the grey car rear on the lane-divider side. Their torsos generally face upstream toward ego during the approach and raised-palm phase, about 3.25–7.0 s. This count excludes the inspection officer and civilian on the grey car's right/curbside; partial occlusion does not change the group count.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "As the inspection area becomes visible around 4.0 s and through 7.958333 s, two people remain near the grey car on its right/curbside: a dark-uniformed officer and a civilian wearing a dark shirt and knee-length shorts. They stay within the small inspection area near the open rear hatch, with local posture changes or small movements allowed, and do not cross into the open left motor lane. The video does not establish that the civilian was driving.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "In the visible inspection area from about 4.0 s to 7.958333 s, dark luggage including at least one upright or tilted suitcase/bag rests on the pavement near the grey car open rear hatch, to the car right/curbside and beside the curbside people. No exact alignment with the rear wheel or bumper is required.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D3",
+          "criterion": "During the approach, the foreground officer brings his right forearm and open palm up toward ego, reaching a clear stop-signal pose by about 4.0 s. He holds the palm below cap height through about 6.8 s as ego slows and settles to a stop, then lowers the arm during roughly 6.9–7.4 s and keeps it down for the rest of the clip. The earlier hand position may be bent near the torso; no rigid arm-down pose through 3.6 s is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D3",
+          "criterion": "Throughout the clip, the foreground officer stays near his post beside the van and lane divider, without crossing the open left lane. In the final portion, around 7.3–7.958333 s, he turns his head/upper body and shifts slightly toward the van, to his left and image right. His lower legs are partly hidden by the ego hood, so a precise step pattern or foot placement is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D3",
+          "criterion": "From about 3.5 s to the end, the roadway officer near the grey car rear on the lane-divider side stays near his checkpoint post rather than walking across the open left lane. In the later clear views he holds a hand near his upper chest, shoulder or face. Small posture changes are allowed; a particular radio device or radio operation is not required.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Right-Promenade Pedestrians",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S1",
+          "criterion": "During the opening approach (0.0–2.5 s), several pedestrians are visible on the segregated right promenade beyond the bridge railing. At 0.0 s the interval between the foreground right lamppost and the next pole ahead includes two light-topped pedestrians and a darker-clothed pedestrian nearer the foreground pole. Do not restrict that interval or the whole promenade to exactly two people.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D3",
+          "criterion": "Throughout the clip, the visible promenade pedestrians stay behind the right bridge railing and their observed walking follows the walkway; no pedestrian climbs over the railing or enters the motor carriageway. Movement along the walkway is also visible in the final ego hold. No exact walking speed, shared direction or requirement that every person walk continuously is imposed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

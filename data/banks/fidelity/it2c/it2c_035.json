@@ -1,0 +1,375 @@
+{
+  "case_id": "it2c_035",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Across the whole clip (0-8 s), including the straight creep to about 2.5 seconds and the stationary hold afterwards, the ego viewpoint stays at a car-consistent height above the local road surface with a level, road-consistent attitude, without evident floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle creeps straight ahead at walking pace towards a wet urban junction, keeping in the approach lane to the right of the double yellow centre line.\n\nText: From about 2.5 to about 4.4 seconds, the recording vehicle remains stationary just before the crossing, facing straight through the junction and leaving the intersecting roadway clear.\n\nText: From about 4.4 to 8 seconds, the recording vehicle stays stationary in the same approach lane, without moving into the crossing or beginning a turn."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, normal support, holding or riding, intended component connections or assembly, and ordinary image-space occlusion do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish any source-supported collision event from a modeling error in which solid bodies persistently pass through one another.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every eligible normal-travel phase, all applicable non-ego vehicles and two-wheelers maintain wheel support on the corresponding local road surface, including slopes, without evident floating or sinking. Stopped phases are outside this travel check; ego support belongs only to B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark car farther ahead continues straight away from the recording vehicle, leaving narrow red reflections behind the rear lamps.\n\nText: The dark car ahead continues receding along the palm-lined road, while an approaching dark car becomes easier to distinguish behind the bright opposing headlights.\n\nText: The dark car ahead becomes smaller farther along the straight continuation.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout the clip, the ego rig and applicable moving participants maintain continuous world position, heading and physical scale, including across occlusion, without unsupported teleportation, pose jumps or sudden rescaling; a genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery stays fixed in world coordinates, with camera-consistent apparent motion and no unexplained visibility toggles or movement of the world to imitate ego motion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Connections and Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the approach retains one visible travel lane in each direction and connects at road level to the narrow two-way straight continuation and the left-hand branch, with the rounded near-left pavement corner bounding rather than replacing the opposing roadway corridor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Exposed foreground road on both sides of the yellow divider, rounded near-left kerb, left branch behind the waiting corner and central straight continuation.\n\nText: The approach has one visible travel lane in each direction.\n\nText: The crossing road runs left and right, and a narrow two-way roadway continues straight into the distance between palm-lined pavements."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time 0, the right-hand branch opens from the junction into the paved emergency-vehicle area at road level. The rounded near-right pavement corner bounds this opening; a continuous raised pavement or kerb must not cut across its mouth.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Centre-right wet opening leading toward the stopped SUVs, behind the near-right rounded red kerb and left of the foreground palm.\n\nText: The right-hand branch opens into a paved area beneath more trees and lamps."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Crossing, Centre-line and Corner Traffic-control Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "Two parallel continuous white transverse lines outline the crossing across the ego approach between its kerb or gutter edges, and the two solid yellow centre lines terminate at the crossing's ego-near white boundary rather than continuing through it; the crossing lines and the centre-line termination keep this arrangement through the stationary hold to 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Ego-approach crossing lines and the double yellow centre line in the foreground road.\n\nText: Two parallel white transverse lines mark the crossing immediately ahead.\n\nText: The two marked crossings and the octagonal corner signs retain the same positions around the waiting recording vehicle, with the near-right stop sign still partly outside the view."
+        },
+        {
+          "id": "CP012",
+          "criterion": "A separate crossing outlined by two parallel white lines spans the left-hand branch from the rounded near-left corner to the opposite-left pavement at time 0, and this crossing keeps the same span and position across the left-hand branch through the stationary hold to 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Left-branch crossing between the rounded near-left corner and the opposite-left pavement.\n\nText: A second crossing, also outlined by two parallel white lines, spans the left-hand branch between the rounded near-left corner and the opposite-left pavement.\n\nText: The second pair of white crossing lines remains visible across the left-hand branch, leading towards the opposite-left trio and the pale roadside cabinet."
+        },
+        {
+          "id": "CP_i3_54d5944a7741fd98aaa9",
+          "criterion": "At time 0, a red octagonal sign with readable white STOP lettering faces the ego approach beside the near-right palm, mounted in front of its pole so that the pole does not cross the sign's red face or lettering. Additional octagonal signs appear from behind or obliquely at the near-left, opposite-left and far-right corners, with a pale rectangular plate mounted below the opposite-left octagonal sign; the additional signs' wording is not prescribed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-right STOP sign beside the thick palm and the octagonal sign backs at the other corners, including the plate under the opposite-left octagon.\n\nText: A red octagonal sign reading \"STOP\" faces the recording vehicle beside a thick palm trunk at the near-right corner.\n\nText: A pale rectangular plate is mounted below the opposite-left octagonal sign.\n\nFirst frame: The near-right STOP sign's red face and white lettering are unobstructed; its pale supporting pole is visible only below the octagonal plate.\n\nText: The shorter leading yellow-jacketed pedestrian passes close beside the stop-sign pole and leaves through the right edge first."
+        },
+        {
+          "id": "CP_5178f1807c64ffbbd8e00d33",
+          "criterion": "At time 0, red paint follows the near-right kerb and the opposite-left pavement edge. The painted strips follow the physical pavement boundaries beside the junction rather than appearing as detached marks in the roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Rounded kerbs project into both sides of the junction, and red paint follows the right kerb and the opposite-left pavement.\n\nFirst frame: Red edge along the opposite-left pavement below the landscaping and waiting trio.\n\nFirst frame: Red near-right kerb running beside the passing yellow-jacketed pedestrians."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Junction Roadside Scenery and Street Furniture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time 0, a tan multi-storey building occupies the opposite-left corner and is partly screened by trees; palms frame the straight continuation, while a thick near-right palm forms a substantial foreground obstruction beside the STOP sign.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Tree-screened tan building in the upper-left/middle-left background; palms flanking the central continuation; dominant right foreground palm behind the STOP sign."
+        },
+        {
+          "id": "CP036",
+          "criterion": "Throughout 0-8 s the tan multi-storey building at the opposite-left corner shows an arched opening in its road-facing ground floor, beside the rectangular ground-floor windows.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Ground floor of the tan building left of the pale roadside cabinet, where the arched opening sits in the first frame.\n\nText: A tan multi-storey building occupies the opposite-left corner, with a shallow hipped roof, overhanging eaves, dark upper-storey openings that may be recessed balconies, an arched ground-level opening and several bright rectangular windows."
+        },
+        {
+          "id": "CP_2a734d1570b51b9bf00ee717",
+          "criterion": "Throughout 0-8 s the tan multi-storey building at the opposite-left corner keeps its shallow hipped roof with overhanging eaves, showing a sloping dark roof surface above the top-floor windows of its road-facing facades.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Building top above the top-floor windows of the road-facing facades at the opposite-left corner.\n\nText: A tan multi-storey building occupies the opposite-left corner, with a shallow hipped roof, overhanging eaves, dark upper-storey openings that may be recessed balconies, an arched ground-level opening and several bright rectangular windows."
+        },
+        {
+          "id": "CP033",
+          "criterion": "Decorative dark lamp posts carrying paired white lanterns line the pavements around the junction and continue in a row along the straight continuation; they function as ordinary street lighting and are not traffic control devices.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Paired-lantern lamp posts on both pavements (near-left pair, opposite-left pair, right pair) receding in a row down the straight continuation\n\nText: Decorative black lamp posts with paired white lanterns line the pavements and continue along the straight road.\n\nText: The paired lanterns illuminate the wet pavement, red kerbs, planting beds and tree trunks around the hipped-roof building."
+        },
+        {
+          "id": "CP_i3_be73a5199c9978463275",
+          "criterion": "At time 0, the lit white lanterns of a further street lamp are visible just left of the near-right STOP sign, at about the height of the sign's lower edge and above the rear of the farther-right emergency SUV, separate from the taller lamp post near the SUV closer to the central roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Just left of the near-right STOP sign, level with the sign's lower edge, a bright white street-lamp head stands above the farther-right SUV, in front of the dark trees of the right-hand paved area.\n\nText: The right-hand branch opens into a paved area beneath more trees and lamps.\n\nText: Decorative black lamp posts with paired white lanterns line the pavements and continue along the straight road."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego and Other Vehicle Routes at the Junction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "From 0 to about 2.5 seconds, the ego creeps straight at walking pace to the right of the double yellow centre line, slows from about 2 seconds and stops just before the approach crossing at about 2.5 seconds. It then remains there, facing straight through the junction, until 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle creeps straight ahead at walking pace towards a wet urban junction, keeping in the approach lane to the right of the double yellow centre line.\n\nText: The recording vehicle gradually slows from about 2 seconds and comes to a stop just before the crossing at about 2.5 seconds, without turning or entering the intersecting roadway.\n\nText: From about 2.5 to about 4.4 seconds, the recording vehicle remains stationary just before the crossing, facing straight through the junction and leaving the intersecting roadway clear.\n\nText: From about 4.4 to 8 seconds, the recording vehicle stays stationary in the same approach lane, without moving into the crossing or beginning a turn."
+        },
+        {
+          "id": "CP018",
+          "criterion": "The initially left-pointing white sedan moves slowly into the left-hand branch. It is progressively obscured by the near-left waiting people during about 2.5–4.4 seconds, reappears through their left-end gap from about 4.4 seconds while turning away, shows its receding rear more clearly around 5 seconds, and is hidden behind the leftmost people by about 6 seconds for the remainder.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white sedan already crossing the left side of the junction travels slowly leftward towards the left-hand branch, with the front pointing left and red rear lamps visible.\n\nText: The white sedan continues slowly leftward through the left-hand branch and passes behind the near-left yellow-and-dark-jacketed pedestrian and the dark-coated near-left group. The standing pedestrians progressively obscure the white body and rear lamps; the white sedan has not yet finished travelling away along the branch.\n\nText: The white sedan becomes visible again through a gap at the left end of the near-left group from about 4.4 seconds, still moving slowly leftward and turning away along the left-hand branch. The white sedan's rear, red tail lamps and pale rear plate become clearer through the gap around 5 seconds, then grow smaller as the white sedan moves farther away. The white sedan becomes hidden behind the leftmost pedestrians near the left border by about 6 seconds and is no longer visible for the remainder of the interval."
+        },
+        {
+          "id": "CP019",
+          "criterion": "The dark car ahead continues straight away along the road beyond the junction throughout the clip, becoming farther away and smaller during the later stationary-ego interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark car farther ahead continues straight away from the recording vehicle, leaving narrow red reflections behind the rear lamps.\n\nText: The dark car ahead continues receding along the palm-lined road, while an approaching dark car becomes easier to distinguish behind the bright opposing headlights.\n\nText: The dark car ahead becomes smaller farther along the straight continuation."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Headlight-bearing opposing traffic approaches on the left, opposing side of the straight continuation. The approaching dark car becomes easier to distinguish during about 2.5–4.4 seconds and advances toward the junction during about 4.4–8 seconds without passing the ego vehicle by the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Opposing headlights approach along the left side of the distant continuation.\n\nText: The dark car ahead continues receding along the palm-lined road, while an approaching dark car becomes easier to distinguish behind the bright opposing headlights.\n\nText: The oncoming dark car advances towards the junction on the opposite side, with bright white headlight reflections extending down the wet road, but the approaching dark car has not passed the recording vehicle by the end."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Emergency-area Configuration, Hold and Warning Lights",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "Orange-yellow cordon tape spans the right-hand opening and continues between pavement posts throughout 0-8 seconds, passing in front of the stopped SUVs and behind the pedestrians settled at the near-right corner. At time 0 two dark emergency SUVs face rearward toward the ego vehicle in this area, one nearer the straight roadway and the farther-right one behind the tape.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Cordon tape across the right-hand opening and the two rear-facing emergency SUVs.\n\nText: Orange-yellow cordon tape spans the right-hand opening and continues between posts farther along the pavement.\n\nText: The orange-yellow tape stays stretched behind the pair, and the rear-facing dark SUVs remain in the same positions."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The two dark emergency SUVs beyond the right corner remain stopped in their roadside positions throughout 0–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two dark emergency SUVs remain stopped beyond the right corner with the rears facing the recording vehicle, one nearer the central roadway and one farther right behind the tape.\n\nText: The two dark SUVs remain stopped beyond the corner, and red, blue and amber flashes intermittently obscure clothing and faces.\n\nText: The orange-yellow tape stays stretched behind the pair, and the rear-facing dark SUVs remain in the same positions."
+        },
+        {
+          "id": "CP022",
+          "criterion": "Throughout 0–8 seconds, blue, red and amber emergency lights around the stopped SUVs flash in alternating bursts, changing the coloured illumination on nearby wet paving and roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Blue, red and amber lights flash in alternating bursts around the two dark SUVs, repeatedly colouring the wet paving, the gutter and the roadway.\n\nText: The two dark SUVs remain stopped beyond the corner, and red, blue and amber flashes intermittently obscure clothing and faces.\n\nText: Steady streetlights and alternating emergency flashes continue reflecting across the standing water, and the recording vehicle remains stopped at the end."
+        },
+        {
+          "id": "CP_i3_35172e1927d96d1f8f06",
+          "criterion": "At time 0, part of a further dark vehicle's side is visible just to the right of the thick near-right palm trunk, beyond the corner; it is a separate vehicle, not one of the emergency SUVs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The side and a wheel of a further dark vehicle are partly visible beyond the right palm.\n\nFirst frame: Immediately right of the thick near-right palm trunk, at about the height of the cordon tape, the dark side of a vehicle with a wheel shows beyond the corner, separate from the rear-facing emergency SUVs farther left."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Right-pavement Passage and Settling",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "Two nearby yellow-and-dark-jacketed pedestrians walk toward the ego along the right pavement. The shorter leader passes close to the STOP pole and exits right first during the initial creep; the taller follower passes between ego and the palm and clears the right edge shortly after the stop at about 2.5 seconds. Their route stays at the pavement edge rather than crossing the ego path.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: Two nearby pedestrians in bright yellow jackets with dark lower panels, reflective bands and shoulder patches walk towards the recording vehicle along the right pavement.\n\nText: The shorter leading yellow-jacketed pedestrian passes close beside the stop-sign pole and leaves through the right edge first. The taller yellow-jacketed pedestrian follows with hands held low near the jacket pockets, passing between the recording vehicle and the palm and approaching the right edge as the recording vehicle stops.\n\nText: The passing pedestrians stay at the pavement edge rather than crossing in front of the hood.\n\nText: The taller yellow-jacketed pedestrian clears the extreme right edge shortly after the recording vehicle stops.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The dark-jacketed pedestrian in pale grey trousers follows the passing pair more slowly along the red kerb, reaches and settles at the near-right corner during about 2.5-4.4 seconds, and turns toward the adjacent yellow-and-dark-jacketed person and the cordoned area. During about 4.4-8 seconds the two wait close together beside the red kerb on the camera side of the tape with only small head or stance shifts rather than walking into the road; where the figures are readable, the dark-jacketed person presents more of the back and the yellow-jacketed person stands slightly to that person's left in the ego view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian in a dark jacket and pale grey trousers walks more slowly along the red kerb behind the yellow-jacketed pair, while a farther dark-clothed pedestrian remains near the streetlamp and the SUV closer to the central roadway.\n\nText: The pedestrian in the dark jacket and pale grey trousers reaches the near-right corner, slows and settles beside the red kerb.\n\nText: The dark-jacketed pedestrian turns slightly towards the adjacent yellow-jacketed pedestrian and the cordoned area, presenting more of the back to the recording vehicle. Both nearby pedestrians remain on the camera side of the tape.\n\nText: The near-right dark-jacketed pedestrian and the adjacent yellow-and-dark-jacketed pedestrian stand close together beside the red kerb, making small head turns and shifts of stance rather than walking into the road. The dark-jacketed pedestrian remains mostly back-on to the recording vehicle, with pale grey trouser legs visible against the wet pavement. The nearby yellow-jacketed pedestrian stands slightly to the left of the dark-jacketed pedestrian, partly overlapping the flashing lights. The orange-yellow tape stays stretched behind the pair, and the rear-facing dark SUVs remain in the same positions."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Near-left Corner Waiting Pedestrians",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "The near-left yellow-and-dark-jacketed pedestrian initially faces the junction, with dark-coated people farther left and, during 0–about 2.5 seconds, a red-clad person partly hidden behind the yellow-jacketed person. The yellow-jacketed person and farther-back dark-coated group continue waiting beside the rounded corner, back from the crossings, through 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: At the near-left corner, a yellow-and-dark-jacketed pedestrian with a pale-looking head stands facing the junction; the blur does not clearly distinguish pale headwear from an uncovered head. Several dark-coated pedestrians wait farther left beside the sign pole, while a nearer dark-coated pedestrian holding a small pale bag stands close to the left edge. A red-clad pedestrian is partly hidden behind the near-left yellow-and-dark-jacketed pedestrian.\n\nText: Across the junction, the near-left yellow-and-dark-jacketed pedestrian, the dark-coated near-left group and the three pedestrians beside the tan building continue standing back from the crossings.\n\nText: The near-left yellow-and-dark-jacketed pedestrian and the dark-coated group farther back remain beside the rounded kerb and the low pale curved object."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During about 4.4-8 seconds, the nearer dark-coated pedestrian carrying a small pale bag takes small leftward steps along the near-left pavement edge and stays out of both crossings.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the left, the nearer dark-coated pedestrian with the pale bag makes small leftward steps along the pavement and becomes partly cut off at the extreme left, without entering either crossing."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Standing Groups That Stay Back from the Roadway",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "criterion": "The opposite-left trio, identified by pink clothing, a pale grey hooded top with blue shorts, and a dark top with dark shorts, waits together on the pavement back from the left-hand crossing throughout the clip. Its initial location is beside the landscaping; during about 4.4–8 seconds it continues waiting beside the planting bed and pale roadside cabinet.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the opposite-left pavement, three pedestrians stand together beside the landscaping: a pedestrian in pink clothing, a pedestrian in a pale grey hooded top and blue shorts, and a pedestrian in a dark top with a pale chest patch and dark shorts. The opposite-left trio stays back from the left-hand crossing.\n\nText: Across the junction, the near-left yellow-and-dark-jacketed pedestrian, the dark-coated near-left group and the three pedestrians beside the tan building continue standing back from the crossings.\n\nText: The opposite-left trio continues waiting beside the planting bed and pale roadside cabinet beyond the left-hand crossing."
+        },
+        {
+          "id": "CP029",
+          "criterion": "The group at the right kerb of the straight continuation stays near that corner with the open blue-and-yellow-green umbrella and the pale scooter-like vehicle through 0–8 seconds. The vehicle is partly concealed by surrounding people during 0–about 4.4 seconds; continued concealment is not required during about 4.4–8 seconds. During 0–about 2.5 seconds, dark-clothed people stand immediately left of the umbrella, including the light-blue-trousered person beside the scooter-like vehicle. During about 4.4–8 seconds, that person remains beside the vehicle and the tan-coated person remains next to the umbrella.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther ahead on the right side of the straight road, several pedestrians gather beside the kerb. A yellow-and-dark-clothed pedestrian stands beneath an open umbrella with blue and yellow-green panels beside a tan-coated pedestrian. Dark-clothed pedestrians stand immediately to the left of the umbrella, including a pedestrian in light blue trousers beside a small pale scooter-like vehicle with a red rear light. The surrounding pedestrians partly hide the pale scooter-like vehicle.\n\nText: The blue-and-yellow-green umbrella remains open above the centre-right group, beside the partly obscured pale scooter-like vehicle.\n\nText: The central kerbside pedestrians, the open blue-and-yellow-green umbrella and the pale scooter-like vehicle remain near the same corner, with no clear crossing into the recording vehicle's lane. The dark-jacketed pedestrian in light blue trousers stays beside the pale scooter-like vehicle, and the tan-coated pedestrian remains next to the umbrella."
+        },
+        {
+          "id": "CP035",
+          "criterion": "Throughout 0-8 s the pedestrians in the right-hand emergency area stay behind the orange-yellow cordon tape, including the dark-clothed pedestrian near the lamp post beside the SUV nearer the central roadway and the people near the farther-right SUV; they are partly hidden at times by the SUVs, palm trunk or glare, and none of them enters the roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Standing dark figures beyond the tape near the right lamp post and right of the palm trunk, behind the cordon\n\nText: Several mostly dark-clothed pedestrians stand behind the cordon near the farther-right SUV, partly hidden by the vehicle and tree trunk.\n\nText: A pedestrian in a dark jacket and pale grey trousers walks more slowly along the red kerb behind the yellow-jacketed pair, while a farther dark-clothed pedestrian remains near the streetlamp and the SUV closer to the central roadway.\n\nText: The farther-right pedestrians continue standing behind the cordon, intermittently obscured by the SUVs, palm trunk and glare."
+        }
+      ]
+    }
+  ]
+}

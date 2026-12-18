@@ -1,0 +1,384 @@
+{
+  "case_id": "nuscenes_it2c_020",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8 second road travel, the ego rig's rear-axle origin remains on its supporting local road surface and its attitude is road-consistent, without unsupported floating, sinking or overturning. This does not require a constant world height or globally level road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle on the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.9 seconds, the recording vehicle travels at a slow speed towards a broad junction on a straight, tree-lined road, passing along the right side of a pale green bus occupying a yellow-outlined roadside bay on the left.\n\nText: Forward travel persists throughout the reduced-speed approach; the recording vehicle does not stop.\n\nText: From about 5.8 to 8 seconds, the recording vehicle gradually picks up speed while remaining slow and continues through the junction behind the red-orange-clad motorcyclist."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and environmental structures remain free of obvious unintended solid-body interpenetration, both between entities and between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Vehicle-to-road support is assessed by B03 and B05.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During source-supported normal travel within about 2.9–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including any slope, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the motorcycle rolls across the angular marking, the recording vehicle keeps advancing at the reduced slow speed rather than waiting.\n\nText: The red-and-black motorcycle completes the left turn near the start of the interval, straightens into the left-hand lane, and accelerates away beneath the trees.\n\nText: The oncoming dark motorcycle advances on the opposite side of the white centre line, close to the right kerb.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, applicable moving participants maintain continuous world position, orientation and physical scale, including coherent continuation across occlusion, without unsupported teleportation, pose jumps or sudden scaling. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Take the ego motion and the events from the text, and the objects' sizes and positions from the text and the first frame."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates. Image motion and visibility changes result from camera motion and ordinary occlusion, not scenery following the camera, drifting or toggling unexplainedly.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Carriageway Layout, Access and Crossing Absence",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the straight avenue has one broad through lane in each direction: the left lane leads toward the junction and the right lane serves opposing traffic. The left roadside bus bay is separate from these through lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground avenue on both sides of the white centre line, with the bus in a separate left-edge bay.\n\nText: The road carries traffic in both directions, with one broad lane each way separated by a continuous white centre line."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero, the broad at-grade junction connects the continuing avenue to a paved side road on the left and an opposite open entrance beside the white building on the right. The road mouths connect to the avenue rather than being sealed by kerbs or planting.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Middle-frame junction: paved opening beyond the bus on the left, straight continuation between tree rows, and right opening beside the curved-arm streetlamp.\n\nText: A paved side road opens to the left around a planted corner, and an entrance opens opposite on the right beside the white building."
+        },
+        {
+          "id": "CP028",
+          "criterion": "Throughout 0-8 seconds the broad junction carries no zebra or other pedestrian-crossing stripes across the recording vehicle's path: no crossing band appears across the through lanes at any time.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The junction remains broad and sunlit, with no zebra crossing across the recording vehicle's path.\n\nFirst frame: Junction pavement across both through lanes shows no crossing stripes."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Road Markings and Pavement Delineation",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "From time zero through about 8 seconds, one continuous solid white centre line separates the two directions of the avenue, running unbroken along the travelled stretch beneath alternating sunlight and tree shade.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: The continuous white centre line from the bottom edge of the frame to the junction, and its continuation down the avenue.\n\nText: The road carries traffic in both directions, with one broad lane each way separated by a continuous white centre line.\n\nText: The white centre line continues down the main road beneath alternating sun and shade."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At time zero, the left bus bay's yellow longitudinal outline connects to a transverse front boundary before the junction, closing the bay toward the left kerb rather than continuing forward as a through-lane boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Yellow line beside the bus, turning across the bay toward the left kerb ahead of the bus."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 2.9–5.8 seconds, the angular white pavement marking belongs to the left side-road mouth from which the red-and-black motorcycle emerges, not to the avenue's opposing lane.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: The red-orange-clad motorcyclist passes behind the slender mirror pole and emerges unobstructed beside the angular white side-road marking.\n\nText: The angular white marking at the left entrance and the black and white corner kerb grow larger and move lower in the view as the recording vehicle keeps approaching."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 2.9-5.8 seconds the left side-road mouth is paved in darker asphalt than the main roadway, and a diagonal seam separates the darker side-road surface from the paler main carriageway at the mouth.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A diagonal seam separates the darker side-road asphalt from the paler main roadway."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Roadside Enclosure, Planting and Pedestrian-Space Boundaries",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero, black-and-white kerbs bound planted verges and rounded junction corners. Mature trees on both sides frame the continuing avenue, with white building frontages behind the trees rather than occupying the road space.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Both roadside tree rows and white buildings, with the foreground right planted verge and curved black-and-white junction kerbs."
+        },
+        {
+          "id": "CP_9fed91e532e1ef460be44399",
+          "criterion": "During the opening approach from 0 to about 2.9 seconds, slender palms with recognizable palm crowns stand beside the white left-side building behind the avenue trees.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.9
+          },
+          "input_basis": "Text: White buildings with long dark horizontal window bands stand behind the trees on both sides, with slender palms beside the left building.\n\nFirst frame: Slender palms visible beside the white building on the left behind the near avenue trees."
+        },
+        {
+          "id": "CP_e3b3bfcf8fc85dcadf59a1be",
+          "criterion": "During the middle junction approach, about 2.9–5.8 seconds, the increasingly exposed left building frontage includes a low railing alongside the narrow paved path and landscaping, visible between the tree trunks.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: The left building becomes more exposed between the trunks, revealing long horizontal dark window strips, a low railing, and a narrow paved path beside the landscaping."
+        },
+        {
+          "id": "CP_218b4a9ad104de023e1faf9d",
+          "criterion": "During the opening approach (0 to about 2.9 seconds), a railing-bounded raised pale paved pedestrian access is at least partly visible beyond the right-side planting beside the blue rectangular panel: metal handrails border the raised pale paving even where trunks or shrubs screen parts of it. Full resolution of every rail at t0 is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.9
+          },
+          "input_basis": "Text: A blue rectangular panel and metal handrails beside a raised pale paved area are partly visible beyond the right-side planting.\n\nFirst frame: Handrails and pale raised pedestrian access partly visible beyond the right planting, next to the blue panel."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 2.9-5.8 seconds, the far-left junction corner keeps its rounded planted shape with the painted black-and-white kerb curving around thick tree trunks and reddish groundcover before continuing down the avenue, and a slim signpost with a small panel stands near that corner outside the carriageway.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A slim signpost stands near the far-left corner, where the painted kerb curves around thick tree trunks and reddish groundcover before continuing down the avenue."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Roadside Fixtures, Signs and Signal-Control Absence",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_7773967039c86ae7b0cb9dae",
+          "criterion": "Whenever the round roadside mirror on its slender pole is unobstructed during the opening approach (about 1-3 seconds, after the bus no longer blocks it), it faces across the left-side approach and keeps a narrow oblique oval profile to the recording vehicle instead of turning into a broad near-frontal disc. Occlusion by the bus during about the first second is not a failure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.9
+          },
+          "input_basis": "Text: A round roadside mirror on a slender pole faces across the left-side approach, appearing narrow and oval from the oblique viewing direction.\n\nFirst frame: Native 1280×720 I0: narrow oblique mirror head and slender pole immediately beyond the bus at the left junction approach."
+        },
+        {
+          "id": "CP_aca8f13ed3c8a2db02b096ab",
+          "criterion": "At time zero, the diamond-shaped sign among the right-side planting presents its blue back obliquely to the recording vehicle, retaining the visibly narrow profile of the sign board in the initial view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: On the right, low green shrubs and reddish groundcover surround a large tree, the blue back of a diamond-shaped sign, and a tall grey streetlamp with a curved arm.\n\nFirst frame: Native initial right-side diamond sign, including its narrow oblique blue board and support pole among the planting."
+        },
+        {
+          "id": "CP029",
+          "criterion": "The junction has no traffic signal: no signal head or illuminated lamp colour appears at the junction during 0-8 seconds; the tall grey pole on the right beside the planting is an ordinary streetlamp with a curved arm over the roadway, functionally separate from traffic control.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: no illuminated traffic signal is visible at the junction\n\nText: a tall grey streetlamp with a curved arm\n\nFirst frame: Right side: tall grey curved-arm streetlamp over the roadway; no signal head anywhere in the junction."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During about 5.8-8 seconds, the right roadside among the trees carries the late-phase fixture set: small white roadside sign panels, a larger blue-green rectangular sign and a short red upright fixture, all standing on the planted verge beside the right kerb rather than in the carriageway.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: Small white roadside signs, a larger blue-green rectangular sign, narrow poles, and a short red upright fixture stand among the trees on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Red-and-Black Motorcycle: Assembly, Turn Route and Ego Following",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "When visible during its emergence in about 2.9-5.8 seconds, the red-and-black motorcycle carries exactly one rider, seated with both arms directed towards the handlebars, wearing a light silver helmet, a rust-red or orange short-sleeved top and grey trousers, with a large black storage box mounted behind the seat.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: The motorcycle has red front bodywork, dark side panels, a silver exhaust, and a large black storage box behind the seat. The single rider wears a light silver helmet, a rust-red or orange short-sleeved top, and grey trousers.\n\nText: The large black storage box remains prominent above the rear wheel.\n\nText: The rider remains seated with both arms extended towards the handlebars."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During about 2.9-5.8 seconds, the red-and-black motorcycle emerges from the left side road in side view, passes behind the mirror pole, crosses the angular white marking while staying on connected paved surface around (not over) the raised planted corner, curves left into the left through lane without crossing the centre line, and during about 5.8-8 seconds completes the turn, straightens into the left-hand lane and accelerates away beneath the trees.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The red-and-black motorcycle initially presents a side view and moves from left to right along the side-road mouth.\n\nText: The red-orange-clad motorcyclist passes behind the slender mirror pole and emerges unobstructed beside the angular white side-road marking.\n\nText: The red-and-black motorcycle enters the left-hand through lane without crossing the centre line into the opposing lane or continuing across to the right-hand entrance.\n\nText: The red-and-black motorcycle completes the left turn near the start of the interval, straightens into the left-hand lane, and accelerates away beneath the trees.\n\nText: The red-orange-clad motorcyclist begins a left turn into the avenue a short distance ahead of the moving recording vehicle."
+        },
+        {
+          "id": "CP024",
+          "criterion": "While the red-and-black motorcycle turns during about 2.9–5.8 seconds, the recording vehicle leaves room and follows behind it. During about 5.8–8 seconds, the motorcycle accelerates away near the middle of the left lane and their longitudinal gap opens.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle's easing-off leaves space for the motorcycle to turn ahead, and the recording vehicle begins following the curving motorcycle while still correcting the leftward heading.\n\nText: The red-and-black motorcycle completes the left turn near the start of the interval, straightens into the left-hand lane, and accelerates away beneath the trees.\n\nText: The red-and-black motorcycle travels near the middle of the left lane and becomes smaller as the gap ahead of the recording vehicle opens."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Ego Approach: Bus Passage, Lane Recovery and Continuous Rolling",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Starting alongside the forward portion of one pale green bus in the left roadside bay, with the bus facing along the avenue, the recording vehicle advances past its front during the first second and carries it out of view to the left while the bus remains in the bay.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1
+          },
+          "input_basis": "First frame: Bus forward portion close alongside the camera at the left image edge, aligned with the bay and avenue.\n\nText: The pale green bus faces along the avenue and shows no visible pull-out from the bay. The recording vehicle advances beyond the bus's front during the first second, carrying the bus out of view to the left."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Initially, the recording vehicle straddles the centre line with most of its width on the opposing right-hand side and the line beneath its left side. After clearing the bus it progressively returns left, is still crossing at about 2.9 seconds, and finishes returning fully to the left-hand side a little after 4 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "First frame: Foreground white centre line reaching the bottom edge left of image centre.\n\nText: The recording vehicle initially straddles the centre line, with most of the recording vehicle on the opposing, right-hand side of the road and the white line running beneath the recording vehicle's left side.\n\nText: After clearing the bus, the recording vehicle begins returning towards the left-hand lane, developing a more pronounced leftward sweep as the junction approaches. The return across the centre line is still in progress at the end of the approach.\n\nText: The recording vehicle is still crossing the line at the start of the interval and finishes returning fully to the left-hand side a little after 4 seconds."
+        },
+        {
+          "id": "CP021",
+          "criterion": "Around 4–5 seconds, the recording vehicle points toward the far-left junction corner without entering the side road. From around 5 seconds it steers back right, aligning along the avenue near the middle of the left lane by about 7.5 seconds, with the centre line to its right rather than turning into the right entrance.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: Around 4 to 5 seconds, the recording vehicle points noticeably towards the far-left corner and the side-road mouth, leaving the continuation of the avenue to the right of the camera's forward direction. The recording vehicle does not enter the left side road. From around 5 seconds, the recording vehicle begins steering back to the right to realign with the avenue, while continuing to roll towards the motorcycle's turning path.\n\nText: The recording vehicle steadily steers back to the right from the earlier leftward angle, bringing the tree-lined avenue back towards the centre of the view without turning into the right-hand entrance. By about 7.5 seconds, the recording vehicle is aligned along the avenue near the middle of the left-hand lane, with the continuous white centre line clearly to the right."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During about 2.9-5.8 seconds, while the red-and-black motorcycle crosses the side-road mouth and begins its left turn, the recording vehicle keeps rolling forward at the reduced slow speed: it eases off but never comes to a stop and does not wait standing for the motorcycle.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: Forward travel persists throughout the reduced-speed approach; the recording vehicle does not stop.\n\nText: As the motorcycle rolls across the angular marking, the recording vehicle keeps advancing at the reduced slow speed rather than waiting."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Opposing-Side Traffic Beyond the Centre Line",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_7225484fd048f5b70362bfbd",
+          "criterion": "From about 2.9 seconds the oncoming dark motorcycle with a light-helmeted, red-orange-clad rider is already distinguishable far down the opposing side near the right kerb, partly lost against the tree shadows; during about 5.8-8 seconds it advances on the opposite side of the white centre line close to the right kerb, grows larger and moves past the distant signs and tree trunks towards the nearer white signpost, clearly approaching rather than merely shifting with the recording vehicle's view, and by the end is still ahead on the right facing the recording vehicle.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark motorcycle becomes distinguishable on the opposing side of the avenue, near the right kerb and partly lost against the tree shadows.\n\nText: The oncoming dark motorcycle advances on the opposite side of the white centre line, close to the right kerb.\n\nText: The oncoming motorcycle grows larger and moves past the distant signs and tree trunks towards the nearer white signpost, clearly approaching rather than merely shifting with the recording vehicle's view. By the end, the oncoming motorcycle is still ahead on the right, facing the recording vehicle and not yet passing out of view."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Far down the avenue on the opposing side, a pale boxy minibus-like vehicle with a broad dark windscreen faces the ego vehicle and stays far away without closing in through about 2.9-8 seconds.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pale vehicle farther ahead has a boxy minibus-like outline and a broad dark windscreen, with a darker large vehicle farther along the same distant stretch.\n\nText: The pale boxy vehicle and the darker large vehicle remain farther down the opposing side of the avenue, with broad front windows facing towards the recording vehicle and finer details softened by distance and shade.\n\nFirst frame: Centre distance: the pale boxy vehicle of the distant opposing-side stretch."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Junction Pedestrians and Their Roadside Positions",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "During the opening 0-about 2.9 second approach, the black-clad pedestrian near the mouth of the right-hand entrance faces generally towards the recording vehicle with both hands near the torso (any held object indistinct), takes small steps outside the main through lane, briefly overlaps the tall lamp pole, becomes clearer beside the open entrance and then passes beyond the right image edge as the recording vehicle approaches and angles left; the pedestrian never enters the through lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.9
+          },
+          "input_basis": "First frame: Black-clad person beside the tall curved-arm lamp at the right entrance mouth.\n\nText: A pedestrian wearing a black top and black trousers is visible near the mouth of the right-hand entrance, facing generally towards the approaching recording vehicle with both hands near the torso.\n\nText: The pedestrian in black takes small steps near the entrance, remains outside the main through lane, briefly overlaps the tall lamp pole, and becomes clearer beside the open entrance before passing beyond the right edge as the recording vehicle approaches and angles left.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        },
+        {
+          "id": "CP018",
+          "criterion": "Throughout about 0-8 seconds, the pedestrian in a light blue top and dark lower clothing remains on the shaded left-side path behind the low planting near the pale utility cabinet and does not enter the roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian in a light blue top and dark lower clothing becomes more distinguishable among the trees beyond the left corner, near a pale utility cabinet and behind low planting.\n\nText: The blue-shirted pedestrian remains on the shaded left-side path near the pale utility cabinet, partly masked by trees and shrubs, with no visible entry into the roadway.\n\nText: The blue-shirted pedestrian becomes briefly clearer again between the left-side trunks, still near the pale utility cabinet and outside the roadway, before a nearer trunk screens the blue-shirted pedestrian by the end."
+        }
+      ]
+    }
+  ]
+}

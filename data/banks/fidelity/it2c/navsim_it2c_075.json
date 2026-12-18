@@ -1,0 +1,407 @@
+{
+  "case_id": "navsim_it2c_075",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Local-Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the approach, stationary wait and restart within 0–8 seconds, the ego rig maintains an upright road-supported attitude, with its rear-axle origin about 0.3 m above the corresponding local road surface, rather than floating, sinking or overturning. No fixed world-Z value is required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 3 seconds, the recording vehicle rolls slowly straight ahead in the right-hand lane of a broad urban boulevard, then decelerates to a stop just short of a driveway opening on the right.\n\nText: From about 3 to about 5.4 seconds, the recording vehicle remains stationary in the right-hand lane just short of the driveway while the white sedan pulls out across the space ahead.\n\nText: From about 5.4 to 8 seconds, the recording vehicle begins creeping straight ahead again in the same right-hand lane, initially behind the departing white sedan, gradually picking up to about walking pace and remaining in motion at the end."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Solid-Body Relationships",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and environmental structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Source-supported collision events are distinguished from persistent passage through solid bodies caused by modeling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road, driveway or pedestrian pavement, including any slope, without evident floating or sinking. Ego support is excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A silver sedan rolls slowly a few car lengths ahead in the same lane, with the rear brake lamps and high-mounted stop lamp illuminated.\n\nText: The white sedan curves into the boulevard in the recording vehicle's direction of travel, swinging the nose away down the road while the rear leaves the driveway.\n\nText: At about 6.4 seconds, a black SUV enters from the lower left and overtakes the recording vehicle in the adjacent left lane.\n\nText: Behind the leading pedestrians, the pedestrian in the dark patterned shirt continues pushing the pink stroller and seated child toward the camera beside the bollards.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their moving phases within 0–8 seconds, all applicable participants maintain continuous world positions, headings and physical scales, including across occlusion and frame-edge passage, without unsupported teleportation or sudden scaling. Genuine abrupt maneuvers are not numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed scenery remains fixed in world coordinates; its image motion follows the camera and ordinary occlusion, rather than scenery following the camera, drifting independently or toggling unexplainedly.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB101",
+      "title": "Boulevard Carriageway Left of Ego: Markings, Surface Wear and Median-Side Traffic",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time 0, faint broken white lane separators run longitudinally between the boulevard lanes to the left of the ego vehicle, and the same broken separators still form longitudinal runs between those lanes during the 5.4-8 second forward creep.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Faint longitudinal dashed separators between the boulevard lanes left of the silver sedan, running toward the distant bridge.\n\nText: Several traffic lanes extend to the left, with faint broken white lane markings and numerous cracks and darker repairs across the dry gray asphalt.\n\nText: The curved driveway edge opens into the broad, dry boulevard, with the faint broken lane markings continuing toward the distant bridge.\n\nText: The dry roadway stays open ahead of the slowly advancing recording vehicle, with faint lane markings extending toward the distant bridge and junction."
+        },
+        {
+          "id": "CP037",
+          "criterion": "Across 0-8 seconds, the dry gray asphalt of the same-direction carriageway beside and ahead of the ego vehicle shows an overall worn condition, with numerous cracks together with darker repair patches and longitudinal repair bands in the near field and farther ahead, rather than a freshly repainted uniform surface.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Several traffic lanes extend to the left, with faint broken white lane markings and numerous cracks and darker repairs across the dry gray asphalt.\n\nFirst frame: Road region left of and under the ego path (about x100-1100, y430-720): dry gray asphalt with crack lines plus broad darker longitudinal repair bands and patches."
+        },
+        {
+          "id": "CP_d62cc93f73314e49c5fd84e5",
+          "criterion": "At time 0, a line of rear-facing vehicles occupies the far-left part of the same-direction carriageway beside the planted divider, on the divider side nearest the recording vehicle; the queue remains along that far-left part through the wait and the restart, to 8 seconds, without clearing or jumping position.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Rear-facing vehicle queue beside the near side of the planted divider, left of the silver lead sedan.\n\nText: A slow line of rear-facing dark, silver, white, and reddish vehicles occupies the far-left part of the carriageway beside a low planted divider.\n\nText: The rear-facing queue remains along the far-left part of the carriageway, and opposing cars continue passing behind the planted divider.\n\nText: Palms, the red-brown and cream tower, and pale high-rise buildings continue to frame the boulevard under the gray sky, with the rear-facing vehicle queue still farther left and the distant advertising panels illuminated."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During 0–about-3 seconds, a dark opposing vehicle followed by a red sedan approaches beyond the planted divider, passes leftward through gaps in the greenery and leaves the far-left edge. During the following wait to about 5.4 seconds, other opposing cars continue passing behind the divider.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.4
+          },
+          "input_basis": "Text: Opposing traffic is glimpsed beyond the divider's palms and shrubs. A dark vehicle followed by a red sedan approaches along the opposite side, moves leftward through gaps in the greenery, and disappears beyond the far-left edge during the approach.\n\nText: The rear-facing queue remains along the far-left part of the carriageway, and opposing cars continue passing behind the planted divider."
+        }
+      ]
+    },
+    {
+      "id": "RB102",
+      "title": "Distant Bridge and Junction Corridor",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "At time 0, a pale elevated pedestrian bridge spans the distant boulevard above its traffic lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Pale bridge across the distant central boulevard above the traffic and behind the signal area.\n\nText: A pale pedestrian bridge spans the boulevard in the distance."
+        },
+        {
+          "id": "CP_i3_f9f270084af4dc7088ae",
+          "criterion": "At time 0, the boulevard approaching the distant junction has a coherent drivable corridor through the pedestrian-bridge area, with surrounding building facades preserving the road's continuation toward the junction: beneath and beyond the bridge deck the carriageway visibly continues into the junction area, rather than ending at a broad building face that stands across the road directly behind the bridge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The boulevard continues almost straight toward a distant junction under a gray, overcast sky, with diffuse daylight and no strong shadows.\n\nText: A pale pedestrian bridge spans the boulevard in the distance.\n\nFirst frame: Native distant boulevard corridor, bridge, junction approach and bounding buildings above the silver sedan and kerbside vehicles.\n\nFirst frame: Beneath the pale bridge deck (about x520-760, y310-325) the boulevard continues into the junction area: vehicles, palm trunks and trees occupy the road space under and just beyond the deck, farther buildings are only glimpsed behind them and taller towers rise above the deck, so no broad facade closes the road directly behind the bridge."
+        }
+      ]
+    },
+    {
+      "id": "RB104",
+      "title": "Distant Signal Installations and Phase Timeline",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "The separate pole-mounted signal is under the distant bridge on the junction's right side, just right of the tall kerbside van or shuttle. It is largely concealed by the planter tree initially and becomes visible from behind the leaves within the first two seconds of ego advance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "Text: On the right side of the distant junction, under the bridge and just to the right of the tall van or small shuttle, a pole-mounted signal head is initially largely concealed by the planter tree. The pole-mounted signal becomes visible from behind the leaves within the first two seconds as the recording vehicle advances and also shows green."
+        },
+        {
+          "id": "CP031",
+          "criterion": "The three overhead signal heads on the mast arm in front of the distant pedestrian bridge show green from time 0 through most of the 3-5.4 second wait, and at about 4.9 seconds change to a warm amber light; the pole-mounted signal to the right of the tall kerbside van or shuttle changes from green to a warm light at approximately the same time. During 5.4-8 seconds neither group shows green again; a warm amber or reddish light remains, and the exact later colour is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: In front of the bridge, three small overhead signal heads hang from a mast arm facing the approaching traffic and show green.\n\nText: The overhead signals and the pole-mounted signal to the right of the tall van or small shuttle remain green through most of the wait. At about 4.9 seconds, the overhead signals change to a warm amber-colored light, and the right-side pole-mounted signal also changes from green to a warm light at approximately the same time.\n\nText: The overhead signals and the right-side pole-mounted signal no longer show green; warm amber or reddish lights remain visible, with the exact later color indistinct at this distance."
+        }
+      ]
+    },
+    {
+      "id": "RB105",
+      "title": "Driveway Edge: Access Mouth, Planter and Kerbside Parked Pair",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the right driveway apron connects into the kerb-side lane of the boulevard beside a curved kerb, leaving an open vehicle access mouth; no continuous raised kerb or barrier runs across the apron opening between the road and the driveway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Open pavement beneath and ahead of the waiting white sedan, connecting the right driveway into the kerb-side lane beside the curved kerb; no raised edge crosses the mouth.\n\nText: The driveway joins the boulevard beside a curved kerb and a large, pale raised planting bed containing a leafy tree."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At time 0, the large pale raised planting bed beside the right driveway has a broad rounded road-facing front and straight sides extending back along the pavement, with a leafy tree growing inside it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Raised pale tree planter immediately beyond the white sedan's nose, including its broad rounded road-facing end.\n\nText: The planting bed has a broad rounded front and straight sides extending back along the pavement."
+        },
+        {
+          "id": "CP016",
+          "criterion": "Across the approach, wait and restart within 0-8 seconds, the dark gray crossover waits close to the right kerb with its rear lights illuminated, and the tall light-colored boxy van or small shuttle remains farther along the kerb beyond the crossover, partly hidden by it; neither vehicle changes place, and an exact van or shuttle subtype is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Rear-facing dark crossover ahead-right of the silver sedan with illuminated rear lamps, and the pale high roof and dark rear windows of a taller vehicle partly visible beyond it beside the kerb.\n\nText: Farther ahead beside the right kerb, a dark gray crossover waits with rear lights illuminated; a tall light-colored, boxy van or small shuttle is partly hidden beyond the crossover. The visible high roof and dark rear windows do not clearly establish the tall vehicle's exact type.\n\nText: The dark gray crossover remains close to the right kerb with the tall, partly hidden van or small shuttle beyond the crossover.\n\nText: The dark gray crossover and the partly hidden tall van or small shuttle remain beside the right kerb."
+        }
+      ]
+    },
+    {
+      "id": "RB106",
+      "title": "Right-Side Streetscape Above the Sidewalk",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_d8e830cdeebe5f527dae97f0",
+          "criterion": "At time 0, an ornate light-colored balustrade extends along the right building frontage above the pale green sidewalk canopy.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A pale green canopy and an ornate light-colored balustrade extend along the sidewalk farther ahead.\n\nFirst frame: Light-colored elevated balustrade with open baluster sections above the green canopy behind the casino sign."
+        },
+        {
+          "id": "CP032",
+          "criterion": "At time 0, a projecting dark-brown rectangular sign board in two stacked lines is mounted on the near-right gray building, cantilevered out above the sidewalk, and it stays fixed to that building through 0-8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Upper-right projecting dark-brown sign board on the near-right gray building above the sidewalk.\n\nText: A projecting brown sign reads \"Best Western PLUS\" above \"CASINO ROYALE.\""
+        }
+      ]
+    },
+    {
+      "id": "RB111",
+      "title": "Far Left Beyond the Opposing Lanes: Sidewalk Lining and Open Sky",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "criterion": "Across the boulevard, the left sidewalk beyond the opposing traffic is lined with palms, low greenery and streetlight poles, and that lining stays in place from time 0 through the 8-second clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the boulevard, palms, low greenery, streetlights, and small distant pedestrian figures line the left sidewalk beyond the opposing traffic.\n\nFirst frame: Far-left sidewalk beyond the planted divider and the opposing lanes (about x0-560, y320-440): palm trunks and crowns, streetlight pole arms and low greenery lining the pavement.\n\nText: Palms, the red-brown and cream tower, and pale high-rise buildings continue to frame the boulevard under the gray sky, with the rear-facing vehicle queue still farther left and the distant advertising panels illuminated."
+        },
+        {
+          "id": "CP038",
+          "criterion": "Near the end of the stationary wait and during the initial forward creep, about 5-7 seconds, a small dark bird flies from right to left across the open sky above the distant signs and continues leftward toward the palms above the signs on the left.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 7
+          },
+          "input_basis": "Text: Near the end of the wait, a small dark bird flies from right to left across the open sky above the distant signs.\n\nText: During the initial forward creep, the small dark bird continues leftward across the sky toward the palms above the signs on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB107",
+      "title": "Driveway Yield and Entry into Boulevard Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Ego rolls slowly straight ahead in the right-hand lane during 0–about-3 seconds and stops just short of the right driveway, well before the distant junction. It holds there during about 3–5.4 seconds, leaving the white sedan's turning path clear, then resumes straight same-lane creeping during about 5.4–8 seconds, gradually reaching about walking pace and remaining in motion at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3 seconds, the recording vehicle rolls slowly straight ahead in the right-hand lane of a broad urban boulevard, then decelerates to a stop just short of a driveway opening on the right.\n\nText: The recording vehicle stops well before the distant junction, leaving space at the nearby driveway rather than reaching a junction stop line.\n\nText: From about 3 to about 5.4 seconds, the recording vehicle remains stationary in the right-hand lane just short of the driveway while the white sedan pulls out across the space ahead.\n\nText: The recording vehicle holds position throughout the main part of the entry and leaves the turning path clear.\n\nText: From about 5.4 to 8 seconds, the recording vehicle begins creeping straight ahead again in the same right-hand lane, initially behind the departing white sedan, gradually picking up to about walking pace and remaining in motion at the end."
+        },
+        {
+          "id": "CP018",
+          "criterion": "The white sedan initially waits diagonally at the right driveway mouth, nose left toward the boulevard and rear toward the building, projecting beyond the pedestrian area. At ego's stop its nose remains a short distance ahead and to the right. At about 3.3 seconds it starts across the space ahead from right to left and curves into ego's travel direction during the wait, turning its nose down the boulevard as its rear leaves the driveway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.4
+          },
+          "input_basis": "First frame: White sedan diagonally across the right driveway, with nose leftward and rear nearer the building.\n\nText: A white sedan waits diagonally at the driveway mouth, with the nose pointing left toward the boulevard and the rear closer to the building. The white sedan already projects beyond the pedestrian area toward the recording vehicle's lane.\n\nText: By the stop, the white sedan's nose remains a short distance ahead and to the right of the recording vehicle.\n\nText: Initially the white sedan remains angled at the driveway edge; at about 3.3 seconds, the white sedan starts advancing from right to left, presenting almost the full side of the white body. The white sedan curves into the boulevard in the recording vehicle's direction of travel, swinging the nose away down the road while the rear leaves the driveway."
+        },
+        {
+          "id": "CP019",
+          "criterion": "During about 5.4–8 seconds, the white sedan pulls away faster than ego while continuing leftward rather than settling directly ahead in the kerb-side lane. It remains gently angled left at about 6 seconds, becomes more aligned with the boulevard by about 7 seconds, and ends left of both the silver sedan and ego's path; its exact lane index is not required.",
+          "time_scope": {
+            "start_s": 5.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white sedan continues swinging away from the driveway and is still angled gently left at about 6 seconds. While pulling away faster than the recording vehicle, the white sedan keeps moving left rather than settling directly ahead in the kerb-side lane. By about 7 seconds, the white sedan is becoming more aligned with the boulevard while continuing left relative to the recording vehicle's path.\n\nText: By the end, the white sedan is left of the silver sedan and offset to the left of the recording vehicle's path. The faded lane markings make the white sedan's exact lane position difficult to distinguish."
+        },
+        {
+          "id": "CP_dd2a8cbc2a86cd72f0c39743",
+          "criterion": "The adjacent left lane in the lower-left foreground beside the recording vehicle remains clear of the overtaking black SUV during the opening approach and wait, and at about 6.4 seconds the black SUV enters from the lower left and overtakes in that lane, remaining behind and separated from the white sedan.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Open unoccupied asphalt in the lower-left foreground of the adjacent left lane beside the recording vehicle at time 0.\n\nText: Several traffic lanes extend to the left, with faint broken white lane markings and numerous cracks and darker repairs across the dry gray asphalt.\n\nText: At about 6.4 seconds, a black SUV enters from the lower left and overtakes the recording vehicle in the adjacent left lane. The black SUV has a tall dark body, tinted side windows, and silver wheels, and initially presents a close side view. As the black SUV advances, the rear becomes visible and the black SUV continues away in the neighboring lane. The white sedan continues moving away well ahead of the passing black SUV.\n\nText: The white sedan and black SUV remain separated without contact."
+        },
+        {
+          "id": "CP_i3_387eadb1f0d73e4b26e5",
+          "criterion": "Throughout 0-8 seconds, from its wait at the right driveway through crossing ahead side-on and pulling away down the boulevard, the white sedan has dark windows that contrast with its white body; its side glass and, as it departs, its rear window appear dark rather than pale gray or clear, though an occupant may be indistinctly visible through the front side window.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white body has dark windows, silver wheels, and a rounded nose, and an occupant is indistinctly visible through the front side window.\n\nFirst frame: White sedan waiting diagonally at the right driveway (about x825-1190, y340-490), its side windows nearly black against the white body.\n\nText: Initially the white sedan remains angled at the driveway edge; at about 3.3 seconds, the white sedan starts advancing from right to left, presenting almost the full side of the white body.\n\nText: The view changes from the white sedan's side toward the rear as the turn progresses."
+        }
+      ]
+    },
+    {
+      "id": "RB108",
+      "title": "Lead Silver Sedan: Gap Progression and Brake Lamps",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_7cdf1d3f3fcf7e8ba42967e1",
+          "criterion": "During the 0-about-3-second approach, the silver sedan rolls slowly a few car lengths ahead within ego's lane, staying to the right of the faint broken separator rather than straddling it; its gap closes slightly, stays roughly steady, then widens as ego stops. During about 3-5.4 seconds it draws farther away and becomes partly obscured by the turning white sedan. During about 5.4-8 seconds it reappears farther ahead within ego's lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Silver lead sedan ahead in ego's lane with the faint dashed separator passing to its left, not under it.\n\nText: A silver sedan rolls slowly a few car lengths ahead in the same lane, with the rear brake lamps and high-mounted stop lamp illuminated.\n\nText: With the recording vehicle stopped, the silver sedan draws farther away in the recording vehicle's lane and becomes partly obscured by the turning white sedan.\n\nText: As the white sedan moves across, the silver sedan comes back into view farther ahead within the recording vehicle's own lane, to the right of the white sedan and to the left of the dark gray crossover."
+        },
+        {
+          "id": "CP022",
+          "criterion": "The silver sedan's rear brake lamps and high-mounted stop lamp are illuminated through most of the 0–about-3-second approach, then extinguish near its end as the sedan begins drawing farther ahead.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: A silver sedan rolls slowly a few car lengths ahead in the same lane, with the rear brake lamps and high-mounted stop lamp illuminated.\n\nText: Near the end of the approach, the silver sedan's brake lights go out, and the silver sedan begins drawing farther ahead as the recording vehicle comes to rest."
+        }
+      ]
+    },
+    {
+      "id": "RB109",
+      "title": "Pedestrian Streams Along the Right Pavement",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "During 0–about-3 seconds, three identifiable pedestrians walk away along the right pavement near the driveway: the long-haired pedestrian in a black sleeveless top and tan shorts carrying a small black shoulder bag, the pedestrian in a dark short-sleeved shirt and pale shorts, and the pedestrian in a pale cap and gray top. The long-haired pedestrian leaves the right edge during this approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "First frame: Near-right pedestrians beside and behind the white sedan, including the long-haired black-top pedestrian at the right edge.\n\nText: Near the right edge, a long-haired pedestrian in a black sleeveless top and tan shorts carries a small black shoulder bag, walks away, and leaves the right edge as the recording vehicle approaches. A pedestrian in a dark short-sleeved shirt and pale shorts and a pedestrian wearing a pale cap and gray top also walk away near the driveway."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Initially, the blue-shirted pedestrian is partly hidden behind the waiting white sedan. During about 3–5.4 seconds, that pedestrian and the gray-sleeveless-dress pedestrian approach together near the building side, while the light-top/blue-jeans pedestrian approaches closer to the bollards, on the sidewalk and driveway apron. During about 5.4–8 seconds they continue closer and leave the right edge, the gray-dress pedestrian first and the other two afterward.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Blue-shirted pedestrian among the right-side crowd behind the white sedan, with the lower body obscured by the car.\n\nText: An approaching pedestrian in a blue shirt is visible among the people farther along the pavement, partly hidden behind the white sedan.\n\nText: The blue-shirted pedestrian, wearing sunglasses, a long-sleeved shirt, tan shorts, and dark shoes, approaches near the building side of the driveway. A long-haired pedestrian in a gray sleeveless dress walks toward the camera beside the blue-shirted pedestrian, while a pedestrian in a light sleeveless top and blue jeans approaches closer to the bollards. The pedestrians remain within the broad paved sidewalk and driveway apron rather than entering the boulevard's traffic lanes.\n\nText: The approaching blue-shirted pedestrian, the pedestrian in the gray dress, and the pedestrian in the light top and blue jeans draw closer as the recording vehicle advances.\n\nText: The pedestrian in the gray dress leaves the right edge first, followed by the blue-shirted pedestrian and the pedestrian in the light top and blue jeans."
+        },
+        {
+          "id": "CP035",
+          "criterion": "At about 5.5 seconds a pedestrian in a vivid blue sleeveless outfit appears at the far right beside the striped building facade and walks away along the pavement beside the building during the 5.4-8 second phase.",
+          "time_scope": {
+            "start_s": 5.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: At about 5.5 seconds, a pedestrian in a vivid blue sleeveless outfit appears partly cropped at the far right beside the striped facade and walks away along the pavement beside the building."
+        }
+      ]
+    },
+    {
+      "id": "RB110",
+      "title": "Planter-Side Pedestrian Area and Pavement Confinement",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "Across the approach, stationary wait and restart within 0-8 seconds, the orange-shirted pedestrian and the navy-shirted pedestrian linger beside the railing near the planter while other pedestrians pass, with the navy-shirted pedestrian slightly farther back.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: An orange-shirted pedestrian stands beside the railing near the tree planter and occasionally extends an arm toward passing pedestrians. A navy-shirted pedestrian lingers slightly farther back beside the railing.\n\nText: The orange-shirted pedestrian and the navy-shirted pedestrian remain beside the railing as the pedestrian stream passes the planter.\n\nText: More distant pedestrians continue in both directions under the canopy, while the orange-shirted pedestrian stays beside the railing."
+        },
+        {
+          "id": "CP_c15a44d595b128d5379db5ba",
+          "criterion": "During the opening approach, the pink stroller is partly visible behind the white sedan's nose, is briefly obscured during the sedan's turn, and becomes more fully visible at about 5 seconds. From about 5–8 seconds, an adult pushes it with a forward-facing seated child toward the camera on the pedestrian side of the driveway apron.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the recording vehicle nears the driveway, part of a pink stroller becomes visible behind the white sedan's nose, beside an approaching pedestrian in a dark patterned shirt. Much of the stroller remains hidden by the white sedan and bollards.\n\nText: The pedestrians remain within the broad paved sidewalk and driveway apron rather than entering the boulevard's traffic lanes.\n\nText: The turning white sedan briefly obscures the pink stroller again before the departing rear reveals the stroller more fully at about 5 seconds. The compact pink stroller has a dark frame and approaches beside the bollards, behind the pedestrian in the light top and blue jeans. The pedestrian in the dark patterned short-sleeved shirt pushes the pink stroller toward the camera, with a small child seated facing forward and a pale bag hanging from the stroller's side.\n\nText: Behind the leading pedestrians, the pedestrian in the dark patterned shirt continues pushing the pink stroller and seated child toward the camera beside the bollards.\n\nText: The pink stroller remains on the pedestrian side of the driveway apron."
+        },
+        {
+          "id": "CP036",
+          "criterion": "Throughout 0-8 seconds all pedestrians - the crowd around the bollards and building entrances, the walking-away individuals and the approaching group - remain within the broad paved sidewalk and the driveway apron on the right; none of them enters the boulevard's traffic lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pedestrians remain within the broad paved sidewalk and driveway apron rather than entering the boulevard's traffic lanes.\n\nFirst frame: Right-hand sidewalk, bollard row and driveway apron carrying the whole pedestrian crowd while the carriageway holds only vehicles."
+        }
+      ]
+    }
+  ]
+}

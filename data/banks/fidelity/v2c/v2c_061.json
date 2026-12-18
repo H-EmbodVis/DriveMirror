@@ -1,0 +1,505 @@
+{
+  "case_id": "v2c_061",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Ambient Conditions",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP101",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the boatyard has a dark night or deep-twilight sky, wet reflective pavement, and no visibly falling rain or snow streaks.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP102",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the camera implements the supplied f-theta polynomial projection on a 1280×720 grid or uniformly scaled 16:9 equivalent, with principal point (636.6123046666667, 502.6123453333333) and the supplied 4×4 camera_to_ego matrix, including translation [2.14359188079834, -0.08943792432546616, 1.6371625661849976] m and its supplied rotation, under the stated Blender camera-local axis convention.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Local Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP103",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the ego rig maintains source-consistent road-level support, with its origin on the local boatyard ground and the camera approximately 1.637 m above that surface, while maintaining stable pitch and roll relative to the local ground.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP104",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, applicable visible solid geometry—including boat hulls, supporting cradles, unloaded frames, the waste container, buildings, the cone, sign posts and bases, parked cars, and any rendered ego geometry—remains free of clearly visible unintended solid-body interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Parked-Car Presence and Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP105",
+          "quota_group": "B05",
+          "criterion": "From 6.0–7.958333 s, at least one parked passenger car is present in the far parking area, and every present non-ego passenger car has wheels resting at a source-consistent support height on the local hardstanding, rather than floating as a wheel-less elevated body or sinking into the ground.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Ego Pose Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP106",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, the ego rig's world-space pose evolves continuously, without numerical teleportation, sudden position jumps, or instantaneous yaw, pitch, or roll snaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Static-World Anchoring and Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP107",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, constructed static environment objects—including ground, buildings, the yard lamp, stored boats, cradles, unloaded frames, the waste container, cone, service posts, and parking signs—persist at fixed world coordinates without drifting, sliding, following the camera, flickering, or unexplained appearance and disappearance. Normal occlusion and frustum transitions are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Passage and Terminal Parking-Apron Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP108",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a broadly straight, continuous undivided paved aisle runs between the left boat-storage margin and the right storage/shed margin toward the terminal boats. It has no median, island or longitudinal dividing barrier, and no continuous raised curb or separate raised sidewalk along the visible storage margins. Local cradle bases, shed plinths, puddles and irregular hardstanding edges do not divide it into traffic lanes. In the revealed 6.5–7.958333 s views, the terminal hardstanding opens rightward beyond the downstream right-hand boat row beside the far-right parking area and small building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Unmarked Passage and Parking Surfaces",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP109",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the visible passage and parking-margin surfaces remain unmarked, without painted centerlines, lane dividers, edge lines, parking-bay lines, directional arrows, stop lines, crosswalks, or road text.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Parking Sign Assemblies",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP111",
+          "quota_group": "S4",
+          "criterion": "From 3.75–5.0 s, a freestanding upright blue square 'P' sign on a post in a pale tapered ground base stands immediately beside the shed's forward/far passage-side corner, not its near corner or mid-wall. From 4.0–4.75 s, its front faces the approaching ego vehicle, and a smaller light-colored rectangular plate directly below the 'P' panel displays a horizontal left-pointing arrow toward the passage.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP112",
+          "quota_group": "S4",
+          "criterion": "From 6.0–7.958333 s, an upright blue square 'P' parking sign with a smaller light-colored supplementary plate below it stands at the left edge of the far passage beside the left boat cradles and parking area. From 6.5–7.958333 s, its front 'P' face is directed toward the approaching ego vehicle rather than away or edge-on.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP113",
+          "quota_group": "S4",
+          "criterion": "From 6.0–7.958333 s, an upright blue square 'P' parking sign with a smaller light-colored supplementary plate below it stands on the right side of the far passage at the entrance to the far-right parking area.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Absence of Traffic-Signal Facilities",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP114",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the visible passage sides and terminal area contain no public-road traffic-signal control poles or red/yellow/green traffic-light heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Left-Hand Sailboat Storage Row",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP115",
+          "quota_group": "S1",
+          "criterion": "Across the 0.0–7.958333 s pass, a long row of dry-stored sailboats lines the left passage edge, with tall masts extending upward from the visible hull/deck regions. During 0.0–6.5 s, exposed mid-row boats have pale/white upper hulls and contrasting dark sheer stripes or lower hulls. During 5.0–7.958333 s, the last left-row boat before the far-left parking area has a red lower hull and downward-projecting red fin keel. Assess the portions revealed during the pass; nearer boats naturally leave the view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP116",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, the left-row sailboats are stored transversely or obliquely to the aisle with pointed bows toward the passage, elevated above the pavement on cradles or stands. Exposed lower hulls and keels physically contact supporting pads and crossbars rather than resting directly on the pavement or hanging above their supports with open air gaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP117",
+          "quota_group": "S6",
+          "criterion": "The left row preserves its longitudinal cover and spacing pattern: during 0.0–6.5 s, covered entrance boats lead into multiple uncovered white boats with a covered hull interspersed in the early-middle row; during 5.0–7.958333 s, a green or dark upper-covered boat terminates the row immediately before the far-left parking area. During 3.5–6.5 s, the mid-to-late uncovered boats near and beyond the cone form a closely spaced overlapping echelon of bows up to that final covered boat, without a large longitudinal gap interrupting that sequence.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Right-Hand and Terminal Boat Storage",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP118",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, clearest from 6.0 s onward, approximately five elevated dry-docked sailboats with vertical masts connected to their hulls are present at the far end of the aisle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP119",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, the terminal boats form a transverse row across the projected central aisle axis between the left and right parking areas, closing the straight-ahead sightline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP120",
+          "quota_group": "S6",
+          "criterion": "From 0.0–1.75 s, before exiting the right frame edge, two large elevated tarp-covered boats on cradles occupy the right foreground nearer the camera than the industrial recycling skip and shed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP121",
+          "quota_group": "S6",
+          "criterion": "From 3.25–7.958333 s, a downstream row of multiple elevated dry-docked boats on cradles extends along the right boundary beyond the shed toward the far end, placing the shed between the near and downstream right boat groups. As the late section is revealed during 6.5–7.958333 s, the row above the blue containers and service posts shows pale/white areas alongside dark brown/gold draped or peaked covers near the right foreground, with a conspicuous bright-blue tarpaulin farther ahead before the end hut.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP122",
+          "quota_group": "S1",
+          "criterion": "During the approximately 4.0–6.75 s views, the right-hand storage row beyond the shed contains two adjacent, largely uncovered pale/white hulls without visible masts, elevated on cradles farther along the row than the near-shed brown/gold draped boat. Their broad exposed ends and adjoining hull sides face the passage, with the boats stored transversely or obliquely to the aisle. Preserve that visible sequence without prescribing numbered cradles or an exact first-exposure berth.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Boatyard Support and Maintenance Equipment",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP124",
+          "quota_group": "S1",
+          "criterion": "In the early 0.0–1.5 s views, while it remains in the camera field, a separate unloaded low yellow rectangular boat-support frame with diagonal bracing rests on the left margin, on the aisle-facing side of the occupied left boat cradles and clear of the central driving strip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP126",
+          "quota_group": "S1",
+          "criterion": "From 0.0 s until it leaves the lower-left view near 6.0 s, one upright orange traffic cone with a reflective band stands along the left storage margin immediately on the aisle-facing side of the boat cradles, clear of the central driving path.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP128",
+          "quota_group": "S1",
+          "criterion": "In the early views, from 0.0 s until it leaves the right edge by about 3.25 s, a large green-grey industrial recycling skip with an angled end and a visible circular aperture occupies the right yard margin beside the shed's long wall/open-bay side. It is encountered before passing the shed, on the approach side of the gable carrying the plaque, and stays outside the central driving strip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP130",
+          "quota_group": "S6",
+          "criterion": "From 6.5–7.958333 s, a low pale unloaded boat-cradle frame stands at the far-left parking entrance, close to the far-left P sign and ahead of the partly concealed left car group.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP131",
+          "quota_group": "S1",
+          "criterion": "From 0.0–2.0 s, tarp-covered boatyard equipment accompanied by a low horizontal blue support beam occupies the right margin between the near-right boats and the recycling skip, outside the central driving strip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP132",
+          "quota_group": "S1",
+          "criterion": "From 0.0–1.25 s, small white or pale maintenance containers, such as buckets, pails, or cans, rest on the ground beside both near-left and near-right boat-cradle supports outside the central driving strip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP134",
+          "quota_group": "S5",
+          "criterion": "From 6.0–7.958333 s, two upright utility/service posts on pale tapered ground bases stand along the right storage margin outside the central driving strip. The nearer post has a visibly upright rectangular service housing at the outer cradle edge. A pair of small blue maintenance containers rests side-by-side on the ground under the nearby cradles, to the image-right of that nearer post in the forward views; the pair begins to be visible around 5.5 s. The farther post's small upper fittings are not prescribed.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Boatyard Buildings and Fixed Lighting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP135",
+          "quota_group": "S5",
+          "criterion": "From 0.0 s until the shed leaves the view near 5.25 s, a single-story red corrugated recycling shed borders the right side of the paved passage. Its long eaves-side wall has a recessed open bay containing blue recycling bins, revealed as the camera passes. The adjoining gabled end facing obliquely toward the passage carries a pale rectangular plaque with dark facility lettering near the roof peak, clearest around 4.25–4.625 s. Exact plaque wording is not prescribed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP136",
+          "quota_group": "S5",
+          "criterion": "From 0.0–3.75 s, a tall slender yard lamp stands behind the right-side shed away from the driving surface, with its lower shaft occluded by the shed and its upper shaft and lamp head rising above the roof. While observable, its head remains continuously illuminated with a warm amber/orange glow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP137",
+          "quota_group": "S5",
+          "criterion": "From 0.0–1.125 s, a distinguishable red/orange gabled building facade with contrasting pale trim/door articulation is visible at the right yard boundary through the lower-right gap between the near-right boat supports.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.125
+          }
+        },
+        {
+          "id": "CP138",
+          "quota_group": "S5",
+          "criterion": "From 6.75–7.958333 s, a small building stands beyond the last downstream right-hand boats behind or beside the far-right parking area, with warm exterior illumination visibly lighting its facade and adjacent ground. From 7.0–7.958333 s, a low horizontal porch boundary, such as a pale rail or rope supported by upright posts, stands immediately in front of that facade.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Terminal Woodland Background",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP139",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a dark woodland or tree-canopy silhouette bounds the far horizon behind the terminal boat row, rather than an urban skyline or empty sky extending down to the ground.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Terminal Parking Groups",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP140",
+          "quota_group": "S1",
+          "criterion": "From 6.0–7.958333 s, a dark passenger car occupies the far-left parking margin beneath the left-row boats, left of the far-left P sign. From about 6.25 s, a second partly concealed, reddish/dark car is distinguishable alongside or farther left beneath the same boats. The more exposed dark car presents an end toward the aisle and approaching camera; the second car's heading is obscured. Both keep their positions relative to the stable surrounding scene while visible, without pulling out, reversing or entering the central passage.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP143",
+          "quota_group": "S1",
+          "criterion": "From 6.0–7.958333 s, a separate passenger car occupies the far-right parking area, immediately right of the far-right P sign and in front of the small lit building, clear of the central driving strip. In the clearer 6.75–7.958333 s views, it presents an end toward the approaching camera with its length approximately along the aisle; front-versus-rear identity is not prescribed. It keeps its location relative to the sign and building, without pulling out, reversing or turning into the passage.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Ego Advance and Landmark Progression",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP146",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the ego vehicle advances continuously along an approximately straight route within the central passage toward the terminal boats, without stopping, pausing, reversing, or turning off the corridor. Roadside groups leave the forward view through the side edges in strict order: near-left unloaded yellow frame and near-right foreground boats first, recycling skip second, shed's forward passage-side corner third, and left orange cone fourth. The skip, shed corner, and cone have all departed by 6.5 s, while the terminal zone—including the far-end building, end-row boats, and any present terminal parking signs or parked cars—remains ahead in the forward view through 7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Vehicle Light States",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP147",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, the ego vehicle's forward headlights remain continuously on, casting a visible vehicle-carried light pool onto the paved passage and nearby supports ahead.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP148",
+          "quota_group": "D2",
+          "criterion": "From 6.0–7.958333 s, visible lamp faces of all present parked passenger cars remain unlit, without active headlight beams, brake/tail-light emission, or flashing turn/hazard signals. Passive reflections are not active emission.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Scene Occupancy and Clear Driving Space",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP149",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, the headlight-illuminated central driving strip ahead of ego, bounded by the reference left and right storage/shed margins and extending to the far parking signs, contains no additional vehicles or non-human standing obstacles. This check concerns added occupancy only. Absence, misplacement or motion of any boat, building, parked car, frame, cone, skip, covered equipment, container or service post shown in the reference video is outside this check's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP150",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, no pedestrians, cyclists, or human traffic controllers are present in the headlight-illuminated central boatyard passage, the visible open bay of the right-side shed, or the visible left and right roadside margins up to the far parking signs.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

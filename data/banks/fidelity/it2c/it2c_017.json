@@ -1,0 +1,409 @@
+{
+  "case_id": "it2c_017",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described ego travel from 0–8 seconds, the ego vehicle remains supported by the local road surface along its described route, without unexplained lifting, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.3 seconds, the recording vehicle travels slowly and straight toward a signal-controlled urban crossroads in the left lane of the approach, directly beside a row of red-and-white construction boards.\n\nText: From about 3.3 to about 6.2 seconds, the recording vehicle continues straight in the same lane, initially at a slow pace and easing to walking pace around 5 seconds.\n\nText: From about 6.2 to 8 seconds, the recording vehicle keeps creeping straight ahead into the mouth of the junction, slowing from walking pace to an almost stationary crawl during the final half second."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Across 0–8 seconds, all applicable participants and structures must avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration, but intended assembly does not exempt accidental self-interpenetration. Distinguish a source-supported collision event from a persistent modeling error that passes through solid bodies; harmless mesh overlap, hidden contact or insufficient evidence alone does not establish a violation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers must remain supported by their corresponding local road surfaces without floating or sinking. Do not invent travel phases for waiting cyclists or pavement scooters. Ego support is assessed only by CP003.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: A dark hatchback, a charcoal compact car and a silver people-carrier with a dark roof box approach in succession beyond the left work strip and pass toward the left edge.\n\nText: At the start, a dark sedan is already crossing the junction from right to left ahead of a silver-grey sedan.\n\nText: The further green-and-white bus approaches slowly into clearer view from the right-hand side street, showing an orange destination display, dark windows and illuminated front lamps, with the front angled toward the left side of the junction."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across 0–8 seconds, all applicable participants maintain continuous world position, heading, physical scale and pose throughout their source-supported moving, waiting and transition intervals, including continuity of identity and state across occlusion. Do not introduce unexplained teleportation, scaling jumps or visibility toggles. A genuine abrupt maneuver is not by itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nText: Four cyclists wait along the right-hand bicycle strip and corner.\n\nText: The small black hatchback waits facing left toward the junction and maintains the same position relative to the side-street kerb."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Across 0–8 seconds, source-fixed roads, markings, kerbs, buildings, control fixtures and stationary construction equipment retain their world placement rather than following the camera or toggling visibility to simulate ego motion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: 4. Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing.\n\nText: The excavators and boards remain fixed as the recording vehicle advances and the nearby boards enlarge and slide toward the lower-left edge."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Approach Lanes, Separator and Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "At time zero, the approach cross-section from left to right is: the construction strip, then the ego's straight lane immediately right of it, then a separate right-turn lane to the right of the white longitudinal separator, then a single narrow bicycle strip against the right kerb, and then the brick-toned pavement; the opposing roadway lies on the other side of the construction strip. The right-hand side of the right-turn lane must remain that one narrow cycle strip (recognisable as cycle space, for example by its edge lines or a painted bicycle symbol) and must not become one or more additional general traffic lanes with dashed dividers.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: From 0 to about 3.3 seconds, the recording vehicle travels slowly and straight toward a signal-controlled urban crossroads in the left lane of the approach, directly beside a row of red-and-white construction boards.\n\nText: A separate lane with bent right-turn arrows lies to the right of a white longitudinal separator, with a narrow bicycle strip farther right against the kerb.\n\nText: A dark hatchback, a charcoal compact car and a silver people-carrier with a dark roof box approach in succession beyond the left work strip and pass toward the left edge.\n\nFirst frame: Exposed approach from the left oncoming vehicles across the construction strip, ego lane and right-turn lane to the kerb-side waiting bicycles."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At time zero, the white longitudinal separator between the ego's straight lane and the right-turn lane consists of separated segments, not a continuous solid line.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: White approach separator, including the isolated segment near native x695–722,y445–475 and gaps toward the junction."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During the opening approach from 0 to about 3.3 seconds, large white BUS lettering and a straight-ahead arrow belong to the ego's left approach lane, while bent right-turn arrows belong to the separate lane on its right. These are pavement markings, not upright road objects; no unsupported across-lane arrangement of the BUS letters is prescribed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.3
+          },
+          "input_basis": "Text: Large white lettering reading \"BUS\" and a straight-ahead arrow lie in the recording vehicle's lane and move toward the middle of the hood.\n\nText: A separate lane with bent right-turn arrows lies to the right of a white longitudinal separator, with a narrow bicycle strip farther right against the kerb.\n\nFirst frame: Flat white bent right-turn arrow near native x775–815,y420–450; the reflective ego-lane area does not establish a BUS letter arrangement."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Right Side-Street Mouth: Connectivity, Corner Kerb and Bicycle Crossing",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_64de8d2156fb927b0a18c39f",
+          "criterion": "During 0–8 seconds, the crossroads connects the approach to the straight main-road continuation and both cross-street arms through usable roadway. Where a side-street mouth is exposed, its connection should remain drivable rather than being sealed by a continuous pavement boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The main road continues straight between substantial buildings beyond the junction, and the cross street opens to both sides.\n\nText: The advancing viewpoint reveals more of a blue-painted bicycle crossing across the mouth of the right-hand side street, bounded by short white rectangular marks, with a zebra crossing alongside.\n\nText: The recording vehicle remains aligned with the straight main road and does not enter the right-hand side street.\n\nFirst frame: Initial junction between the left corner building and right hotel, with cross traffic and the straight continuation; machinery partly screens the left arm."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 3.3–6.2 seconds, a rounded kerb extension separates the near-right pavement corner used by the waiting pedestrians from the mouth of the right-hand side street.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: A rounded kerb extension separates the near pavement corner from the side-street mouth.\n\nText: The olive-coated pedestrian and the umbrella-holding pedestrian stay on the pavement rather than stepping onto the zebra crossing."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During about 3.3–6.2 seconds, a blue-painted bicycle crossing bounded by short white rectangular marks runs across the mouth of the right-hand side street alongside a zebra crossing.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: The advancing viewpoint reveals more of a blue-painted bicycle crossing across the mouth of the right-hand side street, bounded by short white rectangular marks, with a zebra crossing alongside."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Worksite Boundary and Excavated Strip",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_a2de517737d7a626134f1ec4",
+          "criterion": "During 0 to about 3.3 seconds, the compact pale excavator stands inside the red-and-white striped-board worksite immediately left of the ego lane, with its dark articulated boom lowered. The striped boards on heavy dark bases bound that occupied strip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.3
+          },
+          "input_basis": "Text: Tall, narrow red-and-white striped construction boards on heavy dark bases separate the recording vehicle's lane from an excavated strip on the left.\n\nText: A compact pale excavator stands inside the strip with a dark articulated boom lowered over the disturbed ground and an orange beacon above the cab.\n\nFirst frame: Primary pale excavator, lowered dark boom and striped-board worksite near the left side of the junction; native image 1280 by 720."
+        },
+        {
+          "id": "CP_683f53f7198baa9e03823044",
+          "criterion": "During the opening approach, from 0 to about 3.3 seconds, the strip immediately left of the ego vehicle's lane contains visibly disturbed, excavated ground. Preserve the roadworks ground surface inside the striped-board boundary, rather than treating that occupied strip as ordinary finished pavement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.3
+          },
+          "input_basis": "Text: Tall, narrow red-and-white striped construction boards on heavy dark bases separate the recording vehicle's lane from an excavated strip on the left.\n\nText: Further boards, thin posts, rough soil and a low unfinished edge run along the other side of the works.\n\nFirst frame: Near work-strip ground between striped construction boards on the left of the approach lane."
+        },
+        {
+          "id": "CP_7c9d4d397955cb01e5b9393b",
+          "criterion": "At time zero, preserve the exposed parallel rails running lengthwise inside the construction strip immediately left of the ego lane. The visible rails are physical members within the disturbed ground, distinct from the striped boards and painted lane markings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Exposed paired longitudinal rail edges through the work strip between the opposing cars and the near red-and-white board line.\n\nText: Tall, narrow red-and-white striped construction boards on heavy dark bases separate the recording vehicle's lane from an excavated strip on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Straight-Continuation Channelizing Island Zone",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "During about 3.3-6.2 seconds, a blue circular directional sign stands in the straight-road continuation beyond the leftward-facing sedan pair, at the small pale channelizing island where that island is exposed. Temporary occlusion of the post base or of the low island by the sedans does not by itself fail this item; do not invent unspecified arrow content.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: Beyond the leftward-facing sedans, a dark vehicle with bright front lamps faces toward the junction beside a small pale traffic island with signposts and a blue circular directional sign."
+        },
+        {
+          "id": "CP_9b1b8f2b2fc74d4bc85eab4f",
+          "criterion": "During about 3.3–6.2 seconds, a dark vehicle beside the small pale traffic island on the straight-road continuation faces toward the junction, beyond the leftward-facing sedan pair. Assess its exposed position and body orientation, allowing the sedans to obscure it temporarily.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: Beyond the leftward-facing sedans, a dark vehicle with bright front lamps faces toward the junction beside a small pale traffic island with signposts and a blue circular directional sign."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Built Corridor and Near-Right Pavement Fixtures",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "At time zero, the long brown frontage borders the near-right pavement and ends at the near-right corner; beyond that corner, the glazed HOTEL tower adjoins a pale rectangular building. A substantial reddish-brown corner building frames the left side of the junction and straight-road continuation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A long brown building with horizontal bands of dark windows and a glass-fronted ground floor borders the pavement on the right. Beyond the near-right corner, a tall glazed tower carries large vertical letters reading \"HOTEL\", adjoining a pale rectangular building with rows of windows.\n\nFirst frame: Near-right brown frontage, separate glazed HOTEL tower and adjoining pale block ahead-right, and reddish-brown corner mass left of the central road continuation."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During about 6.2-8 seconds, a small blue rectangular sign on a slender pole stands above and behind the waiting pedestrians at the near-right corner, as part of the near-right corner furniture. The white '20' on it is required only where the glyph is resolvable at the exposed size; the assessed facts are the sign's presence, its rectangular blue shape, the slender pole and its placement relative to the waiting pedestrians. Do not infer an unstated speed unit or regulatory interpretation.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small blue rectangular sign displaying a white \"20\" stands on a slender pole above and behind the waiting pedestrians at the near-right corner.\n\nTask instructions: Text, shape and colour each carry meaning, so reproduce all three, and keep decisive text legible from the camera."
+        },
+        {
+          "id": "CP033",
+          "criterion": "Across 0-8 seconds, while the near-right pedestrian pavement in front of the brown building's glass frontage is exposed, it remains an open pavement (kerb face, brick-toned band behind the kerb, glass mullions and isolated street furniture only) and carries no continuous railing, fence or barrier along its length.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: right pavement x~840-1280, y~330-420\n\nText: An upright pink kick scooter and a dark scooter lying on the pavement become clearer against the glass frontage, with a separate darker upright scooter nearer the corner."
+        },
+        {
+          "id": "CP036",
+          "criterion": "From about 3.3 seconds, while the brown building's corner is exposed, a projecting dark slatted canopy extends from that corner above the near-right pavement, overhanging the pavement without reaching into the carriageway.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A projecting slatted canopy at the brown building's corner extends above the near-right pavement."
+        }
+      ]
+    },
+    {
+      "id": "RB022",
+      "title": "Overhead Environment: Street Lighting, Wires and Sky",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "criterion": "Thin overhead wires cross above the street and ordinary streetlight poles (the twin-arm lamp poles along the approach and beyond the junction, and the pole on the low round concrete base at the near-right corner) stand as lighting furniture, kept distinct from the traffic-signal poles and their indications, across their exposed intervals within 0-8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: wires across the sky; twin-arm pole approx (620-645,290-360); pole with low concrete base at right edge\n\nText: Thin wires cross above the street, and streetlight poles stand along the approach.\n\nText: A low round concrete base sits beside the signal."
+        },
+        {
+          "id": "CP035",
+          "criterion": "Across 0-8 seconds the sky shows large pale and grey cloud masses with blue openings and brighter daylight over the junction beyond the shaded approach, rather than a uniform flat overcast sheet.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: upper half: distinct cloud masses with blue gaps and a bright patch over the junction\n\nText: Large pale and grey clouds cover much of the sky, with blue openings and brighter daylight over the junction beyond the shaded approach."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Passing and Crossing Traffic Beside the Works",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "During 0 to about 3.3 seconds, the dark hatchback, charcoal compact car and silver people-carrier with a dark roof box approach the ego in that succession on the opposing roadway beyond the left work strip and pass toward the left image edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.3
+          },
+          "input_basis": "Text: A dark hatchback, a charcoal compact car and a silver people-carrier with a dark roof box approach in succession beyond the left work strip and pass toward the left edge.\n\nFirst frame: Three opening oncoming vehicles left of the work strip, with the nearest dark hatchback and the silver roof-box vehicle farther back."
+        },
+        {
+          "id": "CP024",
+          "criterion": "In the opening 0-about 3.3 seconds, the first green-and-white city bus faces the ego vehicle on the opposing carriageway beyond the left work strip, behind the silver roof-box people-carrier; it stays on that opposing side beyond the works throughout, by the middle of the clip standing beside the works with its front facing back along the approach, and part of it remains visible beyond the works into the final segment. It never stands side-on across the left junction mouth and never occupies the ego lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A long green-and-white city bus faces toward the recording vehicle behind the silver people-carrier, showing an orange destination display, dark upper windows and a broad coloured advertising band along the side.\n\nText: By the middle of the clip, the green-and-white bus is standing beside the works with the front facing back along the approach.\n\nText: The excavator becomes increasingly cropped at the left edge, while part of the standing green-and-white bus remains visible beyond the works.\n\nFirst frame: Green-and-white bus behind the silver roof-box vehicle, beyond the left construction strip."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During 0–about 3.3 seconds, the dark sedan crosses from right to left ahead of the slowly leftward-moving silver-grey sedan, becoming partly screened by the excavator, boards and first bus. During about 3.3–6.2 seconds, the pair settles close together on the left side of the junction with both fronts pointing left and very little further independent movement; that close arrangement remains left of the ego's path in the final segment.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: At the start, a dark sedan is already crossing the junction from right to left ahead of a silver-grey sedan. The dark sedan becomes partly hidden by the excavator, striped boards and bus while the silver-grey sedan continues slowly leftward across the open junction.\n\nText: The dark sedan and silver-grey sedan settle close together on the left side of the junction with both fronts pointing left and very little further independent movement.\n\nText: The dark sedan and silver-grey sedan remain close together to the left of the recording vehicle's path, with both fronts pointing left."
+        },
+        {
+          "id": "CP_b37170f890d03a78b5174f14",
+          "criterion": "The first green-and-white city bus beside the left work strip has road-wheel assemblies integrated beneath its body as a wheeled passenger vehicle. Preserve this basic vehicle structure in exposed portions of its lower side during the visible approach.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.0
+          },
+          "input_basis": "Text: A long green-and-white city bus faces toward the recording vehicle behind the silver people-carrier, showing an orange destination display, dark upper windows and a broad coloured advertising band along the side."
+        }
+      ]
+    },
+    {
+      "id": "RB021",
+      "title": "Right-Hand Side Street and Crossing: Waiting Traffic, Arriving Bus and Waiting People",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "criterion": "From its clearer appearance during about 3.3–6.2 seconds through the final segment, the small black hatchback behind the turquoise-jacketed cyclist waits in the right-hand side street facing left toward the junction, maintaining its position relative to the side-street kerb and remaining ahead of the arriving bus.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small black hatchback becomes more clearly visible in the right-hand cross street behind the turquoise-jacketed cyclist. The small black hatchback waits facing left toward the junction and maintains the same position relative to the side-street kerb.\n\nText: The small black hatchback remains waiting ahead of the approaching bus, and the black compact crossover remains near the hotel-side kerb."
+        },
+        {
+          "id": "CP028",
+          "criterion": "Around 5.3 seconds, the front of a further green-and-white city bus begins emerging from behind the near-right building corner, farther back in the side street behind the waiting hatchback. During about 6.2–8 seconds it approaches slowly into clearer view with an orange destination display and dark windows, its front angled toward the left side of the junction.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 5.3 seconds, the front of a further green-and-white city bus begins to emerge from behind the near-right corner, farther back in the side street behind the waiting hatchback.\n\nText: The further green-and-white bus approaches slowly into clearer view from the right-hand side street, showing an orange destination display, dark windows and illuminated front lamps, with the front angled toward the left side of the junction."
+        },
+        {
+          "id": "CP_493672d97541aa69be608ef0",
+          "criterion": "During their described visible intervals within 0–8 seconds, the turquoise, beige-shorts, pink-clothed and green-helmeted cyclists wait along the right bicycle strip and corner. Initially, turquoise is farthest forward, beige shorts behind, and green helmet nearest the building-side signal. During about 3.3–8 seconds, turquoise waits at the blue crossing’s near edge; around 7.2 seconds, that rider lifts a knee and brings a foot onto a pedal without riding across. During about 3.3-6.2 seconds the light-helmeted cyclist in pink lowers the head toward the handlebars while remaining in the waiting position.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Four cyclists wait along the right-hand bicycle strip and corner. A cyclist in a turquoise jacket, pale trousers and a dark backpack is farthest forward beside a light-framed city bicycle. Behind the turquoise-jacketed cyclist, a dark-helmeted cyclist in a dark jacket and beige knee-length shorts straddles a dark bicycle with a large dark backpack against the cyclist's back. A light-helmeted cyclist in a bright pink jacket and pink trousers sits astride a light-coloured bicycle with a rear rack and carries a pink backpack. A green-helmeted cyclist in dark clothing and a dark backpack waits nearest the building-side signal.\n\nText: The turquoise-jacketed cyclist stays at the near edge of the blue crossing with hands at the handlebars and a foot down. The dark-helmeted cyclist in beige shorts also keeps a foot on the ground. The light-helmeted cyclist in pink lowers the head toward the handlebars without leaving the waiting position, and the green-helmeted cyclist remains astride the dark bicycle.\n\nText: The green-helmeted cyclist and the pink-clothed cyclist become cropped beyond the right edge before the dark-helmeted cyclist.\n\nText: Around 7.2 seconds, the turquoise-jacketed cyclist lifts a knee and brings a foot onto a pedal while keeping the light-framed bicycle at the near edge of the crossing. The turquoise-jacketed cyclist remains waiting rather than riding across the side street.\n\nFirst frame: Waiting bicycles and riders beside the right kerb near the corner signals. T, not an assertion that every rider is independently resolved in I0, supplies the four identities and their stated order."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During about 3.3–8 seconds, the olive-coated pedestrian and the taller dark-coated pedestrian holding an open dark umbrella continue waiting on the rounded near-right pavement corner rather than stepping onto the zebra crossing; in the final phase they remain behind the turquoise rider's bicycle.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two pedestrians become individually distinguishable at the rounded pavement corner: a pedestrian in an olive-green knee-length coat, dark leggings with pale lower-leg patches and dark shoes holds a small pale item near the chest, and a taller pedestrian in a dark coat and dark trousers stands slightly behind beneath an open dark umbrella. The olive-coated pedestrian and the umbrella-holding pedestrian stay on the pavement rather than stepping onto the zebra crossing.\n\nText: The olive-coated pedestrian and the taller pedestrian beneath the dark umbrella remain at the rounded pavement corner behind the bicycle."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During about 3.3-8 seconds, the waiting black cars of the right-hand side street, the small hatchback behind the turquoise-jacketed cyclist and the compact crossover beside the hotel, stand within the side street behind the zebra and blue bicycle crossings rather than on those crossings or in the junction mouth.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A black compact crossover waits near the opposite-right corner beside the hotel, facing left along the cross street.\n\nText: The black compact crossover continues waiting beside the hotel-side crossing.\n\nText: A small black hatchback becomes more clearly visible in the right-hand cross street behind the turquoise-jacketed cyclist. The small black hatchback waits facing left toward the junction and maintains the same position relative to the side-street kerb.\n\nText: The advancing viewpoint reveals more of a blue-painted bicycle crossing across the mouth of the right-hand side street, bounded by short white rectangular marks, with a zebra crossing alongside."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Route, Entry Process and Governing Signal Colours at the Crossroads",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "Throughout 0–8 seconds, the ego follows the straight approach and main-road continuation: while on the approach it stays in the left lane to the left of the separator, then continues straight into the junction mouth rather than entering the right-turn lane or the right-hand side street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle stays to the left of the separator rather than moving into the right-turn lane.\n\nText: From about 3.3 to about 6.2 seconds, the recording vehicle continues straight in the same lane, initially at a slow pace and easing to walking pace around 5 seconds.\n\nText: The recording vehicle remains aligned with the straight main road and does not enter the right-hand side street."
+        },
+        {
+          "id": "CP021",
+          "criterion": "During 0–8 seconds the ego vehicle's entry process follows the described phases: a slow straight approach with the broad transverse stop line ahead of it during 0 to about 3.3 seconds; the ego vehicle rolling over that stop line and into the junction mouth around 4 seconds; a slowdown to walking pace around 5 seconds; and an almost stationary but continuing crawl during the final half second, ending beyond the stop line.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.3 seconds, the recording vehicle travels slowly and straight toward a signal-controlled urban crossroads in the left lane of the approach, directly beside a row of red-and-white construction boards.\n\nText: A broad transverse stop line lies ahead.\n\nText: The transverse stop line slips beneath the hood around 4 seconds, and the recording vehicle keeps rolling over the stop line and forward into the mouth of the junction while the round approach signals remain red and the separate right-turn arrows remain green.\n\nText: From about 3.3 to about 6.2 seconds, the recording vehicle continues straight in the same lane, initially at a slow pace and easing to walking pace around 5 seconds.\n\nText: From about 6.2 to 8 seconds, the recording vehicle keeps creeping straight ahead into the mouth of the junction, slowing from walking pace to an almost stationary crawl during the final half second.\n\nText: The recording vehicle ends beyond the stop line, still facing along the main road and still crawling, with the blue bicycle crossing and turquoise-jacketed cyclist ahead-right."
+        },
+        {
+          "id": "CP022",
+          "criterion": "From 0 to about 6.2 seconds, the approach-facing round signals remain red while separate smaller right-pointing arrows at the near-right and hotel-side corners remain green, including during the ego's stop-line passage. The hotel-side red round signal and green right arrow retain those colours through 8 seconds. During the opening 0–about 3.3 seconds, the separate small signals beside the bicycle waiting area show red. Assess exposed faces without requiring assemblies cropped from view to remain visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The round signals facing the approach remain red, while separate smaller green arrows point right at the near-right corner and beside the hotel. Smaller red signal lights are also illuminated beside the bicycle waiting area.\n\nText: The transverse stop line slips beneath the hood around 4 seconds, and the recording vehicle keeps rolling over the stop line and forward into the mouth of the junction while the round approach signals remain red and the separate right-turn arrows remain green.\n\nText: The junction surface remains wet and reflective under the broken cloud cover, and the red round signal and separate green right arrow beside the hotel keep the same colours."
+        }
+      ]
+    }
+  ]
+}

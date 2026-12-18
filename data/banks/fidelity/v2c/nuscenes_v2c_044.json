@@ -1,0 +1,482 @@
+{
+  "case_id": "nuscenes_v2c_044",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Daylight",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, depict dry, overcast daytime conditions across the road, bus shelter and trees: a cloud-covered pale-grey sky and diffuse ambient illumination, without hard direct-sun shadows, falling precipitation or heavy fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use a perspective pinhole camera with fx=fy=1013.1338, cx=653.0136 and cy=393.2057 on a 1280×720 grid, uniformly scaled to the output resolution while preserving 16:9 aspect ratio and principal-point offsets. Match the supplied 4×4 camera-to-ego transform, including translation approximately [1.7008, 0.0159, 1.5110] m and its exact rotation basis relative to the recording vehicle's rear-axle road-surface origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, keep the recording vehicle physically supported on the local road at a source-consistent height, with the camera approximately 1.51 m above the pavement and no levitation or sinking. Maintain a stable, upright pitch and roll aligned with local road grade and crossfall.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, prevent unintended solid-body interpenetration among modeled pedestrians, vehicles, two-wheelers and fixed roadside structures, including benches, steps, bollards, curbs, guardrails and trees. Normal foot-to-ground, tire-to-ground and seating contact are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Ground and Seating Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–4.0 s, all visible walking and waiting pedestrians—including the near-left pair, seated and standing shelter passengers, and the crossing pedestrian—must remain supported on their local pavement, steps or bench surfaces without floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP006",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, all visible non-ego vehicles—including motorcycles, passenger cars, the cab-over flatbed truck and distant cars on the far curve or raised bank—must have their tires supported on the local ground or embankment without floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Ego and Pedestrian Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle must follow a smooth, continuous world-space trajectory around the right bend and through the parking aisle, without position jumps, teleportation or abrupt orientation snaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–4.0 s, the two near-left forecourt walkers and the right-to-left crossing pedestrian must follow smooth, continuous world-space trajectories with constant body scale, without teleportation, position jumps or orientation snaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Static World Anchoring and Visibility Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, all modeled static infrastructure and environmental structures must remain rigidly fixed in world coordinates, without camera-following drift or unexplained visibility popping. This includes pavement, curbed islands, the shelter and steps, three chevron bollards, the right-island sign, outer guardrail, buildings behind the shelter and left parked cars, streetlamp poles and roadside/island trees.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Bus Shelter and Integrated Platform Access",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S5",
+          "criterion": "During the opening approach through 2.25 s, retain the shelter beside the recessed left bus bay, with a curved canopy on vertical posts, a raised platform, longitudinal steps along the bay and a tubular exit handrail at the far end, as these parts remain in view. In the opening view, the near end has a three-step lateral access down to the brick forecourt before the two walkers, beside a dark upright sign frame with an upper rectangular box and lower red panel. Preserve the connected pedestrian access and allow the near-end parts to leave through the left edge as ego advances; no precise frame material is prescribed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Transit and Traffic Sign Assemblies",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S4",
+          "criterion": "During the opening 0.0–1.5 s, the shelter's front fascia must carry a white rectangular stop-name board with an orange top stripe and a blue rectangular panel with a white wheelchair symbol to its right. The name \"Computing Drive\" must be readable in the opening views during 0.0–0.5 s. The accessibility panel must be visible in the opening approach and at 1.0 s; as ego advances, that part of the fascia passes out through the left image edge by 1.5 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "During 0.0–3.25 s, retain the row of three short grey cylindrical bollards at the far end of the shelter platform, between the yellow-bordered bus bay and the main motorcycle parking area. Their roadway-facing panels carry yellow-and-black right-pointing chevrons, directing approaching traffic around the margin. Judge this support-and-panel assembly together as it comes into view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S4",
+          "criterion": "In the opening approach through 1.5 s, a grey streetlamp pole stands on the raised grass island to the right of the bus bay, with one curved lamp arm extending left over the roadway. The same pole carries a blue rectangular bus-priority sign facing the approaching traffic. In the closer 0.5–1.5 s views, its face shows a white bus below a right-bending merge arrow, a separate straight-ahead arrow and a small two-line lower caption. Preserve the visible symbols and caption layout without requiring exact unreadable wording or a particular metal surface treatment.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Shelter Passengers and Forecourt Walkers",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S1",
+          "criterion": "During 0.0–0.5 s, retain at least six waiting pedestrians within the shelter canopy/platform area, including seated people in the left bench/step area and standing people distributed beneath the canopy. Exclude the two moving adults on the near-left brick forecourt from this waiting-group inventory.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0.5
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "D3",
+          "criterion": "During 0.0–2.25 s, the visible waiting passengers remain on the raised shelter platform and steps, without entering the bus bay or main lane. The blue-topped passenger near the far-end tubular handrail stays standing in that step area, looking down at a small handheld item. Preserve the group’s generally roadward arrangement while allowing the side-on poses and small postural changes visible in the reference; do not require every person to share one facing direction or to be perfectly motionless.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "D3",
+          "criterion": "During the opening 0.0–0.5 s, two adults in light/white shirts walk side by side on the near-left brick forecourt toward the shelter steps, remaining out of the vehicle lane. In the 0.0 and 0.25 s views they present right-facing walking profiles, with a dark backpack on the nearer adult. As ego advances they leave through the left image edge; both are out of view by 0.5 s. Their leftward image exit must not be represented as walking left across the roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Right-to-Left Pedestrian Crossing",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "D3",
+          "criterion": "During 0.0–4.0 s, one adult in a pale-blue shirt and light beige trousers walks steadily from right to left across the road ahead of ego, with changing walking poses and no visible waiting pause. The adult is already on the roadway at the opening; an unseen departure point is not prescribed. Around 2.5–3.0 s the adult reaches the bay far-end boundary and enters the left paver margin beside the motorcycles, then continues behind the three chevron bollards. The adult remains visible at the left margin at 3.75 s and has exited left by the 3.958333 s view. The main travel path is clear before ego reaches the bay far end around 3.75–4.0 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Road, Bus-Bay and Parking Surface Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "From 0.0–3.75 s, the recessed left bus bay must be separated from the main lane by a continuous solid yellow outer boundary connected to transverse approach and far-end bars. From 0.0–1.0 s, where the near approach bar meets the shelter steps, the angled near-left curb-ramp recess must carry a connected yellow zigzag/sawtooth/W-shaped marking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S2",
+          "criterion": "From 2.5–5.0 s, the set-back motorcycle bay along the guardrail, left of the solitary black scooter, must have white rectangular stall lines and a front boundary line. Its paving must remain behind the three chevron bollards rather than project into the asphalt roadway.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S2",
+          "criterion": "In the late aisle views during 6.0–7.958333 s, retain two white straight-ahead arrows in longitudinal sequence on the asphalt circulation aisle, both pointing forward toward the far bend. One is nearer the aisle entrance after the right bend and the other is farther ahead. Their partial visibility at frame edges follows the advancing camera; this checkpoint describes the markings’ count, direction and relative placement; ego traversal is outside its scope.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "S2",
+          "criterion": "As the car stalls come into close view during 4.5–7.958333 s, retain their brick/paver surfaces distinct from the asphalt aisle and the red entrance borders and red lettering/number patterns visible at the bay mouths. The vacant bay immediately beside the first dark blue car has two short pale blocks near its guardrail-side rear edge and a red front border. Red lettering is visible at the occupied first-left stall fronts in the 6.0 s view, and RESERVED is legible in the closer 6.5 s view. Do not require exact letter-by-letter legibility at 6.0 s or continuous legibility once the surface becomes foreshortened or leaves view. Other small words and individual stall numbers are not reliably resolved.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Road and Parking Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "The set-back motorcycle/car transition must contain two raised concrete separators: during 2.0–4.5 s, a diagonal curb immediately right of the main cluster's red motorcycle must separate the cluster from the guardrail-side motorcycle stalls; during 1.0–5.5 s, a narrow rectangular curb island must lie in front of the guardrail immediately right of the solitary black scooter and left of the empty car bay.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S5",
+          "criterion": "From 0.0–5.75 s, a continuous horizontal corrugated metal W-beam guardrail on posts must follow the outer road bend behind the motorcycle stalls, solitary scooter and adjacent vacant car bay.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S1",
+          "criterion": "From 3.0–5.5 s, a delineated car bay between the rectangular curb island and the first dark blue parked sedan, immediately left of that sedan, must exist and remain unoccupied.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S2",
+          "criterion": "Across 0.25–7.958333 s, retain a continuous drivable asphalt route to the right of the recessed bus bay, bending right around the raised curbed grass island and then opening into a narrow central parking aisle with bays on both sides and a gentle left bend ahead. Preserve passage space between the parked rows without inserting a median, centerline or separate marked opposing lane. The asphalt beside the inner/right island opens toward the bend and aisle, but the visible clip does not establish a separate side driveway or its off-screen destination. Keep this visible paved connection open without inventing additional branches or a continuous sidewalk along the parking-bay mouths.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "S5",
+          "criterion": "The left parking sections must be divided by raised concrete-curbed grass islands. During 5.5–7.25 s, the first island must separate the white SUV from the next dark grey crossover, with mature broad-canopy trees rising at that boundary and overhanging nearby stalls and the aisle. During 6.5–7.958333 s, a second island must separate the three-car group ending in the lower dark grey car from the white cab-over flatbed truck bay.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "S5",
+          "criterion": "During 7.0–7.958333 s, preserve the narrow pale edge/drainage strip between the asphalt aisle and the right-side paver parking bays, keeping their entrances accessible. The image does not establish a continuous raised barrier across those bay mouths. Beyond the white flatbed truck, a raised curb/verge follows the left side of the far leftward bend. Distinguish these boundary forms from the raised planted divider islands between the left-side parking sections.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Motorcycle and Scooter Parking Arrangement",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "During 0.5–4.25 s, retain the compact main row of six distinguishable parked motorcycles/scooters beside the shelter exit railing and behind the three chevron bollards, from the white scooter at the railing end to the red motorcycle at the farther end. Identify the six across changing occlusions, not as six unobstructed silhouettes in every frame. The white scooter is angled alongside the railing; the adjacent round-headlamp motorcycle and tall-windscreen scooter present their fronts obliquely toward the road, while the red motorcycle presents its rear toward the road. The farther dark top-box and chrome-fronted motorcycles remain distinct members. Keep the row fixed relative to the railing, bays and bollards, without a riding-away event. Exclude the isolated dark scooter at the outer guardrail.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S6",
+          "criterion": "From 1.0–5.25 s, one stationary dark motorcycle/scooter must stand upright in the set-back stall before the outer guardrail, between the main motorcycle cluster on its left and the car bays on its right.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 5.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Parked Car and Truck Groups",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP057",
+          "quota_group": "S1",
+          "criterion": "During 1.0–6.5 s, the first left parking section between the vacant guardrail bay and the planted divider contains four contiguous passenger cars in order: dark blue sedan, silver hatchback, blue compact and white SUV. They occupy paver stalls outside the asphalt travel path. In the clearer 4.75–6.5 s approach views, the dark blue car presents its rear toward the aisle, and the other three present their fronts. Preserve this mixed heading pattern as each vehicle is visible, without requiring all four to remain fully in frame. The group stays fixed relative to its stalls and guardrail throughout its visible passage; the leftward image sweep during the turn is caused by ego motion, not a pullout.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "S1",
+          "criterion": "As the second left passenger-car parking section becomes visible during 6.0–7.958333 s, retain three consecutive vehicles beyond the first planted divider: a dark grey crossover, a silver SUV and a lower dark grey car. Keep this three-car group in its roadside bays between the planted dividers, fixed relative to the bays as ego advances. The grey crossover presents its front toward the aisle in an oblique stall placement; the silver SUV presents its rear. Preserve the lower dark car’s partially visible body placement without specifying an unresolved front/rear heading. The group is clearer in the late views; do not require simultaneous unobstructed visibility throughout the window. The separately parked truck beyond the next divider is excluded from this three-car group; divider geometry is outside this checkpoint’s scope.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP084",
+          "quota_group": "S1",
+          "criterion": "As the truck bay becomes visible during 6.0–7.958333 s, retain one white cab-over light flatbed truck with an open rear cargo bed in the separate left-side bay beyond the planted divider after the three-car group ending in the lower dark grey car. In the clearer 6.5 s-to-end views it shows a side profile, with the cab to image right and the bed extending to image left. Keep the truck fixed relative to its bay and nearby curb as ego advances, without a pullout into the aisle. Do not require an unobstructed view before the bay enters the frame. The preceding passenger-car group and the divider geometry are excluded from this truck assessment.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "S1",
+          "criterion": "During the late aisle views from 7.25–7.958333 s, retain the right-hand row of passenger vehicles in bays outside the asphalt path. By the 7.625 s and final views, about seven to eight partly overlapping cars are distinguishable in this row, excluding the far-curve and raised-background vehicles. From the near end the dark car, grey crossover, pale car and white SUV present their fronts toward the aisle; a blue compact/hatchback follows the white SUV. Preserve this order and visible stall alignment without prescribing the blue car’s unresolved front/rear heading or an exact parking angle. These cars remain fixed relative to their bays as ego advances, without a pullout or cut-in.",
+          "time_scope": {
+            "start_s": 7.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "S1",
+          "criterion": "During 7.25–7.958333 s, retain additional distant vehicle silhouettes beside the road-level far leftward bend, beyond the main aisle rows. Keep this road-level population separate from the passenger-car row in bays along the right side of the asphalt aisle and from the vehicles on the higher background parking tier behind the trees. Across the ordered late views, the visible vehicles show no evident travel relative to the nearby roadside; do not turn ego-induced image displacement into an independently moving vehicle. Their small, partly screened images do not support exact individual colors, headings, speeds or a motion history outside this visible interval.",
+          "time_scope": {
+            "start_s": 7.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP085",
+          "quota_group": "S1",
+          "criterion": "During 7.25–7.958333 s, retain additional distant vehicle silhouettes on the higher background parking tier behind the trees. Keep this elevated population separate from the road-level vehicles beside the far leftward bend and from the passenger-car row in bays along the right side of the asphalt aisle. Across the ordered late views, the visible vehicles show no evident travel relative to the tier and nearby tree trunks. Retain the partially screened silhouettes without requiring exact individual colors, headings, speeds or a detailed motion history beyond this short visible interval.",
+          "time_scope": {
+            "start_s": 7.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Parking-Aisle Lighting Layout",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "S5",
+          "criterion": "During the late aisle views from 6.667–7.958333 s, retain the line of streetlamp poles along the right side of the aisle and far curve as it comes into view. In the final views, at least three distinct right-side pole stems must be present: the prominent nearer pole and a farther pole beside the curve must show forked, Y-shaped double-luminaire heads, with a slimmer intervening pole partly screened by foliage. Preserve the visible arms without inferring a hidden second arm on that screened pole. The visible poles on the left/inner side must retain their single-arm form.",
+          "time_scope": {
+            "start_s": 6.667,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Ego Route and Turn Timing",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP078",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, ego progresses forward without a visible stop or reverse event. While alongside the yellow-bordered bus bay, it follows the main asphalt path to the bay’s right, then turns right around the grass island. Around 4.0 s the isolated guardrail scooter is still ahead near the center and the first four-car group is ahead/right; ego has not passed that group by 4.5 s. During approximately 4.5–6.5 s the view rotates past the first row, bringing it to the left as ego enters the parking aisle. From 6.5 s onward ego advances into alignment between the two rows, with the aisle extending ahead in the 7.25 s-to-end views. Judge the route and order of these stages without assigning an unmeasured exact speed or turn-completion instant.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Travel-Corridor Occupancy",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP081",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, introduce no additional motor vehicles in the visible bus bay or travel corridor from beside the shelter, around the right bend and into the parking aisle. In particular, no oncoming or leading moving vehicle is visible there. This checkpoint checks only vehicles additional to these reference populations: the motorcycle/scooter row beside the shelter exit railing; the isolated dark scooter at the outer guardrail; the passenger-car groups in the two left-side parking sections; the white flatbed truck in its separate left-side bay; the right-side passenger-car row; the road-level vehicles beside the far leftward bend; and the vehicles on the higher background parking tier behind the trees. Assessment excludes these populations’ inventory and parking or motion states, including departures from their reference positions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP082",
+          "quota_group": "D3",
+          "criterion": "During 4.0–7.958333 s, the visible travel corridor around the bend and then between the parked rows contains no additional pedestrians or cyclists. The clearance and left-edge exit of the pale-blue-shirted adult crossing right to left ahead of ego before 4.0 s are outside this checkpoint’s scope; this later interval contains no new pedestrian or cyclist entry.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

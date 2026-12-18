@@ -1,0 +1,357 @@
+{
+  "case_id": "it2c_075",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the 0–8 second reverse maneuver, the ego rig retains the supplied road-relative origin and a road-supported attitude, without floating, sinking or overturning. Road elevation changes do not require a constant world Z coordinate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.5 seconds, the recording vehicle reverses slowly at approximately walking pace away from a low, narrow concrete underpass, keeping the front of the recording vehicle directed toward the tunnel entrance.\n\nText: From about 2.5 to 6.7 seconds, the recording vehicle continues reversing at walking pace along the same walled approach, with the front still generally facing the underpass.\n\nText: From about 6.7 to 8 seconds, the recording vehicle keeps reversing at walking pace along the confined approach, leaving the underpass farther behind the nearby pedestrian while keeping the front directed toward the opening."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and structures avoid unintended solid-body penetration. Legitimate support, hand–phone contact, ordinary occlusion and connections between parts of one entity are not penetration errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "Within 0–8 seconds, every applicable non-ego vehicle or two-wheeler remains supported by its local road surface during normal travel, including on slopes, rather than floating or sinking. Apply this to established travel phases, not stationary phases or apparent displacement caused only by camera motion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The more distant vehicle's body and exact route remain difficult to distinguish through the glare and narrow opening."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, applicable moving participants maintain continuous world position, heading and physical scale, including coherent reappearance after occlusion, without unsupported teleportation, transform snaps or sudden rescaling. A source-supported abrupt maneuver is not automatically a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "World-Fixed Scenery",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates. Changes in screen position and visibility follow camera motion and ordinary occlusion, not camera-following geometry, independent drift or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Underpass Passage Structure",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_6898c5d23aec7556063bb6d3",
+          "criterion": "During 0 to about 2.5 seconds, the confined approach narrows into a single connected roadway that enters the low concrete underpass, with the visible entrance threshold joining the approach surface to the tunnel carriageway, and the same roadway continues through the passage and beyond its far opening to connect with the road outside that exit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: The roadway narrows into a single passage beneath a flat concrete bridge deck, then continues toward a slightly rising stretch beyond the far opening.\n\nFirst frame: The 1280 by 720 source image shows the approach carriageway joining the road between the tunnel walls beneath the entrance deck."
+        },
+        {
+          "id": "CP_d5b59e1f058534f46b658132",
+          "criterion": "During 0 to about 2.5 seconds, the underpass entrance is a low rectangular opening beneath a flat concrete bridge deck spanning the passage between its sides.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: The recording vehicle backs along the confined approach between retaining walls, with the rectangular tunnel mouth ahead and slightly left.\n\nText: The roadway narrows into a single passage beneath a flat concrete bridge deck, then continues toward a slightly rising stretch beyond the far opening.\n\nFirst frame: The low rectangular portal and concrete deck between the chevron-painted left face and the right retaining wall, in the native 1280 by 720 first frame."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Confined Approach Enclosure and Continuity",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_28fbcce21a7a7887ee7c8feb",
+          "criterion": "At time zero, the left approach is enclosed by a tall concrete retaining wall whose top meets the upper portion of the chevron-painted portal face, with vegetation rising above that concrete boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: The left concrete approach wall joins the upper portion of the chevron-painted portal face; grass and trailing vegetation rise above the concrete.\n\nText: Tall grass and trailing vegetation rise above the concrete wall on the left."
+        },
+        {
+          "id": "CP_83f3354f904ad15494a58f11",
+          "criterion": "Throughout the visible 0–8 second approach, the pale post-and-horizontal-rail barriers above the retaining walls and bridge parapet form supported assemblies, with their posts connected to the supporting wall or deck structure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Pale metal posts and horizontal rails run above both walls and across the bridge parapet.\n\nText: The receding entrance remains framed by the chevron-painted left face, stacked circular restriction signs, blue priority sign, and pale parapet rails.\n\nText: The rough retaining walls, vegetation, and pale railings continue enclosing the approach, and the tall streetlamp is prominent above the left wall.\n\nFirst frame: Exposed right retaining-wall top with pale barrier posts meeting the concrete and joining horizontal rails; source image is 1280 by 720."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During 0-8 seconds the walled approach stays a single confined passage: no additional lane, driveway or side road opens on either side between the recording vehicle and the underpass, and the retaining walls and vegetation run continuously along both sides beside the pedestrian.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: the pale kerb and paving-stone borders still lead into the same narrow passage; no additional lane or side road opens beside the pedestrian\n\nText: The roadway narrows into a single passage beneath a flat concrete bridge deck\n\nFirst frame: Continuous left vegetation/wall and right concrete wall with railings, no lateral opening, in the 1280x720 source image."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Carriageway Surface and Roadside Margins",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_3d4840bffe0488da5bbafa75",
+          "criterion": "During 0 to about 2.5 seconds, the narrow approach and underpass carriageway have no painted centerline dividing opposing lanes. The shared road surface remains undivided between its raised roadside margins.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: No painted centerline divides opposing lanes.\n\nText: The roadway narrows into a single passage beneath a flat concrete bridge deck, then continues toward a slightly rising stretch beyond the far opening.\n\nFirst frame: Visible gray carriageway from the far tunnel mouth to the foreground, bounded by pale raised margins; source dimensions 1280 by 720."
+        },
+        {
+          "id": "CP_8bee1d78c29fe8afe61418e1",
+          "criterion": "During the opening 0 to about 2.5 seconds, short white reflective blocks mark the raised left margin beside the striped entrance hazard marker. Their placement identifies the roadside margin rather than forming a transverse line across the carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: Short white reflective blocks mark the raised margin beside the marker, rather than forming a line across the road.\n\nFirst frame: The hazard marker and two pale reflective blocks on the adjoining raised left margin; native source is 1280 by 720 pixels."
+        },
+        {
+          "id": "CP027",
+          "criterion": "At time zero and throughout the reverse, the left side of the approach carries a raised margin with pale kerb plus a wider paved, cobbled strip between the kerb and the left wall, clearly separate from the asphalt carriageway, while the right side has only a narrow raised margin.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Narrow raised margins with pale kerb and paving-stone borders follow the walls, with a wider paved and cobbled strip along the left approach.\n\nText: the pale kerb and paving-stone borders still lead into the same narrow passage\n\nFirst frame: Cobble paving and pale kerb left of the carriageway in the 1280x720 source image; narrow margin only on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Entrance Traffic Guidance",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero, the pole beside the left entrance chevrons carries a readable sign stack: an upper red-bordered circular 2.30 m width restriction, a lower red-bordered circular 2.30 m height restriction, and a blue priority sign beneath them with a smaller red downward arrow on the left and a larger white upward arrow on the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Three-sign stack beside the left portal chevrons: two circular restriction faces near native x=370–420, y=300–395, and the blue priority sign immediately below."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At time zero, broad alternating pale and dark chevrons on the left portal face point right toward the opening. At that face's lower passage-side edge, a small blue down-right-arrow sign stands above a black-and-white striped hazard marker, identifying the roadway to its right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Broad right-pointing chevrons left of the tunnel mouth and the blue down-right arrow above the striped marker at their lower-right edge."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During 0 to about 2.5 seconds, the pole beside the entrance chevrons that carries the stacked circular restriction signs and the blue priority sign stands as a single straight vertical support from the sign stack down to the ground beside the left kerb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: A pole beside the chevrons supports two stacked red-bordered circular signs restricting width and height.\n\nText: A blue rectangular priority sign below the circular signs carries a red downward arrow beside a larger white upward arrow.\n\nFirst frame: The single straight vertical sign pole between the stacked circular signs and the ground beside the left kerb, in the native 1280 by 720 first frame."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Underpass and Approach Lighting and Night Conditions",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "During 0 to about 2.5 seconds, small fixed lamps along the upper-left interior of the tunnel illuminate its low concrete ceiling and walls.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: Small lamps along the upper left of the tunnel illuminate the low ceiling and concrete walls."
+        },
+        {
+          "id": "CP_5bca8e7d81330441460902ff",
+          "criterion": "During about 2.5–6.7 seconds, a tall streetlamp pole enters the upper-left view as the vehicle retreats. During about 6.7–8 seconds, that streetlamp remains prominent above the left retaining wall.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall streetlamp pole enters from the upper left, while a smaller bright lamp remains visible near the bridge.\n\nText: The rough retaining walls, vegetation, and pale railings continue enclosing the approach, and the tall streetlamp is prominent above the left wall."
+        },
+        {
+          "id": "CP028",
+          "criterion": "The scene is a dry night scene throughout 0-8 seconds: the sky is black, the passage and approach are lit only by artificial sources, and no falling precipitation or daylight is visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The sky is black, artificial lamps illuminate the passage, and no falling precipitation is visible.\n\nFirst frame: Black sky over lamp-lit concrete in the upper half of the 1280x720 source image."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Slow Withdrawal and Approach Illumination",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "From 0 to 8 seconds, the recording vehicle continues reversing away from the underpass along the confined walled approach at approximately walking pace, keeping its front generally directed toward the entrance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle reverses slowly at approximately walking pace away from a low, narrow concrete underpass, keeping the front of the recording vehicle directed toward the tunnel entrance.\n\nText: From about 2.5 to 6.7 seconds, the recording vehicle continues reversing at walking pace along the same walled approach, with the front still generally facing the underpass.\n\nText: From about 6.7 to 8 seconds, the recording vehicle keeps reversing at walking pace along the confined approach, leaving the underpass farther behind the nearby pedestrian while keeping the front directed toward the opening."
+        },
+        {
+          "id": "CP018",
+          "criterion": "From 0 to 8 seconds, regular amber flashes repeatedly tint the nearby pedestrian and surrounding concrete, with cooler illumination returning between flashes. In the opening 0 to about 2.5 seconds, the flashes are rapid and affect both nearby walls, most noticeably the right wall and gray shirt.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Rapid, regular amber flashes repeatedly tint the pedestrian and both walls near the hood, most noticeably the gray shirt and right wall, with cooler illumination returning between flashes.\n\nText: White illumination continues along the lower walls, and regular amber flashes continue coloring the pedestrian and the nearby concrete.\n\nText: The white headlight beam continues across the lower right wall and the pedestrian's denim clothing, while the regular amber flashes continue alternating with the cooler light."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During 0-8 seconds a broad white headlight beam washes the lower right retaining wall diagonally and brightly illuminates the pedestrian's lower shirt and denim; it persists between the amber hazard flashes and is distinct from both the amber tint and the tunnel lighting.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A broad white headlight beam washes the lower right wall and brightly illuminates the pedestrian's lower shirt and denim clothing.\n\nText: The white headlight beam continues across the lower right wall and the pedestrian's denim clothing.\n\nFirst frame: White diagonal wash on the lower right retaining wall and brightened lower shirt/denim of the pedestrian in the 1280x720 source image."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Traffic Beyond the Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Starting near the far end of the underpass, slightly left in the distant opening and facing the recording vehicle at time zero, the dark compact car remains near that far end through 0-8 seconds rather than traversing the passage toward the foreground pedestrian; as the viewpoint retreats, its front lighting is progressively masked by the left side of the tunnel, until only a narrow, partly obscured portion remains visible along the opening's left side during about 6.7-8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Dark car and front lights slightly left within the far tunnel opening.\n\nText: The dark compact car remains near the far opening rather than visibly traversing the passage toward the pedestrian.\n\nText: The dark compact car's front remains near the far end, while the changing viewpoint increasingly hides the front lighting behind the left side of the tunnel.\n\nText: Only a narrow, partly obscured portion of the distant dark car's front lighting remains visible along the left side of the opening.\n\nText: the changing viewpoint increasingly hides the front lighting behind the left side of the tunnel"
+        },
+        {
+          "id": "CP020",
+          "criterion": "During 0 to about 2.5 seconds, the distant dark compact car's bright white front lights outline its nose and cast a visible reflection along the pavement near the far end of the passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: A dark compact car faces the recording vehicle near the far end of the underpass, slightly left within the distant opening. Bright white front lights outline the dark car's nose and cast a reflection along the shiny pavement."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Nearby Pedestrian Identity, Following and Phone Handling",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "At time zero the close pedestrian is identifiable as a short-haired person in a loose gray short-sleeved T-shirt carrying large dark \"Lee\" lettering across the chest and light blue denim bottoms, facing the recording vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A short-haired pedestrian in a loose gray short-sleeved T-shirt with large dark \"Lee\" lettering and light blue denim bottoms is very close ahead of the hood, on the right side of the narrow roadway.\n\nFirst frame: Gray T-shirt with dark 'Lee' lettering and light blue denim on the close pedestrian in the 1280x720 source image."
+        },
+        {
+          "id": "CP_995b084ff4d448242450b640",
+          "criterion": "During 0 to about 6.7 seconds, the gray-shirted pedestrian walks toward the retreating ego vehicle with coherent stepping motion, starting on the right side of the narrow roadway and gradually appearing nearer the middle of the forward view as the ego vehicle retreats.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: A short-haired pedestrian in a loose gray short-sleeved T-shirt with large dark \"Lee\" lettering and light blue denim bottoms is very close ahead of the hood, on the right side of the narrow roadway.\n\nText: The gray-shirted pedestrian faces the recording vehicle and walks toward the retreating recording vehicle, maintaining a similarly close position beyond the hood as the entrance recedes.\n\nText: The gray-shirted pedestrian continues walking toward the retreating recording vehicle, gradually appearing nearer the middle of the forward view while remaining just beyond the hood.\n\nFirst frame: The nearby gray-shirted pedestrian on the right of the 1280 by 720 source roadway; the source hood occludes the feet."
+        },
+        {
+          "id": "CP_a51a852096073f498ee50d60",
+          "criterion": "During 0–8 seconds, the gray-shirted pedestrian remains close ahead of the retreating recording vehicle in the roadway, maintaining approximately constant separation from it while the distance to the fixed underpass entrance increases.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The gray-shirted pedestrian faces the recording vehicle and walks toward the retreating recording vehicle, maintaining a similarly close position beyond the hood as the entrance recedes.\n\nText: The increasing gap to the fixed entrance contrasts with the nearly constant close separation between the pedestrian and the recording vehicle.\n\nText: The recording vehicle remains in slow reverse through the end, with the gray-shirted pedestrian close beyond the hood and the phone in the watch-wearing left hand."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 6.7–8 seconds, the pedestrian turns the head toward the underpass on the left and rotates the upper body into a more side-on posture while continuing to look toward the passage, then turns the head and upper body back toward the ego vehicle near the end of the interval.",
+          "time_scope": {
+            "start_s": 6.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The gray-shirted pedestrian turns the head toward the underpass on the left and rotates the upper body into a more side-on posture, remaining close in front of the hood.\n\nText: The right hand then drops toward the hip as the pedestrian turns the head and upper body back toward the recording vehicle."
+        },
+        {
+          "id": "CP_i3_12a1923d4adb542e3277",
+          "criterion": "During 0 to about 6.7 seconds, the pedestrian holds the thin black phone low in the right hand. Around 7 seconds, both hands meet before the abdomen and the phone passes into the watch-wearing left hand; the free right hand is then seen briefly held open and low beside the waist, apart from the left hand; near the end, that hand holds it with the left forearm bent across the abdomen, and left-hand possession continues through the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A thin black phone rests in the pedestrian's partly upturned right hand near waist level, with the right elbow bent. A dark watch is visible on the left wrist, and the left arm hangs or swings gently with the walking motion.\n\nText: The black phone stays low in the right hand, and the watch-wearing left arm continues a small walking swing.\n\nText: Around 7 seconds, the watch-wearing left hand comes up to the black phone, and both hands meet in front of the abdomen. During the brief two-handed hold, the phone passes from the right hand into the watch-wearing left hand.\n\nText: As the hands separate, the gray-shirted pedestrian continues looking toward the passage and briefly holds the free right hand open and low beside the waist.\n\nText: Near the end, the gray-shirted pedestrian faces the recording vehicle with the watch-wearing left forearm bent across the abdomen and the black phone held in the left hand; the right arm is no longer clearly visible beside the torso.\n\nText: The recording vehicle remains in slow reverse through the end, with the gray-shirted pedestrian close beyond the hood and the phone in the watch-wearing left hand."
+        }
+      ]
+    }
+  ]
+}

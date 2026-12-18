@@ -1,0 +1,400 @@
+{
+  "case_id": "it2c_090",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During 0–8 seconds of ego travel, the ego rig maintains road-supported height and attitude using the road-projected rear-axle origin, without unsupported floating, sinking or overturning. Local road support does not require a constant world Z coordinate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: From 0 to about 2 seconds, the recording vehicle moves slowly toward a broad urban junction, remaining to the right of the tram rails and to the left of a narrow kerbside cycle lane.\n\nText: From about 2 to about 3.5 seconds, the recording vehicle bears gently left through the broad junction at a slow pace, following the continuing tram street rather than turning into the side street on the right.\n\nText: From about 3.5 to about 6.5 seconds, the recording vehicle continues slowly around the gentle leftward alignment beside the park, leaving the side-street mouth behind and gradually settling onto the continuing street.\n\nText: From about 6.5 to 8 seconds, the recording vehicle proceeds slowly along the continuation of the street, keeping to the right of the tram rails and following the cyclist without overtaking."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish genuine collision events from persistent passage through solid bodies caused by modeling errors. Harmless mesh overlap, hidden contact or insufficient evidence alone does not establish an error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road or rail surfaces without evident floating or sinking. Hidden contact points alone do not establish an error; ego support is excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The blue, pale-grey and green tram travels away in the same direction as the recording vehicle on the track ahead and slightly left, keeping roughly the same gap.\n\nText: A cyclist wearing a dark hooded jacket and dark trousers pedals a dark upright bicycle close to the right kerb, initially beside the recording vehicle's front-right corner.\n\nText: The cyclist in the dark hooded jacket keeps pedalling ahead in the kerbside cycle lane, with the dark rear pannier remaining visible. The blue, pale-grey and green tram travels away ahead and slightly left at a roughly steady gap, with the red rear lamps still lit."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, all applicable moving participants, including the ego rig, maintain continuous world positions, orientations and physical scale through motion and occlusion, without unsupported teleportation, orientation jumps or resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery and infrastructure remain fixed in world coordinates. Apparent movement and visibility changes arise from camera travel and ordinary occlusion, not scenery following the camera, drifting or toggling unexplainedly.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Connections and Road Corridors",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_5dc613b1a31ab806f9873f82",
+          "criterion": "During approximately 0–3.5 seconds, the branching rails at the broad junction form continuous paired paths between the main tram alignment and the right-hand side-street opening, providing a usable connection for a rail-guided vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: White lane markings and rail grooves lead toward the junction, where branching rails and short white crossing blocks spread across the roadway.\n\nText: The right-hand side street becomes fully exposed, with rails curving across the junction toward the side-street opening and parked cars lining the kerbs.\n\nFirst frame: Main tram rails and the junction rail curves in the visible roadway ahead of the hood."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero and along the continuing street through approximately 8 seconds, the cross-section keeps a traffic lane beside the left pavement beyond the central tram rails, with the ego vehicle's roadway and then a narrow kerbside cycle lane on the other side of the rails. No travel direction is prescribed for the far-left traffic lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Along the continuing street, a traffic lane borders the left pavement beyond the central tram rails, with the recording vehicle's roadway and the right-hand cycle lane on the near side of the tram.\n\nFirst frame: Road cross-section from the left building-side pavement, across the tram rails and ego approach, to the foreground cyclist beside the right kerb.\n\nText: The recording vehicle remains in the roadway between the tram on the left and the cycle lane on the right, with no stop or overtaking maneuver.\n\nText: Dark wet asphalt and white cycle-lane markings continue ahead between the rails and the right kerb."
+        },
+        {
+          "id": "CP_e0d6d962514c727034f8bf4b",
+          "criterion": "During approximately 3.5–8 seconds, the continuing tram track beside the park provides a coherent pair of running rails for forward travel, maintaining their lateral order and usable separation along the same track through the gentle bend.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The blue, pale-grey and green tram continues away on the adjacent rails at roughly the recording vehicle's pace, still showing the rear display and red rear lamps.\n\nText: The blue, pale-grey and green tram travels away ahead and slightly left at a roughly steady gap, with the red rear lamps still lit."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Cycle-Route Boundaries and Crossing Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero and along the continuing street through approximately 8 seconds, a continuous solid white line separates the ego vehicle's roadway from the narrow right-hand kerbside cycle lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2 seconds, the recording vehicle moves slowly toward a broad urban junction, remaining to the right of the tram rails and to the left of a narrow kerbside cycle lane.\n\nText: Dark wet asphalt and white cycle-lane markings continue ahead between the rails and the right kerb.\n\nFirst frame: White longitudinal boundary from the lower centre-right toward the junction, with the foreground cyclist and right kerb on its right."
+        },
+        {
+          "id": "CP_e190a68777dca7af020b84f6",
+          "criterion": "During the cyclist's side-street crossing, from after about 1 second to around 5 seconds, short white rectangular blocks and a bicycle pictogram mark the cycle crossing across the mouth of the right-hand side street, both as flat painted road-surface markings integrated with the traversable crossing surface.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 5
+          },
+          "input_basis": "Text: After about 1 second, the cyclist in the dark hooded jacket passes the corner tree and begins crossing the mouth of the right-hand side street, following the cycle crossing marked by short white rectangular blocks and a bicycle pictogram.\n\nText: The cyclist in the dark hooded jacket continues the crossing already under way, pedals across the white cycle-crossing blocks and bicycle pictogram, and gradually lines up with the cycle lane of the continuing street around 3.5 seconds."
+        },
+        {
+          "id": "CP_i3_437c598380e14284ee69",
+          "criterion": "During the cyclist's side-street crossing, approximately 1–3.5 seconds, any tram rails running through the marked cycle crossing at the side-street mouth are set flush into the asphalt as rail grooves, keeping the crossing level, rather than lying on top of the road as raised bars that the bicycle rides over.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: White lane markings and rail grooves lead toward the junction, where branching rails and short white crossing blocks spread across the roadway.\n\nText: After about 1 second, the cyclist in the dark hooded jacket passes the corner tree and begins crossing the mouth of the right-hand side street, following the cycle crossing marked by short white rectangular blocks and a bicycle pictogram.\n\nText: The cyclist in the dark hooded jacket continues the crossing already under way, pedals across the white cycle-crossing blocks and bicycle pictogram, and gradually lines up with the cycle lane of the continuing street around 3.5 seconds.\n\nText: The right-hand side street becomes fully exposed, with rails curving across the junction toward the side-street opening and parked cars lining the kerbs.\n\nFirst frame: Junction roadway ahead of the hood, where the main and branching rails appear only as thin grooves set into the wet asphalt, level with the surrounding road and the white crossing blocks."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Roadside Signs and Distant Signal Control",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_25f5ef7b187c26512824f748",
+          "criterion": "During the opening approach, approximately 0–2 seconds, the rectangular white thirty-zone sign on the pole at the right-hand side-street corner presents its face in normal reading orientation: the red-ringed '30' numeral appears unmirrored and the zone wording band below it is present, though not required to be legible at this distance. An occluded view does not establish a missing or incorrect sign.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "Text: Behind the bicycles, a pole at the right-hand side-street corner carries a rectangular white thirty-zone sign, with \"30\" inside a red-rimmed circle and zone wording underneath.\n\nFirst frame: The white restriction sign behind the parked bicycles at the right-hand side-street corner; fine wording is supported by T."
+        },
+        {
+          "id": "CP_a0b135eb9c34214322bebd16",
+          "criterion": "During approximately 2–8 seconds, the continuing street's right pavement carries a blue circular bicycle sign and a yellow rectangular direction sign beside the cycle lane. The signs become clearer and larger as the ego approaches; the yellow sign has a black route diagram and small blue panels, with indistinct lettering.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue circular bicycle sign and a yellow rectangular direction sign stand farther along the right-hand pavement.\n\nText: The blue bicycle sign and yellow direction sign grow clearer beside the right-hand cycle lane; the yellow sign carries a black route diagram and small blue panels, although the lettering is indistinct.\n\nText: The blue bicycle sign and yellow direction sign grow large along the right pavement as the recording vehicle approaches, with thin posts separating the pavement edge from the wet cycle lane."
+        },
+        {
+          "id": "CP023",
+          "criterion": "The distant traffic signal just to the right of the tram shows green when it becomes discernible at about 5.8 seconds and remains green through the end. No switch to green or particular lower-head indication is required.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: At about 5.8 seconds, a small traffic signal becomes discernible far down the continuing street just to the right of the tram, showing green. A lower signal head is also visible, although the lower indication is unclear.\n\nText: The distant traffic signal remains green beyond the tram."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Church Landmark and the Park Green Space",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "At time zero, intervening trees and shrubs materially screen the church's lower body in the green space beyond the junction, while its clock tower and dark pointed spire rise above the screening.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Ahead, a stone church's clock tower and dark pointed spire rise above a small green space, with the lower church partly concealed by trees and shrubs.\n\nFirst frame: Central clock tower and spire above the junction, with trees and a substantial shrub band screening the lower church immediately to the tower's right."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During approximately 2–3.5 seconds, the stone church revealed among the trees to the right of the continuing street has a steep dark roof and a gabled main body adjoining the clock tower; where the main body's walls stand exposed beyond ordinary tree screening they include tall arched openings.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: More of the large stone church emerges below the clock tower, including a steep dark roof and a gabled main body with tall arched openings. The church stands among the trees to the right of the continuing street, with the main body adjoining the clock tower."
+        },
+        {
+          "id": "CP036",
+          "criterion": "From the junction approach through the end of the clip, the church landmark on the park side of the street is a stocky stone clock tower: a broad masonry tower shaft carrying a visible clock face below its dark pointed spire.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Ahead, a stone church's clock tower and dark pointed spire rise above a small green space, with the lower church partly concealed by trees and shrubs.\n\nText: The church's stone clock tower, dark pointed spire and adjoining gabled body dominate the park side of the street, partly crossed by bare branches.\n\nFirst frame: Stocky stone tower shaft with a light clock dial below the dark pointed spire, standing above the green space beyond the junction."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During approximately 3.5-6.5 seconds, the planted green space beside the continuing street beyond the side street carries bare trees standing in the grass among the low shrubs, alongside the branching footpaths toward the church.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Beyond the side street, a pavement wraps around the park, bordering grass, low shrubs, bare trees and branching footpaths.\n\nText: The park-side pavement now extends alongside the road, with grass, shrubs and paths leading toward the church.\n\nFirst frame: Bare tree trunks rising from the green space beyond the junction, between the shrub band and the church."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During approximately 6.5-8 seconds, a few short logs showing pale cut ends lie on the grass beside the park-side pavement below the church.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Grass, low shrubs and paths remain visible below the church, with a few short logs showing pale cut ends beside the pavement."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Park-Side Pedestrian Space and Crossers",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_9eb1a5a097b7b9e0c7b7713a",
+          "criterion": "During approximately 2–3.5 seconds, the pavement wrapping around the park forms a connected walking route around the corner beyond the side street, joining its side-street edge to its continuing-street edge alongside the planted green space.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: Beyond the side street, a pavement wraps around the park, bordering grass, low shrubs, bare trees and branching footpaths."
+        },
+        {
+          "id": "CP_da0fdedda74a507ba82be59e",
+          "criterion": "During approximately 2–6.5 seconds, branching footpaths extend through the planted green space beyond the side street, forming walking routes into the park toward the church alongside the park-side pavement.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Beyond the side street, a pavement wraps around the park, bordering grass, low shrubs, bare trees and branching footpaths.\n\nText: The park-side pavement now extends alongside the road, with grass, shrubs and paths leading toward the church."
+        },
+        {
+          "id": "CP028",
+          "criterion": "By the later part of approximately 3.5–6.5 seconds, two pedestrians, one light-coated and one darker-clothed, become distinguishable together beneath one open dark umbrella on the park-side pavement beyond the signposts; through 8 seconds the pair stays behind the kerb in pedestrian space and draws nearer as the recording vehicle approaches while the cyclist recedes, opposite to the cyclist's direction, being partly screened at first by the roadside tree and briefly by the cyclist before becoming clearer on the pavement to the cyclist's right. Footfall-level gait detail is not prescribed.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: By the later part of the interval, two pedestrians walking together under an open dark umbrella become distinguishable on the park-side pavement beyond the signposts. One pedestrian wears a light coat, while the companion wears darker clothing. The umbrella pair walks toward the junction, in the opposite direction to the cyclist, while staying on the pavement rather than entering the cycle lane or the recording vehicle's lane.\n\nText: The light-coated pedestrian and the darker-clothed companion then become clearer farther right of the cyclist, still walking toward the junction beneath the broad dark canopy. The pedestrians remain behind the kerb rather than entering the cycle lane.\n\nText: A roadside tree and, briefly, the cyclist partially obscure the umbrella pair as the recording vehicle draws nearer."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Junction Corner Streetscape and Side-Street Parking",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "During approximately 2–3.5 seconds, the exposed side-street parking places the tall, boxy silver car close to the near corner, with dark cars and lighter cars across the opening beside the trees, allowing ordinary partial occlusion.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: The right-hand side street becomes fully exposed, with rails curving across the junction toward the side-street opening and parked cars lining the kerbs. The tall, boxy silver car remains close to the near corner, while dark cars and lighter cars stand across the opening beside the trees."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At time zero a pale, heavily moulded building stands close to the right pavement immediately beside the large bare corner tree; as the recording vehicle clears the corner (about 2–3.5 seconds) this building and the corner tree pass out of view toward the right edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: A pale, heavily moulded building stands close to the right pavement beside a large bare tree and several parked bicycles clustered in racks.\n\nText: The rectangular thirty-zone sign and the close right-hand building pass out toward the right edge as the recording vehicle clears the corner.\n\nFirst frame: Right image edge: pale heavily moulded facade beside the large bare corner tree."
+        },
+        {
+          "id": "CP029",
+          "criterion": "At time zero, beside the near left corner on the left pavement stand both a blue post with a yellow top and, next to it, a small blue rectangular sign; the two remain on the left pavement during the opening approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "Text: A small blue sign and a blue post with a yellow top stand beside the near left corner.\n\nFirst frame: Left image edge on the near left corner: blue post with yellow top and the small blue rectangular sign with a white symbol beside it."
+        },
+        {
+          "id": "CP030",
+          "criterion": "At time zero, the left pavement is lined by tall cream and tan masonry buildings whose near corner building has a rounded corner tower topped by a small dark roof turret; the building row continues along the left side of the tram street through the clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Tall cream and tan masonry buildings line the left pavement, with ornate window surrounds, projecting bays and a rounded corner topped by a small dark roof turret.\n\nText: The left-hand row of ornate pale buildings continues down the tram street beneath the overhead wire network.\n\nFirst frame: Upper-left region: rounded corner tower of the near left building with its small dark polygonal turret roof and cupola."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Passage and Continuing-Street Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "The ego keeps moving slowly through 0–8 seconds: it approaches the junction in approximately 0–2 seconds, bears gently left onto the continuing tram street in approximately 2–3.5 seconds rather than entering the right side street, clears the side-street mouth in approximately 3.5–6.5 seconds, and continues the gradual leftward alignment through the end. Its roadway stays between the tram alignment on the left and cycle route on the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2 seconds, the recording vehicle moves slowly toward a broad urban junction, remaining to the right of the tram rails and to the left of a narrow kerbside cycle lane. The recording vehicle keeps rolling forward as the nearby right-hand building and corner tree draw alongside and begin to fall behind.\n\nText: From about 2 to about 3.5 seconds, the recording vehicle bears gently left through the broad junction at a slow pace, following the continuing tram street rather than turning into the side street on the right.\n\nText: From about 3.5 to about 6.5 seconds, the recording vehicle continues slowly around the gentle leftward alignment beside the park, leaving the side-street mouth behind and gradually settling onto the continuing street. The recording vehicle remains in the roadway between the tram on the left and the cycle lane on the right, with no stop or overtaking maneuver.\n\nText: From about 6.5 to 8 seconds, the recording vehicle proceeds slowly along the continuation of the street, keeping to the right of the tram rails and following the cyclist without overtaking. The gradual leftward heading adjustment continues, and the recording vehicle continues moving through the end."
+        },
+        {
+          "id": "CP022",
+          "criterion": "From the cyclist's crossing onset after about 1 second through the end, the ego follows behind the cyclist, initially to the cyclist's left as the crossing begins. Their separation increases during approximately 3.5–6.5 seconds, and the ego continues following without overtaking in approximately 6.5–8 seconds.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Text: After about 1 second, the cyclist in the dark hooded jacket passes the corner tree and begins crossing the mouth of the right-hand side street, following the cycle crossing marked by short white rectangular blocks and a bicycle pictogram. The recording vehicle remains behind and to the left of the cyclist in the dark hooded jacket as the crossing begins.\n\nText: The recording vehicle stays to the right of the tram alignment and behind the cyclist in the dark hooded jacket.\n\nText: The cyclist in the dark hooded jacket follows the marked right-hand cycle route toward the park-side kerb and continues pedalling along the cycle lane, increasing the separation from the recording vehicle.\n\nText: From about 6.5 to 8 seconds, the recording vehicle proceeds slowly along the continuation of the street, keeping to the right of the tram rails and following the cyclist without overtaking."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During approximately 0–2 seconds, a small distant vehicle with bright illuminated headlights is visible far down the left-hand portion of the continuing street, beyond the tram; its travel direction remains indistinct and it stays far away without approaching the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "Text: A tiny distant vehicle with bright headlights is visible far down the left-hand portion of the continuing street, although the direction of the distant vehicle is difficult to distinguish.\n\nText: The distant vehicle's small headlights remain briefly distinguishable far along the left-hand roadway, well beyond the tram and the immediate junction.\n\nFirst frame: Left roadway beyond the tram: two bright headlight dots of the tiny distant vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Tram Progress and Rear Indications",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "Anchored by the rear-facing blue, pale-grey and green tram initially ahead-left, the tram continues away in the ego's direction along the gently leftward main rails throughout 0–8 seconds, maintaining a roughly steady gap and approximately ego pace rather than taking the right-hand rail branch.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Blue, pale-grey and green tram ahead-left, with its cab end facing the camera and its side extending away.\n\nText: The blue, pale-grey and green tram travels away in the same direction as the recording vehicle on the track ahead and slightly left, keeping roughly the same gap. The rear cab end faces the recording vehicle, with a broad dark window, a pale panel underneath and a blue lower body.\n\nText: The blue, pale-grey and green tram continues away around the same gentle leftward alignment, maintaining a similar gap ahead and left.\n\nText: The blue, pale-grey and green tram continues away on the adjacent rails at roughly the recording vehicle's pace, still showing the rear display and red rear lamps.\n\nText: The blue, pale-grey and green tram travels away ahead and slightly left at a roughly steady gap, with the red rear lamps still lit."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The tram's two small red rear lamps low on the ego-facing end remain illuminated where observable throughout 0–8 seconds. During approximately 0–2 seconds, the larger round lamps on that same end remain dark. These indications do not imply a braking event.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two small red rear lamps glow low on the bumper, while the larger round headlamps remain dark.\n\nText: The blue, pale-grey and green tram continues away on the adjacent rails at roughly the recording vehicle's pace, still showing the rear display and red rear lamps.\n\nText: The blue, pale-grey and green tram travels away ahead and slightly left at a roughly steady gap, with the red rear lamps still lit."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Cyclist Crossing and Riding",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "The cyclist in dark hooded clothing starts beside the ego's front-right corner on an upright bicycle, advances past the corner's cluster of parked bicycles, and passes the tree to begin crossing the right-hand side-street mouth after about 1 second. The cyclist follows the crossing gradually left to line up with the continuing cycle lane around 3.5 seconds, then follows the marked route toward the park-side kerb and onward in the kerbside cycle lane through 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Foreground cyclist beside the right kerb, with the parked-bicycle cluster and large corner tree ahead along that kerb.\n\nText: A cyclist wearing a dark hooded jacket and dark trousers pedals a dark upright bicycle close to the right kerb, initially beside the recording vehicle's front-right corner. The cyclist in the dark hooded jacket leans slightly forward with both hands on the handlebars and moves ahead past the parked bicycles.\n\nText: After about 1 second, the cyclist in the dark hooded jacket passes the corner tree and begins crossing the mouth of the right-hand side street, following the cycle crossing marked by short white rectangular blocks and a bicycle pictogram.\n\nText: The cyclist in the dark hooded jacket continues the crossing already under way, pedals across the white cycle-crossing blocks and bicycle pictogram, and gradually lines up with the cycle lane of the continuing street around 3.5 seconds. The cyclist's course shifts gradually left with the road, without a sudden swerve into the recording vehicle's path.\n\nText: The cyclist in the dark hooded jacket follows the marked right-hand cycle route toward the park-side kerb and continues pedalling along the cycle lane, increasing the separation from the recording vehicle.\n\nText: The cyclist in the dark hooded jacket keeps pedalling ahead in the kerbside cycle lane, with the dark rear pannier remaining visible."
+        },
+        {
+          "id": "CP_18733721e4080b5a71384680",
+          "criterion": "During the opening approach and side-street crossing, approximately 0–3.5 seconds, the cyclist’s bicycle maintains a body heading compatible with its direction of travel over the road as it changes course through the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: A cyclist wearing a dark hooded jacket and dark trousers pedals a dark upright bicycle close to the right kerb, initially beside the recording vehicle's front-right corner.\n\nText: The cyclist in the dark hooded jacket continues the crossing already under way, pedals across the white cycle-crossing blocks and bicycle pictogram, and gradually lines up with the cycle lane of the continuing street around 3.5 seconds.\n\nText: The cyclist's course shifts gradually left with the road, without a sudden swerve into the recording vehicle's path."
+        }
+      ]
+    }
+  ]
+}

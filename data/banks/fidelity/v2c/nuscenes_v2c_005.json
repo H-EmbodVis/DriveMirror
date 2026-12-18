@@ -1,0 +1,505 @@
+{
+  "case_id": "nuscenes_v2c_005",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Ambient Lighting",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, depict overcast daytime illumination, a cloudy grey sky, and clear air without visible falling rain or snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Use the calibrated pinhole camera with fx = fy = 1002.2504816948244 and principal point (cx, cy) = (661.2704918251184, 375.9877300979665) on a 1280×720 grid, or its uniformly scaled equivalent, together with the supplied 4×4 camera_to_ego mounting transform relative to the recording vehicle's rear-axle road-surface frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Recording Vehicle Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Maintain source-consistent vertical ground-support height and upright pitch and roll of the recording vehicle and camera rig relative to the local bridge road surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Level Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "All reconstructed motor vehicles, pedestrians, and static roadside or bridge structures—including curbs, metal guardrails, pedestrian railings, stone piers, and buildings—must avoid unintended visible 3D solid-body interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Participant Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "The opposing lead dark SUV and second dark sedan during 0.0–7.0s, and the third silver pickup and fourth green box truck during 0.0–7.958333s, must rest properly on the bridge road surface without visibly floating above or sinking into it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP007",
+          "quota_group": "B05",
+          "criterion": "During 0.0–2.75s, at least one pedestrian must be present in the foreground zebra crosswalk, and visible crosswalk pedestrians must have correct stance-foot support on roadway asphalt at z = 0. Throughout 0.0–7.958333s, visible pedestrians on either raised bridge walkway must have correct stance-foot support on the elevated walkway, without floating or sinking to roadway level.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B06",
+          "criterion": "Moving non-ego vehicles, specifically the approaching green box truck and any creeping vehicle, must rotate their wheels about the axles in the forward rolling direction matching travel, with the wheel top moving toward the vehicle front. Stationary queued vehicles must keep their wheels non-rotating.",
+          "time_scope": {
+            "start_s": 0.333333,
+            "end_s": 7.625
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "All reconstructed motor vehicles, including the recording vehicle and the four opposing queue vehicles, and all reconstructed pedestrians in the crosswalk and on both bridge walkways must maintain continuous world positions and headings or orientations, with constant physical scale and no teleportation or sudden jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "The bridge roadway deck, curbs, both sides' guardrails and railings, stone piers, overhead metal lattice truss, and surrounding roadside buildings must remain fixed in world coordinates without drifting, popping, or visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Roadway Topology and Pedestrian Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the bridge must form a two-way corridor with one undivided forward lane on the right and one undivided opposing lane on the left, without additional same-direction lane subdivision. The right lane must continue straight beyond the overhead truss as an open through-street, unobstructed by a building or wall. During 3.5–7.958333s, the opposing lane approaching and passing through the portal must also remain open across its full width, without building intrusion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "The near-left end of the foreground zebra crosswalk must connect directly to an open curved sidewalk curb corner, with no guardrail, wall, or railing blocking pedestrian access between the crosswalk and near-left sidewalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Road and Crosswalk Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "A continuous double solid yellow centerline must separate the right forward lane from the left opposing lane along the visible bridge deck beyond the foreground crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "During 0.0–4.5s, parallel longitudinal white zebra bars at the near bridge entrance must span both lanes' full widths. On the bridge-ward side of the opposing half, a separate solid white transverse stop line must run from the left road edge to the double yellow centerline ahead of the lead SUV, with asphalt separating it from the crosswalk's bridge-ward border; do not collapse the stop line and crosswalk border into one shared line. During 0.0–4.0s, preserve the thin, worn transverse white crosswalk borders joining the camera-ward bar ends and the bridge-ward bar ends, including those on the right ego-lane half, wherever those boundaries remain in view. During 0.0–0.375s, a continuous solid white road-surface line must extend leftward from the bridge-ward boundary at the crosswalk's left end, below the curved curb corner, to the left image edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Bridge Railings, Lantern Piers, and Portal Truss",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "Beyond the foreground crosswalk, raised bridge walkways must run along both sides of the roadway. Metal guardrails on raised curbs separate each walkway from its adjacent travel lane, and outer pedestrian railings bound the opposite side of each walkway, leaving a usable walking strip between them. Preserve the left-side assembly in the opening and passing views and the right-side assembly as it enters view from about 2.75s onward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "During 0.0–4.25s, the prominent left entrance stone pedestal immediately beyond the crosswalk must be visibly exposed, not hidden by an enclosing building wall, and topped by a dark vertical ornamental lantern housing. During 0.0–4.5s, subsequent left railing piers in front of the museum, including the third pier behind the sedan/pickup, must also carry such lantern housings rather than bare flat tops. During 3.5–7.958333s, both the first and second right walkway stone piers must carry dark vertical metal lantern housings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "An overhead metal lattice bridge portal truss must span both roadway travel lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Waterfront and Roadside Setting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "A red-brick gabled building topped by a white rooftop cupola must stand on the left side of the bridge behind the opposing vehicle queue.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Prominent tall rigged ship masts with multiple horizontal cross-yards must rise clearly against the sky above a low dockside roofline behind the near-left sidewalk, without an oversized multi-story window-grid building blocking them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "A large dark construction-screened facade must stand on the right side of the bridge, behind the raised right walkway in the view. The right truss leg and visible right lantern piers must appear in front of this facade.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Roadside Sign Plates",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S4",
+          "criterion": "As the right walkway enters view from about 2.75s, preserve the pole-mounted rectangular sign plates beyond the nearest stone lantern pier. In the clearer 5.5–7.958333s views, a nearer white plate with a red upper header must stand near a stone pier, followed farther along the walkway toward the right truss leg by a smaller predominantly white plate. The nearer plate’s marked red-header surface must be visible obliquely to the approaching camera.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S4",
+          "criterion": "During 0.0–0.25s, a rectangular white sign plate with a red upper header must be mounted on the far-left sidewalk corner post directly below the dark signal housing on the same post, with its red-header marked surface visible in the camera's oblique opening view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Signal Hardware and Distant Red Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S3",
+          "criterion": "The overhead metal lattice bridge truss must have no mounted or suspended traffic signal heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S3",
+          "criterion": "At the far-left sidewalk corner beside the crosswalk entrance, a vertical post must carry a dark rectangular signal housing. The housing is seen obliquely in the opening view; reproduce its placement without requiring a readable pedestrian indication.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.25
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S3",
+          "criterion": "In the middle and late views, approximately 1.5–7.958333s, small red traffic-signal indications must be visible along the distant street beyond the bridge truss, including one near the distant roadway’s right edge. Preserve this downstream placement rather than attaching these lights to the bridge portal.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Opposing Queue Composition and Spatial Arrangement",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S1",
+          "criterion": "During 0.5–4.0s, the near opposing lane between the foreground stop line and the truss must contain one single-file queue of four vehicles, ordered from the crosswalk toward the truss as a dark compact SUV, dark sedan, silver pickup and green cab-over box truck, all facing the crosswalk. The SUV must be immediately behind the opposing stop line while that relationship is visible. The green truck is not separately resolved in the opening frame and becomes visible behind the pickup by about 0.25–0.5s as the camera turns. In the final views during 7.5–7.958333s, no additional near-deck vehicle is visible in the exposed opposing-lane space beside or immediately beyond the truck; this does not require visibility through the truck or absence of distant-street traffic.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R030",
+      "title": "Opposing Queue Vehicle Behavior and Appearance",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP067",
+          "quota_group": "D1",
+          "criterion": "The lead dark SUV must remain stationary in world coordinates throughout its visible interval during 0.0–5.75s, and the second dark sedan must remain stationary during 0.0–6.75s. As the recording vehicle passes during 3.5–7.5s, the SUV must completely exit the left image edge first, around 5.7–6.0s, followed by the sedan around 7.0–7.35s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "D1",
+          "criterion": "The third opposing silver pickup must remain queued behind the sedan, appearing stopped or only slowly creeping as the recording vehicle approaches and passes the front of the queue. It must remain partly visible at the lower-left image edge at 7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D1",
+          "criterion": "After becoming visible behind the silver pickup, the green box truck must approach the recording vehicle from ahead in the opposing lane: it appears relatively small near the truss in the early views and much closer and larger by the end, still following the pickup. Preserve this relative approach and following relationship without requiring a particular world-speed or deceleration profile.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "D1",
+          "criterion": "All four opposing queue vehicles—the dark SUV, dark sedan, silver pickup, and green box truck—must remain entirely on the left opposing side of the double solid yellow centerline; no body or wheel may cross or encroach into the recording vehicle's forward lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D2",
+          "criterion": "As the second dark sedan's front becomes exposed behind the SUV, steady white daytime running lights or low-beam headlights must be illuminated on both sides of its front grille.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D2",
+          "criterion": "The silver pickup must show steady white or warm-white front running/headlamp illumination on both sides of its grille wherever the relevant assembly is exposed, from the opening approach through the close pass. Preserve the visible localized front-light appearance without requiring an exact number of emitting elements or a particular vertical arrangement inside each housing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "S1",
+          "criterion": "During the close pass, especially near the final frame, the silver pickup’s driver-side window must show a seated occupant area with a visible human forearm at the open window. The cab must not appear plainly empty where this arm is visible.",
+          "time_scope": {
+            "start_s": 7.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R022",
+      "title": "Forward Lane Clearance and Distant Traffic",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S1",
+          "criterion": "During 3.25–7.958333s, the near right forward lane from the foreground crosswalk to the bridge crest must contain no additional vehicle, pedestrian, cyclist or obstacle. This is a check for added occupants or obstructions of the near deck. Exclude lane occupancy by the four opposing queue vehicles (dark SUV, dark sedan, silver pickup and green box truck), the left-to-right foreground crosswalk pedestrian, the near-left sidewalk stream by the entrance lamp pier, the left-walkway pedestrians between the first crosswalk-side stone pier and second museum-side pier or farther along the red-brick museum frontage, and the nearer backpacked pedestrian plus the farther walker on the raised right walkway. A vehicle in the farther street seen through the truss is outside this near-deck segment.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S6",
+          "criterion": "During 1.625–4.25s, a distant vehicle must be visible in the farther roadway corridor seen through the right portion of the overhead truss opening, farther along the road than the opposing green box truck and positioned in the right forward lane to the right of the double yellow centerline.",
+          "time_scope": {
+            "start_s": 1.625,
+            "end_s": 4.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R023",
+      "title": "Foreground Crosswalk Pedestrian",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During 0.0–2.0s, no pedestrian in addition to the left-to-right crossing pedestrian may occupy the foreground roadway zebra crosswalk. During 0.0–2.0s, intrusions by the near-left sidewalk stream by the entrance lamp pier and by the downstream left-walkway cluster in front of the red-brick museum beyond the second left stone pier are excluded from this excess-occupancy assessment. Also exclude, only during 0.0–1.25s, intrusions by the left-walkway pedestrians seen above/behind the lead SUV's front between the first crosswalk-side stone pier and second museum-side pier. When the left-to-right crossing pedestrian is present, she must begin in front of and partly occlude the lead SUV, walk from left to right across the recording vehicle’s lane, and leave the right edge between about 2.5 and 2.75s. Her absence is not assessed here; this checkpoint concerns excess crosswalk occupancy subject to these local exclusions and the route of this crossing pedestrian when present.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R024",
+      "title": "Bridge Walkway Pedestrian Populations and Routes",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP053",
+          "quota_group": "D3",
+          "criterion": "During 0.0–2.5s, at least five pedestrians must be visible on the near-left sidewalk/bridge walkway between its roadway boundary and outer railing. At 2.75s, five separable walkers remain left of the entrance lamp pier, including a trailing person partly clipped at the far-left edge. The principal stream must walk along the sidewalk toward the entrance pier and onto the bridge walkway, while some other walkers travel in the opposite direction. Keep this population on the walkway rather than diverting it into the roadway or zebra crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "S1",
+          "criterion": "On the left walkway between the first crosswalk-side stone pier and second museum-side pier, at least one pedestrian must be visible above/behind the lead SUV's front during 0.0–1.25s. During 5.75–7.125s, three separable pedestrians must be visible along the railing in the gap exposed between the dark sedan and silver pickup.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.125
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S1",
+          "criterion": "A separate downstream pedestrian cluster must be present on the left walkway in front of the red-brick museum beyond the second left stone pier, visible in the gap between the opposing sedan and silver pickup.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "D3",
+          "criterion": "From about 3.5s through the end, the raised right walkway must contain a nearer backpacked pedestrian and another pedestrian farther along the bridge. The nearer backpacked pedestrian must face away and walk in the recording vehicle’s general forward direction, longitudinally beyond the nearest right stone lantern pier. Keep this walking route on the clear strip outside the roadway guardrail and inside the outer railing/stone piers; neither pedestrian belongs in the vehicular lane.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R029",
+      "title": "Recording Vehicle Turn, Yield, and Bridge Progress",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP063",
+          "quota_group": "D1",
+          "criterion": "The recording vehicle must creep while turning right toward the bridge during the foreground pedestrian crossing, approximately 0.0–2.5s. After the pedestrian clears the visible forward path by about 2.75s, the vehicle must progress over the zebra crossing, complete alignment with the bridge and increase its forward progress during the rest of the clip. Once on the bridge, it must stay in the right forward lane between the double yellow centerline and right curb/guardrail.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,434 @@
+{
+  "case_id": "nuscenes_it2c_017",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road-relative Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described stationary interval, the ego rig maintains a road-supported height and attitude, with its calibrated rear-axle origin on the corresponding local road surface rather than floating, sinking or overturning; no particular Blender world-Z value is required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle on the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 3 seconds, the recording vehicle remains stationary, facing straight ahead immediately before a broad striped pedestrian crossing at a large urban intersection.\n\nText: From about 3 to about 5.6 seconds, the recording vehicle remains stationary before the crossing, still aligned with the bicycle marking and the street beyond the junction, as additional pedestrians enter from the left.\n\nText: From about 5.6 to 8 seconds, the recording vehicle remains stationary at the red light in the same position immediately before the crossing as the leading pair disappear beyond the right edge."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants, props and structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding, pushing or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal travel phases, all applicable non-ego vehicles and two-wheelers, including the rolling shopping trolley, remain supported by their corresponding local travel surfaces without evident floating or sinking. Ego support is assessed only by B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Cross traffic moves behind the pedestrian crossing.\n\nText: The trolley rolls out of view shortly before the end, while a small part of the pale-blue trolley pedestrian remains visible at the extreme right.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout the clip, applicable moving participants and associated props avoid unsupported positional jumps, teleportation and abrupt physical-scale changes, including across ordinary occlusion. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery remains fixed in world coordinates without unexplained toggling or camera-following motion. Ordinary occlusion and source-supported lamp or advertising-display changes are not structural movement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nText: Near the end of the interval, the tall advertising panel beside the projecting roof changes from a darker graphic to a display with a large pale pink upper area."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Connections and Passage Boundaries",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the foreground approach connects across the wide perpendicular roadway, which runs as a continuous drivable left–right passage bounded by raised sidewalk edges, to the narrower opposite street between buildings; that continuation passes to image left of the pale horizontal-window-band building rather than terminating at its facade.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Full road layout: foreground crossing, broad asphalt extending to both image sides behind it, and the narrower opposite opening beside the pale horizontally banded building, partly obscured by the bus.\n\nText: The approach continues across a wide perpendicular roadway toward a narrower street between large buildings.\n\nFirst frame: Open perpendicular roadway behind the foreground crossing, bounded by sidewalks and the right island."
+        },
+        {
+          "id": "CP_17c76e40ded16b81bb37bd0e",
+          "criterion": "During the opening 0–about 3-second interval, the construction-barrier row narrows the right side of the opposite street entrance while preserving roadway passage beside it. The barrier boundary organizes the usable entrance rather than closing that street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: A row of pale concrete construction barriers, including reddish sections, narrows the right side of the far street entrance.\n\nFirst frame: Far street entrance and visible concrete barrier sections beside the shuttle bus."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 3-8 seconds, whenever the opposite street entrance is not occluded by crossing traffic or pedestrians, a narrow raised divider stands in that entrance between the lane where the oncoming dark SUV waits and the away-going side used by the receding shuttle bus, with the waiting SUV just to the ego-view left of that divider.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the shuttle bus clears the far street entrance, a dark SUV with headlights on rolls toward the junction along the opposite approach and slows just to the left of a narrow raised divider. The narrow divider separates the approaching traffic from the away-going side used by the shuttle bus.\n\nText: The dark SUV finishes easing into a waiting position beside the narrow divider early in the interval.\n\nFirst frame: Pale narrow median wedge beside the concrete barrier row at the far street entrance, between the approaching lane and the bus's away-going side."
+        },
+        {
+          "id": "CP_i3_ef34ae599e514a4f316b",
+          "criterion": "At time zero, the raised concrete island beside the right end of the crossing carries the thick signal pole: the pole's wide base rises from the island's raised top surface, not from the roadway beyond the island's far edge with a strip of asphalt separating base and island.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A raised concrete island with rounded corners and a circular cover stands beside the crossing on the right, carrying a thick signal pole; a small rounded curb corner is also visible on the left.\n\nText: The raised island and signal pole remain immediately beside the right end of the crossing, with the bicycle symbol and forward arrow visible through gaps between the pedestrians.\n\nFirst frame: Right-hand raised concrete island beside the crossing (approx x 892-1255, y 467-555) with its circular cover; the wide cylindrical base of the thick signal pole (approx x 1126-1202, bottom near y 472) rests on the island's rear top surface, with island paving visible beside and behind the base."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Crossing and Road-marking Configuration",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, broad parallel crossing bars lie between transverse white borders. The rectangular box immediately beyond shares the crossing's far border and contains a recognizable bicycle symbol on the left and an ego-forward arrow on the right; the crossing extends rightward beyond the box in front of the island.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground ladder crossing and adjoining outlined bicycle/arrow box, including the shared border, left bicycle glyph, right forward arrow and crossing extension in front of the island."
+        },
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the broken white markings beyond the bicycle-and-arrow box run left-to-right along the perpendicular cross roadway, rather than being reassigned as longitudinal approach markings running toward the opposite street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Faint horizontal broken white segments across the cross-road asphalt just beyond and to the left of the bicycle box."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Signal and Sign Installation and Support",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero, two heads on the far horizontal mast and one high on the right pole face the ego approach. The diagonal arm extending down-left from the right pole carries three side-viewed heads whose stacked hoods project toward image left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Two camera-facing heads on the horizontal mast, high right-pole head, and three side-profile heads on the upper-right diagonal arm with left-projecting hoods."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At time zero, the right-hand signal pole carries a camera-readable white rectangular sign with black text reading \"NO TURN ON RED\".",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: White NO TURN ON RED sign on the right-hand signal pole."
+        },
+        {
+          "id": "CP_f6cb3ebb3760ce00752987ee",
+          "criterion": "At time zero, the overhead green SUMMER ST street sign has a physically connected mounting to its supporting structure. The board is supported in its overhead position, without requiring a particular bracket design.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The overhead green street sign reads \"SUMMER ST\", and a blue route shield displays \"90\" above an airplane symbol and an upward arrow.\n\nFirst frame: Overhead green street sign below the diagonal arm, with the mounting area and surrounding sky."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Right Construction Zone and Roadside Furniture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "At time zero, the right-hand construction mass is an open multi-story steel beam-and-column framework extending down toward the roadside boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right-side construction area beneath the cranes, showing open beam-and-column levels extending toward the roadside fence."
+        },
+        {
+          "id": "CP_647eb2919e6d5b0097472c03",
+          "criterion": "At time zero, construction cranes rise above the exposed steel building framework on the right. Their tower structures and elevated inclined lifting booms form recognizable crane assemblies, without requiring exact boom angles or individual lattice members.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: To the right are an exposed dark steel building framework, stationary construction cranes, roadside fencing, and a long tan-and-glass building.\n\nFirst frame: Crane tower tops and inclined booms above the right steel construction framework, behind the diagonal signal arm."
+        },
+        {
+          "id": "CP035",
+          "criterion": "At time zero, a black metal railing runs along the far-right pavement behind the right-hand junction area, with orange traffic cones spaced at intervals beside the railing line, separating that pavement from the roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Black railings follow the far-right pavement, with orange cones spaced beside the railing.\n\nText: the steel construction framework, stationary cranes, and orange cones remain visible beyond the right-hand railing.\n\nFirst frame: Dark railing run with vertical bars behind the right signal pole and orange cones spaced beside it on the far-right pavement."
+        },
+        {
+          "id": "CP_i3_b65a487cff1839be3c8c",
+          "criterion": "At time zero, a separate tall, slender street lamp with a lamp head at its top stands on the far right roadside behind the right-hand dark sedan, rising well above the steel framework, to the right of the crossed-boom crane pair and clearly left of the right-hand signal pole.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Tall slender street lamp at approx x 1036-1048, rising from behind the right-hand dark sedan (base hidden near y 370) past the steel framework and in front of the glass office block to a lamp head extending right near y 183-190; it stands to the right of the two cranes whose booms cross (approx x 870-960) and well left of the right-hand signal pole (approx x 1130-1200)."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Hold and Approach Control",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Throughout 0–8 seconds, the ego vehicle remains stationary in the same forward-facing position immediately before the foreground crossing, staying short of the white stripes while the pedestrians pass.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3 seconds, the recording vehicle remains stationary, facing straight ahead immediately before a broad striped pedestrian crossing at a large urban intersection.\n\nText: From about 3 to about 5.6 seconds, the recording vehicle remains stationary before the crossing, still aligned with the bicycle marking and the street beyond the junction, as additional pedestrians enter from the left.\n\nText: From about 5.6 to 8 seconds, the recording vehicle remains stationary at the red light in the same position immediately before the crossing as the leading pair disappear beyond the right edge.\n\nText: The recording vehicle stays stopped without entering the crossing"
+        },
+        {
+          "id": "CP020",
+          "criterion": "The two suspended ego-approach signals and the high right-hand approach signal start red and remain red through 0–8 seconds. The small construction-side signal is red initially and remains red during about 5.6–8 seconds; its type and its state during the intervening middle section are not prescribed here.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two suspended red lights face the recording vehicle across the junction, and a further red light is high on the right.\n\nText: A small signal beside the construction area displays a red light, but the signal type is unclear.\n\nText: The red approach signals remain lit above the dry roadway.\n\nText: The red approach lights and the small red light beside the construction area do not change."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Junction Vehicle Flows",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "Restore the left-to-right cross-traffic stream behind the pedestrian crossing: at time zero a dark sedan already near the right side continues rightward and disappears beyond the right signal pole; during 0-about 3 seconds the separate dark sedan initially partly hidden behind the leading walkers crosses left to right and exits right, followed by a light silver sedan entering from the left; during about 3-5.6 seconds the silver sedan finishes crossing and a further dark sedan enters from the left; that last sedan clears the right side late in about 5.6-8 seconds. The t=0 right-side sedan and the later left-entering dark sedan are two distinct vehicles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark sedan initially near the right side continues rightward and disappears beyond the signal pole.\n\nText: A dark sedan initially partly hidden behind the leading pedestrians crosses left to right and exits at the right, followed by a light silver sedan entering from the left.\n\nText: The silver sedan finishes crossing to the right, and a following dark sedan enters from the left and travels behind the walking line.\n\nText: The following dark sedan continues from left to right behind the remaining pedestrians and clears the right side late in the interval.\n\nFirst frame: Dark sedan midway across the junction on the right-hand side at t0, right of centre."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During 0–about 3 seconds, the initially broadside light shuttle bus travels from the left and turns left away from the ego into the opposite street, changing to a rear view. It continues receding beside the construction barriers during about 3–5.6 seconds, with its rear still visible receding along the straight continuation in the final section, allowing ordinary foreground occlusion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A light-colored shuttle bus with a dark window band and a dark side graphic travels from the left and makes a left turn away from the recording vehicle into the street directly opposite. The broad side of the shuttle bus turns into a rear view as the shuttle bus recedes between the buildings beside the construction barriers.\n\nText: The light-colored shuttle bus continues receding along the opposite street beside the construction barriers.\n\nText: the rear of the shuttle bus is still visible receding along the straight continuation."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 3–5.6 seconds, the oncoming dark sedan advances from farther up the opposite street, initially partly hidden behind the SUV, in the neighboring lane to the SUV's ego-view left. By about 7 seconds it draws roughly level with the waiting SUV and then waits through the end, rather than already waiting beside it throughout.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark sedan becomes visible farther up the opposite street, initially partly hidden behind the dark SUV, and approaches the junction in the neighboring lane to the left of the SUV as viewed from the recording vehicle. The approaching dark sedan grows larger and draws forward rather than waiting continuously beside the SUV.\n\nText: By about 7 seconds, the approaching dark sedan has pulled up roughly level with the dark SUV, and both oncoming vehicles wait with headlights on."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Crossing Walkers' Routes and Ordering",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "criterion": "The leading patterned-shirt pedestrian in rust trousers and the white-short-sleeved pedestrian with the pale shoulder bag start together at the crossing's left end and walk steadily rightward. The patterned-shirt pedestrian is nearer the camera; the white-shirted partner becomes partly obscured during 0–about 3 seconds and remains immediately behind in depth during about 3–5.6 seconds. Both leave beyond the right edge during about 5.6–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Two independently visible foreground walkers at the crossing's left end, patterned shirt/rust trousers nearer the camera and white short sleeves/pale bag close behind.\n\nText: Two pedestrians already occupy the left end of the crossing and walk steadily toward the right.\n\nText: The white-short-sleeved pedestrian becomes partly hidden behind the patterned-shirt pedestrian as the pair approaches the middle of the crossing.\n\nText: The white-short-sleeved pedestrian remains immediately behind the patterned-shirt pedestrian, with the pale shoulder bag and patterned trouser legs intermittently visible around the leading pedestrian.\n\nText: From about 5.6 to 8 seconds, the recording vehicle remains stationary at the red light in the same position immediately before the crossing as the leading pair disappear beyond the right edge."
+        },
+        {
+          "id": "CP_550421d9afae5c91b58a6d83",
+          "criterion": "During 0–about 3 seconds, the tall pedestrian in the dark top and tan shorts enters the crossing from the left behind the trolley pedestrian. The pedestrian continues rightward across the crossing during the middle and final sections and remains on the crossing at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around the middle of the interval, a tall pedestrian in a dark short-sleeved top, tan shorts, sunglasses, and low shoes enters from the left sidewalk and follows the trolley pedestrian with a longer stride.\n\nText: The tall pedestrian in the dark top and tan shorts continues through the middle of the crossing and begins lifting a hand toward the upper chest near the end of the interval.\n\nText: The tall pedestrian in the dark top and tan shorts advances across the right half of the crossing, briefly turns the head toward the recording vehicle with a hand across the upper chest, and then lowers the arm and looks ahead again.\n\nText: The recording vehicle stays stopped without entering the crossing, while the tall dark-top pedestrian, the closely spaced pair, and the long-haired pedestrian remain on the crossing at the end."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 3–5.6 seconds, the dark-blue-top pedestrian in pale shorts enters from the left, followed closely by the gray-haired white-button-front-shirt pedestrian. They continue rightward behind the tall pedestrian, with the white shirt on the camera-nearer side. During about 5.6–8 seconds they remain close and keep walking, the nearer white shirt increasingly obscuring the blue top; both remain on the crossing at the end.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian in a dark blue top, pale knee-length shorts, dark shoes, and glasses steps into view, followed closely by a gray-haired pedestrian in a loose white button-front shirt with sleeves ending near the elbows, black trousers, and black shoes.\n\nText: The white-button-front-shirt pedestrian walks on the nearer side of the dark-blue-top pedestrian, with a black shoulder bag visible behind the closely spaced pair.\n\nText: Both pedestrians continue toward the right behind the tall pedestrian in the dark top and tan shorts.\n\nText: The white-button-front-shirt pedestrian and the dark-blue-top pedestrian continue close together behind, with the dark-blue-top pedestrian increasingly obscured by the nearer white shirt.\n\nText: The remaining pedestrians keep walking toward the right without a visible pause.\n\nText: while the tall dark-top pedestrian, the closely spaced pair, and the long-haired pedestrian remain on the crossing at the end."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Near the end of about 3–5.6 seconds, the long-haired pedestrian in the pale sleeveless top and patterned skirt enters from the left farther back. During about 5.6–8 seconds, this pedestrian follows rightward across the middle of the crossing and remains on it at the end.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the end of the interval, a long-haired pedestrian in a pale sleeveless top, a dark blue-green patterned skirt, and flat shoes enters the crossing farther back, holding a small dark rectangular object near the upper body.\n\nText: The long-haired pedestrian in the pale sleeveless top and patterned skirt follows across the middle of the crossing\n\nText: while the tall dark-top pedestrian, the closely spaced pair, and the long-haired pedestrian remain on the crossing at the end."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Left Roadside Frontage, Sidewalk Trees and Advertising Display",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_4d303d903170d94812e9a643",
+          "criterion": "At time zero, the large dark building along the left sidewalk presents a broad glazed frontage toward the roadway. The glazing is a major part of the facade, without requiring exact window subdivisions or reflections.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The left side is lined by a large dark rectangular building with broad glass sections and a row of small sidewalk trees.\n\nFirst frame: Large left roadside building and its broad dark glazed facade above the sidewalk."
+        },
+        {
+          "id": "CP_9fdd184b5921ef462d08e97f",
+          "criterion": "At time zero, a broad elevated roof projects outward from the left-side built frontage, beside the tall advertising panel. Its projecting underside forms a recognizable canopy at the left edge of the opposite street entrance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A broad projecting roof and a tall, narrow advertising panel are visible farther ahead on the left.\n\nFirst frame: Broad projecting roof beside the tall advertising panel, above the initially broadside shuttle bus."
+        },
+        {
+          "id": "CP036",
+          "criterion": "The tall advertising panel beside the left projecting roof shows a darker graphic through the middle interval and changes near the end of about 3-5.6 seconds to a display with a large pale pink upper area, which remains through about 5.6-8 seconds; the change is a display-content change on the fixed panel, not motion of the panel itself.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the end of the interval, the tall advertising panel beside the projecting roof changes from a darker graphic to a display with a large pale pink upper area.\n\nText: The lighter pink display remains visible on the tall advertising panel beside the projecting roof.\n\nFirst frame: Tall narrow advertising panel beside the projecting roof on the left frontage."
+        },
+        {
+          "id": "CP037",
+          "criterion": "At time zero, the row of small sidewalk trees in front of the large dark building on the left begins on the sidewalk section beside the left end of the crossing, near the foreground pedestrians, and continues along the building frontage toward the projecting roof and advertising panel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The left side is lined by a large dark rectangular building with broad glass sections and a row of small sidewalk trees.\n\nFirst frame: Left sidewalk tree crowns in front of the large dark building, from beside the foreground pedestrians at the crossing's left end leftward of the shuttle bus, approx x 145-350, y 325-400."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Pedestrian Physical Coherence",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_67d708992044417734648772",
+          "criterion": "During their source-described visible walking phases, the pedestrians advance through physically coherent, weight-bearing steps. Foot contact and leg motion should work together to carry the body across the ground, rather than sustained gliding beneath a cycling leg animation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two pedestrians already occupy the left end of the crossing and walk steadily toward the right.\n\nText: A shorter pedestrian in an oversized pale blue shirt, light cropped trousers, a patterned brimmed hat, and dark shoes becomes clearer behind the leading pair, pushing the tilted trolley ahead.\n\nText: Around the middle of the interval, a tall pedestrian in a dark short-sleeved top, tan shorts, sunglasses, and low shoes enters from the left sidewalk and follows the trolley pedestrian with a longer stride.\n\nText: The walkers continue without stopping, while the recording vehicle stays short of the white stripes.\n\nText: The remaining pedestrians keep walking toward the right without a visible pause."
+        },
+        {
+          "id": "CP_6191e22d339d014f8f222d8e",
+          "criterion": "During the final crossing interval, the foreground pedestrians retain connected arm anatomy. Their visible hands join their forearms at the wrists as the arms swing or rise, remaining attached parts of the moving bodies.",
+          "time_scope": {
+            "start_s": 5.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The remaining pedestrians keep walking toward the right without a visible pause.\n\nText: The white-button-front-shirt pedestrian and the dark-blue-top pedestrian continue close together behind, with the dark-blue-top pedestrian increasingly obscured by the nearer white shirt.\n\nText: The tall pedestrian in the dark top and tan shorts advances across the right half of the crossing, briefly turns the head toward the recording vehicle with a hand across the upper chest, and then lowers the arm and looks ahead again."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Trolley Pedestrian Reveal, Route and Pushing Contact",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_389b1399c675944ecf72b693",
+          "criterion": "During the described 0–8-second crossing, the pale-blue-shirt pedestrian and red-bag trolley progress rightward on the roadway. Their path approaches and follows the near side of the right-hand island past the signal-pole base without mounting the island; the trolley exits shortly before the end while part of the pedestrian remains at the extreme right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small wire shopping trolley containing a reddish bag is initially visible beside the leading pair, while the trolley handler is obscured.\n\nText: A shorter pedestrian in an oversized pale blue shirt, light cropped trousers, a patterned brimmed hat, and dark shoes becomes clearer behind the leading pair, pushing the tilted trolley ahead.\n\nText: The pale-blue trolley pedestrian pushes the trolley across the middle-right part of the crossing, approaching the near edge of the raised island without climbing onto the island.\n\nText: The pale-blue trolley pedestrian continues along the near side of the right-hand island, pushing the red-bag trolley past the signal-pole base toward the right edge.\n\nText: The trolley rolls out of view shortly before the end, while a small part of the pale-blue trolley pedestrian remains visible at the extreme right."
+        },
+        {
+          "id": "CP_cf2d76158a9f1f0eb960d820",
+          "criterion": "During the visible pushing phases, the pale-blue-shirt pedestrian propels the red-bag trolley through manual contact with its handle. The handler and trolley maintain a physically coherent pushing connection while advancing across the crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A shorter pedestrian in an oversized pale blue shirt, light cropped trousers, a patterned brimmed hat, and dark shoes becomes clearer behind the leading pair, pushing the tilted trolley ahead.\n\nText: The pale-blue trolley pedestrian pushes the trolley across the middle-right part of the crossing, approaching the near edge of the raised island without climbing onto the island.\n\nText: The pale-blue trolley pedestrian continues along the near side of the right-hand island, pushing the red-bag trolley past the signal-pole base toward the right edge."
+        },
+        {
+          "id": "CP038",
+          "criterion": "At time zero the trolley handler in the patterned brimmed hat is still hidden behind the leading pedestrian pair, with only the wire trolley and its reddish bag visible beside them; the handler becomes discernible as the pair advances during the 0–3 second interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: A small wire shopping trolley containing a reddish bag is initially visible beside the leading pair, while the trolley handler is obscured.\n\nText: A shorter pedestrian in an oversized pale blue shirt, light cropped trousers, a patterned brimmed hat, and dark shoes becomes clearer behind the leading pair, pushing the tilted trolley ahead.\n\nFirst frame: Leading pedestrian pair at the crossing's left end with the wire trolley beside them; the handler is not discernible between or behind the pair, approx x 60-260, y 330-500."
+        }
+      ]
+    }
+  ]
+}

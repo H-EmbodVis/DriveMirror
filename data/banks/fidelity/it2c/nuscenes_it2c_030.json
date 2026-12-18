@@ -1,0 +1,391 @@
+{
+  "case_id": "nuscenes_it2c_030",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described travel from 0–8 seconds, the ego rig's declared rear-axle origin must remain on its corresponding local road surface with a road-consistent attitude, without unsupported floating, sinking or overturning. This does not require the road to occupy world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle on the road surface (z = 0 is the road)\"\n\nTask instructions: Choose your own world frame (Blender world axes, Z up).\n\nText: From 0 to about 1.5 seconds, the recording vehicle travels at a moderate city speed around a gentle rightward bend on a divided urban road at night, following a dark compact hatchback in the through lane nearest the central divider.\n\nText: From about 1.5 to about 3.3 seconds, the recording vehicle continues at a moderate city speed onto the straighter stretch, proceeding along the middle of the increasingly clear three-lane approach rather than following the dark hatchback toward the left kerb.\n\nText: From about 3.3 to about 4.5 seconds, the recording vehicle continues forward at a moderate city speed while moving diagonally right across the short-dashed separator into the lane beside the median.\n\nText: From about 4.5 to 8 seconds, the recording vehicle continues at a moderate city speed along the rightmost lane toward the junction, staying beside the median railings without stopping or making the indicated right turn before the clip ends."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and solid structures must avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Harmless mesh or foliage overlap, hidden contact or insufficient evidence alone must not establish an error. Distinguish any source-supported collision event from a modelling error that persistently passes through solid bodies.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During normal travelling phases within 0–8 seconds, every applicable non-ego vehicle or two-wheeler must remain supported by its corresponding road surface, including local slopes, without evident floating or sinking. Ego support belongs only to B03; occluded contacts are not assumed failures.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nText: The dark hatchback gradually crosses the long broken white separator into the left-hand lane and continues forward. The white compact car continues farther ahead in the middle through lane.\n\nText: A dark, tall-bodied SUV or people carrier approaches on the opposite side of the railings, with bright headlights and a broad front grille becoming more distinct. A lower dark sedan follows on the opposing carriageway."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, applicable moving participants, including the ego rig, must avoid unsupported jumps in world position or heading, teleportation and sudden physical rescaling, including across occlusion. Genuine abrupt maneuvers are not by themselves numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery must remain fixed in world coordinates and exhibit camera-consistent perspective change, without following the camera, sliding through the world or toggling visibility without a geometric explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Approach Lane Structure, Separators and Directional Arrows",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the ego carriageway bends gently right beside a raised central divider edged by a kerb and metal railings on its right, with the opposing carriageway beyond that divider. The ego through lane directly adjoins this divider at the opening bend; an independent right-turn lane is not already open between them. The divider's planting is judged by the median-structure checkpoint, not here.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground and midground curved carriageway around the dark hatchback; raised median edge and railing to its right; opposing vehicle lights beyond the median.\n\nText: On the right, black metal railings run along a raised, planted central strip with trees and a black-and-white kerb."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During about 1.5–3.3 seconds, the straighter same-direction approach becomes clearly three-lane: a left lane, a middle through lane and a right-hand lane opening beside the median railings.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.3
+          },
+          "input_basis": "Text: From about 1.5 to about 3.3 seconds, the recording vehicle continues at a moderate city speed onto the straighter stretch, proceeding along the middle of the increasingly clear three-lane approach rather than following the dark hatchback toward the left kerb.\n\nText: Shorter white dashes define a right-hand lane opening beside the central railings, and the first right-turn arrow becomes visible in the right-hand lane."
+        },
+        {
+          "id": "CP_7b016522fb1ab5c91bbc6ca0",
+          "criterion": "During about 1.5–8 seconds, a long broken white lane boundary separates the left-hand lane from the middle through lane. It continues beyond the parked dark sedan along the late junction approach, remaining between the left-lane hatchback and the middle lane.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark hatchback gradually crosses the long broken white separator into the left-hand lane and continues forward.\n\nText: A large white straight-ahead arrow also becomes clear in the middle lane to the left of the short-dashed divider near the end of the interval. The dark hatchback continues ahead in the left-hand lane, beyond the parked dark sedan, and stays visible near the left frontage.\n\nText: The recording vehicle remains short of the junction entrance at the end, still advancing with the right-turn arrow lane in front, the white compact car ahead to the left, and the dark hatchback farther left."
+        },
+        {
+          "id": "CP_04d3003cc5850c2be95f34f7",
+          "criterion": "During about 1.5–8 seconds, short broken white dashes separate the middle through lane from the median-side right-turn lane. This marked boundary continues along the late approach while the recording vehicle remains short of the junction entrance.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Shorter white dashes define a right-hand lane opening beside the central railings, and the first right-turn arrow becomes visible in the right-hand lane.\n\nText: From about 3.3 to about 4.5 seconds, the recording vehicle continues forward at a moderate city speed while moving diagonally right across the short-dashed separator into the lane beside the median.\n\nText: The short-dashed lane divider remains to the left of the recording vehicle.\n\nText: The recording vehicle remains short of the junction entrance at the end, still advancing with the right-turn arrow lane in front, the white compact car ahead to the left, and the dark hatchback farther left."
+        },
+        {
+          "id": "CP013",
+          "criterion": "The median-side right lane must show its first right-turn arrow during about 1.5–3.3 seconds and successive large white right-turn arrows along the approach during about 3.3–8 seconds. Near the end of the 4.5–8-second section, a large white straight-ahead arrow becomes clear in the middle through lane, left of the short-dashed divider.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Shorter white dashes define a right-hand lane opening beside the central railings, and the first right-turn arrow becomes visible in the right-hand lane.\n\nText: The separator passes beneath the recording vehicle's path around the middle of the interval and settles to the left as the recording vehicle aligns with the large white right-turn arrows.\n\nText: Successive large white arrows with right-bending heads approach along the wet asphalt and disappear below the view.\n\nText: A large white straight-ahead arrow also becomes clear in the middle lane to the left of the short-dashed divider near the end of the interval."
+        },
+        {
+          "id": "CP_i3_c61159806e9dd06e387d",
+          "criterion": "At time 0, the left road edge is not one continuous kerb: the near black-and-white kerb beside the paired yellow edge lines ends a short way ahead where a short patch of diagonal hatching begins, while a separate, farther row of black-and-white kerb blocks, set back beyond a dark strip, continues ahead toward the lit canopy.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left foreground and left-middle of the first frame: a near row of black-and-white kerb blocks beside the paired yellow lines (about x 0-345, y 520-620) stops at about x 345, where a short pale diagonal-hatched patch begins (about x 360-570, y 460-505); a separate, farther row of black-and-white kerb blocks (about x 240-735, y 385-440) lies beyond a dark strip and runs toward the lit canopy and bright freestanding panel (about x 700-800, y 260-345).\n\nText: The left side has a raised pavement, alternating black-and-white kerb blocks, paired yellow road-edge lines, and a short area of diagonal yellow hatching.\n\nText: The dark hatchback pulls a little farther away while following the bend and starts edging toward the left as the road opens out."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Central Divider Structure and Terminal Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_c05d4c985b43ff48f081d7c7",
+          "criterion": "During about 0-8 seconds, the median kerb along the central divider on the ego vehicle's right keeps its alternating black-and-white block scheme rather than a red-and-white scheme; during the opening rightward bend onto the straighter three-lane approach, about 0-3.3 seconds, that kerb and the railings above it form a continuous unbroken boundary, without mid-bend breaks in the median kerb or missing stretches of railing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Right-hand black-and-white median kerb and black metal railings curving continuously around the opening rightward bend.\n\nText: On the right, black metal railings run along a raised, planted central strip with trees and a black-and-white kerb.\n\nText: Shorter white dashes define a right-hand lane opening beside the central railings, and the first right-turn arrow becomes visible in the right-hand lane.\n\nText: The wet road continues between the bright covered frontage on the left and the black-and-white median kerb on the right."
+        },
+        {
+          "id": "CP_31dda56f98ca4931d093149d",
+          "criterion": "During about 1.5–8 seconds along the straighter approach toward the junction, the central divider separating the ego carriageway from the opposing carriageway must remain a raised, planted central strip with trees between the two carriageways, rather than reducing the divider to a bare single-kerb fence with the trees placed across the opposing road.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the right, black metal railings run along a raised, planted central strip with trees and a black-and-white kerb.\n\nText: Across the median, a rounded building frontage and a broad blue-white advertisement become clearer between the tree trunks.\n\nText: The large rounded building now dominates the right background, with a broad illuminated advertisement reading \"Protect what matters\" above bright windows and signs at street level. Trees and railings repeatedly obscure the lower frontage.\n\nText: The central strip narrows toward a small island carrying a pale sign with a red circular marking, and the junction opening to the right becomes easier to distinguish beyond the end of the railings."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 4.5–8 seconds, the median narrows toward a small terminal island, with a road connection opening to the right beyond the end of the railings and a separate main-road continuation ahead past the junction approach.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The central strip narrows toward a small island carrying a pale sign with a red circular marking, and the junction opening to the right becomes easier to distinguish beyond the end of the railings. The road also continues ahead past the junction approach, with additional cars visible as small bodies and light clusters."
+        },
+        {
+          "id": "CP035",
+          "criterion": "Throughout about 0-8 seconds, the metal railings along the raised central divider read as black metal railings rather than reddish-brown or maroon railings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the right, black metal railings run along a raised, planted central strip with trees and a black-and-white kerb."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Approach Signs and Traffic-Control Elements",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "During about 4.5–8 seconds, the small island at the median end must carry a pale sign with a red circular marking. No precise restriction or internal symbol is prescribed beyond that supported form.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The central strip narrows toward a small island carrying a pale sign with a red circular marking, and the junction opening to the right becomes easier to distinguish beyond the end of the railings."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During about 3.3-8 seconds only a reddish glow or small reddish light points may appear near the junction through the water glare; no traffic-signal head with a resolvable aspect or confirmable signal state may be shown anywhere in the view, and the scene must not assert one.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: a reddish glow is visible near the junction through the water glare. The light source cannot be resolved as a traffic-signal aspect.\n\nText: Reddish light points remain visible ahead, although the glare prevents confirming whether the light sources are traffic signals or determining any signal state."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Lit Frontage Buildings and Covered Walkway",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_503ec7e0eccb816a290a61d1",
+          "criterion": "From time 0 the left frontage carries a lit covered walkway with a shallow roof, pale upright supports and closely spaced white lights, beside a luminous freestanding advertising panel; during about 4.5-8 seconds this lit canopy continues along the left frontage beneath the taller dark buildings, extending past roadside planting and tree trunks as the recording vehicle advances, without the roof line terminating mid-corridor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Along the left, the lit canopy continues past hedges and tree trunks beneath the taller dark buildings.\n\nText: The parked dark sedan and the nearer sheltered pavement pass out of view to the left as the recording vehicle advances.\n\nFirst frame: Left-centre of the first frame: lit canopy arc on pale posts with a row of white lights and a bright freestanding panel.\n\nText: A long covered walkway with a shallow roof, pale upright supports, and closely spaced white lights extends ahead on the left, beside a luminous freestanding advertising panel."
+        },
+        {
+          "id": "CP_i3_702f7323dce6870c548c",
+          "criterion": "During about 4.5-8 seconds, a large building with rounded frontage across the opposing road must dominate the right background, carrying a broad illuminated advertisement band reading \"Protect what matters\" above bright street-level windows and signs, while trees and median railings obscure portions of its lower frontage as ego advances. Its frontage visibly curves, as a rounded facade or rounded corner, rather than consisting only of flat, straight-faced blocks with square corners.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The large rounded building now dominates the right background, with a broad illuminated advertisement reading \"Protect what matters\" above bright windows and signs at street level. Trees and railings repeatedly obscure the lower frontage.\n\nText: Bright building entrances, blue-white signs, and larger illuminated advertisements are visible across the opposing road.\n\nText: Across the median, a rounded building frontage and a broad blue-white advertisement become clearer between the tree trunks.\n\nText: The rounded building across the road grows larger behind the approaching vehicles"
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Wet Night Surface and Lens Glare Conditions",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "criterion": "Throughout 0-8 seconds the carriageway must read as wet night asphalt: broad pale streetlight reflections stretched along the road surface with darker patches between the illuminated areas, rather than a dry or uniformly lit road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Whole lower half of the first frame: pale reflected streaks on the asphalt between darker patches.\n\nText: The wet asphalt reflects the streetlights in broad pale streaks, with darker patches between the illuminated areas"
+        },
+        {
+          "id": "CP031",
+          "criterion": "Throughout 0-8 seconds large out-of-focus water-droplet halos must overlap the upper part of the view and a bluish translucent blur must sit toward the lower right, persisting through the clip and intermittently veiling the upper hatchback and the distant street; exact halo shapes may differ, but the condition must persist.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Large white halo blob across the top centre and a bluish translucent blur at the lower right of the first frame.\n\nText: Large out-of-focus water droplets produce overlapping white halos across the upper view and a bluish translucent blur toward the lower right."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego Bend-to-Approach Maneuver",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "During 0–about 1.5 seconds, the ego vehicle follows the dark compact hatchback at a moderate city speed around the rightward bend in the median-side through lane without stopping, while the hatchback pulls slightly farther ahead.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "First frame: Nearest dark rear-facing compact vehicle in the centre-right road corridor, immediately left of the median.\n\nText: From 0 to about 1.5 seconds, the recording vehicle travels at a moderate city speed around a gentle rightward bend on a divided urban road at night, following a dark compact hatchback in the through lane nearest the central divider.\n\nText: The dark hatchback pulls a little farther away while following the bend and starts edging toward the left as the road opens out.\n\nText: The recording vehicle keeps moving through the bend without stopping."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Ego must proceed in the middle approach lane, remaining left of the short-dashed separator for most of about 1.5–3.3 seconds, then move diagonally right across it during about 3.3–4.5 seconds and align with the median-side right-turn lane. During about 4.5–8 seconds, ego continues in that lane at a moderate city speed, without stopping or making the junction turn, and remains short of the junction entrance at clip end.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle remains left of the short-dashed separator during most of the interval, with open road to the right of the dark hatchback.\n\nText: From about 3.3 to about 4.5 seconds, the recording vehicle continues forward at a moderate city speed while moving diagonally right across the short-dashed separator into the lane beside the median.\n\nText: The recording vehicle finishes the rightward lane change and remains moving along the right-turn lane.\n\nText: From about 4.5 to 8 seconds, the recording vehicle continues at a moderate city speed along the rightmost lane toward the junction, staying beside the median railings without stopping or making the indicated right turn before the clip ends.\n\nText: The recording vehicle remains short of the junction entrance at the end, still advancing with the right-turn arrow lane in front, the white compact car ahead to the left, and the dark hatchback farther left."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Lead Hatchback Appearance, Route and Ego-Relative Progress",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "criterion": "At time 0 and throughout the following travel to about 8 seconds, the lead vehicle ahead of the ego vehicle, later travelling in the left-hand lane, keeps the body of a dark compact hatchback: a low closed passenger-car rear with a rear window, paired bright rear lamps and a pale number plate, rather than a light-bodied car or a tall boxy pickup-like body with an open cargo bed or a pale load cover.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Centre of the first frame: dark hatchback rear with paired bright lamps and a pale plate; white car farther ahead.\n\nText: The dark hatchback has a rounded rear, paired bright rear lamps, and a pale number plate.\n\nText: following a dark compact hatchback in the through lane nearest the central divider\n\nText: The dark hatchback continues ahead in the left-hand lane, beyond the parked dark sedan, and stays visible near the left frontage."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The dark hatchback must start edging left as the opening bend straightens, enter the left lane during about 1.5–3.3 seconds, and pass the sedan parked by the left canopy in the adjacent traffic lane during about 3.3–4.5 seconds. It continues forward in the left lane during about 4.5–8 seconds and remains visible near the left frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark hatchback pulls a little farther away while following the bend and starts edging toward the left as the road opens out.\n\nText: The dark hatchback gradually crosses the long broken white separator into the left-hand lane and continues forward.\n\nText: The moving dark hatchback approaches the parked dark sedan along the adjacent traffic lane.\n\nText: The dark hatchback continues in the left-hand lane, passing the parked dark sedan beside the covered pavement.\n\nText: The dark hatchback continues ahead in the left-hand lane, beyond the parked dark sedan, and stays visible near the left frontage."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During about 4.5–8 seconds, ego must close the longitudinal gap to the dark hatchback travelling in the left lane without completing an overtake before clip end.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle draws closer to the dark hatchback but does not complete an overtake.\n\nText: The dark hatchback continues ahead in the left-hand lane, beyond the parked dark sedan, and stays visible near the left frontage."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Through, Turning and Parked Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "The separate white compact car is farther ahead than the dark hatchback at time 0. During about 1.5-8 seconds, it must continue forward in the middle through lane toward the junction, remaining farther ahead toward the junction than the left-lane dark hatchback (never travelling abreast of it), and ahead of ego and to ego's left after ego enters the median-side lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Small white rear-facing car farther along the bend, above and to the image right of the nearer dark hatchback.\n\nText: The white compact car continues farther ahead in the middle through lane.\n\nText: The white compact car continues farther ahead in the middle lane.\n\nText: The white compact car continues toward the junction farther ahead, with bright rear lamps and red reflections behind the white compact car.\n\nText: The recording vehicle remains short of the junction entrance at the end, still advancing with the right-turn arrow lane in front, the white compact car ahead to the left, and the dark hatchback farther left.\n\nText: The dark hatchback continues ahead in the left-hand lane, beyond the parked dark sedan, and stays visible near the left frontage. The recording vehicle draws closer to the dark hatchback but does not complete an overtake. The white compact car continues toward the junction farther ahead, with bright rear lamps and red reflections behind the white compact car."
+        },
+        {
+          "id": "CP_11b72517dc7983e10ded966c",
+          "criterion": "During about 3.3-4.5 seconds, the pale silver car ahead beside the central divider moves into and around the right-hand opening at the end of the median; early in about 4.5-8 seconds it becomes hidden beyond the median railings and the water glare.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Beyond the white compact car and nearer the divider, the pale silver car curves right at the opening around the end of the median, changing from a rear view to a more side-on view."
+        },
+        {
+          "id": "CP_a656f220f2cc4016f916223d",
+          "criterion": "During about 1.5–8 seconds, the dark sedan beneath the left canopy remains parked parallel to the left kerb as ego passes. Its departure from view to the left in the final interval is caused by ego's advance.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark sedan is parked parallel to the left kerb beneath the canopy, partly backed by a tall hedge.\n\nText: The partly hidden left-side figures and parked dark sedan shift toward the edge of the view as the recording vehicle passes, with the canopy columns and vegetation intermittently hiding the pavement.\n\nText: The parked dark sedan and the nearer sheltered pavement pass out of view to the left as the recording vehicle advances."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 4.5-8 seconds, the white compact car travelling ahead in the middle through lane keeps a passenger-car body with a rear window, rear lamps and a number plate, rather than a tall windowless van or panel-truck body.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white compact car is already farther ahead along the same carriageway, with more distant vehicle lights beyond.\n\nText: The white compact car continues toward the junction farther ahead, with bright rear lamps and red reflections behind the white compact car."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Opposing Carriageway Encounters",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "During 0–about 1.5 seconds, a gray or silver sedan must approach on the opposing carriageway beyond the median railings and pass toward the right image edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "Text: A gray or silver sedan approaches on the opposing carriageway beyond the railings and passes toward the right edge, with headlights reflected on the wet surface."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During about 3.3–4.5 seconds, a dark tall-bodied SUV or people carrier approaches on the opposing carriageway beyond the median, followed by a separate lower dark sedan; during about 4.5–8 seconds they pass behind the central fence and exit toward the right image edge in that order, while more distant oncoming headlights remain visible beyond the central divider.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark, tall-bodied SUV or people carrier approaches on the opposite side of the railings, with bright headlights and a broad front grille becoming more distinct. A lower dark sedan follows on the opposing carriageway.\n\nText: The dark, tall-bodied oncoming vehicle passes behind the central fence and exits toward the right edge, followed by the lower dark sedan.\n\nText: More distant oncoming headlights remain visible beyond the divider."
+        }
+      ]
+    }
+  ]
+}

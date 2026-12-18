@@ -1,0 +1,416 @@
+{
+  "case_id": "it2c_099",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8 s journey, the ego rig's rear-axle road-projection origin and attitude must follow the local road surface without unsupported levitation, sinking or overturning; the local road need not lie at a fixed world Z.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 3.8 seconds, the recording vehicle travels straight at a steady moderate city speed along the right half of a snow-covered residential road.\n\nText: From about 3.8 to about 5.9 seconds, the recording vehicle keeps driving straight on the snowy right half of the road at the same steady moderate city speed while two oncoming hatchbacks pass close on the left.\n\nText: From about 5.9 to 8 seconds, the recording vehicle continues straight at the same steady moderate city speed through the junction area, passes the right-hand entrance and left side-road opening, and keeps approaching the main-road pedestrian crossing."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid-Body Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, applicable participants and structures must avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration defects; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from sustained passage through solid bodies caused by modeling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal travel within 0–about 5.8 s, all applicable non-ego vehicles and two-wheelers must remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking. Ego support is excluded from this checkpoint.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A pair of bright headlights approaches along the opposite half of the main road; a second approaching pair becomes distinguishable behind the nearer car.\n\nText: A blue side panel with dark horizontal trim and a brief red rear-lamp glimpse become visible as the blue hatchback passes and clears the lower-left edge at about 5.8 seconds.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable trajectories within 0–8 s, all moving participants, including the ego rig, must avoid unsupported teleportation, pose jumps and sudden rescaling, including across occlusions. Genuine abrupt maneuvers are not themselves numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery must remain fixed in world coordinates, with camera-consistent parallax rather than following the camera, drifting independently or toggling visibility without an occlusion or view-boundary explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Main-Road Snow Corridor, Continuation and Concealed Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At t=0, the main road forms a straight snow-covered corridor with darker longitudinal tire grooves and raised plowed-snow banks separating the carriageway from the roadside paths, and throughout 0-8 s the continuous snow cover leaves no painted lane division distinguishable on the carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Visible foreground and middle-distance carriageway: straight snowy corridor, darker longitudinal grooves, and piled snow at both road margins, especially beneath the right wall and in front of the left railing.\n\nText: No painted lane division can be distinguished through the snow."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During about 5.9–8 s, the main road continues straight through the approaching pedestrian crossing and onward into the darker distance between the trees, rather than terminating at the crossing.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.9 to 8 seconds, the recording vehicle continues straight at the same steady moderate city speed through the junction area, passes the right-hand entrance and left side-road opening, and keeps approaching the main-road pedestrian crossing.\n\nText: The main road continues straight into the darker distance, with more streetlamps receding between the trees."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Junction Side-Road and Entrance Connections with Surface Tracks",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "During about 3.8–5.9 s, a snow-covered side road connects to the main road and extends left beside the pale apartment block, rather than ending at its facade.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: The snow-covered side road extends left beside the apartment block, with a cluster of directional arrow signs whose lettering cannot be read."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 3.8–5.9 s, a broad snowy entrance beside the lower building opens to the right from the main road, with a traversable mouth rather than a continuous raised boundary sealing the connection.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: A broad snowy entrance opens to the right beside the lower building.\n\nText: Snow conceals the exact curb edges and painted crossing boundaries."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During about 5.9-8 s, curved tire tracks sweep from the right-hand entrance across the snow onto the main road while the main-road grooves stay aligned straight ahead; the two track systems remain distinct on the snow surface.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: Curved tire tracks connect the right-hand opening to the main road, while the recording vehicle follows the straighter grooves ahead.\n\nText: The curved tire grooves across the entrance sweep down toward the hood as the recording vehicle advances, while the main-road grooves remain aligned ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Circular Shared-Path Signs and Their Displays",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_1382681e7c89f54967b87ef8",
+          "criterion": "During the visible opening approach within 0–about 3.8 s, a blue circular sign bearing white pedestrian and bicycle symbols stands beside the snowy right-hand path near the yellow house.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: A blue circular path sign with white pedestrian and bicycle symbols stands beside the snowy right-hand path, with a small supplementary plate below the round sign.\n\nText: As the recording vehicle advances, the yellow house and blue path sign enlarge and pass out toward the right edge, bringing a dark gray timber-sided building into a clearer view.\n\nFirst frame: The initial blue circular path sign and supporting post beside the right path, just left of the yellow house."
+        },
+        {
+          "id": "CP_72020eb241c4a21f2821f79e",
+          "criterion": "During the opening approach, the right-hand pedestrian-and-cycle path sign keeps its symbol-bearing face exposed to the approaching view, with no pole standing in front of the central display while the blue face remains in view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: A blue circular path sign with white pedestrian and bicycle symbols stands beside the snowy right-hand path, with a small supplementary plate below the round sign.\n\nText: As the recording vehicle advances, the yellow house and blue path sign enlarge and pass out toward the right edge, bringing a dark gray timber-sided building into a clearer view."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During about 5.9-8 s, a blue circular pedestrian-and-cycle path sign stands at the left side-road corner on the left roadside, separate from the opening right-hand path sign and from the square pedestrian-crossing signs.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue circular pedestrian-and-cycle path sign stands near the left side-road corner."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Junction Crossing, Yield and Regulatory Sign Controls",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "As the left side-road mouth becomes clearer during 0–about 3.8 s, its post carries a blue square pedestrian-crossing sign above an inverted triangular yield sign and supplementary plates. The yield sign serves traffic leaving the side road, not the ego approach along the main road, with the lower signs presenting pale backs toward the camera.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: A post at the side-road mouth carries a blue square pedestrian-crossing sign above an inverted triangular yield sign and rectangular supplementary plates. The yield sign is turned toward traffic leaving the side road rather than toward the recording vehicle's approach; the lower signs present pale backs, with no readable supplementary wording."
+        },
+        {
+          "id": "CP_f5b5b4b954da4c85d2411194",
+          "criterion": "During about 5.9-8 s, matching blue square signs with recognizable pedestrian-crossing symbols mark the main-road crossing. The right sign stands above a blue-and-white reflective sleeve; a separate blue-and-white marker stands left of the ego passage, with the left crossing sign farther left beside the roadside path. The crossing is indicated by these signs rather than by visible zebra stripes or a stop line, neither of which is distinguishable through the continuous snow cover.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The main-road crossing sign on the right becomes prominent above a blue-and-white reflective sleeve and a narrow snow mound. The blue square contains a white triangle and a dark walking figure. A second blue-and-white marker stands to the left of the recording vehicle's path, with a matching square crossing sign farther over beside the left roadside path.\n\nText: The crossing is indicated by signs rather than visible zebra stripes, and no stop line can be distinguished through the continuous snow cover."
+        },
+        {
+          "id": "CP_65429cdc36746cf671631e60",
+          "criterion": "The right-hand entrance has separate near-side and far-side crossing-sign posts, distinct from the main-road crossing: the near post stands on a snow mound during about 3.8-5.9 s with its symbol face turned toward traffic traversing the entrance rather than presented broadside to the main-road approach, and during about 5.9-8 s the far post beside the low rectangular building carries a blue square crossing sign above a blue sign with a white upward arrow.",
+          "time_scope": {
+            "start_s": 3.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 3.8 to about 5.9 seconds, the recording vehicle keeps driving straight on the snowy right half of the road at the same steady moderate city speed while two oncoming hatchbacks pass close on the left.\n\nText: A nearer blue square pedestrian-crossing sign stands on a snow mound beside the entrance.\n\nText: A second crossing-sign post stands on the farther side of the right-hand opening beside the low rectangular building and remains visible after the nearer entrance-side post has left the view. The farther entrance-side post carries a blue square pedestrian-crossing sign above a small pale horizontal plate and a blue sign with a white upward-pointing arrow, marking the far side of the entrance crossing rather than the main-road crossing."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 5.9-8 s, beside the right-hand snowbank beyond the entrance, a blue circular restriction sign with a red border and diagonal slash stands above a blue pedestrian-and-cycle path sign; only the coarse shapes and colours (a blue disc under a red-ringed disc) are required, with no readable wording.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue circular restriction sign with a red border and diagonal slash stands above a blue pedestrian-and-cycle path sign beside the right-hand snowbank."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Opening Right Roadside Buildings",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "At t=0, a yellow house with a steep snow-covered roof stands behind a long wall along the right roadside, with a lower yellow outbuilding adjoining farther right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right-hand building group: steep-roof yellow house behind the long roadside wall and adjoining lower yellow outbuilding at the right edge."
+        },
+        {
+          "id": "CP_a3ea1ecb19090c0da1ebc7a2",
+          "criterion": "At t=0, the pale yellow house on the right shows both projecting facade features named in the text behind the long reddish-brown wall: an entrance structure with a pitched canopy roof projecting forward from its lower facade between the main windows and the adjoining outbuilding, and a small upper balcony projecting from the upper gable facade above the entrance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A pale yellow house with white-trimmed windows, a steep snow-covered roof, a small upper balcony, and a projecting entrance stands close to the right side behind a long reddish-brown wall.\n\nFirst frame: Projecting lower-facade entrance structure with a pitched snow-covered canopy roof on the yellow house behind the reddish-brown wall.\n\nFirst frame: Dark projecting balcony platform with railing on the upper gable facade of the yellow house."
+        },
+        {
+          "id": "CP020",
+          "criterion": "As it is revealed during the opening 0–about 3.8 s approach, the right-side dark gray building beyond the yellow house has a tall gable, a lower pitched-roof wing and a metal mesh fence along the raised roadside verge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: As the recording vehicle advances, the yellow house and blue path sign enlarge and pass out toward the right edge, bringing a dark gray timber-sided building into a clearer view. The gray building has a tall gable, a lower pitched-roof wing, and a metal mesh fence along the raised right verge."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Late Right Roadside Terrain and the Staged Visibility of the Illuminated Shelter",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_c1d7e5eb9365ecf6cd4a8e2e",
+          "criterion": "During about 5.9–8 seconds, the right roadside revealed beyond the earlier pitched-roof building includes a snowy slope beside the low rectangular building, backed by evergreen trees and bare trunks. Preserve this rising terrain as part of the roadside enclosure.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the right, the earlier pitched-roof building recedes out of view, exposing a low rectangular building with dark windows and a snowy slope backed by dense evergreen trees and slender bare trunks."
+        },
+        {
+          "id": "CP021",
+          "criterion": "During about 5.9-8 s, a small glass-sided roadside shelter with a flat roof and dark uprights stands on the right beyond the main-road crossing and shows a bright white illuminated panel, with no occupant identifiable inside the shelter.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the crossing on the right, a small glass-sided roadside shelter with a flat roof, dark uprights, a bright white panel, and a small sign above the roof becomes clearer.\n\nText: No occupant is identifiable inside the illuminated shelter."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During the junction approach up to about 5.9 s, no brightly glowing white panel or illuminated shelter is discernible at the right-hand entrance mouth or beside the main-road crossing signs, where only pale notices and the near crossing-sign post appear.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: The long gray building, lower roofed wing, and mesh fence pass along the right, with pale rectangular notices attached near the corner, a narrow yellow notice beside the entrance, and snow piled against the fence.\n\nText: Beyond the crossing on the right, a small glass-sided roadside shelter with a flat roof, dark uprights, a bright white panel, and a small sign above the roof becomes clearer."
+        }
+      ]
+    },
+    {
+      "id": "RB021",
+      "title": "Left Residential Roadside Enclosure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_84943c47a3deaa2d4aee068d",
+          "criterion": "At t=0, the left residential property - block-shaped residential buildings with a few illuminated windows behind bare trees and the low roadside metal railing - occupies raised terrain behind that railing, with the ground rising from the railing toward the buildings and trees.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left roadside railing and the rising wooded bank beneath the elevated residential property with illuminated windows, visible at native resolution.\n\nText: Along the left side, bare trees, a low metal railing, and block-shaped residential buildings with a few illuminated windows border the road."
+        },
+        {
+          "id": "CP_d6630c434225550929c05118",
+          "criterion": "During about 5.9–8 s, as the ego vehicle passes the junction and approaches the main-road crossing, both the pale apartment block (with a dark reddish ground-level section) and an adjacent gray residential block pass along the left behind bare tree trunks and snowbanks, with several bright doorway lights near ground level.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: The apartment block has small rectangular windows, a dark reddish ground-level section, and bright entrance lights near the snowbank.\n\nText: From about 5.9 to 8 seconds, the recording vehicle continues straight at the same steady moderate city speed through the junction area, passes the right-hand entrance and left side-road opening, and keeps approaching the main-road pedestrian crossing.\n\nText: The pale apartment block and an adjacent gray residential block pass along the left behind bare tree trunks and high snowbanks, with several bright doorway lights near ground level."
+        }
+      ]
+    },
+    {
+      "id": "RB022",
+      "title": "Ego Journey and Crossing-Relative Final Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "Throughout 0–8 s, the ego vehicle proceeds straight along the right half of the main road at the same steady moderate city pace, continuing through the oncoming encounter and past the side openings without turning into them or visibly slowing, yielding or stopping.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.8 seconds, the recording vehicle travels straight at a steady moderate city speed along the right half of a snow-covered residential road.\n\nText: From about 3.8 to about 5.9 seconds, the recording vehicle keeps driving straight on the snowy right half of the road at the same steady moderate city speed while two oncoming hatchbacks pass close on the left.\n\nText: Both hatchbacks remain on the opposing side rather than turning across the recording vehicle's path, and the recording vehicle continues without visibly slowing or yielding.\n\nText: From about 5.9 to 8 seconds, the recording vehicle continues straight at the same steady moderate city speed through the junction area, passes the right-hand entrance and left side-road opening, and keeps approaching the main-road pedestrian crossing.\n\nText: The recording vehicle does not turn into either side opening or visibly slow for the crossing."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During about 5.9–8 s, the ego vehicle approaches the main-road crossing aligned with the passage between its reflective markers, ending the clip still moving just short of the crossing rather than already across it.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle remains aligned with the passage between the reflective markers.\n\nText: The crossing posts continue to enlarge and spread apart as the recording vehicle approaches; the recording vehicle is still moving just short of the crossing at the end."
+        }
+      ]
+    },
+    {
+      "id": "RB025",
+      "title": "Junction Participants: Ordered Oncoming Passes, Encounter Glare and Empty Paths",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "criterion": "Starting from the distant oncoming vehicle visible in I0, the leading car approaches along the opposing left half of the main road, resolves as a red compact hatchback during the encounter beginning around 3.8 s, passes close on the ego vehicle's left and leaves through the lower-left edge at about 5 s, staying on the opposing side.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "First frame: Small paired oncoming headlights in the distant center-left road corridor, beyond the open foreground.\n\nText: A pair of bright headlights approaches along the opposite half of the main road; a second approaching pair becomes distinguishable behind the nearer car.\n\nText: From about 3.8 to about 5.9 seconds, the recording vehicle keeps driving straight on the snowy right half of the road at the same steady moderate city speed while two oncoming hatchbacks pass close on the left.\n\nText: The nearer car resolves into a red compact hatchback with a black lower front, angular white headlights, dark windows, and a pale roof band under the warm street lighting.\n\nText: The side and a red rear lamp become briefly visible before the red hatchback disappears through the lower-left edge at about 5 seconds.\n\nText: Both hatchbacks remain on the opposing side rather than turning across the recording vehicle's path, and the recording vehicle continues without visibly slowing or yielding."
+        },
+        {
+          "id": "CP026",
+          "criterion": "A distinct second oncoming car becomes distinguishable behind the leader during the opening approach before about 3.8 s. Resolving as a blue hatchback, it is already approaching along the same opposing left half while the red hatchback passes, then passes close on the ego vehicle's left and clears the lower-left edge at about 5.8 s without crossing the ego route.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A pair of bright headlights approaches along the opposite half of the main road; a second approaching pair becomes distinguishable behind the nearer car.\n\nText: From about 3.8 to about 5.9 seconds, the recording vehicle keeps driving straight on the snowy right half of the road at the same steady moderate city speed while two oncoming hatchbacks pass close on the left.\n\nText: A blue hatchback with a more upright cabin, white headlights, and dark windows follows along the same opposing half of the road. The blue hatchback is already approaching while the red hatchback passes and reaches the left foreground shortly afterward. A blue side panel with dark horizontal trim and a brief red rear-lamp glimpse become visible as the blue hatchback passes and clears the lower-left edge at about 5.8 seconds.\n\nText: Both hatchbacks remain on the opposing side rather than turning across the recording vehicle's path, and the recording vehicle continues without visibly slowing or yielding."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During the oncoming encounter within 0-5.8 s, the two approaching hatchbacks' bright headlights produce tall vertical glare streaks and light the falling snow around both approaching fronts, so that before about 3.8 s the oncoming traffic reads as approaching headlight pairs rather than resolved car bodies.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: A pair of bright headlights approaches along the opposite half of the main road; a second approaching pair becomes distinguishable behind the nearer car.\n\nText: Bright headlights produce vertical glare streaks and illuminate the falling snow around both approaching fronts."
+        },
+        {
+          "id": "CP033",
+          "criterion": "No pedestrian or cyclist appears anywhere during 0-8 s: the snowy roadside paths, the junction area, the main-road crossing and the illuminated glass shelter all remain unoccupied for the whole clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The immediate road ahead and the snowy roadside paths remain free of identifiable pedestrians.\n\nText: No pedestrian or cyclist occupies the crossing during the recording vehicle's continuing approach.\n\nText: No occupant is identifiable inside the illuminated shelter."
+        }
+      ]
+    },
+    {
+      "id": "RB026",
+      "title": "Night Street Lighting, Ego Headlight Pool and Visible Snowfall",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "During the opening 0–about 3.8 s travel, the ego headlights illuminate the snowy foreground road with a broad cool-white pool of light.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.8
+          },
+          "input_basis": "Text: The recording vehicle's headlights spread a broad, cool white pool across the foreground.\n\nText: Pale compacted snow covers the carriageway, with darker parallel tire grooves and finer ridges providing the clearest indication of the route ahead."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Throughout 0-8 s the street is lit by ordinary tall streetlamps lining both sides of the road, casting yellowish halos into the falling snow, and no traffic-signal light head (red/yellow/green) appears anywhere, including at the junction and at the main-road crossing; ordinary lamps must not be replaced by or confused with traffic control signals.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Tall lamps line both sides and cast yellowish halos into the falling snow.\n\nText: Warm streetlamps continue to illuminate the snowfall, with no visible traffic signals or pedestrians entering the junction."
+        },
+        {
+          "id": "CP032",
+          "criterion": "Falling snow is visibly present throughout 0-8 s, as snowflakes streaming through the ego headlight beam and through the streetlamp halos, rather than only in isolated moments or absent.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Snow falls visibly through the headlights and the warm pools of light beneath tall streetlamps.\n\nText: Snowflakes continue streaming diagonally through the headlight beam and the streetlamp halos."
+        }
+      ]
+    }
+  ]
+}

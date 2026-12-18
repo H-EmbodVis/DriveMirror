@@ -1,0 +1,384 @@
+{
+  "case_id": "nuscenes_it2c_009",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During ego travel throughout 0–8 seconds, keep the rear-axle-centre rig origin on the corresponding local road surface with a supported road-relative attitude, without unsupported floating, sinking or overturning. Do not substitute a fixed world-Z plane for the local road surface.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle on the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.7 seconds, the recording vehicle moves forward slowly and follows a broad left turn through a wet, signal-controlled urban intersection.\n\nText: From about 2.7 to about 6.5 seconds, the recording vehicle continues the slow left turn, rolls across the white-striped crossing at the entrance to the intersecting street, and progressively straightens into the right-hand travel lane.\n\nText: From about 6.5 to 8 seconds, the recording vehicle proceeds straight at a moderate city speed, remaining between the double yellow centerline and the right bicycle lane."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable scene participants and solid structures must be free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solid bodies, and do not infer an error from harmless mesh overlap, hidden contact or insufficient evidence. Ego road-support defects belong to B03, and non-ego normal-travel road-support defects belong to B05.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Realise every stated condition, including counts, relative positions and order. Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego travelling vehicles and two-wheelers remain supported by their corresponding road surfaces, including slopes, without evident wheel or lower-body floating or sinking. Ego support is assessed only by B03; parked sidewalk bicycles are not rolling-travel cases.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: A dark SUV with bright headlights and lower front lights approaches in the opposing travel lane, sending long reflections down the wet pavement. A small gray car farther along the recording vehicle's lane travels away toward the next crossing.\n\nText: Meanwhile, the white extended-cab pickup pulls farther out from the parking-access opening on the left and moves rightward across the opposing lane well ahead of the recording vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable movement within 0–8 seconds, participants retain continuous world-space trajectories, physical scale and identity across occlusion, without unsupported jumps, teleportation or sudden rescaling. A source-supported abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Keep the scene editable: give every participant one root object whose descendants form the whole participant, and animate it through that root (child animation such as limbs or wheels is fine)."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed scenery stays fixed in world coordinates rather than following the camera or toggling visibility without a scene-based explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Opening Junction Road Layout: Connections, Guidance Markings and Crossings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the approach opens into an at-grade intersection connected to both the original forward street, which continues beyond its striped crossing as an open road corridor between the flanking buildings, and the street opening to the left beside the glass corner.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "First frame: Foreground junction, forward street beyond the central crosswalk, and left street entrance beside the glass-building corner.\n\nText: Tall, angular glass buildings flank the original forward street, which continues between rows of small leafy trees toward lower buildings in the distance."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At time zero, two distinct longitudinal rows of white dashed marking segments extend through the right half of the junction, including the separate row nearer the right image edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right-half foreground pavement: prominent central-right dashed segments and separate segments farther right near the image edge."
+        },
+        {
+          "id": "CP013",
+          "criterion": "At time zero, broad white ladder-pattern crosswalks span the original forward street and the left street entrance, connecting the sidewalk corners, with green-painted bicycle-lane sections adjoining the crossings as shown in I0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Crossing bars across the forward roadway and at the lower-left street entrance, with adjoining green bicycle-lane pavement.\n\nText: White dashed lane dividers lead through the junction, and broad white ladder-pattern crosswalks connect the sidewalk corners. Green-painted bicycle-lane sections meet the crossings, and yellow tactile paving marks the curb ramps."
+        },
+        {
+          "id": "CP040",
+          "criterion": "At time zero, the broad white ladder crosswalk bars across the junction show an obviously worn and patchy overall state, with faded and broken segments interrupting the ladder pattern.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "First frame: Forward-street crosswalk bars at the junction, showing fragmented, faded segments with irregular gaps.\n\nText: White dashed lane dividers lead through the junction, and broad white ladder-pattern crosswalks connect the sidewalk corners."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Destination-Street Lane Allocation and Surface Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "During the destination-street reveal at about 2.7-6.5 seconds, the motor-vehicle travel space is one lane in each direction separated by double yellow lines, while white boundaries delineate a narrow bicycle lane between the ego's motor lane and the right-hand parked row; the curbside parked rows lie outside those two opposing motor lanes.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The destination street opens into a straight two-way corridor, with a motor-vehicle lane in each direction separated by double yellow lines. A narrow bicycle lane marked with white boundaries lies between the recording vehicle and the right-hand parked row."
+        },
+        {
+          "id": "CP015",
+          "criterion": "As revealed during about 2.7–6.5 seconds, a pavement bicycle symbol with two chevrons belongs within the opposing motor-vehicle lane, marking that lane as shared with bicycles.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A bicycle symbol and double chevrons mark the opposing motor-vehicle lane as shared with bicycles."
+        },
+        {
+          "id": "CP041",
+          "criterion": "During the destination-street reveal at about 2.7-6.5 seconds, the narrow bicycle lane between the ego's motor lane and the right-hand parked row is ordinary asphalt delineated by white boundary lines, while green-painted bicycle-lane sections remain limited to the crossing-adjacent areas at the junction.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A narrow bicycle lane marked with white boundaries lies between the recording vehicle and the right-hand parked row.\n\nText: Green-painted bicycle-lane sections meet the crossings, and yellow tactile paving marks the curb ramps."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Destination-Street Onward Route, Left Parking Access and Forward Building Line",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_08c4736d616660490f763aff",
+          "criterion": "As the left parking access is revealed near turn completion and during the white extended-cab pickup’s departure, a genuine roadway connection opens through the destination street’s left-side parking boundary at the pickup’s emergence location.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the end of the turn, a white extended-cab pickup becomes visible at a left-side parking-access opening farther ahead, partly hidden by the approaching dark SUV.\n\nText: Meanwhile, the white extended-cab pickup pulls farther out from the parking-access opening on the left and moves rightward across the opposing lane well ahead of the recording vehicle."
+        },
+        {
+          "id": "CP_427b70b20f9dff9827cd0ffa",
+          "criterion": "During about 6.5-8 seconds, the destination roadway provides a continuous drivable route beyond the turning white pickup toward the farther crossing area along the destination street, with the road surface connected through the space between the roadside buildings, and the small gray car continues away toward that area.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small gray car farther along the recording vehicle's lane travels away toward the next crossing.\n\nText: The small gray car continues away beyond the turning pickup, with the rear lamps brightening red near the end and additional pale and dark traffic near the farther crossing."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During about 2.7-8 seconds, a lower building with a dark pitched roof sits in front of a broad pale-framed tower farther ahead, while tall rectangular towers with closely spaced window grids rise ahead and to the right, remaining visible through the final phase.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: Tall rectangular towers with closely spaced window grids rise ahead and to the right, while a lower building with a dark pitched roof sits beneath a broad, pale-framed tower farther ahead.\n\nText: The low pitched-roof building and large gridded towers remain ahead beyond the traffic."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Traffic Control and Wayfinding Installations",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "At time zero, two distinct signal heads on the horizontal overhead mast face the ego's initial approach, both displaying green.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper horizontal mast with two visible approach-facing signal heads and their illuminated green indications."
+        },
+        {
+          "id": "CP_62846595ac5f483b18508523",
+          "criterion": "During the continuing left turn, the green street-name plate stays mounted at the glass corner, growing larger as it passes to the right; the plate's presence, green face and corner position are checked, without requiring its lettering to be legible at distance.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The leasing posters, green street-name plate, heavy signal-pole base, and yellow tactile panels grow larger and pass to the right."
+        },
+        {
+          "id": "CP035",
+          "criterion": "From 0 to about 6.5 seconds, the vehicle signal beside the glass corner building on the left shows a red lamp toward the intersecting street and remains red through the continuing left turn, distinct from the green overhead heads facing the ego approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Green overhead traffic lights face the recording vehicle's approach, while the signal beside the glass corner building on the left shows red toward the intersecting street.\n\nText: The corner traffic signal remains red, and the smaller pedestrian signal shows an orange-red raised hand.\n\nFirst frame: Left corner vehicle-signal head on the pole beside the glass corner building"
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 2.7-6.5 seconds, the smaller pedestrian signal at the glass corner shows an orange-red raised-hand symbol while the corner vehicle signal stays red.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The corner traffic signal remains red, and the smaller pedestrian signal shows an orange-red raised hand."
+        },
+        {
+          "id": "CP_i3_5172c1bd6fcc746f10a6",
+          "criterion": "At time zero, a green street-name plate is mounted on the horizontal overhead signal mast to the right of the right-hand signal head, with the whole word 'NORTHERN' legible in white lettering on the plate face.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper-right corner, on the horizontal overhead signal mast immediately to the right of the right-hand signal head: a green street-name plate with a white border, a circular emblem and white lettering. The whole word 'NORTHERN' is legible at native resolution, while the plate itself continues past the right image edge."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Ego Turn and Subsequent Lane Progress",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "From 0 to about 2.7 seconds, the ego advances slowly into a broad left turn. During about 2.7–6.5 seconds it continues across the destination-street entrance crossing and progressively straightens into the right-hand motor lane, gently gaining speed from about 5.5 seconds. As the turn finishes by about 6.5 seconds, it passes the stationary open-bed dark pickup parked facing the ego's new direction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: From 0 to about 2.7 seconds, the recording vehicle moves forward slowly and follows a broad left turn through a wet, signal-controlled urban intersection.\n\nText: From about 2.7 to about 6.5 seconds, the recording vehicle continues the slow left turn, rolls across the white-striped crossing at the entrance to the intersecting street, and progressively straightens into the right-hand travel lane. The recording vehicle gently picks up speed from about 5.5 seconds while still unwinding the turn. The left turn is essentially complete by the end of the interval.\n\nText: The dark pickup has an open bed and a bright metal rear bumper and remains parked facing along the recording vehicle's new direction.\n\nText: As the turn finishes, the recording vehicle passes the stationary dark pickup."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 6.5–8 seconds, the ego proceeds straight at a moderate city speed in the motor lane between the double yellow centerline and right bicycle lane, without stopping or changing lanes. Its progress carries it past the parked white sedan and then alongside and past the taller white hatchback with the black roof box, toward the blue compact hatchback farther along the right-curb row.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.5 to 8 seconds, the recording vehicle proceeds straight at a moderate city speed, remaining between the double yellow centerline and the right bicycle lane. The recording vehicle neither stops nor changes lanes.\n\nText: The recording vehicle passes the stationary white sedan, draws past the taller white hatchback with the black roof box, and approaches the blue compact hatchback and the darker parked cars."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Destination-Street Traffic Encounters: Oncoming Vehicles and the Joining Pickup",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "After the destination street is revealed during about 2.7–6.5 seconds, the dark SUV approaches in the opposing travel lane, distinct from the opposite-curb parked vehicles. During the final phase it briefly occludes part of that parked row, passes close along the ego's left side around 6.5–7 seconds and then exits left without crossing the centerline.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark SUV with bright headlights and lower front lights approaches in the opposing travel lane, sending long reflections down the wet pavement.\n\nText: The dark SUV passes close along the recording vehicle's left side around 6.5 to 7 seconds and then exits left without crossing the centerline.\n\nText: The silver SUV and the silver and dark sedans beside the opposite curb remain parked; the moving dark SUV briefly hides portions of the opposite parked row."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During the dark SUV's approach within about 2.7–6.5 seconds, its headlights and separate lower front lights are illuminated.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A dark SUV with bright headlights and lower front lights approaches in the opposing travel lane, sending long reflections down the wet pavement."
+        },
+        {
+          "id": "CP028",
+          "criterion": "A silver sedan emerges from behind the dark SUV around 6.8 seconds and approaches in the opposing travel lane, separate from the parked row. It passes along the ego's left side around 7.3 seconds and leaves view by about 7.5 seconds.",
+          "time_scope": {
+            "start_s": 6.8,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: A silver sedan emerges from behind the dark SUV around 6.8 seconds and approaches in the opposing travel lane, separate from the curbside parked row. The silver sedan passes along the recording vehicle's left side around 7.3 seconds and leaves view by about 7.5 seconds."
+        },
+        {
+          "id": "CP029",
+          "criterion": "Near turn completion within about 2.7–6.5 seconds, the white extended-cab pickup is revealed at the left parking access, partly hidden by the approaching dark SUV. During about 6.5–8 seconds it pulls rightward across the opposing lane well ahead of the ego and begins curving left, its nose swinging away down the street, with its body heading and road-relative travel staying compatible with a steered vehicle. At the end it remains diagonal across the centerline area, not fully straightened, while the ego remains well behind with its immediate lane clear.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the end of the turn, a white extended-cab pickup becomes visible at a left-side parking-access opening farther ahead, partly hidden by the approaching dark SUV.\n\nText: Meanwhile, the white extended-cab pickup pulls farther out from the parking-access opening on the left and moves rightward across the opposing lane well ahead of the recording vehicle. The white pickup begins curving left into the street, with the nose swinging farther away down the road as the body crosses toward the double yellow centerline and the recording vehicle's side.\n\nText: At the end, the white pickup is still diagonal across the centerline area rather than fully straightened, and the recording vehicle continues approaching while remaining well behind the white pickup.\n\nText: The immediate lane in front of the recording vehicle remains clear, and the blue hatchback and darker curbside cars remain on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Final-Phase Lead and Curbside Vehicle Behaviour",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "criterion": "From the destination-street reveal during about 2.7–6.5 seconds through the final phase, the small gray car travels away along the ego's lane toward the next crossing. During about 6.5–8 seconds it continues down the road beyond the turning white pickup.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small gray car farther along the recording vehicle's lane travels away toward the next crossing.\n\nText: The small gray car continues away beyond the turning pickup, with the rear lamps brightening red near the end and additional pale and dark traffic near the farther crossing."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Near the end of the 6.5–8-second phase, the receding small gray car's rear lamps visibly brighten red relative to their appearance before the change.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The small gray car continues away beyond the turning pickup, with the rear lamps brightening red near the end and additional pale and dark traffic near the farther crossing."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During about 6.5-8 seconds, the dark car parked in line at the right curb beyond the blue hatchback keeps its parked alignment without pulling out, while its left rear lamp flashes red-orange intermittently.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Along the right curb beyond the blue hatchback and a dark-gray compact car, a dark car remains aligned with the parked row while the left rear lamp flashes red-orange intermittently, producing a narrow reflection on the wet bicycle lane. No pull-out by the dark car is visible."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Glass-Corner Junction Curbside Participants and Pedestrian Routes",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "At time zero, the white box truck is parked beside the original forward street's right curb with its rear cargo door facing the approach. The packed bicycle row and the light-gray-jacketed companion with the large white dog occupy the adjacent sidewalk; the dog faces along that sidewalk toward image right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Across the junction on the right: rear-facing white truck at the curb, dense bicycle row on the raised sidewalk, and companion with white dog near the right edge."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During 0–about 2.7 seconds, the dark-jacketed pedestrian walks with alternating strides from beside the white truck's rear toward the original street's left sidewalk, crossing just beyond the striped crosswalk and beyond the ego's turning path. The turning view loses the pedestrian at the right edge while the crossing is still underway, before arrival at the opposite sidewalk is visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "First frame: Dark-clothed pedestrian immediately to the image-left of the white truck's rear, across the junction.\n\nText: A pedestrian in a dark jacket, light-gray trousers, and dark shoes walks from beside the rear of the white box truck toward the left sidewalk, crossing the original forward street just beyond the striped crosswalk. Alternating strides carry the dark-jacketed pedestrian across the wet lane while the recording vehicle turns away to the left without stopping. The crossing pedestrian remains beyond the turning path.\n\nText: The dark-jacketed pedestrian also leaves the right edge while still crossing, before arrival at the opposite sidewalk is visible."
+        },
+        {
+          "id": "CP034",
+          "criterion": "Initially the pale-yellow-raincoat pedestrian stays close to the glass corner frontage. From about 2.7 seconds the person takes several steps along the frontage toward the corner, staying behind the curb rather than entering the crossing, and the turning view carries the person out to image right around 4 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "First frame: Pale-yellow-raincoat pedestrian beside the glass frontage on the left corner sidewalk.\n\nText: A pedestrian in a long pale-yellow raincoat, gray clothing underneath, light trousers, and a dark cap stays close to the glass frontage on the left corner sidewalk, carrying a dark object low beside the coat.\n\nText: The pedestrian in the long pale-yellow raincoat takes several steps along the frontage toward the corner, keeping the dark carried object low at one side and remaining behind the curb rather than entering the crosswalk. The turning view carries the raincoat pedestrian out to the right around 4 seconds."
+        }
+      ]
+    }
+  ]
+}

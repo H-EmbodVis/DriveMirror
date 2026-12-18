@@ -1,0 +1,516 @@
+{
+  "case_id": "v2c_048",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather, Illumination, and Road Surface",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene has bright daytime illumination under a clear sky, direct sunlight and distinct cast shadows, clear visibility across the merge area to the distant overpass without precipitation or fog, and dry matte asphalt without standing water, snow, or ice.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Fixed Ego Mount",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s–7.958333s, use the supplied f-theta calibration: 1280×720 or uniformly scaled 16:9 image geometry, principal point (641.0542409979209, 359.41071121771216), the supplied forward/backward polynomials, and the constant supplied camera_to_ego matrix relative to the rear-axle ground origin. Preserve the distinction between projection axes (+X right, +Y down, +Z forward) and the matrix's Blender camera axes (-Z viewing direction, +Y up).",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Road-Aligned Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s–7.958333s, the recording vehicle rig maintains a consistent road-supported height and stable pitch and roll aligned with the local pavement, without floating, sinking, or unnatural tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Level Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s–7.958333s, all vehicles and motorized two-wheelers in the scene, explicitly including the recording vehicle, maintain physical 3D separation from one another and from concrete barriers and roadside signposts. Examples include the black SUV, silver roof-box hatchback, olive-grey hatchback, initial dark hatchback and white van, outer-left MPV, boxy silver SUV, small silver hatchback, and both scooters. Ordinary projected occlusion and intended support contact are not solid-body interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Participant Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout their visible intervals within 0.0s–7.958333s, moving or waiting non-ego vehicles and scooters on the merge approaches, outbound corridor, and separated outer-left road remain supported by the local pavement, with all applicable tires contacting it without floating or sinking, including across local slopes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rotation During Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During forward rolling, wheels rotate about their axles relative to the body consistently with travel: the black SUV during 0.0s–3.0s, roof-box hatchback during its rolling phases within 0.0s–7.0s, boxy silver SUV during 0.5s–2.2s, and olive-grey hatchback during its advancing and turning phases within 3.5s–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Participant Transform Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0s–7.958333s, moving vehicles and motorized two-wheelers maintain continuous world-space positions and orientations and constant body dimensions, without unsupported teleportation, position jumps, yaw snaps, heading flips, or scale changes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0s–7.958333s, static road surfaces, concrete barriers, traffic signs, the right cantilever gantry, and the distant overpass remain fixed in world coordinates without drifting, jittering, following the camera, or unexplained popping. Normal occlusion and field-of-view exit are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Merge Network and Separated Opposing Carriageway",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the central ego approach and lateral left/right openings converge upstream of the concrete barrier ends into one shared outbound ramp toward the overpass. The near passage is bounded closely by concrete barriers, without a visible painted internal lane divider or a sidewalk inside it. A separate paved road beyond the left median barrier carries oncoming cars and scooters; its guardrail/curb boundary and flow must remain distinct from the outbound passage. The lateral merging vehicles enter this shared passage, rather than changing between established parallel ramp lanes. No numeric width or downstream lane count is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road and Lane Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During 0.0s–3.5s, the left merge approach has worn yellow pavement lettering oriented along that approach. Early views around 0.0s–1.0s also show a pale transverse painted stroke behind the roof-box car's rear wheels, ahead of the exposed lettering. Preserve this localized marking arrangement; the exact word, the paint color of the pale stroke, and its formal stop-control meaning are not reliably established.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During 0.0s–2.0s, a narrow yellow longitudinal painted line is visible on the guardrail side of the exposed left approach, roughly parallel to the curb and metal guardrail. Preserve its separation from the broad foreground diagonal band; an exact lane-edge designation or a line flush against the curb is not established.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "In early views through about 4.2s, a broad worn yellow/amber diagonal band runs from ego's left foreground beneath the left merge throat toward the left concrete barrier nose. As the roof-box car clears and ego advances, yellow paint follows the near nose/taper and short adjacent barrier foot, visible around 3.958333s–7.0s. The passage also contains an irregular dark longitudinal resurfacing seam. Do not require an uninterrupted yellow line along the entire left barrier, a continuous white line at the right barrier foot, or a painted lane divider where only the dark seam is resolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs and Message-Board Installations",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S4",
+          "criterion": "During 3.5s–7.25s, a vertical pole immediately behind the black corrugated cylinder at the left barrier tip carries a circular sign above a rectangular panel, distinct from the taller downstream triangular-over-circular signpost. The near-tip assembly is viewed mainly edge-on during the approach; at 7.25s, part of the circular sign's red-and-white face is visible obliquely near the extreme left image edge. No hidden wording or controlled approach is inferred from these views.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "During 3.25s–7.958333s, a separate vertical signpost beside the left barrier nose, downstream of the front-tip pole, carries a back-facing triangular plate above a back-facing circular plate.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, red boards with white left-pointing chevrons are mounted along the right concrete barrier. During 0.0s–6.0s, their run starts at or downstream of the barrier corner beneath the cantilever gantry, leaving the upstream open right merge pavement free of freestanding chevron posts.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "Behind the right corridor barrier and safety mesh, two red-bordered circular regulatory signs are stacked vertically on one post. In the clearer late views at 6.0s, 7.0s and 7.958333s, the upper disc reads 40. The lower disc remains visible beneath it, but its small pictogram is partly masked by mesh and is not specified as a particular prohibition.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, a green rectangular motorway information panel displaying a white motorway symbol stands behind the right barrier and fencing beside the regulatory stack.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, the nearer downstream directional gantry carries a blue rectangular panel immediately left of a green rectangular motorway destination panel. In the late clearer view the blue panel reads TIVOLI, with smaller white text and an upward arrow; the green panel has white text, a light lower inset and a downward lane arrow. Preserve the paired order, panel colors and arrow directions; exact secondary road names and inset wording are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, side-by-side rectangular directional panels, blue on the left and green on the right, are mounted on the camera-facing fascia of the distant overpass above the outbound corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a grey two-section rectangular panelled message-board housing extends left from a cantilever support over the right edge of the ramp entrance. Its support stands behind the right barrier, orange/red mesh and black palisade fence, with a narrow ladder/access structure beside the support. The presented housing surface shows no readable illuminated message; this does not determine the state of an unseen display. A complete safety cage projecting above the board is not established and is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Barrier-Nose Warning Control",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S3",
+          "criterion": "During 4.0s–7.958333s, a short post with a rectangular grey backing cabinet and an upper yellow/amber warning unit stands near the left barrier nose, between the black corrugated cylinder and the taller triangular-over-circular signpost.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadworks Barriers and Protective Boundary Assemblies",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "During 3.25s–7.5s, the left median barrier begins at the downstream edge of the left merge opening with a low longitudinal concrete taper rising gradually to full height. During 3.25s–7.25s, a short black corrugated cylinder stands at its front tip beside the near-tip sign pole. The native views establish the cylinder's form and placement, but not a specified rectangular yellow-and-black diagonal-striped panel on its lower front face or a crash-attenuation function.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, the right roadworks boundary comprises a concrete barrier topped by elevated orange/red plastic safety netting, with black vertical-bar palisade fencing and greenery immediately behind it rather than across a wide bare-asphalt gap. During 3.0s–7.958333s, the continuous New Jersey barrier downstream of the right merge opening extends past the regulatory and green motorway signs at least to the blue/green directional gantry.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Distant Overpass and Approach Embankment",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, an elevated overpass with a horizontal bridge deck and supporting abutments spans the distant roadway at the far end of the outbound corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a continuous tan/beige vertical retaining or sound wall and lower grey concrete parapet border the left highway corridor between the mid-ground trees and the distant overpass.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Right-Side Commercial Streetscape",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–7.25s, a tall rectangular commercial billboard stands behind the right fence to the right of the cantilever gantry, with a white upper panel displaying poltronesofà and a red lower panel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–7.25s, a tall roadside pole stands in front of the poltronesofà billboard, to the right of the cantilever gantry. Its visible shaft continues beyond the upper image boundary in the native views. The complete luminaire head is not exposed, so no particular single-curved-arm or four-way cross-head design is prescribed for the unseen head.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Merge-Approach Traffic and Ego Interaction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "D1",
+          "criterion": "During 0.0s–2.0s, the initial dark hatchback and white panel van travel straight away toward the overpass inside the barrier-lined outbound corridor until occluded by merging traffic, rather than veering outside the right barrier. The dark hatchback remains ahead of the merging black SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "D1",
+          "criterion": "At 0.0s–1.0s, a black SUV occupies the right merge approach, to the right of the silver roof-box car and facing leftward across the open throat. It advances from that right opening, turns into the shared outbound corridor during the first approximately 3.5s, and enters ahead of the roof-box car. By about 3.0s its rear faces ego and it is farther inside the corridor; it does not originate in a parallel established outbound lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "D1",
+          "criterion": "At the start, a silver hatchback with a grey roof cargo box is broadside on the left approach ahead of ego, with its nose pointing image-right. During roughly 1.25s–3.5s it advances across the throat toward the central entrance; around 3.0s–4.5s it turns from that lateral presentation into rear-facing outbound alignment. By 5.0s it is driving away between the barriers and continues farther ahead through the late sequence. The same roof-box vehicle must retain its identity across the crossing, turn and departure.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "D1",
+          "criterion": "The olive-grey compact hatchback is queued on the right approach behind the black SUV in the early sequence around 1.25s–2.5s. It advances slowly while allowing the roof-box car to enter first; it is still on the right side of the throat at 3.958333s and moves across ego's path around 5.0s–6.0s. It then turns into the shared outbound corridor, becoming rear-facing and the nearest lead ahead of ego by about 7.0s. The roof-box car remains farther ahead, partly visible ahead-left at 7.0s and largely occluded behind the olive-grey car toward 7.958333s. This is an entry from the lateral approach, not a change between parallel marked ramp lanes.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "During 0.0s–2.5s, ego holds or creeps only slightly forward on the central approach while yielding to the black SUV and roof-box car; viewpoint displacement relative to the fixed barrier ends and their signposts is small compared with the later corridor entry. During 3.0s–7.958333s, ego progressively advances toward and into the barrier-lined outbound corridor behind the merging vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "A distinct boxy silver SUV emerges on the left around 0.5s–1.0s, initially farther from the central ramp entrance than the roof-box hatchback. Its front points toward the camera and image-left, approximately along the nearby left roadway. From about 0.5s through the 2.0s–3.0s transition it advances slowly toward the left foreground. By roughly 3.5s it is near the extreme left edge, remaining outside the outbound ramp and holding or creeping only slightly while ego advances. It is still partly visible at 5.25s and is increasingly clipped afterward. Keep the open separation toward the left barrier nose and the farther-side opposing passage usable, without imposing a two-lane width. Its image-edge loss is not by itself evidence of renewed forward acceleration or entry into the ramp.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Outer-Left Opposing Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "During about 0.8s–2.0s, a distinct light-grey car/MPV on the outer-left opposing road emerges from projected occlusion by the boxy SUV and passes toward the left image edge on the SUV's farther, guardrail side. It is separately visible beside the SUV at 1.333333s and farther image-left at 1.583333s. Preserve this independent passage without requiring continuous exposure during the initially occluded phase.",
+          "time_scope": {
+            "start_s": 0.8,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "During approximately 3.0s–4.5s, a separate small silver hatchback approaches along the paved road beyond the left median barrier and progresses toward the left image edge, opposing the outbound ramp flow. It passes on the farther side of the boxy foreground SUV and becomes partly occluded by it. Do not treat this car as the earlier light-grey MPV or as the boxy SUV continuing its motion.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "The first scooter, with a helmeted rider in a red/magenta top, approaches on the outer-left opposing road during about 3.3s–4.3s. At 3.333333s it is close to the camera-near side of the small silver hatchback; by 3.958333s it has progressed visibly ahead of that car. It passes on the farther side of the boxy foreground SUV, remains partly exposed beside it at 4.125s, and is hidden behind it by the neighboring 4.333333s view. These views establish a passing/occlusion sequence, not a change between marked lanes.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 4.333333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "The second scooter rider, wearing a light helmet and dark jacket on a dark scooter, has the torso and scooter body occluded behind the left barrier/sign structures during 5.75s–6.0s. During the passage at 6.125s–6.666667s, the torso and scooter body are exposed in the open gap left of the barrier nose and black corrugated cylinder at 6.125s–6.250s. The scooter continues oncoming toward the left image edge, is partly clipped there at 6.5s, and is outside the image by 6.625s and at 6.666667s. No exact exit instant between those observations is prescribed.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 6.666667
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Vehicle Lamp States",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "D2",
+          "criterion": "During its merge turn at 2.0s–4.0s, the roof-box hatchback presents red rear lamp clusters, with the opposite cluster and high-mounted red strip becoming exposed as its rear rotates toward ego. During 4.6s–5.0s, those rear lamp areas remain visible as it straightens and recedes. Preserve the visible red-lens presentation across these phases; the native views do not establish simultaneous illumination of the left, right and high-mounted center brake lamps or a timed activation-and-release cycle.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D2",
+          "criterion": "During its approach within 2.5s–5.0s, the olive-grey hatchback has a bright white illuminated appearance in the exposed front lamp/DRL, clearly visible at 3.958333s, 4.5s and 5.0s. As it turns ahead of ego through 5.75s–7.958333s, the rear lamp clusters become exposed with red lenses. Preserve these sampled front and rear appearances; do not require uninterrupted front emission, continuous simultaneous rear/center brake illumination, or a timed braking cycle not resolved by the native views.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D2",
+          "criterion": "Within 2.5s–4.5s, the boxy silver SUV's exposed front headlamp areas have a pale warm-white illuminated appearance at the inspected anchors 2.5s, 3.958333s, 4.333333s and 4.5s. Its viewer-right front corner shows bright amber illumination at 3.958333s, 4.458333s and 4.5s, with substantially dimmer amber appearance at 4.333333s. These are sampled visible appearances: neither lamp is required to remain illuminated uninterrupted throughout the window, and no exact activation instant, flashing cadence or hidden-lamp state is prescribed.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Human Occupancy and Seated Driving Pose",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0s–7.958333s, exposed pavement in both the foreground merge throat and the outbound corridor between the concrete barriers is free of walking or standing pedestrians on foot.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During 3.5s–5.5s, the olive-grey hatchback's open near-side front window reveals a human driver seated at the steering wheel in a driving posture, with a visible arm directed toward the steering area. At 4.5s, a hand is raised near the face inside the cabin; continuous two-hand contact with the steering wheel is not required. The driver does not stand or extend a hand wave outside the window.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.5
+          }
+        }
+      ]
+    }
+  ]
+}

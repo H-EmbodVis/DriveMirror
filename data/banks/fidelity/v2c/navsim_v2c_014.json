@@ -1,0 +1,559 @@
+{
+  "case_id": "navsim_v2c_014",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, depict daytime ambient illumination beneath an overcast sky, with diffuse lighting and dry pavement rather than night or dusk darkness, harsh direct-sun shadows, or falling precipitation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied pinhole camera calibration: the 1280×720 reference grid, fx=fy=1030.0, cx=640.0, cy=373.3333333333333, and the supplied camera_to_ego matrix relative to the rear-axle origin. Uniformly scaled output must scale the intrinsics proportionally. Interpret the mounting matrix using its stated column-vector and Blender-camera conventions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333s, maintain source-consistent ego support height, approximately 0.3 m for the rear-axle origin and 1.81 m for the optical center above the local road, with stable upright pitch and roll.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Level Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333s, vehicles and pedestrians must avoid unintended solid-body interpenetration with other road users and fixed structures, including pedestrians embedded in stone piers or statue plinths and walkers passing through waiting pedestrians. Distinguish geometric intersection from ordinary image occlusion and normal support contact.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333s, non-ego vehicles on both boulevard carriageways must maintain proper tire contact with their local roadway. During 6.35–7.958333s, the right-driveway waiting vehicles must likewise be supported on continuous local asphalt, without floating, sinking into the raised sidewalk peninsula, or overhanging beyond the supporting driveway surface. Assess contact where it is observable.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During visible travel within 0.0–7.958333s, vehicle wheels must rotate about their axles in the direction and proportion appropriate to vehicle motion, rather than sliding with locked or reverse-spinning wheels. Include the foreground minivan taxi, the far-left compact entering during 6.25–7.958333s, and other moving same-direction and opposing traffic. Wheels must not spin in place when a vehicle, including the bus, is stationary.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Actor Motion and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout their visible intervals within 0.0–7.958333s, vehicles and pedestrians must maintain continuous world positions, orientations and scales, including continuous pedestrian limb articulation. Avoid teleportation, heading or pose snaps, abrupt scaling and unexplained popping; normal view-boundary entry, exit and occlusion are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333s, pavement, markings, median, curbs, bollards, signal structures, signs, shelter, statue and buildings must remain fixed in world coordinates without camera-following drift or unexplained visibility popping, allowing ordinary viewpoint and occlusion changes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Boulevard and Junction Connectivity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333s, the boulevard has exactly four parallel same-direction approach lanes between the left median boundary and right sidewalk curb and continues straight through and beyond the signalized junction at grade. During 1.0–7.958333s, a raised curbed median separates this carriageway from multi-lane opposing traffic on the left; during 5.75–7.958333s, its curbed nose terminates beside the nearer left signal pole and opens into the junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "In the closing views, especially 7.0–7.958333s, a paved vehicle-accessible driveway opens on the right between the near rounded sidewalk return and the far pedestrian corner. The curb and bollard boundary follows the sidewalk returns and leaves an asphalt connection to the boulevard; the opening is progressively revealed as ego approaches.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road-Edge Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During 5.666667–7.958333s, the boundary between ego’s lane and the adjacent-left taxi lane is delineated by spaced white raised pavement markers. Preserve the visible rows extending ahead beside the lead vehicles toward the junction, without replacing them with long painted dashed stripes or imposing a termination at the right-side driveway mouth.",
+          "time_scope": {
+            "start_s": 5.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During 5.666667–7.958333s, the ego lane and adjacent left taxi lane each contain centered longitudinal dual-track light-grey pavement inlay or detector-loop outlines with transverse end bars.",
+          "time_scope": {
+            "start_s": 5.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 6.0–7.958333s, the curved far-side curb return of the right driveway, beneath the far-right pedestrian corner, has a distinct red-painted edge.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signal Configuration and Phase",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333s, the far overhead mast arm carries three spaced vertical vehicle-signal heads with their lens faces toward the ego approach. In the clearer later views, it is a single-pole cantilever supported from the far-right corner, with a free left end extending beyond the paired prohibition signs.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S3",
+          "criterion": "During 3.958333–7.958333s, a vertical pole at the left median tip carries a freestanding horizontal arm projecting transversely rightward across the carriageway, separate from the far overhead arm, with two adjacent back-facing vertical signal housings.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S3",
+          "criterion": "Retain the two distinct right-side signal posts flanking the driveway: during 3.0–7.958333s, the far intersection-corner post beyond the opening carries a vertical vehicle head; during 3.25–7.958333s, a separate near-side curb post immediately before the opening, in front of the statue plinth, carries stacked dark signal housings.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "D2",
+          "criterion": "Maintain the observed intersection signal phase: all three far overhead vehicle heads remain steadily green during 0.0–7.958333s; the upper far-right roadside vehicle head remains steadily green during 3.0–7.958333s; and its lower pedestrian unit displays steady orange or reddish 'don't walk' illumination during 5.5–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Street-Name Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "During 6.0–7.958333s, two side-by-side white regulatory panels immediately left of the far mast arm's leftmost green head display recognizable no-left-turn and no-U-turn symbols, one on each panel.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "During 5.0–7.958333s, retain the horizontal green blade with white lettering between the far mast arm’s rightmost vehicle head and its right support pole. Its lettered face is directed toward the ego approach. Reproduce the visible lettering texture without requiring a complete exact legend that the native video does not consistently resolve.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "During 3.958333–7.958333s, the nearer left-median signal assembly carries a horizontal green street-name blade immediately to the right of its vertical shaft. The white-lettered face is oblique but faces the camera sufficiently to show partial Las Vegas lettering. Match the native level of detail without requiring an unreadable suffix or another exact legend.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Median Landscaping",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "The raised near-left median upstream of the junction nose is planted with low rounded shrubs during 0.0–7.0s and multiple tall, vertically trunked palms rooted directly within it during 0.0–6.5s. During 3.958333–7.958333s, do not add or substitute a far-central-median palm row directly behind the left half of the far overhead signal arm.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Right-Side Pedestrian-Space Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "During 0.75–7.958333s, closely spaced black cylindrical bollards with pale bands form a continuous protective row along the straight right sidewalk curb. During 5.0–7.958333s, that row continues densely around the rounded near driveway return toward the driveway throat.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "During 2.5–5.5s, a covered transit shelter with a dark wave-shaped canopy stands on the right sidewalk behind the bollard row.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "During 3.5–7.958333s, a large fixed classical statue on a raised plinth stands near the right driveway corner with its right arm extended or raised, as an architectural monument rather than a live pedestrian.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "During 3.958333–7.958333s, the right-side driveway is flanked by a visible cream/beige stone pier with top cornice molding behind the near curved bollards and outside the hedge, and a matching tan rectangular pier or cabinet behind the far red curb return rather than inside the driveway throat.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Streetlight Layout",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "During 0.0–7.708333s, the nearer left-median signal pole also supports two high curved lighting arms on the same shaft. One extends left over the opposing-carriageway side and the other right over the same-direction approach. Preserve their shared mounting and the progressive clipping at the upper image boundary as ego approaches: both lamp heads are visible in the clearer middle views, while the left head leaves view before the right. Do not represent the left arm as an additional upstream streetlight pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.708333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "During 3.958333–7.958333s, a separate tall slender curved-arm streetlight stands on the right roadside upstream of the driveway, in front of the classical-building and statue greenery, in addition to the luminaire on the far-right signal pole.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Urban Architecture and Corridor Structures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "During 0.0–7.958333s, multi-story commercial or hotel frontages and the tapered lattice Eiffel Tower replica frame the left side of the boulevard.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "During 3.5–7.958333s, prominent multi-story classical hotel-tower and domed-rotunda structures stand behind the right sidewalk and driveway area.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "During 3.958333–7.958333s, do not introduce a low horizontal pedestrian-footbridge deck crossing the central boulevard sightline directly beneath and behind the far signal mast arm at approximately signal height.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Boulevard Traffic and Ego Interactions",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, ego advances continuously straight in its initial through-lane, the second lane from the right, without stopping, reversing or changing lanes, while the headway to the lead white sedan remains free of adjacent-lane merging or cut-ins.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S1",
+          "criterion": "Retain the recognizable primary foreground vehicle group: the white/silver passenger lead sedan and the white minivan/van taxi with orange roof trim and a roof advertisement box during 0.0–7.958333s, and the tall tan/navy double-decker transit bus with upper and lower passenger-window decks during 0.0–2.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, the lead white sedan advances straight within ego's lane without stopping, reversing, turning or changing lanes. Its gap from ego widens noticeably during 0.0–4.0s and then changes much more slowly during 4.0–7.958333s, remaining nearly steady or changing only slightly.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, the orange-roof white minivan taxi follows the boxy silver taxi van in the lane immediately left of ego, with both progressing straight and keeping that lane. The orange-roof taxi moves from beside ego to farther ahead during the opening seconds. During roughly 0.0–1.0s, a light passenger car in the next lane to their left is partly hidden by the silver van, leaving a narrow visible body portion. Preserve that partial occlusion without requiring a completed overtake of that car or its later disappearance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333s, the dark/black luxury sedan ahead of the double-decker bus advances straight in the rightmost lane toward the signalized junction without stopping, reversing, changing lanes or turning into the right-side driveway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "During 0.0–3.5s, ego passes the close double-decker bus in the rightmost lane. Initially, especially 0.0–2.0s, its large projected body substantially occludes the right sidewalk, bollards, people and shelter. As ego advances, the bus recedes rearward relative to the camera while remaining in that lane, progressively revealing that sidewalk; its front and mirror leave the right edge around 3.3–3.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "During 0.0–4.5s, a visible tall boxy white shuttle minibus or van travels straight in the central through-lane corridor, aligned ahead of the lead white sedan and distinctly left of the rightmost-lane black sedan rather than following the rightmost lane occupied by the double-decker bus.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "Around 6.2s, the front of a white compact crossover begins to enter the lower-left image edge. Through 7.958333s it draws farther alongside the camera in the leftmost same-direction lane beside the raised median, staying to the left of the taxi lane without cutting across it or entering ego’s lane.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S1",
+          "criterion": "During 3.5–7.958333s, after the rightmost-lane double-decker bus clears the right image edge, the visible rightmost-lane pavement between the camera and the ahead black sedan contains no other vehicles. Vehicles in the separate right-side driveway opening are outside this region.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Right-Driveway Vehicle Group",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S6",
+          "criterion": "As the near rounded sidewalk corner is passed in the final second, most clearly during 7.5–7.958333s, reveal a white passenger car at the right driveway mouth, with its nose pointing left/outward toward the boulevard. It remains at the mouth without visibly entering a through lane during this exposed segment. A darker, higher-bodied vehicle is partly visible behind and to its right. Match the gradual exposure of the lead car’s front body and wheel, allowing occlusion by the near sidewalk corner, its fixtures and people; do not require hidden vehicles or all wheels to be visible before the corner is passed.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Opposing Traffic Composition and Placement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "S1",
+          "criterion": "During 1.625–3.25s, retain the light passenger-car portions partly visible near the left image edge on the far side of the planted median. Keep this early opposing-traffic observation across the median from ego’s same-direction lanes, allowing vegetation to obscure the vehicles. Do not identify these glimpses with the later white compact beside ego in the leftmost same-direction lane or prescribe a parked row or an unobservable identity chain.",
+          "time_scope": {
+            "start_s": 1.625,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S1",
+          "criterion": "During approximately 4.75–5.25s, a distinct light-colored pickup-style vehicle or boxy SUV passes leftward through the view behind the planted left median. Preserve its brief partly occluded passage on the opposing carriageway, separately from the light passenger-car portions glimpsed near the left image edge beyond the planted median during 1.625–3.25s and the white compact later entering beside ego in the leftmost same-direction lane. Do not treat this vehicle as a parked-row member or as crossing into ego’s lanes.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S6",
+          "criterion": "In the late approach views, a group of front-facing vehicles occupies multiple opposing lanes left of the median and its nose, aligned generally parallel to the boulevard. During 6.375–7.958333s, retain the simultaneously visible white coach/tour bus with dark windows and at least four distinct passenger cars or SUVs. The foreground dark inner-lane vehicle and neighboring grey/silver vehicle are broadly alongside in adjacent lanes, with the modest staggering and changing perspective visible in the reference. Keep this group on the opposing carriageway.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Right-Side Pedestrian Crowd and Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "S1",
+          "criterion": "During 2.0–7.958333s, reproduce the progressively revealed crowd of multiple adults behind the right-side security bollards. The shelter-side crowd includes a visibly smaller child in green, clearly exposed around 4.5–5.5s. Allow individual people to be hidden by the bus, other people or the changing field of view; the child need not remain visible throughout the entire interval.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During 2.0–7.958333s, visible right-side pedestrians remain on the sidewalk side of the bollard boundary without entering the rightmost vehicle lane. During 3.0–4.5s, the cluster immediately in front of the covered shelter generally waits or stands in place.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D3",
+          "criterion": "During 5.0–7.958333s, preserve visible walking along the right sidewalk among people who are waiting or standing. White-top pedestrians passing the steps and later nearer walkers advance toward the camera along the sidewalk, with changing strides and positions relative to fixed bollards. Keep the grey-top person in teal shorts distinct from these walkers: around 5.0–6.0s this person remains standing by the same bollards, and their apparent image displacement comes from ego passing. Allow individual people to leave the camera view naturally without requiring every walker to exit within the clip; do not make the whole crowd stationary or synchronously walking.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

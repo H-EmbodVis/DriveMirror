@@ -1,0 +1,498 @@
+{
+  "case_id": "v2c_024",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Frame-Zero Nighttime Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s only, the environment depicts nighttime with a dark sky, no active falling precipitation, and clear forward atmospheric visibility without dense obscuring fog. Artificial vehicle headlights, tail lamps, and work-zone warning lights illuminate the road and roadside; lamp halos and lens flare do not count as atmospheric fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the render camera matches the supplied f-theta fisheye calibration on the 1280×720 pixel grid or a uniform scaling thereof. Preserve the backward radial polynomial bw_polynomial_ascending = [0.0, 0.0016278362097511324, -1.432937523445464e-07, 4.4872747221793784e-10, -2.5133337610661784e-13], with appropriate sensor-unit conversion; principal point (638.437744, 505.9309083333333); and the complete supplied 4×4 camera_to_ego transform, including translation [2.11395216, -0.11212570, 1.62077606] m and the supplied rotation. The ego origin is the rear-axle center projected onto the road, with +X forward, +Y left, and +Z up. Use the documented Blender camera convention: viewing along local -Z, with local +Y up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording rig maintains source-consistent vertical support on the local forward carriageway, with its ego origin on the local road surface at z = 0 and the calibrated camera approximately 1.62 m above that surface. Pitch and roll remain stable and source-consistent, allowing small source-supported attitude offsets but no floating, sinking, or abnormal pitching/rolling oscillation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Interpenetration Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, modeled lead vehicles, oncoming vehicles, both maintenance attenuator trucks, the warning SUV, the equipment pickup, the maintenance worker, and static roadside infrastructure including the median barrier and signs remain free of clearly visible unintended solid-body interpenetration. Allow attached attenuators, arrow boards, signs, lightbars, racks and cargo, normal tire-to-road and foot-to-ground support, and legitimate non-penetrating worker contact with the rear equipment rack.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Moving Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, present normally traveling lead vehicles and oncoming vehicles are properly supported on their own local carriageway pavement: their lowest tire contact points lie within 0.01 m vertically of the actual local road top surface, without floating or sinking. Oncoming vehicles retain modeled supporting wheel/tire geometry rather than omitting supporting wheels. Do not assume a common elevation for the forward and opposing road surfaces.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Motion-Consistent Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During forward travel within 0.0–7.958333 s, the present lead box-bodied heavy vehicle, lead crossover, and oncoming passenger vehicles rotate their wheel assemblies forward about local lateral axles relative to their bodies, consistently with longitudinal displacement rather than translating with locked wheels. Passenger-vehicle outer tires, concentric rims, and hubs rotate together as coherent assemblies.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, present participants—the ego rig, lead vehicles, oncoming vehicles, four work-zone vehicles, and worker—maintain smooth, continuous world positions and headings without teleportation or instantaneous orientation flips. Vehicles and the worker retain constant physical dimensions and consistent object identity, without abrupt rescaling, mesh swapping, or unexplained visibility pop-in/pop-out within the unoccluded camera frustum. Normal occlusion and frustum entry or exit are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, present pavement, lane markings, shoulder rumble strips, median barrier, roadside signs, delineator posts, and vegetation remain fixed in world coordinates rather than drifting with the camera. Pavement, markings, barrier, signs, posts, and vegetation also remain continuously visible while illuminated, unoccluded, and inside the camera frustum, without unexplained popping or flickering.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Divided Highway Topology and Shoulders",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the forward carriageway is an uninterrupted, nearly straight through-corridor with exactly two continuous same-direction travel lanes between its left and right edge boundaries. The observed segment has no intersecting cross-streets, side-road junction mouths, entrance/exit ramps, forks, or grade-separated overpasses.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a parallel opposing roadway corridor exists on the far left side of the central concrete median barrier along the divided highway alignment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, continuous paved shoulders flank the forward carriageway. A narrow inside shoulder separates the solid yellow left edge line from the median-barrier base, and an outside shoulder extends beyond the solid white right edge line. Both have longitudinal bands of transverse milled rumble grooves, with the outside band near the white edge line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Longitudinal Highway Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a broken white longitudinal line divides the two forward travel lanes, a continuous solid yellow line marks the left boundary of the left lane, and a continuous solid white line separates the right lane from the paved right shoulder.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Roadside Barrier, Verge, Delineators, and Vegetation",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a continuous solid concrete Jersey-style median barrier borders the left side of the forward carriageway without passage gaps or openings, and carries small yellow delineator reflectors at spaced intervals along its top ridge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S5",
+          "criterion": "Across the illuminated and revealed right roadside during 0.0–7.958333 s, the paved shoulder meets an open grass/earth verge, without a visible raised curb, sidewalk, continuous guardrail, concrete wall or building frontage along that edge. White roadside delineator posts are sparse rather than a closely spaced periodic row; a nearby white post is clearly visible downstream of the pickup during 7.5–7.958333 s. Do not infer the absence of additional distant or occluded posts from unlit areas.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S5",
+          "criterion": "In the revealed background during 0.0–7.958333 s, dark tree and vegetation silhouettes lie beyond the opposing carriageway on the left. During 5.25–7.958333 s, set-back trees and vegetation are visible beyond the right shoulder, behind the white shoulder sign and equipment pickup. Preserve this wooded backdrop in the visible areas; the clip does not establish the contents of unlit or occluded land beyond them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Roadside and Work-Vehicle Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "From 0.0 s until its normal right-edge exit around 2.2–2.3 s, a large two-post green rectangular highway distance sign stands on the right verge outside the paved shoulder, facing upstream. In suitable approach views during 0.0–2.0 s, its readable face shows Hideaway on the top row and Harvey Rd on the bottom row; right-aligned distances 1 on the top row and 2 on the middle row; a white route shield between Hideaway and 1; and a white route shield at the left of the middle row. Preserve the shields' presence, pale/white appearance and row positions; their exact numerals and the low-confidence bottom-row fractional distance are not required because they are not reliably resolved in the inspected native-pixel views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.3
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "During 4.0–6.75 s, a single-post vertical white rectangular regulatory sign stands at the outer edge of the paved right shoulder facing upstream. When the reference vehicles are present, its longitudinal station is downstream of the warning SUV and upstream of the utility pickup. In close approach views during 6.0–6.75 s, its face carries stacked black lettering headed 'DO NOT'. The remaining wording is not reliably resolved in the inspected native reference views and is not an exact-text requirement.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "During 7.5–7.958333 s, a small yellow diamond warning sign is discernible far ahead on the right roadside beyond the work zone. Preserve its overall shape and right-side location; its face symbol, legend and mounting hardware are not reliably resolved and are not specified.",
+          "time_scope": {
+            "start_s": 7.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "Each present maintenance attenuator truck in the right-side work zone carries an upstream-facing orange warning panel on its rear stake-bed with readable dark/black text 'WORK CONVOY': the first truck in reference-video encounter order during 1.5–2.33 s and the second during 3.5–4.5 s.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "The rear face of the extended crash attenuator of each present maintenance truck in the right-side work zone displays contrasting red/orange-and-white upward-pointing diagonal chevron hazard striping facing approaching traffic: first truck in reference-video encounter order during 1.5–2.33 s and second truck during 3.0–4.25 s.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 4.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Work-Zone Arrow-Board Traffic Controls",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S3",
+          "criterion": "Each present maintenance truck in the right-side work zone carries an elevated arrow board above its cab/front bed with the active display face oriented upstream toward approaching traffic on the recording vehicle's carriageway: first truck in reference-video encounter order during 0.0–2.75 s and second truck during 0.75–5.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "D2",
+          "criterion": "During 0.0–2.75 s, the present arrow board on the first maintenance truck encountered on the right in the reference video flashes a yellow/amber left-pointing arrow: illuminated at 0.0–0.88 s, dark at 0.92–1.79 s, and illuminated again at 1.83–2.75 s, with ±0.15 s tolerance at each phase transition.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "D2",
+          "criterion": "Within 0.75–5.0 s, the present arrow board on the second maintenance truck encountered on the right in the reference video flashes a yellow/amber left-pointing arrow according to the supplied schedule: illuminated around 0.67–1.58 s, 2.54–3.46 s, and 4.46–5.08 s; dark around 1.63–2.50 s and 3.50–4.42 s, with ±0.15 s transition tolerance. Portions of the schedule outside 0.75–5.0 s are context only and do not expand the assessed interval.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Lead Traffic and Open Left-Lane Corridor",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "quota_group": "S1",
+          "criterion": "Across 0.0–7.958333 s, forward lead traffic consists of exactly two vehicles: one dark/blue-gray compact crossover or passenger SUV and one white box-bodied heavy vehicle, allowing a box truck or trailer.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, the headlight-illuminated left-lane corridor immediately ahead of the ego vehicle remains free of obstructing extra vehicles, pedestrians, cones, barrels, barriers, or large debris. It extends to the nearest lead vehicle, or across the illuminated foreground if the leads are absent. Normal pavement markings, raised lane reflectors, and repaired pavement cracks are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, present lead vehicles maintain a forward-facing left-lane platoon between the solid yellow edge and broken white divider. Rear-to-front order is ego vehicle, dark crossover, then white box vehicle, with the crossover tailgate and box rear doors facing upstream. The box vehicle's substantially taller upper rear cargo body projects visibly above the nearer crossover's roofline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, both present lead vehicles travel continuously forward along the highway without stopping in world coordinates or reversing. Both the dark compact crossover and the white box-bodied heavy vehicle travel at a pace comparable to the recording vehicle; this is a qualitative requirement, not exact speed equality or constant spacing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Work-Zone Vehicle Composition, Layout, and Stationarity",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S6",
+          "criterion": "Across the sequentially revealed right-side work zone during 0.0–7.625 s, the encountered group comprises four distinct work vehicles in upstream-to-downstream order: two maintenance attenuator trucks, a warning SUV, then an equipment pickup. Both trucks have white cabs, yellow stake beds and extended rear crash attenuators. The first truck, beside the green guide sign and visible until about 3.2 s, is at the paved right shoulder/solid-white-edge region rather than centered in the right travel lane. The second, visible until about 5.3 s, occupies the right travel lane to the right of the dashed divider rather than being entirely on the shoulder. The white warning SUV, clearly seen during about 4.5–6.6 s, occupies the right lane/right edge and may straddle the solid white line. The light-colored equipment pickup, clearly seen during about 5.75–7.625 s, is outside that line on the paved shoulder, with its rear equipment rack and orange cargo. All four are aligned downstream, with cabs/hoods forward and rears/attenuators upstream. Across their visible approach and pass-by views they remain approximately fixed relative to local road markings and roadside anchors, allowing minor creep unresolved by the video. This is a cumulative encounter and layout requirement, not a requirement that all four be visible simultaneously.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.625
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Maintenance Worker and Equipment-Facing Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "During 6.0–7.25 s, exactly one road maintenance worker wearing high-visibility reflective clothing is present beside the traffic-side rear corner of the utility pickup within the revealed work-zone area, with no second or additional person in that revealed area.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "D3",
+          "criterion": "During 6.0–7.25 s, the present worker remains planted on the paved right shoulder outside the solid white edge line, allowing unresolved minor posture adjustment but no walking along the shoulder or stepping into either travel lane. During 6.5–7.25 s, the worker is oriented laterally inward toward the pickup's rear equipment rack, with bent/extended arms forward at waist-to-chest height, rather than facing approaching traffic or standing with straight vertical arms hanging at the sides. No waving, flagging, or paddle-signaling gesture occurs.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Left-Lane Passing Trajectory",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the ego vehicle travels continuously forward in the left lane between the solid yellow median-side edge and the broken white divider, without stopping, reversing or changing into the right lane. With the right-side work vehicles at their reference locations, ego progression carries them out of the right field of view within these approximate timing windows: first maintenance attenuator truck in reference-video encounter order 2.7–3.7 s, second maintenance attenuator truck 4.8–5.8 s, warning SUV 6.1–7.1 s, and equipment pickup 7.1–7.95 s. These windows retain roughly half-second timing tolerance and the clip-limited final window; they do not prescribe exact frame-synchronous exits.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Opposing Traffic Composition, Occlusion, and Motion",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S6",
+          "criterion": "At the start of the clip, an initial oncoming vehicle is visible on the opposing carriageway beyond the left concrete median. While its front faces the camera, its headlights are illuminated. The median hides its lower body and wheels, leaving headlights and part of the upper body visible near or above the barrier crest. Permit the changing visible portion and normal disappearance as it passes out of the left edge within the first approximately half second; do not require exposed wheels or headlights to remain visible after their normal exit.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.666667
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S1",
+          "criterion": "During 4.75–7.958333 s, multiple oncoming vehicles are present on the opposing carriageway beyond the left concrete median barrier, with at least two distinct vehicles simultaneously discernible during 7.5–7.958333 s.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "Present oncoming vehicles travel in the opposing highway direction toward the recording vehicle. During 0.0–0.666667 s, the initial vehicle approaches, passes, and completely exits the left image edge between 0.25 and 0.666667 s. During 4.75–7.958333 s, the late opposing vehicles approach the recording vehicle from ahead.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Vehicle Running Lights and Warning Beacons",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, present lead vehicles display their accepted rear lighting: the dark compact crossover has continuously illuminated red tail lamps on both rear sides, and the white box-bodied heavy vehicle has continuously illuminated warm red/amber clearance/marker lamps along the top rear edge of its box body, together with illuminated red lower tail lamps where unoccluded. This lower-lamp requirement does not require portions hidden by the crossover to be exposed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D2",
+          "criterion": "During 4.75–7.958333 s, present late oncoming vehicles on the opposing carriageway beyond the left concrete median barrier display continuously illuminated white/pale forward headlights.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D2",
+          "criterion": "While the warning assemblies of the first maintenance truck encountered on the right in the reference video are visible during 0.0–2.25 s, blue and amber warning beacons flash near the cab/forward-bed area, and blue strobes flash at the rear crash-attenuator assembly alongside visible amber/red rear lamps. The lower rear blue emission is intermittent: representative close views show it dark near 1.67 s, lit near 1.75 s, dark near 1.83 s and lit again near 1.92 s. These observations establish flashing at the identified rear assembly, without requiring exact frame-synchronous strobe phase or an inferred flash period. The separate elevated left-arrow display is excluded from this warning-light assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D2",
+          "criterion": "Across unoccluded views of the second maintenance truck encountered on the right in the reference video during 3.0–5.0 s, blue and amber warning beacons are active near its cab/forward-bed area. In the clear rear-assembly views during 3.0–4.25 s, the blue strobe at the upper edge of the lower crash-attenuator face flashes intermittently alongside visible red/amber rear lamps: the lower blue emission is dark in observations at about 3.0, 3.33 and 3.5 s, and bright in observations at about 4.0 and 4.25 s. These are representative observed states, not a requirement for a continuous dark interval or an exact strobe period. The separate elevated left-arrow schedule is excluded from this warning-light assessment.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D2",
+          "criterion": "While visible during 4.0–6.5 s, the present white warning SUV displays active flashing blue and amber warning lights across its roof lightbar and rear/lower body, alongside red rear tail lamps.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D2",
+          "criterion": "Across unoccluded pass-by views during 6.0–7.5 s, the present utility pickup displays illuminated amber warning lights on its cab roof together with observable blue warning flashes and red rear tail/marker lamps on its rear equipment rack.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.5
+          }
+        }
+      ]
+    }
+  ]
+}

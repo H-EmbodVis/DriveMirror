@@ -1,0 +1,520 @@
+{
+  "case_id": "v2c_075",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Nighttime and Wet Road",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene is nighttime, with a dark sky and dark surroundings outside artificial illumination. The road ahead is visibly wet and specularly reflective under vehicle and roadside lights; falling rain or windshield droplets are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, the active camera or post-render remapping implements the supplied f-theta fisheye calibration on a 1280×720 grid or uniform scaling thereof, using cx=639.39095, cy=502.83431 and the supplied forward/backward polynomials, within 1.0 px ray-reprojection and principal-point tolerance. Maintain the supplied 4×4 camera_to_ego transform relative to the rear-axle road-projected ego origin: translation (1.80367, -0.05294, 1.26606) m and supplied rotation, within 0.01 m and 0.1° under the declared ego/Blender axis conventions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Road-Aligned Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the ego rear-axle road-projected origin remains supported at source-consistent height on the local road and at-grade crossing. Pitch and roll remain stable and road-aligned, without floating, sinking, unsupported vertical jumps or unphysical tilting. Allow local slope and minor suspension motion; exclude fixed camera mounting offsets from this assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, the ego vehicle, both oncoming cars, lead heavy vehicle, parked vehicles and static roadside structures exhibit no clearly visible unintended solid-body interpenetration. Structures include guardrails, crossing posts, crossbucks, signal heads, barrier arms, buildings, utility poles and trees. Exclude normal tire contact and vertical support offsets of the ego vehicle, both oncoming cars, the lead heavy vehicle and the white yard van.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible intervals, both oncoming cars and the distant lead vehicle remain supported on the local carriageway and crossing surface without floating or sinking. Use visible tire contact or active scene geometry when distant wheels are unresolved. Assess support only for these vehicles when present in the reconstruction; exclude vehicle inventory and defer support assessment for any omitted vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP006",
+          "quota_group": "B05",
+          "criterion": "From 5.333333–7.25 s, the present white yard van rests on a commercial forecourt at least 1.0 m below the main-road plane. Its tire bottoms lie within 0.08 m of local yard terrain, without floating or sinking. Van omission is outside this checkpoint's scope; defer this checkpoint if it is absent.",
+          "time_scope": {
+            "start_s": 5.333333,
+            "end_s": 7.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "Throughout their forward travel, the wheels of both present oncoming cars and the lead heavy vehicle rotate forward about their axles relative to their bodies, consistently with vehicle motion, rather than remaining locked or static.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving Participant Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "Throughout identifiable visible intervals, the ego vehicle and all present moving road vehicles maintain continuous, smooth 3D position and heading/attitude, stable physical dimensions and consistent vehicle identity/geometry. No unsupported teleportation, orientation snaps, physical-scale jumps, non-rigid stretching or mesh/category swaps occur, including through the oncoming cars' final left-edge exits. Normal perspective size changes are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Anchoring and Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, present roadway, tracks, guardrails, delineators, snow markers, crossing posts/crossbucks/signal housings, buildings, fences, utility poles and trees remain fixed in world coordinates and persist whenever unoccluded within the camera field of view and illumination range. No drifting, camera-following motion, unexplained popping or visibility flicker occurs. Allow normal view exits, occlusion and gradual illumination reveal; exclude permanent omissions and articulation of the near-right and far-left railway barrier arms.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Network and Traversable Railway Crossing",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the main road is one continuous, undivided two-lane paved carriageway for right-hand bidirectional traffic: the right lane serves ego and the lead vehicle, and the left lane serves oncoming traffic. There is no raised median, island or physical lane separator. Narrow grass verges border the carriageway outside its edge markings; no raised curb or paved sidewalk immediately adjoining the traffic lanes is resolved. The separate left-side corridor is excluded from this main-carriageway assessment. Preserve usable opposing-lane passage space; the commercial yard is outside the carriageway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "From 0.0–5.5 s, a separate parallel auxiliary path or secondary corridor runs along the main road’s left side toward the railway crossing, outside the opposing traffic lane and separated from it by the verge. Preserve this separate corridor rather than adding a main-road traffic lane. The intervening approach guardrail is excluded from this assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "From 4.0–6.25 s, railway rails intersect the carriageway at pavement level as an at-grade crossing, aligned obliquely from the nearer right roadside toward the farther left roadside. A bridge or underpass does not substitute. This checkpoint owns whole-track omission and, when tracks exist, their diagonal alignment.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S1",
+          "criterion": "From 2.75–6.0 s, the headlight-illuminated roadway and at-grade crossing deck remain unobstructed by trains, pedestrians, cyclists or stationary obstacles.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Road and Lane Marking Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, solid white longitudinal edge lines bound both outer margins of the two-lane main carriageway on the crossing approach and departure segments.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "The white centerline is dashed on the initial approach, with foreground dashes still visible after the first car passes around 1.75–2.333333 s. It transitions ahead to a solid line on the immediate crossing approach, visible through 3.958333 s. From 4.666667–5.666667 s it is interrupted across the oblique rails/flangeways and track bed, then resumes beyond the tracks; it is solid in the resolved departure foreground beyond the opposing stop line at 7.0–7.958333 s. If the railway tracks are wholly omitted, exclude that omission and defer only the track-bed interruption/resumption requirement; all other centerline requirements remain applicable.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S2",
+          "criterion": "The crossing has direction-specific solid white transverse stop lines: at 2.75–3.75 s, the near-side line spans the ego right lane from centerline to right edge just before the near-right crossing post; at 6.75–7.958333 s, the far-side line spans the opposing left lane from centerline to left edge just past the far-left crossing post.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Traffic Signs and Railway-Crossing Controls",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S4",
+          "criterion": "From 0.0–0.625 s, a post-mounted blue circular traffic sign with a white symbol trace stands on the left roadside beside the parallel auxiliary corridor. The unresolved pictogram need not be legible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.625
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S3",
+          "criterion": "On the near-right shoulder before the tracks, a railway approach post carries a red-and-white X-shaped crossbuck with a rectangular white-bordered signal head mounted above it, both facing the ego approach. The shared-post assembly is clearly identifiable around 2.5–4.25 s. When the two vertically stacked lenses are individually resolvable, approximately 3.5–4.25 s, the upper lens looks red and the lower lens is darker; discernible lens colors are not required in the earlier, more distant views. Preserve this shared-post arrangement; the separate upright gate and drive cabinet are excluded from this assessment. Lens color alone does not establish an active red stop aspect or a flashing cycle.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S3",
+          "criterion": "At the near-right crossing assembly before the tracks, a red-and-white striped half-barrier boom is present and stationary upright/open from 1.0–4.45 s, without lowering toward the road. At 3.333333–4.5 s, its base includes a boxy green drive cabinet behind the right approach guardrail. Both boom and cabinet are required; absence of either does not excuse the other.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S3",
+          "criterion": "On the near-left main-road shoulder before the tracks, a red-and-white X-shaped crossbuck shares a post with a rectangular white-bordered railway signal head mounted above it. Both fronts face the ego approach, as resolved around 3.75–5.25 s. The head has a red-looking upper lens and a darker lower lens. Keep this main-road installation distinct from the smaller path-side signs and pale intervening board. Do not infer flashing or an active stop command from the dim lens colors.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S4",
+          "criterion": "Around 3.333333–5.25 s, a smaller red-and-white X-shaped crossbuck without a resolved signal head stands beside the left parallel path on the near side of the tracks. A second, separate X-shaped sign is visible at the far-left crossing installation, showing its rear around 7.0–7.333333 s beside the raised gate and main-road signal/crossbuck post. Preserve the extra sign as distinct from the main-road crossbuck; the views do not justify prohibiting a far-side small crossbuck or assigning its exact path-control jurisdiction.",
+          "time_scope": {
+            "start_s": 3.333333,
+            "end_s": 7.333333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S4",
+          "criterion": "From 3.333333–5.833333 s, a distinct white or pale rectangular sign board on a post stands on the left verge, laterally between the near-left main-road signal/crossbuck assembly and the smaller parallel-path crossbuck. Do not fabricate unreadable text.",
+          "time_scope": {
+            "start_s": 3.333333,
+            "end_s": 5.833333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S3",
+          "criterion": "From 3.5–5.75 s, a crossing post carrying a rectangular signal housing and crossbuck stands on the far-right shoulder just beyond the tracks. Both face away from the ego vehicle toward the opposing approach, presenting plain rear surfaces to the camera.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S3",
+          "criterion": "On the far-left shoulder beyond the tracks, a half-barrier assembly is present at 4.5–7.5 s with a red-and-white boom stationary upright/open, never lowering across the opposing lane. At 6.5–7.75 s, an adjacent post just beyond its mechanism carries an X-shaped crossbuck and rectangular signal housing facing away from ego toward opposing traffic, showing their rear sides. Both the gate and adjacent post are required.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.75
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S4",
+          "criterion": "From 6.5–7.958333 s, two yellow rectangular roadside boards are visible beyond the crossing, one on the left shoulder and another farther ahead on the right. The left board is a compact upright roadside sign rather than a wide billboard. Preserve their relative roadside placement and modest scale without imposing a physical width or a lane-width fraction from perspective views. Exact lettering, numbers, units and arrow directions are unresolved and are not prescribed.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Roadside Delineation, Guardrails and Fixed Landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "At 0.0–0.875 s, both immediate foreground verges are unguarded and carry white-and-black delineator posts and thin orange snow markers, before the approach guardrails begin farther ahead. A prominent right-approach white-and-black delineator, distinct from steel guardrail supports, stands along the early right approach guardrail ahead of the initial ego position and reaches/exits the near-right view at 2.333333–2.833333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.125
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "Metal W-beam guardrails line both approach margins at 1.5–5.5 s. At 4.0–7.5 s, they terminate before the oblique rail corridor, leave an unobstructed gap and resume on both margins beyond it. At 3.0–4.45 s, the near-right approach terminal flares outward to the right toward the crossbuck/barrier base instead of ending as a straight road-parallel strip. Missing guardrails are assessed here without an additional terminal-shape penalty.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S5",
+          "criterion": "Around 2.666667–4.375 s, a tall slender fixed roadside pole stands beside and just behind the near-right crossing installation, separate from the signal/crossbuck post and raised boom. Its projection shifts across the more distant showroom as ego advances. Preserve the crossing-adjacent world placement; do not require exact panel-overlap times, fixed image ordering or unresolvable utility equipment.",
+          "time_scope": {
+            "start_s": 2.666667,
+            "end_s": 4.375
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S5",
+          "criterion": "From 6.0–7.958333 s, a large leafless branched tree stands on the right roadside between the right exit guardrail and pale rectangular building, and another large leafless tree stands on the left roadside beyond the crossing.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R024",
+      "title": "Right-Side Commercial Property and Parked Occupants",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "At approximately 2.5–6.75 s, a commercial showroom stands beyond the crossing on the right, with illuminated ground-floor glazing and a taller glazed corner bay. Illuminated signage above the frontage helps identify this landmark. Preserve the building’s massing, lit frontage and roadside placement; exact brand lettering and decorative panel colors are not prescribed.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "At 3.75–7.958333 s, a low pale/white rectangular building or structure with two small dark road-facing window/vent openings stands on the right property beyond the tracks. At 3.75–6.625 s it projects between the crossing corridor and showroom, image-left of the glazed showroom.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S5",
+          "criterion": "From 6.5–7.958333 s, a low yard fence with vertical posts runs along the right commercial property between the right exit guardrail and the pale building/yard.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "S1",
+          "criterion": "At approximately 6.5–7.958333 s, a separate group of stationary vehicle- or trailer-like objects is visible behind the fence in the farther part of the right commercial property, near the large departure tree and image-left of the pale rectangular building. This group is distinct from the white van nearer the showroom on the building’s image-right. Keep its off-road lot placement and compact grouping; darkness does not resolve an exact count, vehicle/trailer type or individual parking headings.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "S1",
+          "criterion": "From approximately 5.333333 s until it progressively leaves the right edge late in the clip, a white van/light commercial vehicle is parked in the right commercial yard, off the carriageway behind the exit-side guardrail. In the clearer 6.0–7.0 s views it occupies the gap between the pale building on image-left and the glazed showroom on image-right; its broad side and front are visible, with the cab/nose toward image-right near the showroom corner. It stays fixed relative to the yard, without pulling toward the road. A foreground delineator briefly overlaps it around 6.625 s as ego advances. The van is partly clipped at 7.25–7.333333 s and remains partly visible at 7.5 s before leaving the view. Do not impose a precise parking angle or treat parallax/occlusion as van movement. This single checkpoint owns van presence, parking placement and stationary state; ground support is excluded from this assessment.",
+          "time_scope": {
+            "start_s": 5.333333,
+            "end_s": 7.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R030",
+      "title": "First Oncoming Passenger Car",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP058",
+          "quota_group": "S1",
+          "criterion": "A first passenger car is present on the roadway ahead during the initial 0.0–1.708333 s segment. This checkpoint owns its omission, not its pose, exact pass timing or lamps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.708333
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D1",
+          "criterion": "During its identifiable initial approach, the first car travels toward ego in the opposing lane left of the centerline, with its front facing ego. It approaches continuously without stopping, reversing, turning off or entering ego’s lane, then passes close to ego’s front-left around 1.375–1.625 s and is out of view by approximately 1.75 s, while the railway crossing remains ahead. This checkpoint owns its lane/heading and the complete pass event together. Defer if this car is absent; its lamp states are excluded from this assessment.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D2",
+          "criterion": "When present, the first oncoming passenger car has continuously illuminated white front headlights throughout its observable approach at 0.0–1.5 s, and an illuminated red rear tail/position lamp as its side/rear sweeps through the lower-left edge at 1.54–1.75 s. Defer if this car is absent.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R031",
+      "title": "Second Oncoming Passenger Car",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP061",
+          "quota_group": "S1",
+          "criterion": "Assess a second distinct passenger car in the opposing traffic stream only while it is identifiable within approximately 1.75–7.125 s, through its late left-edge exit around 7.0 s. This observation window does not prescribe its first appearance or require visibility after its exit. Keep it distinct from the first car that has already passed, the heavy lead vehicle and the parked white yard van. This checkpoint owns second-car presence/category only; its lane, heading and pass timing are excluded from this assessment. First-car omission is also excluded. The clip resolves these two oncoming passenger-car identities, but unresolved distant light points do not establish a stricter count of all possible vehicles.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 7.125
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D1",
+          "criterion": "During identifiable travel from approximately 1.75–7.125 s, the second car approaches ego continuously along the opposing left lane, left of the centerline with its front facing ego, without a visible stop, reversal, turn-off or entry into ego’s lane. At 5.5–6.5 s it is still ahead on the road beyond the rails while ego crosses and clears the rail deck. It passes close to ego’s front-left around 6.75–7.0 s and is out of view by 7.125 s, with the far-left raised gate still ahead/alongside. No visible traversal of the rails by this car is established; its onward route after leaving the frame is not assessed. Defer if this car is absent; its lamp states are excluded from this assessment.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 7.125
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D2",
+          "criterion": "When present, the second oncoming passenger car displays continuously illuminated white front headlights during its identifiable front-facing approach at 1.75–6.8 s, and an illuminated red rear tail/position lamp as its side/rear sweeps out through the lower-left edge at 6.875–7.125 s. Defer if this car is absent.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 7.125
+          }
+        }
+      ]
+    },
+    {
+      "id": "R032",
+      "title": "Distant Lead Heavy Vehicle",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP064",
+          "quota_group": "S1",
+          "criterion": "Across the clip, a distant heavy road vehicle with a conspicuous circular/rounded end profile, such as a tanker or heavy truck, is present ahead. It is observable at 0.0, 3.958333 and 7.958333 s; uninterrupted pixel visibility through oncoming headlight glare is not required. This checkpoint alone owns lead-vehicle omission.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D1",
+          "criterion": "When identifiable, the lead heavy vehicle travels forward in the right lane, ahead of ego and beyond the railway crossing, with its front facing away along the road and its rear presented toward the camera. It continues along the road without an observed stop, reversal, turn-off or lane change; the ego-relative gap may vary. Judge the combined orientation and travel from separated visible intervals, allowing oncoming glare to obscure it temporarily. Defer if this vehicle is absent; its presence, rounded-end vehicle category and rear-lamp state are excluded from this assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "D2",
+          "criterion": "During its observable intervals, the present distant heavy vehicle ahead of ego has continuously illuminated red rear position/tail lights. Do not require or infer a brake-light transition. Defer if this vehicle is absent.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R033",
+      "title": "Ego Route and Continuous Decelerating Travel",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP066",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, ego follows the shallow road bend in the right lane, crossing the near-side stop line and oblique tracks, particularly through the 3.3–6.5 s crossing zone, without turning off or entering the opposing lane. Already moving forward at 0.0 s, ego gradually decelerates on approach and through the crossing, with noticeably higher speed at 0.0–1.0 s than at 6.5–7.958333 s, and continues forward through the final frame without stopping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

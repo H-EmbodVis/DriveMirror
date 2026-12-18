@@ -1,0 +1,446 @@
+{
+  "case_id": "navsim_v2c_020",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Lighting",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene depicts bright daytime sunlight under a clear or lightly hazy pale-blue sky, with dry asphalt free of precipitation, heavy fog, or standing water.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s–7.958333s, the camera uses rectilinear pinhole projection matching the supplied intrinsics: fx=1030.0, fy=1030.0, cx=640.0, cy=373.3333333333333 at 1280×720, including the positive vertical principal-point shift Blender shift_y=+0.0104167 in sensor-width units. Its mounting relative to the ego rear-axle frame matches the supplied 4×4 camera_to_ego matrix.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s–7.958333s, the ego rig maintains consistent grounded support at approximately 0.3 m rear-axle height, placing the camera approximately 1.805 m above the local road. Its road-relative pitch and roll remain stable and level, without levitation, sinking, or erratic tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s–7.958333s, all moving and stationary vehicles, including the black compact MPV, any modeled background vehicle, tracked excavator and heavy dump trucks, construction workers, work-zone machinery, plastic barriers, traffic cones, raised curbs, and raised grass verges avoid unintended 3D solid-body interpenetration with one another.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During 1.958333s–7.958333s, the black compact MPV remains vertically supported at the local asphalt road-plane elevation, Z=0. Throughout 0.0s–7.958333s, the stationary tracked excavator and heavy dump trucks inside the closed right-hand work zone rest with their tracks or tires directly on the local road. None float above or sink below their supporting surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During 1.958333s–7.958333s, while the black compact MPV or any other modeled moving wheeled vehicle travels forward along the roadway, its wheels and wheel rims or spokes rotate forward about their axles relative to the vehicle body.",
+          "time_scope": {
+            "start_s": 1.958333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Pose Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0s–7.958333s, the ego vehicle and all modeled work-zone excavators, heavy dump trucks, and construction workers maintain continuous world positions, orientations, and scales without teleportation, position jumps, orientation snaps, or sudden scaling. During 1.958333s–7.958333s, the black compact MPV likewise evolves continuously and smoothly, without teleportation, abrupt yaw reversals or fishtailing whips, lateral trajectory zigzags, or sudden scale changes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World-Space Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0s–7.958333s, static road surfaces, curbs, surface markings, orange traffic cones, water-filled barriers, traffic/work-zone signs, grass verges, trees, bushes, streetlamp poles, and background multi-story buildings remain fixed in world coordinates without camera-coupled drift or unexplained visibility popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Network and Work-Zone Bypass",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the ego approach behind the transverse stop line joins the paved roadway extending from the right into a forward-left route beside the work zone. The right-hand closure leaves one vehicle-width travel corridor between the left curb and the cone/barrier boundary. A darker asphalt strip lies on the closed side beside the lighter-gray open pavement. After the bend, the open corridor continues past the machinery and trucks; the distant buildings are set away from its drivable axis.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "During 0.0s–5.75s, another paved roadway is visible beyond the right-hand raised curb and planted divider, through gaps in the bushes and around the blue left-arrow sign. The curb, grass and planting physically separate that road from the coned-off strip and ego route. The exposed pavement does not reliably distinguish a separate pedestrian walkway, so no additional sidewalk geometry is required there.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During 0.0s–4.5s, a broad solid white transverse stop line is visibly marked across the ego foreground approach before the left curb curve.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, a continuous solid double-yellow line follows the left road edge immediately inside the curb, around the bend and along the straight corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 0.0s–7.958333s, visible white longitudinal dashes follow the boundary between the open lane and the coned-off right-hand strip toward the leading end of the plastic barriers. In the final view, a white dash is visible immediately upstream of the leading barrier and board area. The downstream barrier bases obscure much of the former lane boundary; continuation of paint underneath or behind those barriers is not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs and Junction Controls",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S4",
+          "criterion": "During 0.0s–5.333333s, a post-mounted red octagonal STOP sign stands on the left grass verge beside the curb curve, facing the initial approach. Its front face bears the complete white word 'STOP', readable in the earlier unobstructed views; by 5.333333s, the left image border clips the face. During the 5.0s–6.5s pass-by window, the sign remains partially visible at 5.5s and completely exits the left edge after 5.5s and no later than 5.75s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S4",
+          "criterion": "During 0.0s–4.666667s, a post-mounted blue circular sign stands on the main-carriageway side of the planted right verge, outside the curb and behind the foreground cone taper. Its arrow-bearing front faces the junction-side approach to that cone taper and is visible from the ego's initial stop-line viewpoint, displaying a white left-pointing arrow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.666667
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "Two portable warning boards on stands face approaching traffic with black left-pointing chevrons on yellow or amber backgrounds: the nearer board is along the foreground cone row during 0.0s–5.25s, and the second is at the leading barrier end immediately left of the freestanding notice board throughout 0.0s–7.958333s. Each board carries a small rectangular warning-lamp housing on a short mast above its upper edge. The printed chevron panels are passive signs, distinct from their attached lamps. During the late approach, the lamp above the barrier-end board emits intermittent amber light: it is dark at approximately 6.75s, illuminated at 7.0s, and dark again at 7.5s. No exact flashing period or matching emission phase for the nearer board is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "During 0.0s–7.958333s, a freestanding rectangular construction notice board stands at the leading end of the right-hand barrier enclosure, immediately to the right of the barrier-end chevron and facing approaching traffic. It has a pale header and an orange panel with dark lettering identifying cable works; this purpose is readable in the near views around 6.5s–7.75s. Exact completion-date and contact-number text is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "During 5.0s–7.958333s, at least one downstream yellow-and-black left-bend chevron marker is present along the far roadway corridor near or beyond the excavator and dump truck.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, no separate red/amber/green junction traffic-signal head is visible in the shown junction approaches. This junction-signal absence check excludes the warning-lamp assemblies mounted above the portable left-chevron boards.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Roadside Edges, Landscaping, and Buildings",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S5",
+          "criterion": "Raised curbs with alternating black-and-white sections border the roadway: the left curb runs just outside the double-yellow edge marking throughout 0.0s–7.958333s, and the right curb separates the closed strip from the planted divider in the earlier views through about 5.5s. The asphalt immediately inside the left road edge forms the continuous driving surface beside the raised curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, the divider beyond the right curb contains grass, bushes and roadside trees. The shrubs have uneven heights and gaps that intermittently expose the separated background road; tree crowns frame the road and work zone while leaving sky visible above the corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "During 3.5s–7.958333s, grass, shrubs and roadside trees occupy the setback immediately beyond the left curb. In the late views around 6.5s–7.958333s, a tall reflective/glass building facade is visible behind this vegetation on the left. Preserve the planted separation between road and building.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–4.5s, a tall slender streetlamp with a sweeping curved upper arm stands on the left grass verge near the STOP sign. The streetlamp and STOP sign are separate assemblies on separate poles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–4.75s, a large multi-story building with prominent horizontal floor bands occupies the upper-right background behind the roadside trees.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "During 4.5s–7.958333s, a multi-story building mass is visibly present in the distant background ahead of the forward roadway corridor.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Cone-to-Barrier Work-Zone Enclosure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, spaced orange traffic cones with two white bands define the taper into the closed right-hand strip. Farther ahead, this boundary becomes a longitudinal row of alternating orange and white molded plastic traffic barriers. A transverse orange barrier closes the leading end behind the chevron and construction notice boards. The barrier bodies are passive and do not flash; this check excludes the separate warning lamp mounted above the chevron board at the leading barrier end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Work-Zone Machinery and Equipment",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0s–7.958333s, a tracked excavator is present behind the plastic barriers inside the closed right-hand work zone, with its tracked undercarriage stationary at a fixed world position on the roadway. During 6.0s–7.958333s, its raised boom and dipper arm extend upstream toward the construction workers and approaching camera. In the late views at 7.5s, 7.75s and 7.958333s, a seated human operator wearing a hard hat is partly visible in the cab at the excavator controls; the machine structure obscures parts of the operator's body. In these late views, the bucket is positioned low beside the standing crew, at the end of the dipper arm.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S6",
+          "criterion": "During 5.0s–7.958333s, a parked heavy-vehicle group occupies the closed right-hand strip downstream of the tracked excavator. The nearer vehicle is a dump/tipper truck aligned along the roadway, with its rear bed and tailgate facing the approaching ego. In the late views at 7.0s–7.958333s, a second heavy work vehicle is partly visible farther downstream, beyond and partly hidden by the nearer truck. Both stay in the same arrangement along the barriers as ego approaches. No exact subtype or heading is required for the largely occluded farther vehicle.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S1",
+          "criterion": "During 6.875s–7.958333s, a yellow upright walk-behind compaction machine is present inside the barriered right-hand work zone between the barrier-end left-chevron warning board and the tracked excavator.",
+          "time_scope": {
+            "start_s": 6.875,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Construction Crew Working Event",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S1",
+          "criterion": "During the working episode at 5.5s–7.958333s, construction workers wearing safety helmets and high-visibility vests occupy the closed right-hand work zone in the longitudinal section between the freestanding orange notice board/front barriers and the tracked excavator. At 7.666667s, 7.75s and 7.958333s, at least four distinct standing workers can be distinguished in this section, excluding the seated excavator operator. Partly occluded workers count when separately identifiable; the notice board, barriers and machinery obscure parts of their bodies, especially their legs and feet. The four-person visible minimum is not asserted at every earlier instant. In these late views, one standing worker is beside the excavator bucket and another is at the yellow compaction machine, leaning toward its controls. During 5.75s–7.958333s, all visible construction workers remain on the work-zone side of the cones and plastic barriers, without stepping into or crossing the open left-hand travel lane.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Ego Yielding and Following Maneuver",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "D1",
+          "criterion": "During 0.0s–1.75s, ego remains stationary behind the foreground white transverse stop line. During the black MPV crossing at 2.0s–3.0s, ego remains behind that line and allows the MPV to pass ahead before entering the shared route. Small subsequent approach motion does not change this crossing order.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D1",
+          "criterion": "During the departure and following maneuver, ego advances toward and across the stop line, follows the leftward bend, and enters the single open lane behind the MPV. The stop line reaches the lower image edge around 4.5s and is out of view by 5.0s; ego continues aligning with the lane through roughly 6.0s–6.5s. In the late 6.5s–7.958333s views, ego proceeds along the open pavement between the left double-yellow curb edge and the right barrier row, with driving space ahead. By 7.958333s, ego has reached the leading barrier/notice-board area and the notice board is partly clipped by the right image border.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Initial Lane Occupancy and Lead MPV Event",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "During 0.0s–1.75s, the visible near section of the open left-hand lane between the left double-yellow line and the right cone/barrier row is completely clear of moving or stationary vehicles and obstacles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "The black compact MPV is absent from the lower-right entry area at 1.958333s and its front is visible at the right edge at 2.0s. During 2.0s–3.0s, it travels right-to-left across the junction foreground on the open pavement alongside the cone row. It follows the leftward bend into the single open corridor and continues away during 3.5s–7.958333s, staying between the left double-yellow curb edge and the right work-zone boundary. The observed entry is from the roadway continuing offscreen to the right; it does not establish a lane change out of the closed strip or an earlier offscreen lane. At 7.958333s, the same vehicle remains visible in the open lane farther ahead than the near parked dump truck. In the close rear views from 2.5s–3.25s, its visible brake lamps, high-mounted stop lamp and amber indicators show no visible illumination; pale lens reflections are not illuminated reversing lights.",
+          "time_scope": {
+            "start_s": 1.958333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Passenger Car on the Separated Road",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "During approximately 4.0s–5.75s, a separate reddish passenger car travels toward the right-hand continuation of the road beyond the right curb and planted divider, opposite to the black MPV along the near route. It is intermittently hidden by shrubs. Its changing positions relative to successive tree trunks and shrub gaps at 4.0s, 4.5s, 5.0s and 5.5s establish movement along that separate road. It remains beyond the divider and does not enter the ego bypass.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 5.75
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "case_id": "it2c_016",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego–Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout ego's described 0–8 s road travel, its road-projected rear-axle origin remains on the corresponding local road surface, with a road-consistent attitude rather than floating, sinking or overturning. This is not a fixed world-Z requirement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nText: From 0 to about 3 seconds, the recording vehicle creeps forward at a slow walking pace behind a dark sedan in the middle of three crowded, same-direction traffic streams on a broad, largely level urban road.\n\nText: From about 3 to about 5 seconds, the recording vehicle continues the same forward creep in the central yellow-marked lane, crawling barely forward close behind the dark sedan without coming to a stop.\n\nText: From about 5 to 8 seconds, the recording vehicle gathers speed from the very slow crawl and continues at a slow pace behind the dark sedan in the same central temporary lane."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid-Body Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and structures remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 s, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road or path surface, including any slope, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable motion intervals within 0–8 s, participants maintain continuous world position, heading and physical scale, including across temporary occlusion, without unsupported teleportation, numerical jumps or sudden resizing. A real abrupt maneuver is not itself a continuity error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Keep the scene editable: give every participant one root object whose descendants form the whole participant, and animate it through that root (child animation such as limbs or wheels is fine).\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery remains fixed in world coordinates and projects consistently with ego-camera motion, without camera-following, independent drift or unexplained visibility toggling. Occlusion and field-of-view changes remain legitimate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB_M01",
+      "title": "Road Corridors, Elevated Crossing and Temporary Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "Throughout 0-8 s, the broad, largely level main carriageway accommodates three same-direction traffic streams with ego in the middle, and outward to its left a work strip with a low concrete divider separates it from a parallel opposing roadway at roughly the same level, with a separate shaded paved path farther beyond that roadway; oncoming two-wheelers and cars travel on that opposing roadway while the path users travel on the separate shaded path.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Main queues and the left divider/work strip, opposing paved corridor and outer tree-shaded path.\n\nText: From 0 to about 3 seconds, the recording vehicle creeps forward at a slow walking pace behind a dark sedan in the middle of three crowded, same-direction traffic streams on a broad, largely level urban road.\n\nText: White lattice barriers with red reflective panels border the work area on the left, where a low concrete divider, exposed ground and small piles of rubble separate the traffic from a parallel opposing roadway. A shaded paved path runs beyond the opposing roadway beneath dense green trees."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At 0 s, the low elevated crossing beyond the signal area spans above the roadway with the road continuing beneath it rather than forming an at-grade intersection, and its side presents a row of repeated dark rectangular openings beneath the upper band.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Distant horizontal crossing above queued traffic beyond the central signal area.\n\nText: A low elevated crossing with a yellow upper band and repeated dark rectangular openings spans the road beyond the signal area."
+        },
+        {
+          "id": "CP011",
+          "criterion": "Solid yellow temporary boundaries flank ego's central lane, and the faint older white markings remain worn, continuous stripes rather than crisp dashed lane markings: at 0 s one unbroken worn stripe runs on its own continuous course through the right-hand traffic stream between the right yellow boundary and the construction barriers, extending from behind the scooters toward the lower-right foreground, and during about 5-8 s faint worn white lines remain visible across parts of the yellow-marked roadway; normal vehicle occlusion is allowed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Yellow boundaries beside the central sedan; faded white course on exposed pavement behind the right scooters continuing toward the lower-right border."
+        },
+        {
+          "id": "CP012",
+          "criterion": "In the final about 5–8 s section, the yellow-guided lane has a rightward jog around the left work area; near the end, its right-hand boundary ahead begins bending back left beyond ego's current position.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6 seconds, the recording vehicle bears gently to the right, following the rightward jog of the yellow-lined lane around the left work area without changing lanes or turning into a side road.\n\nText: Toward the end, the right-hand yellow boundary ahead starts bending back to the left, beyond the recording vehicle's current position."
+        }
+      ]
+    },
+    {
+      "id": "RB_M03",
+      "title": "Construction Corridor Boundaries",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At 0 s, white lattice fencing with red panels borders the left work strip, which contains a low concrete divider, exposed ground and small rubble piles. Red-and-white striped posts topped with round amber warning lamps delineate the work edges on both the left and beside the right-hand traffic stream.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left divider, exposed work strip and red-panel lattice fencing; amber-topped striped posts on the left and beside the right scooters.\n\nText: White lattice barriers with red reflective panels border the work area on the left, where a low concrete divider, exposed ground and small piles of rubble separate the traffic from a parallel opposing roadway.\n\nText: Upright red-and-white striped posts topped with round amber warning lamps stand beside the work area and along the right-hand traffic stream."
+        },
+        {
+          "id": "CP_7db509d2bc7c95e2ca5a75da",
+          "criterion": "The right-hand enclosure has low white-and-red barriers in front of tall pale tan panels, with an exposed blue container top behind them initially. During about 5–8 seconds, the container disappears off the right side, the tan panels recede toward the right edge, and more foliage becomes exposed behind the lower barriers.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Similar white-and-red barriers run beneath a tall pale tan construction wall on the right, with the upper part of a bright blue rectangular container visible behind the wall.\n\nText: The blue container disappears off the right side, the remaining tan construction panels recede toward the right edge, and more dark green foliage becomes exposed behind the lower right barriers.\n\nFirst frame: Right-side low barriers, taller tan wall, and exposed blue container top at the image edge."
+        },
+        {
+          "id": "CP_e1f1bbf54786c69f670072c4",
+          "criterion": "During 0–about 3 seconds, the nearest right-hand red-and-white striped post topped with a round amber warning lamp moves toward the right edge and disappears as ego creeps past. During about 3–8 seconds, the subsequent right-hand amber-topped striped posts stand along the right-hand barriers confining the outer right edge of the right-hand traffic stream, rather than inside the travel stream to the left of the right-side riders.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Upright red-and-white striped posts topped with round amber warning lamps stand beside the work area and along the right-hand traffic stream. The nearest right-hand striped post moves toward the right edge and disappears from view as the recording vehicle creeps past.\n\nText: The amber-topped posts, pale construction wall and repeated red-and-white fence panels continue to confine the traffic streams.\n\nText: The nearest fixed fence sections and striped posts enlarge and slide toward the lower edges as the recording vehicle advances.\n\nFirst frame: Nearest right-hand red-and-white striped post with amber lamp standing beside the right-hand white-and-red barriers outside the right-side riders."
+        }
+      ]
+    },
+    {
+      "id": "RB_M04",
+      "title": "Overhead and Distant Fixed Installations",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "At 0 s, substantial grey pipes extend along the roadsides and cross above the carriageway on tall supports.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Longitudinal roadside pipes and supported transverse pipe above the central traffic.\n\nText: Thick grey pipes run along the roadside and across the carriageway on tall supports."
+        },
+        {
+          "id": "CP017",
+          "criterion": "At 0 s, the suspended approach signal beyond the nearest crossing pipe is carried by a curved mast.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Curved mast rising beyond the nearest pipe and arching toward the small upper signal ahead.\n\nText: Farther ahead, a green traffic light hangs from a curved mast, smaller green indications remain visible lower down, and a blue circular sign carries a white upward arrow."
+        },
+        {
+          "id": "CP_23abbefe161e1a41ed5c730e",
+          "criterion": "At the initial view, above the nearest pipe that crosses the carriageway, a small sign cluster presents its faces toward the approaching main-road traffic: a circular red-bordered sign showing its round face rather than its thin edge, together with a small blue rectangular direction board and a small brown rectangular direction board mounted beside it; lettering is not required to be legible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Small blue and brown direction boards and a circular red-bordered sign sit above the nearest crossing pipe, although the lettering is too small to read.\n\nFirst frame: Circular sign left of the rectangular boards above the nearest pipe; its round face is visible to ego.\n\nFirst frame: Circular red-bordered sign plus blue and brown direction boards above the nearest crossing pipe, faces toward ego."
+        },
+        {
+          "id": "CP033",
+          "criterion": "A tall brown-grey rectangular tower with narrow pale vertical facade strips rises above the trees ahead-right at 0 s, and during about 5-8 s, as the recording vehicle follows the rightward jog of its lane, the tower shifts toward the centre of the forward view instead of staying on the same image side or sliding outward.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall brown-grey rectangular tower with narrow pale vertical facade strips rises above the trees ahead-right.\n\nText: The tower and distant overhead fixtures shift toward the centre of the forward view as the recording vehicle follows the lane.\n\nFirst frame: Striped rectangular tower above the treeline ahead-right of the approach."
+        }
+      ]
+    },
+    {
+      "id": "RB_M06",
+      "title": "Queue Vehicle Forms and Lead Positions",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_b587e0b85b76950d5adc3d3d",
+          "criterion": "At the initial view, the black estate car in the left-hand traffic stream has an estate body, with its enclosed cabin extending rearward to the tailgate rather than ending at a separate low sedan boot.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A black estate car occupies the neighbouring lane to the left, with a grey crossover and more closely spaced cars beyond.\n\nFirst frame: The black estate immediately left of the lead sedan, partly overlapped by the black-clad motorcyclist."
+        },
+        {
+          "id": "CP_e7faa153ffac2f322f4b7730",
+          "criterion": "At the initial view, the cream-coloured car with the small yellow roof sign ahead of the white panel van has a hatchback body, with a rear hatch rather than a separate projecting sedan boot.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A cream-coloured hatchback with a small yellow roof sign precedes a white panel van in the right-hand stream.\n\nFirst frame: Cream car with yellow roof sign partly visible just left of, and farther ahead than, the white panel van."
+        },
+        {
+          "id": "CP034",
+          "criterion": "At 0 s a taller dark people carrier stands farther ahead of the central dark sedan, offset slightly to the right of the sedan's line, and it remains ahead of the sedan through 0-8 s as the queue releases, never beside or behind it and never in the left or right stream.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A taller dark people carrier is farther ahead of the dark sedan, offset slightly right.\n\nText: The taller dark people carrier remains ahead of the dark sedan.\n\nFirst frame: Tall dark people carrier ahead-right of the central dark sedan."
+        }
+      ]
+    },
+    {
+      "id": "RB_M07",
+      "title": "Central Queue Following under Green",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "Starting behind the central dark sedan, ego creeps and gradually slows during 0–about 3 s, closing the gap from slightly more than a car length to less than a car length. During about 3–5 s ego barely continues forward without stopping as the sedan pulls farther ahead and the gap starts reopening; ego gathers speed near the end of that section. During about 5–8 s ego follows slowly with a longer exposed stretch of asphalt to the sedan.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Dark sedan directly ahead of ego between the central yellow lane boundaries.\n\nText: From 0 to about 3 seconds, the recording vehicle creeps forward at a slow walking pace behind a dark sedan in the middle of three crowded, same-direction traffic streams on a broad, largely level urban road.\n\nText: The recording vehicle gradually slows while closing the gap behind the dark sedan, which makes very little progress with bright red corner brake lamps and a lit high-mounted brake lamp. The gap diminishes from slightly more than a car length to less than a car length.\n\nText: From about 3 to about 5 seconds, the recording vehicle continues the same forward creep in the central yellow-marked lane, crawling barely forward close behind the dark sedan without coming to a stop.\n\nText: The dark sedan's high brake lamp remains dark, and the dark sedan begins moving farther ahead after initially making little progress. As the gap starts opening, the recording vehicle begins to gather speed toward the end of the interval while staying in the same lane.\n\nText: From about 5 to 8 seconds, the recording vehicle gathers speed from the very slow crawl and continues at a slow pace behind the dark sedan in the same central temporary lane. The dark sedan moves farther ahead, exposing a longer patch of asphalt between the lead sedan and the recording vehicle."
+        },
+        {
+          "id": "CP019",
+          "criterion": "Ego stays in the central temporary lane: it makes a slight rightward adjustment during 0–about 3 s and bears gently right from about 6 s along the lane jog around the left work area. It ends still short of the signal area in that lane, without a lane change or side-road turn.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle follows the temporary lane with a slight rightward adjustment rather than changing lanes, and continues crawling at the end of the interval.\n\nText: As the gap starts opening, the recording vehicle begins to gather speed toward the end of the interval while staying in the same lane.\n\nText: From about 6 seconds, the recording vehicle bears gently to the right, following the rightward jog of the yellow-lined lane around the left work area without changing lanes or turning into a side road.\n\nText: At the end, the recording vehicle continues slowly through the construction-lined approach behind the dark sedan, remaining short of the signal area and within the same yellow-guided lane."
+        },
+        {
+          "id": "CP020",
+          "criterion": "The central dark sedan initially has bright red corner brake lamps and an illuminated high-mounted brake lamp. Its brake lamps dim near the end of 0–about 3 s, and its high-mounted brake lamp remains dark during about 3–5 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: The recording vehicle gradually slows while closing the gap behind the dark sedan, which makes very little progress with bright red corner brake lamps and a lit high-mounted brake lamp.\n\nText: Near the end of the interval, the dark sedan's brake lamps go dim while the recording vehicle continues the increasingly slow forward creep.\n\nText: The dark sedan's high brake lamp remains dark, and the dark sedan begins moving farther ahead after initially making little progress."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The suspended approach signal presents its lamp face toward the arriving same-direction traffic streams, is green initially and remains green through 0-8 s. During the opening 0-about 3 s section, smaller green indications are also visible lower down in the signal area; their later persistence is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther ahead, a green traffic light hangs from a curved mast, smaller green indications remain visible lower down, and a blue circular sign carries a white upward arrow.\n\nText: The suspended signal remains green beneath the overhead pipes, and the yellow-banded elevated crossing and vertically striped tower remain ahead.\n\nText: The nearest overhead pipe grows more prominent across the forward view, with the green traffic signal and elevated crossing still farther ahead."
+        },
+        {
+          "id": "CP_ebf074b8d5970221e6256a3e",
+          "criterion": "During about 5–8 seconds, as the dark sedan advances along the central yellow-lined lane through its rightward jog around the left work area, the sedan's body heading turns with its lane trajectory rather than remaining angled toward the left boundary while translating rightward sideways.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5 to 8 seconds, the recording vehicle gathers speed from the very slow crawl and continues at a slow pace behind the dark sedan in the same central temporary lane.\n\nText: The dark sedan moves farther ahead, exposing a longer patch of asphalt between the lead sedan and the recording vehicle. From about 6 seconds, the recording vehicle bears gently to the right, following the rightward jog of the yellow-lined lane around the left work area without changing lanes or turning into a side road.\n\nFirst frame: Central dark sedan ahead of ego between the solid yellow lane boundaries."
+        }
+      ]
+    },
+    {
+      "id": "RB_M08",
+      "title": "Adjacent Stream Progression and the Right-Hand Van",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_278aad4dc9141511ce538484",
+          "criterion": "Starting behind the black estate car in the left-hand stream with a grey crossover ahead, the black-clad motorcyclist makes little progress during 0–about 3 s, advances more clearly late in about 3–5 s, and continues following the advancing estate car and crossover during about 5–8 s, remaining within the left stream to the left of the central lane's left yellow boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A black estate car occupies the neighbouring lane to the left, with a grey crossover and more closely spaced cars beyond.\n\nText: A black-clad motorcyclist wearing a dark full helmet makes little forward progress near the left yellow line behind the black estate car and to the left of the dark sedan.\n\nText: The black estate car and the grey crossover advance along the left-hand traffic stream. The black-clad motorcyclist remains behind the black estate car near the left yellow line and begins advancing more clearly toward the end of the interval.\n\nText: The black estate car and grey crossover continue along the left stream, with the black-clad motorcyclist progressing behind the black estate car near the yellow boundary.\n\nFirst frame: Black-clad motorcyclist behind the black estate car and grey crossover in the left-hand stream to the left of the central lane's left solid yellow boundary."
+        },
+        {
+          "id": "CP023",
+          "criterion": "Starting behind the cream-coloured hatchback with a small yellow roof sign in the right stream, the white panel van begins creeping ahead during 0–about 3 s. During about 3–5 s it advances beside the right barriers following the hatchback; during about 5–8 s both vehicles continue ahead on the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Right-stream white panel van with cream hatchback ahead of it.\n\nText: A cream-coloured hatchback with a small yellow roof sign precedes a white panel van in the right-hand stream.\n\nText: The white panel van begins creeping ahead and the high brake lamp goes dark, leaving increasing space ahead of the right-side riders.\n\nText: The white panel van continues farther ahead beside the right barriers, following the cream-coloured hatchback.\n\nText: The white panel van and cream-coloured hatchback continue ahead on the right."
+        },
+        {
+          "id": "CP031",
+          "criterion": "The white panel van in the right-hand stream shows an illuminated high-mounted brake lamp at the top of its rear doors at 0 s; this high lamp goes dark during 0-about 3 s as the van begins creeping ahead, and remains dark while the van continues forward afterwards.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: The white panel van presents plain rear doors and an initially illuminated high brake lamp.\n\nText: The white panel van begins creeping ahead and the high brake lamp goes dark, leaving increasing space ahead of the right-side riders.\n\nFirst frame: White panel van rear with a lit high-mounted brake lamp at the top centre of the rear doors."
+        },
+        {
+          "id": "CP_540736af6048f208a2297579",
+          "criterion": "During about 5-8 seconds, as the white panel van continues ahead through the roadway's rightward jog, it remains within the right-hand traffic stream between the central lane's right solid yellow boundary and the right-hand barriers without crossing leftward over that boundary, and its body heading turns with its forward travel path rather than remaining angled toward the left while translating rightward broadside.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6 seconds, the recording vehicle bears gently to the right, following the rightward jog of the yellow-lined lane around the left work area without changing lanes or turning into a side road.\n\nText: The white panel van and cream-coloured hatchback continue ahead on the right.\n\nFirst frame: White panel van in the right-hand traffic stream ahead of the right-side riders.\n\nText: Solid yellow lines outline the shifted traffic lanes through extensive roadworks, with faint older white markings remaining on the asphalt.\n\nText: Toward the end, the right-hand yellow boundary ahead starts bending back to the left, beyond the recording vehicle's current position."
+        }
+      ]
+    },
+    {
+      "id": "RB_M09",
+      "title": "Right-Side Riders’ Restart and Departure",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "criterion": "The right-side restart involves three separate two-wheelers: the red-helmeted motorcyclist initially behind the white van, the black-shirted scooter rider beside the barriers, and the pale-grey-shirted scooter rider initially partly obscured beside the black-shirted rider. During about 3–5 s, the red-helmeted rider starts rolling behind the van and the pale-grey-shirted rider advances into full view to the red-helmeted rider's right, ahead of the black-shirted rider. The black-shirted rider is visibly moving forward by about 4.5 s within the right corridor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "First frame: Three right-side riders: red helmet behind the van, black-shirted rider by the barriers, pale-grey-shirted rider partly screened beside the black-shirted rider.\n\nText: The red-helmeted rider begins rolling away behind the white panel van. The pale-grey-shirted rider becomes fully visible on the right of the red-helmeted rider and also advances, leaving the black-shirted scooter rider slightly behind.\n\nText: The black-shirted scooter rider briefly keeps the left hand against the helmet, lowers the left hand to the handlebar by about 3.5 seconds, and moves visibly forward by about 4.5 seconds.\n\nText: The three right-side riders form a loose, staggered group beside the recording vehicle rather than turning across the central lane, with the red-helmeted rider nearest the van and the black-shirted scooter rider following closest to the right barriers."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During about 5–8 s, the three right-side riders travel away beside the right barriers and increase their separation from ego in a loose stagger: red helmet nearer the white van, pale-grey shirt farther right, and black shirt following behind. All three remain visible ahead at the end.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The red-helmeted rider, the pale-grey-shirted rider and the black-shirted scooter rider travel away beside the right-hand barriers, increasing the separation from the recording vehicle while retaining a loose staggered formation. The red-helmeted rider stays nearer the white panel van, the pale-grey-shirted rider remains farther right, and the black-shirted scooter rider follows behind. The right-side riders remain visible ahead at the end rather than leaving through a side opening."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Around 2.2 s, the black-shirted scooter rider raises the left hand from the handlebar to the front and top of the helmet while keeping the left foot lowered, briefly maintains helmet contact into the middle section, and returns the hand to the handlebar by about 3.5 s.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: Around 2.2 seconds, the black-shirted scooter rider raises the left hand from the handlebar to the front and top of the helmet, keeping the left foot lowered.\n\nText: The black-shirted scooter rider briefly keeps the left hand against the helmet, lowers the left hand to the handlebar by about 3.5 seconds, and moves visibly forward by about 4.5 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB_M10",
+      "title": "Opposing Traffic and Far-Left Path Users",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_97ce42773dfae871bb63a8c2",
+          "criterion": "During about 3-5 seconds, the dark-clad helmeted rider on a red-fronted scooter approaches along the left-side corridor beyond the concrete divider and passes out to the left. A silver-grey compact car follows along the same left-side corridor, approaches the left edge near the end of about 3-5 seconds, and completes its exit off the left edge during about 5-8 seconds.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Meanwhile, a dark-clad helmeted rider on a red-fronted scooter with a rear box approaches along the opposing roadway beyond the concrete divider and passes out of view to the left.\n\nText: A silver-grey compact car follows along the opposing roadway, becoming larger beside the striped posts and approaching the left edge near the end of the interval.\n\nText: The silver-grey compact car completes the opposing pass and disappears off the left edge."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 5–8 s, a dark car approaches beyond the left construction divider and passes out toward the left, followed by a small, tall-bodied light-coloured car with dark side windows. The following small car reaches the far-left edge near the end.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the left construction divider, a dark car approaches and passes out toward the left, followed by a small, tall-bodied light-coloured car with dark side windows. The tall-bodied light-coloured car reaches the far-left edge near the end."
+        },
+        {
+          "id": "CP032",
+          "criterion": "Beyond the left construction divider, a pale-grey-clad path user travels toward the nearer left edge and leaves the view off the left side early (by about 2-3 s), while a red-helmeted cyclist farther along the same left-side way becomes clearer around the middle of the clip and continues out past the far-left edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: A path user in pale grey clothing travels toward the nearer left edge along the shaded far-left path, passing behind the warning posts and disappearing off the left side early in the interval.\n\nText: By the middle of the interval, a cyclist wearing a bright red helmet and dark clothing becomes clearer between the posts farther along the same path and continues toward the nearer left edge.\n\nText: The pale-grey-clad path user and the red-helmeted cyclist remain beyond the opposing roadway and the construction divider, separate from the recording vehicle's lane.\n\nFirst frame: Pale-grey path user and a small red-helmeted figure on the shaded far-left path beyond the opposing roadway."
+        }
+      ]
+    }
+  ]
+}

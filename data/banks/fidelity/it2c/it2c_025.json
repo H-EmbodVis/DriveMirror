@@ -1,0 +1,386 @@
+{
+  "case_id": "it2c_025",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego–Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During ego's described travel throughout 0–8 s, its calibrated rear-axle-projection origin and attitude remain consistent with the local road surface, without unsupported floating, sinking or tipping. This does not require the entire road to lie at world Z = 0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 1.8 seconds, the recording vehicle travels straight at a moderate city speed in the right-hand lane of a narrow two-way urban street, passes a side-road opening on the left, and drives over a zebra crossing.\n\nText: From about 1.8 to about 5.5 seconds, the recording vehicle continues straight at a moderate city speed beyond the crossing, remaining in the right-hand lane and approaching the grey refuse truck beside a long construction enclosure.\n\nText: From about 5.5 to about 6.5 seconds, the recording vehicle brakes while continuing straight behind the grey refuse truck, slowing from a moderate city speed through a slow roll to roughly walking pace by the end of the interval.\n\nText: From about 6.5 to 8 seconds, the recording vehicle creeps straight forward at walking pace in the right-hand lane behind the grey refuse truck, without coming to a complete stop."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, applicable participants, props and structures must not undergo unintended solid-body interpenetration. Legitimate road contact, carrying, pulling, riding, ordinary occlusion and joins within one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 s, every applicable non-ego vehicle or two-wheeler remains supported by its local road surface, including any slope, without floating or sinking. Occluded contact points alone do not establish a failure; parked two-wheelers are not assigned invented travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: A white crossover with bright headlights approaches in the opposite lane, crosses the zebra markings, and passes close along the recording vehicle's left side.\n\nText: The grey refuse truck stays aligned with the recording vehicle's lane and later inches forward as the recording vehicle draws closer.\n\nText: Meanwhile, the dark oncoming car with bright white headlights continues advancing through the opposing lane between the left-hand parked cars and the refuse truck."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, applicable moving participants retain continuous world positions, orientations and physical scales, including across occlusion, without unsupported teleportation, pose jumps or resizing. Source-supported abrupt manoeuvres are not automatically numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery remains fixed in world coordinates. Apparent motion and visibility changes result from camera motion and ordinary occlusion, not camera-following drift or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Crossing-Approach Traffic Space, Markings and Ground Cover",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At t = 0, the narrow main road provides one usable traffic lane in each direction, with ego's lane on the right. Before the main-road zebra crossing, the left side street joins it through an open at-grade roadway mouth beside a low kerbed island.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground main carriageway and lower-left side-street mouth between the low island at the image edge and snowy corner pavement, before the main zebra."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At t = 0, broken white centre markings separate the opposing traffic lanes on the approach to a white zebra crossing spanning the main carriageway, and the zebra stripes are interrupted by a narrow dark transverse strip so that each stripe reads as two block rows. Through about 5.5 s the centre markings remain flat, traversable road-surface paint between the opposing lanes rather than a raised kerb-like divider.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Lower-centre broken centre markings leading to the zebra below and beside the white crossover, spanning both traffic directions.\n\nText: A narrow dark transverse strip interrupts the white zebra stripes.\n\nText: The recording vehicle stays to the right of the narrow, worn pale centre line without changing lanes."
+        },
+        {
+          "id": "CP011",
+          "criterion": "At t = 0, the yellow zigzag marking lies on the roadway along the right kerb beside the refuse containers, on the near side of the main zebra crossing, rather than on top of the pavement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-right near-side kerb, with the yellow zigzag on the dark roadway below the paved footway and foreground bins."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At t = 0 and during 0-about 1.8 s, thin snow covers the pavements and planted ground on both sides of the street (the left corner pavement and hedge/verge ground, and the right pavement around the bins and bollards) while the main travelled carriageway stays dark, damp and essentially snow-free.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.8
+          },
+          "input_basis": "Text: The dark asphalt looks damp and reflects approaching headlights, while thin snow covers the pavements, planted ground, and some parked vehicles rather than the main travelled roadway.\n\nFirst frame: Left corner pavement/verge and right pavement show white snow while the carriageway is dark."
+        },
+        {
+          "id": "CP039",
+          "criterion": "On the approach to the main-road zebra crossing, the carriageway carries two parallel rows of broken white dashes: the centre row and a second dashed row to its left that runs up to the left end of the crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.8
+          },
+          "input_basis": "Text: The street has a traffic lane in each direction, with broken white centre markings on the approach to the crossing.\n\nFirst frame: Approach carriageway in front of the zebra: two parallel rows of broken white dashes - the centre row plus a second row to its left running up to the crossing's left end."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Roadside Signs and Traffic Controls",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At t = 0, the right pavement carries two separate blue signs in this near-to-far order: the pedestrian-crossing sign beside the zebra stripes, presenting its blue face with a recognizable white triangle and walking figure toward the approaching view, and a blue parking sign on its own post farther along the same pavement; they are not combined into a single sign.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Blue square sign above the rounded refuse container on the right, beside the main zebra crossing.\n\nText: A blue pedestrian-crossing sign stands on the right beside the zebra stripes, and a blue parking sign stands farther along the same pavement.\n\nFirst frame: Right pavement: blue parking (P) sign farther, blue pedestrian-crossing square sign nearer, on separate posts."
+        },
+        {
+          "id": "CP_22138d5cc7b40de2de3a7a2b",
+          "criterion": "During 0–about 1.8 seconds, the right-hand frontage has a blue pass-left arrow above a red-and-white striped temporary marker. This assembly provides the opening guidance past the works side of the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.8
+          },
+          "input_basis": "Text: A red-and-white striped temporary marker stands below a blue pass-left arrow, beside a blue circular no-stopping sign bearing a red cross at the right-hand frontage.\n\nFirst frame: Right-frontage control cluster beside the red portable toilet: blue pass-left arrow above the striped temporary marker."
+        },
+        {
+          "id": "CP_ce10f3d8e222716df3728aff",
+          "criterion": "During about 1.8-5.5 s, further blue circular no-stopping signs bearing red crosses stand beside the pale construction panels along the right-hand frontage, with their control faces toward the main road.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Further blue signs with red crosses mark the no-stopping restriction beside the panels, and the vertical construction-lift mast remains against the frontage.\n\nText: Pale corrugated metal panels project along the right kerb in front of the grey and orange-panelled buildings, with broad panel feet resting on the asphalt and snowy pavement."
+        },
+        {
+          "id": "CP036",
+          "criterion": "At t = 0 the left side street shows a small blue circular directional-arrow sign on the low kerbed island at the side-street mouth and a red-bordered circular restriction sign on a post farther back along the side street, beside the row of cars parked along the side-street kerb; sign legends are not asserted beyond shape and colour.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The left side street extends beside a hedge, with parked cars along the side-street kerb, a small blue directional arrow on a low island near the mouth, and a red-bordered circular restriction sign farther back.\n\nFirst frame: Left: blue circular arrow on the low kerbed island at the side-street mouth; red-bordered circular sign on a post farther back; parked row along the side-street kerb."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Street Enclosure, Works Frontage and Kerb Furniture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At t = 0, the right side of the street is framed by a tall near light-grey building continuing ahead into a long orange-panelled, grey-banded frontage; opposite it, a low hedge and dark railing bound the tree-filled area beyond the left pavement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right half's near grey and receding orange-grey building sequence, opposite the hedge/railing and tree mass behind the left pavement."
+        },
+        {
+          "id": "CP_e0cc6da88d4ebf84c13c80cd",
+          "criterion": "At t = 0, the building beyond the left side-street parked cars is a low pale structure with a sloping roof. Preserve that low roofed enclosure of the side street rather than replacing it with a tall wall or tower.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A low pale building with a sloping roof stands beyond the side-street parked cars, with a larger reddish roof farther behind.\n\nFirst frame: Far-left side-street background: pale low building and pitched roof beyond the parked row, partly masked by trees and signs."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At t = 0, upright pale construction panels form a substantial enclosure along the right kerb beyond the zebra, with a red pale-roofed portable toilet beside its near end and a narrow construction-lift mast against the building behind the works edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right works frontage beyond the crossing: upright pale enclosure, adjacent red toilet and narrow mast rising against the building."
+        },
+        {
+          "id": "CP_f5047dc4ec4ca7463ae19c37",
+          "criterion": "During about 1.8–5.5 seconds, the later right-hand works frontage contains two dark wheeled refuse bins standing together at the kerb beside the leaning grey metal barrier, as ego draws alongside.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From about 1.8 to about 5.5 seconds, the recording vehicle continues straight at a moderate city speed beyond the crossing, remaining in the right-hand lane and approaching the grey refuse truck beside a long construction enclosure.\n\nText: Two dark wheeled refuse bins with snow on the lids stand at the kerb in a gap between enclosure sections, beside the post of a no-stopping sign and a leaning grey metal barrier."
+        },
+        {
+          "id": "CP_df6303094356d09966c8159d",
+          "criterion": "During the opening approach, the smaller dark wheeled bin beside the right kerb has a physically supported lid. The lid remains connected to or resting on the bin body as part of a coherent container assembly.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.8
+          },
+          "input_basis": "Text: A smaller dark wheeled bin stands closer to the kerb.\n\nFirst frame: The smaller narrow dark bin stands on the right pavement in front of the large rounded-lid container; its lid meets its upper rim."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Kerbside Parked Rows and the Left-Kerb Two-Wheeler Group",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "Between about 1.8 and 5.5 s, as passing cars uncover the left kerb, a stationary white motorcycle with a black rear storage box and a grey-covered two-wheeler stand beside a short green-and-white post, with dark parked cars facing the ego vehicle immediately beyond.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: As the passing cars uncover the left kerb, a stationary white motorcycle with a black rear storage box becomes clear beside a grey-covered two-wheeler and a short green-and-white post. Dark parked cars stand immediately beyond the two-wheelers, facing toward the recording vehicle."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 5.5–8 s, the left parked row continues beyond the red SUV with a pale estate bearing a green side stripe, followed by a dark car heavily snow-covered across its windscreen and bonnet. During about 6.5–8 s, the red SUV and pale estate face ego along the kerb; no heading is prescribed for unresolved farther cars.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the red SUV stand a pale estate car with a green side stripe, a dark car heavily covered with snow across the windscreen and bonnet, and a continuing line of pale and dark parked cars.\n\nText: The red SUV and the pale estate car with the green stripe remain facing the recording vehicle along the snowy left kerb, with the snow-covered dark car and more parked cars extending into the distance."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During about 5.5–8 s, the right-kerb row beyond the enclosure contains, near to far, a red hatchback, a dark green estate and a tall silver vehicle, parked nose-to-tail with their rear ends toward ego.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the right, a red hatchback with a broad dark rear window, a dark green estate car, and a tall silver vehicle stand nose-to-tail with the rear ends facing the recording vehicle.\n\nText: The red hatchback, dark green estate car, and tall silver vehicle remain parked along the right kerb."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Follow, Refuse Truck State and the Worker Beside It",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_d0f72a8e76b9893c602ac20b",
+          "criterion": "Across 0–8 seconds, ego follows the right-hand lane straight ahead at moderate city speed until about 5.5 seconds. It brakes to roughly walking pace by about 6.5 seconds and then keeps creeping behind the refuse truck without stopping or overtaking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.8 seconds, the recording vehicle travels straight at a moderate city speed in the right-hand lane of a narrow two-way urban street, passes a side-road opening on the left, and drives over a zebra crossing.\n\nText: From about 1.8 to about 5.5 seconds, the recording vehicle continues straight at a moderate city speed beyond the crossing, remaining in the right-hand lane and approaching the grey refuse truck beside a long construction enclosure.\n\nText: From about 5.5 to about 6.5 seconds, the recording vehicle brakes while continuing straight behind the grey refuse truck, slowing from a moderate city speed through a slow roll to roughly walking pace by the end of the interval.\n\nText: From about 6.5 to 8 seconds, the recording vehicle creeps straight forward at walking pace in the right-hand lane behind the grey refuse truck, without coming to a complete stop."
+        },
+        {
+          "id": "CP_3fa725f9f07a78723d32cb41",
+          "criterion": "The grey refuse truck stays aligned ahead in ego's lane, initially nearly stationary. During about 1.8–5.5 seconds it later inches forward; by about 6 seconds it is almost stationary and thereafter at most barely creeps. The late following-gap reduction comes mainly from ego approaching.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall grey refuse truck is already visible farther ahead in the recording vehicle's lane, appearing nearly stationary.\n\nText: The grey refuse truck stays aligned with the recording vehicle's lane and later inches forward as the recording vehicle draws closer.\n\nText: The grey refuse truck has slowed almost to a standstill by about 6 seconds, with any remaining forward movement very slight. The narrowing following gap comes mainly from the recording vehicle's continued approach.\n\nText: The grey refuse truck remains almost stationary ahead, at most barely creeping, with red rear lamps visible and amber warning lamps continuing to blink."
+        },
+        {
+          "id": "CP021",
+          "criterion": "During about 1.8–8 s, the refuse truck has visible red rear lamps and intermittently blinking amber warning lamps, with actual illumination changes rather than merely amber-coloured fixtures.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: Red rear lamps remain visible, and amber warning lamps flash intermittently.\n\nText: The red rear lamps stay visible and the amber warning lamps keep blinking, while the rear lifting equipment remains in the same position.\n\nText: The grey refuse truck remains almost stationary ahead, at most barely creeping, with red rear lamps visible and amber warning lamps continuing to blink."
+        },
+        {
+          "id": "CP035",
+          "criterion": "A dark-clad person stands in the carriageway beside the refuse truck's right rear corner in the gap to the right-hand parked cars and panels during 0-1.8 s, and becomes partly obscured within that narrow gap beside the parked cars and panels as the ego vehicle approaches during 1.8-5.5 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A dark-clad person stands in the carriageway beside the refuse truck's right rear corner, with a small pale object resembling a bag or bin at the feet.\n\nText: As the recording vehicle approaches, the dark-clad person beside the refuse truck's right rear corner becomes difficult to distinguish in the narrow gap beside the right-hand parked cars and the construction panels.\n\nFirst frame: Centre: dark standing figure immediately right of the refuse truck's square rear, in the roadway gap."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Oncoming Stream: Encounter Order, Passage and Headlight Presentation",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_0345403f0dc78e5f8dc0e7f7",
+          "criterion": "The opening opposing stream is led by the white crossover, followed by the beige-grey hatchback. During 0–about 1.8 seconds, the crossover passes close on ego’s left; the hatchback begins its straight left-side pass toward that interval’s end and completes it near the beginning of the following 1.8–5.5-second section.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A white crossover with bright headlights approaches in the opposite lane, crosses the zebra markings, and passes close along the recording vehicle's left side. A beige-grey hatchback with headlights follows the white crossover across the crossing and begins passing on the left toward the end of the interval.\n\nText: An amber indicator briefly lights at the beige-grey hatchback's front corner and door mirror on the side nearest the recording vehicle, but the beige-grey hatchback continues straight rather than turning across the recording vehicle's path.\n\nText: The beige-grey hatchback completes the oncoming pass and disappears at the lower left near the beginning of the interval.\n\nFirst frame: White crossover ahead at the crossing with the beige-grey hatchback behind it in the opposing lane."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 1.8–5.5 s, after the hatchback, the dark grey SUV approaches between the left parked row and centre line and passes on ego's left. The white high-roof medical van, identifiable by its broad red body stripe and blue roof bar, follows in the opposing lane and clears ego's left side around 4.7 s.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A dark grey SUV with bright headlights approaches between the parked cars and the centre line and passes on the left. A white high-roof medical van follows, with a broad red stripe around the front corners and along the sides, blue medical emblems, dark side windows, and a blue roof light bar.\n\nText: The medical van holds the opposing lane and clears the left side around 4.7 seconds as the recording vehicle advances along the enclosure."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During about 5.5–8 s, a further dark car advances through the opposing lane to the left of the refuse truck and ends roughly level with the truck's rear, still well ahead of ego and short of passing alongside.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A further dark oncoming car with bright white headlights approaches well ahead in the opposite lane, to the left of the refuse truck.\n\nText: Meanwhile, the dark oncoming car with bright white headlights continues advancing through the opposing lane between the left-hand parked cars and the refuse truck. By the end, the dark oncoming car is roughly level with the refuse truck's rear, still well ahead of the recording vehicle and short of passing alongside."
+        },
+        {
+          "id": "CP027",
+          "criterion": "When exposed, headlights are illuminated on the crossover and hatchback during their 0–about 1.8 s encounter; on the dark SUV and dark estate during their approaches in about 1.8–5.5 s; on the medical van during its approach and pass until around 4.7 s; and on the final dark car during about 5.5–8 s. The estate and final car have white headlights. The medical van's exposed blue roof bar shows no clear blue flashing during its approach and pass.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white crossover with bright headlights approaches in the opposite lane, crosses the zebra markings, and passes close along the recording vehicle's left side. A beige-grey hatchback with headlights follows the white crossover across the crossing and begins passing on the left toward the end of the interval.\n\nText: A dark grey SUV with bright headlights approaches between the parked cars and the centre line and passes on the left.\n\nText: The medical van's headlights remain visible during the approach and pass, but no clear blue flashing is apparent.\n\nText: The medical van holds the opposing lane and clears the left side around 4.7 seconds as the recording vehicle advances along the enclosure.\n\nText: A dark estate car with white headlights follows the medical van, approaches beside the left-hand parked cars, and begins passing on the left near the end of the interval.\n\nText: A further dark oncoming car with bright white headlights approaches well ahead in the opposite lane, to the left of the refuse truck.\n\nText: Meanwhile, the dark oncoming car with bright white headlights continues advancing through the opposing lane between the left-hand parked cars and the refuse truck."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Pavement Pedestrian Routes and Screening",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "criterion": "During 0–about 1.8 s, the dark-jacketed adult carries the small pink-jacketed child on the shoulders while walking leftward along the snowy corner pavement toward the side street. The passing white crossover briefly obscures the adult's lower body before the pair exits left, staying off the main-road crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.8
+          },
+          "input_basis": "Text: An adult in a dark jacket and light grey trousers walks leftward along the snowy pavement at the left corner, carrying a small child in a vivid pink jacket on the shoulders. The adult carrying the child heads toward the side-street corner without stepping onto the main-road crossing. The passing white crossover briefly obscures the lower part of the adult carrying the child before the adult and child disappear beyond the left edge."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During 0-about 1.8 s a pedestrian in a vivid pink coat and dark trousers walks toward the recording vehicle along the right pavement, pulling a tilted light-grey wheeled suitcase by an extended handle and carrying a bag at the hip, passes the large dark refuse container with the snow-covered rounded lid and the black bollards, and leaves the view to the right without stepping onto the zebra crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.8
+          },
+          "input_basis": "Text: On the right, a pedestrian in a vivid pink coat, dark trousers, and dark footwear walks toward the recording vehicle along the pavement, pulling a small light-grey wheeled suitcase by an extended handle and carrying a brown bag at the hip.\n\nText: The pink-coated pedestrian passes the large dark refuse container with a snow-covered rounded lid and leaves the view to the right without entering the crossing.\n\nFirst frame: Right pavement: pink-coated pedestrian with tilted pale suitcase, bollards and snow-lidded container."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During about 6.5-8 s a dark-clad pedestrian with a pale marking across the chest is visible on the right pavement beyond the enclosure, walking toward the recording vehicle along the building side behind the right-hand parked row; the parked cars hide the legs and most of the torso while the head and shoulders become clearer near the end, and the pedestrian stays behind the parked row instead of entering the carriageway.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark-clad pedestrian with a pale marking across the chest becomes visible on the right pavement beyond the enclosure, walking toward the recording vehicle along the building side behind the tall silver vehicle and dark green estate car.\n\nText: The parked cars obscure the dark-clad pedestrian's legs and much of the torso, while the head and shoulders become clearer during the final part of the approach. The dark-clad pedestrian stays behind the parked row rather than entering the carriageway."
+        }
+      ]
+    }
+  ]
+}

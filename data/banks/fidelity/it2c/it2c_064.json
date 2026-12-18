@@ -1,0 +1,343 @@
+{
+  "case_id": "it2c_064",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the 0-8-second ego travel, the ego vehicle remains supported on the local road surface with an upright automotive attitude, without unsupported levitation, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3 seconds, the recording vehicle travels straight ahead at a moderate city speed along the open middle of a narrow urban street between closely spaced rows of parked cars.\n\nText: From about 3 to about 5.5 seconds, the recording vehicle continues straight toward the junction while progressively slowing from the earlier moderate city speed to a slow speed, leaving room ahead for the crossing pedestrians.\n\nText: From about 5.5 to 8 seconds, the recording vehicle approaches the near edge of the zebra crossing at a slow speed and continues slowing, reaches walking pace at about 7 seconds and is still creeping forward without stopping at the end."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and structures remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Where a collision is source-supported, distinguish that event from persistent passage through solid bodies caused by modelling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During source-supported normal travel in approximately 0–3 seconds, all applicable non-ego vehicles and two-wheelers maintain wheel support on their corresponding local road surfaces without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "Text: The dark-hooded rider stands upright on a kick scooter, holding a tall handlebar stem above a narrow deck and small wheels. The dark-hooded scooter rider approaches along the left side of the available passage beside the white panel van, passes the recording vehicle's left side at about 2.9 seconds and disappears beyond the left edge."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable moving phases, including temporary occlusions, participants maintain continuous world position, orientation and physical scale without unsupported teleportation, numerical pose jumps or sudden resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery and parked objects retain their world-space placement rather than drifting with the camera or toggling unexplainedly; ordinary camera-induced occlusion and departure from the field of view remain permissible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Layout: Road Connections, Rounded Corners and Crossing Placement",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "During about 3–5.5 seconds, the narrow approach opens onto a cross street extending left and right, with a further narrow street continuing straight ahead between buildings.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The narrow road opens onto a cross street extending left and right, with a further narrow street continuing ahead between buildings."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During about 3–5.5 seconds, the near-right pavement has a rounded corner separating the ends of the approach crossing and the right-branch crossing. When exposed during about 5.5–8 seconds, the near-left pavement corner is also rounded.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The rounded near-right pavement separates the ends of the crossing directly ahead and the crossing over the right branch.\n\nText: The final silver car on the left disappears from view as the rounded left corner becomes exposed."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 3–5.5 seconds, broad white zebra stripes span the recording vehicle's approach from one pavement side to the other.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Broad white zebra stripes span the recording vehicle's approach."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During about 3–5.5 seconds, three additional zebra crossings occupy the other junction arms: one across each side branch and one across the mouth of the continuing street beyond the junction centre, in front of the truck and opposite-approach parked cars. The right-branch crossing runs from the near-right corner toward the pale building opposite.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Further zebra crossings become clear across the left and right branches of the cross street; the crossing over the right branch starts beside the near-right bicycles and litter bin and leads toward the pale building opposite.\n\nText: Beyond the open centre of the junction, a further zebra crossing spans the mouth of the continuing street in front of the truck and the cars parked along the opposite approach."
+        },
+        {
+          "id": "CP_i3_aa9267cb2bcddeea7098",
+          "criterion": "During about 3–8 seconds, the frontage of the lower building across the junction on the left that lines the left branch and faces the ego vehicle's approach is a pale wall dotted with dark marks, with a tall bottle-shaped sign mounted high on it. When exposed, the arched entrance sits at the left end of this same dotted frontage.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The lower building across to the left has a dark pitched roof, reddish vertical sections and a pale wall dotted with dark marks. A tall bottle-shaped sign is mounted high on the dotted wall.\n\nText: An arched entrance becomes exposed at the left end of the reddish building's frontage beside the left branch.\n\nText: The pale corner building and the reddish building frame the street continuing straight ahead, with the far zebra crossing across the entrance.\n\nFirst frame: At the far end of the street on the left, the lower building with the dark pitched roof: its pale wall facing the camera carries scattered dark marks and a tall vertical sign mounted high, while reddish vertical sections run along its side toward the continuing street."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Junction Control Regime, Control Signs and Near-Right Corner Street Furniture",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "During about 3–5.5 seconds, a blue pedestrian-crossing sign stands on a pole at the near-right junction corner.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A blue pedestrian-crossing sign stands on a pole at the near-right corner"
+        },
+        {
+          "id": "CP014",
+          "criterion": "During about 3–5.5 seconds, the parking-prohibition installations comprise two round red-ringed blue signs on poles near the pale building's corner across the junction, plus a further red-ringed blue sign near the white car at the far-right corner with a small supplementary plate beneath that sign.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Two round red-ringed blue parking-prohibition signs stand on poles near the pale building's corner, and a further red-ringed blue sign with a small supplementary plate stands near the white car at the far-right corner."
+        },
+        {
+          "id": "CP026",
+          "criterion": "Throughout 0-8 seconds the junction's zebra crossings operate under pedestrian priority with no traffic-light installation on any arm, the priority being conveyed by the zebra markings together with the pedestrian-crossing sign at the near-right corner.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: No traffic lights are visible governing the crossings.\n\nFirst frame: Junction area ahead: sign poles and zebra markings only, no signal heads or signal masts."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 3–5.5 seconds, several parked bicycles rest against low green metal rails on the near-right corner pavement, with a dark cylindrical litter bin beside the bicycle group near the right-branch crossing's near end.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The near-right corner contains several parked bicycles against low green metal rails, a dark cylindrical slatted litter bin, pale wooden plant tubs, crates and outdoor shop displays beside broad windows.\n\nText: the crossing over the right branch starts beside the near-right bicycles and litter bin and leads toward the pale building opposite."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During about 3-8 seconds, the dark cylindrical slatted litter bin on the near-right corner pavement rests on the pavement surface beside the parked bicycles rather than being elevated on a support post.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The near-right corner contains several parked bicycles against low green metal rails, a dark cylindrical slatted litter bin, pale wooden plant tubs, crates and outdoor shop displays beside broad windows."
+        },
+        {
+          "id": "CP_i3_80286c6f0d9dd0b18b5d",
+          "criterion": "During about 3–5.5 seconds, crates are set out on the near-right corner pavement beside the broad shop windows, as separate items in addition to the pale wooden plant tubs.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The near-right corner contains several parked bicycles against low green metal rails, a dark cylindrical slatted litter bin, pale wooden plant tubs, crates and outdoor shop displays beside broad windows. Tall, closed dark parasols rise above the planting."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Parked Vehicles: Approach Rows, Junction-Mouth Placements and Right-Branch Row",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "At time zero, closely spaced kerbside parked rows flank the open carriageway, with narrow raised pavements between the rows and the multistorey frontages. The nearest silver car on the left faces the recording vehicle; on the right, the partly clipped black sedan faces the recording vehicle while the compact van and cars farther along that row face away.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Both parked rows and the pavement strips behind them; the near-left silver car's front, the foreground right black sedan's bonnet/front wheel, and the rear faces of the dark compact van and subsequent right-row cars. Multistorey frontages enclose the pavement strips."
+        },
+        {
+          "id": "CP_be04857bafba15579cad44ae",
+          "criterion": "During about 3–5.5 seconds, the silver estate car and smaller silver car exposed on the left between the departing white panel van and junction corner both face toward the recording vehicle.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The white panel van passes out of the left edge, exposing a silver estate car and a smaller silver car parked between the van and the left corner, both facing toward the recording vehicle."
+        },
+        {
+          "id": "CP_8d335f594546576c233ade13",
+          "criterion": "During about 5.5-8 seconds the final silver car of the left parked row no longer stands at the approach zebra crossing's left end, so the crossing's left end and its connection to the left pavement remain open throughout the interval.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white panel van passes out of the left edge, exposing a silver estate car and a smaller silver car parked between the van and the left corner, both facing toward the recording vehicle.\n\nText: Broad white zebra stripes span the recording vehicle's approach.\n\nText: The final silver car on the left disappears from view as the rounded left corner becomes exposed."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During about 3–5.5 seconds, the continuing street beyond the junction is flanked by the parked box truck on its left, with the open rear toward the recording vehicle, and a diagonally parked dark car on its right beside the pale building, with the car's front toward the kerb.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Beyond the junction, a box truck with pale sides and a dark open rear stands on the left side of the continuing street, with the rear facing the recording vehicle and horizontal racks visible inside.\n\nText: The box truck remains parked beyond the junction beside the reddish building, and the person in the yellow high-visibility jacket stays at the right-hand rear corner beside the exposed racks.\n\nText: A dark car is parked diagonally at the right side of the continuing street, with the front toward the kerb beside the pale building."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 5.5-8 seconds, a white compact car and darker cars are parked parallel along the far side of the right branch in front of the pale building's green ground-floor panels, leaving the right-branch carriageway and its zebra crossing clear.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white compact car and darker cars are parked along the far side of the right branch, and additional parked cars line the street extending into the distance."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego Vehicle: Straight Slowing Approach and Pedestrian Yielding",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "The recording vehicle follows a straight course toward the junction through the open passage between the parked rows: moderate city speed during about 0–3 seconds, progressively slowing to a slow speed during about 3–5.5 seconds, then approaching the near edge of the zebra crossing, reaching walking pace at about 7 seconds and still creeping forward without stopping at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3 seconds, the recording vehicle travels straight ahead at a moderate city speed along the open middle of a narrow urban street between closely spaced rows of parked cars.\n\nText: From about 3 to about 5.5 seconds, the recording vehicle continues straight toward the junction while progressively slowing from the earlier moderate city speed to a slow speed, leaving room ahead for the crossing pedestrians.\n\nText: From about 5.5 to 8 seconds, the recording vehicle approaches the near edge of the zebra crossing at a slow speed and continues slowing, reaches walking pace at about 7 seconds and is still creeping forward without stopping at the end.\n\nText: The recording vehicle stays on a straight course, keeps short of the pedestrians and does not turn into either branch."
+        },
+        {
+          "id": "CP019",
+          "criterion": "From about 3 seconds through the end, the recording vehicle yields to the pedestrians crossing ahead by leaving room and remaining short of them as it approaches the crossing.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 3 to about 5.5 seconds, the recording vehicle continues straight toward the junction while progressively slowing from the earlier moderate city speed to a slow speed, leaving room ahead for the crossing pedestrians.\n\nText: The recording vehicle stays on a straight course, keeps short of the pedestrians and does not turn into either branch.\n\nText: The recording vehicle continues yielding while rolling slowly toward the crossing"
+        }
+      ]
+    },
+    {
+      "id": "RB_6471694d292868dc",
+      "title": "Approach-Street Participants: Opposing Kick-Scooter Rider and Near-Right Pavement Pedestrian",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "During approximately 0–3 seconds, the dark-hooded rider approaches from far ahead near the middle of the street, standing upright on a small-wheeled kick scooter and holding its tall handlebar. The rider comes along the left side of the available passage beside the white panel van, passes the recording vehicle's left side at about 2.9 seconds and disappears beyond the left edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "First frame: Small upright rider in the distant open carriageway, just right of the left parked row and in front of the box truck.\n\nText: A rider in a dark hooded top and dark trousers is already approaching from far ahead near the middle of the street. The dark-hooded rider stands upright on a kick scooter, holding a tall handlebar stem above a narrow deck and small wheels. The dark-hooded scooter rider approaches along the left side of the available passage beside the white panel van, passes the recording vehicle's left side at about 2.9 seconds and disappears beyond the left edge."
+        },
+        {
+          "id": "CP025",
+          "criterion": "At the start, a pedestrian in a dark jacket and light grey trousers stands on the near-right pavement beside the partly clipped black sedan and the shop windows, remains on the pavement without entering the carriageway, and leaves the view beyond the right edge as the ego vehicle passes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: A pedestrian in a dark jacket and light grey trousers remains on the near right pavement beside the black sedan and shop windows before disappearing beyond the right edge as the recording vehicle passes.\n\nFirst frame: Near-right pavement beside the partly clipped black sedan: standing pedestrian in dark jacket and light grey trousers."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Crossing Pedestrians and the Worker Beside the Box Truck",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "The leading dark-clad pedestrian is visible by about 1 second waiting at the near-right kerb beside the bicycles, starts walking right to left across the approach zebra at about 2 seconds while carrying a dark shoulder bag, advances into the left half during about 3–5.5 seconds, and reaches the left pavement before disappearing beyond the left edge near the end.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Text: At the approaching junction, a dark-clad crossing pedestrian is visible by about 1 second waiting at the near-right kerb beside a group of parked bicycles. The dark-clad crossing pedestrian wears a dark coat with pale sleeve trim and carries a dark shoulder bag, begins walking from right to left at about 2 seconds and continues onto the crossing ahead.\n\nText: The dark-clad crossing pedestrian advances into the left half of the roadway while the grey-jacketed pedestrian walks toward the middle of the recording vehicle's path.\n\nText: The dark-clad crossing pedestrian continues through the left end of the crossing, reaches the left pavement and disappears beyond the left edge near the end."
+        },
+        {
+          "id": "CP022",
+          "criterion": "The grey-jacketed pedestrian becomes distinguishable beside the near-right bicycles by about 2 seconds, waits until about 3.3 seconds, then follows the dark-clad pedestrian right to left across the approach zebra with a substantial gap, crosses its middle and is still walking in its left half at the end.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A grey-jacketed pedestrian in dark trousers becomes distinguishable beside the bicycles by about 2 seconds and waits at the same corner while the dark-clad crossing pedestrian moves away.\n\nText: The grey-jacketed pedestrian waits beside the near-right bicycles until about 3.3 seconds, then steps from the kerb and follows from right to left with a substantial gap behind the dark-clad crossing pedestrian.\n\nText: The grey-jacketed pedestrian crosses the middle and advances into the left half of the zebra crossing, still walking leftward when the recording ends."
+        },
+        {
+          "id": "CP023",
+          "criterion": "After becoming visible beside the near-right shop displays during about 3–5.5 seconds, the bright-blue-jacketed pedestrian walks on the pavement toward the crossing with one hand held near the side of the face. During about 5.5–8 seconds, the walk passes the litter bin diagonally leftward and slightly toward ego, toward the approach crossing's right-hand end; only at the end does the leading foot reach the curved kerb with a leftward step just beginning, rather than progress along the zebra stripes.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian wearing a bright blue jacket and dark trousers becomes visible farther back on the near-right corner pavement beside the shop displays and walks toward the litter bin and the crossing area, remaining on the pavement, with one hand held near the side of the face.\n\nText: The bright-blue-jacketed pedestrian walks across the near-right corner pavement past the litter bin, moving diagonally leftward and slightly toward the recording vehicle toward the right-hand end of the crossing directly ahead, with one hand still held near the side of the face. Only at the end does the bright-blue-jacketed pedestrian reach the curved kerb, with the leading foot at the edge and a leftward step just beginning rather than progressing along the zebra stripes."
+        },
+        {
+          "id": "CP028",
+          "criterion": "By about 1 second, a person in a yellow high-visibility jacket and dark trousers is discernible beside the right-hand rear corner of the parked box truck beyond the junction, and remains at that corner beside the exposed racks without moving away through the end of the clip.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Text: By about 1 second, a person in a yellow high-visibility jacket and dark trousers is discernible beside the right-hand corner of the truck's rear and remains beside the truck.\n\nText: The box truck remains parked beyond the junction beside the reddish building, and the person in the yellow high-visibility jacket stays at the right-hand rear corner beside the exposed racks."
+        }
+      ]
+    }
+  ]
+}

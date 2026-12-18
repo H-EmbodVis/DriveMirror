@@ -1,0 +1,513 @@
+{
+  "case_id": "v2c_094",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Frame-Zero Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene depicts overcast daytime illumination, a diffuse grey cloud-covered sky without hard direct-sun shadows, and wet reflective asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the camera matches the supplied f-theta forward/backward radial mapping and effective principal point (642.8390965488566, 366.34580036900365) on the 1280×720 reference grid, or its uniform scaling without uncalibrated cropping, and uses the supplied camera_to_ego mounting transform. Interpret that matrix in its stated Blender camera convention, viewing along local -Z with +Y up; optical coordinates (+X right, +Y down, +Z forward) require the corresponding coordinate conversion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle and camera rig maintain a source-consistent height above the local road and stable upright pitch and roll aligned with the road support plane, allowing normal minor suspension pitch during acceleration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, visible traffic participants and static structures, including vehicles, curbs, median islands, poles, signs, buildings, and trees, remain free of clearly visible unintended solid-body interpenetration. Normal tire-road support contact and intended structural joins are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, all visible non-ego vehicles on the same-direction approach, opposing carriageway, and right cross street remain supported on their respective local road surfaces wherever tire contact is observable, without floating above or sinking below the pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rotation During Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During active forward rolling intervals within 2.2–7.958333 s, moving vehicles with observable wheel detail show forward rotation about their wheel axles relative to their bodies, consistent with travel rather than locked-wheel sliding or reverse rotation. Stationary intervals are excluded.",
+          "time_scope": {
+            "start_s": 2.2,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout their observable intervals within 0.0–7.958333 s, reconstructed traffic participants retain continuous world positions and orientations, stable physical scale and rigid proportions, and persistent visual identity. They do not teleport, snap, deform, swap identity, or disappear and reappear without an occlusion or field-of-view explanation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Temporal Integrity",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, reconstructed road surfaces, markings, curbs, median islands, signal structures, signs, buildings, poles, and trees remain fixed in world coordinates and persist whenever unoccluded within the camera view, without camera-following drift, flicker, or unexplained pop-in/out.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Intersection Connectivity and Arterial Division",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the approach forms an at-grade four-way junction: the arterial continues straight into the connected far-side corridor beneath the overhead signal span, while connected cross-street legs open left in front of the corner office building and right toward the waiting cross-street queue.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "The arterial has source-consistent directional separation. During 0.0–7.5 s, a raised concrete median nose immediately left of the approach's left-turn pocket separates it from the opposing carriageway and ends at the near side of the junction, allowing foreground-vehicle occlusion. The far-side continuation has outbound traffic on the right and opposing traffic on the left of a narrow median strip. Reproduce its visible alignment; the distant median's precise height is not established by this video.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Crossing Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "The near approach's three white longitudinal boundaries delineate four same-direction lanes between the left median boundary and right curb: a leftmost turn pocket and three through lanes. During 0.0–7.0 s, the turn-pocket divider is continuous solid white up to the reference position of the near transverse crossing line, while both dividers flanking ego's center through lane are dashed white with clear gaps. During 5.5–7.958333 s, the through-lane dashes continue along the final approach close to the first transverse limit line's reference position and terminate a short distance upstream of it; yellow median-edge paint does not protrude across that reference line into the crossing band.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During 5.5–7.958333 s, the exposed right cross-street approach pavement has two separated parallel white transverse crossing/limit lines between the waiting SUV's reference position and the main through carriageway.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 6.0–7.958333 s, the near-side crossing at the junction entrance consists of two separated parallel transverse white lines spanning the approach from the right curb to the left median boundary, with the nearer limit line visibly thicker than the farther line.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Roadside Buildings, Boundaries, Vegetation, and Lighting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a low-rise commercial office building with horizontal dark window bands stands on the far-left corner beyond the left cross-street branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S5",
+          "criterion": "During 5.5–7.958333 s, the near-right roadway boundary has a raised concrete curb return and sidewalk corner. During its exposure at 6.5–7.958333 s, the sidewalk/landscaped corner in front of the waiting cross-street SUV remains open, without an artificial steel post-and-rail fence crossing that segment.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, tall pointed conifers form a stand or line along the right side of the straight-ahead exit roadway beyond the far-side overhead signal.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a row of deciduous trees with rounded or spreading crowns lines the far-left office frontage and extends along the left side of the far roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a tall slender high-mast floodlight pole with a horizontal multi-fixture crossbar stands in the right background between the far conifers and the near-right signal mast.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S5",
+          "criterion": "During 0.0–6.75 s, both the near-right and far-left corner signal poles have long upper curved streetlamp arms above their lower signal mast arms, projecting substantially horizontally from the pole shafts to overhang the approaches rather than ending as short vertical stubs. Assess upper-arm geometry on represented corner signal supports; complete omission of a support is outside this arm-geometry check.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Frontage Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "During unoccluded intervals within 0.0–7.958333 s, a dark low rectangular monument sign with readable white 'ASSEMBLY' lettering stands on the far-left corner frontage in front of the office building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, the far-side overhead signal span carries a horizontal rectangular street-name panel between the middle and rightmost head positions and a small light-toned rectangular plaque immediately right of the leftmost head position. Both panels present broad surfaces toward the recording vehicle's approach. Exact street-name lettering and the smaller plaque's words, numbers, units, arrows, or specific regulatory meaning are not required because they are not reliably resolved in the native views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a horizontal rectangular street-name plaque hangs beneath the near-right corner overhead mast arm between its two overhead signal-head reference positions. It is viewed obliquely from the recording vehicle's approach, rather than as a front-on readable panel; legible lettering is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S4",
+          "criterion": "During 0.0–6.75 s while the far-left mast arm is within view, a dark horizontal rectangular street-name plate hangs beneath that mast arm in front of the low-rise building, viewed obliquely from the recording vehicle's approach; legible lettering is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Traffic Signal Assemblies and Phases",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the far-side overhead horizontal mast arm straight ahead carries exactly three spaced vertical three-aspect signal heads, with their emitting front faces directed toward the recording vehicle's approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the near-right corner mast arm carries exactly two spaced overhead vertical signal heads facing across the main roadway toward cross-street traffic, appearing side/rear-on rather than facing ego. During 0.0–7.0 s, a lower vertical three-lamp through repeater occupies the near-right corner and is oriented toward traffic arriving along ego's approach. Its emitting front is visible initially and at 6.0 s; at 6.5 s and 7.0 s, the advancing viewpoint shows increasingly oblique side/rear aspects rather than a readable emitting front. At those two late observations, the repeater assembly and its visible upright lie camera-right of the main overhead mast's shaft, with the separation more apparent at 7.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S3",
+          "criterion": "During 0.0–6.75 s, the far-left corner overhead signal mast arm in front of the low-rise building carries exactly two spaced vertical signal heads. From ego's approach they are seen obliquely in side/rear aspect rather than as front-on emitting faces directed toward ego. No lamp state is specified for these heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S3",
+          "criterion": "During unoccluded intervals within 0.0–7.958333 s, a lower pole-mounted signal on the far-left frontage, immediately right of the ASSEMBLY monument sign's reference position, presents a steady illuminated red indication toward the recording vehicle. The reference position defines the signal location even if the reconstructed sign is absent; sign omission or appearance alone is outside this signal check.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S3",
+          "criterion": "During 0.0–1.125 s, a distant lower signal beyond the intersection, immediately right of the tall conifers and below the main overhead span, displays an illuminated red indication visible toward ego.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.125
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "D2",
+          "criterion": "The main through-control phase changes coherently: the middle and rightmost heads on the far-side overhead span straight ahead and the lower near-right approach-facing repeater show red from 0.0 through 1.333333 s and transition together to green within 1.416667–1.666667 s. The two far-side through heads remain green through 7.958333 s and the near-right repeater through 6.0 s. The leftmost far-side overhead head remains red throughout 0.0–7.958333 s; its specific movement or lane-control assignment is not specified. Assess these phases on represented heads with visible emitting fronts; head omission alone is outside this phase check. A substituted approach-facing head at the near-right corner can supply timing evidence without making its mounting geometry part of this check.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Traffic Composition and Spatial Relations",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S6",
+          "criterion": "During 0.0–2.5 s, the first row across the three through lanes contains exactly three lead vehicles, ordered left to right as a white open-bed pickup in the left through lane, a dark blue compact sedan directly ahead of ego in the center lane, and a black sedan in the right through lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S6",
+          "criterion": "Across the observed clip, the far-side opposing group includes three distinct vehicles: an outer dark sedan near the left corner frontage, a dark/grey crossover or SUV, and a light silver compact MPV/crossover. They occupy the opposing corridor left of outbound traffic, with fronts directed toward the intersection opposite ego's travel. Allow the inner vehicles to be hidden or only partly exposed behind the foreground queue initially; both are separately visible to the left of the departing pickup's reference track at 7.25 s and 7.958333 s. That track is a reference locator and does not require a reconstructed pickup to exist.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "At 7.0 s and 7.958333 s, a distinct second dark passenger car is partially visible farther upstream on the right cross-street approach, behind the reference position of the waiting dark SUV near the corner signal pole, allowing tree occlusion and image-edge clipping. This position is defined from the reference scene even if the reconstructed lead SUV is missing; the lead SUV's presence and waiting event are outside this second-car check. No additional motion or parking state is inferred for the partly visible second car.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "During 6.5–7.958333 s, the exposed near-side crossing footprint directly ahead in ego's center lane is free of pedestrians, cyclists, and stationary obstacles, excluding lateral areas occupied or occluded by adjacent-lane vehicles. The footprint is defined by the reference location, independently of whether reconstructed paint exists.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Vehicle Motion and Waiting Events",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "The center lead dark blue sedan remains stationary from 0.0 through 2.0 s, starts sustained forward motion within 2.0–3.5 s before both the left pickup and right black lead sedan, and after departure proceeds straight in the center through-lane alignment across the junction toward the far-side outbound corridor through 7.958333 s, without turning or changing lanes. Whole-vehicle omissions are outside this motion check; assess a represented blue sedan against the reference lane positions and departure intervals even if another lead vehicle is absent or misplaced.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "The white pickup remains stationary from 0.0 through 2.9 s, starts sustained forward travel within 2.9–4.25 s, and proceeds straight across the junction toward the far-side outbound corridor to the left of the center-lane blue sedan's reference track, without turning, through 7.958333 s. Whole-vehicle omissions are outside this motion check; assess a represented pickup against the reference lane positions and departure intervals even if the blue sedan is absent or misplaced.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "The right-lane black lead sedan remains stationary through 3.1 s, begins sustained forward travel within 3.1–3.75 s, and proceeds straight across the junction in its right through-lane track. During 6.0–7.958333 s it keeps pace with the reference progress of the white pickup in the left through lane and the blue sedan in the center through lane, ending at a longitudinal depth comparable to the blue sedan's reference position while remaining in the right through lane. Its late reference sightline is farther ahead and to image-left of the foreground silver sedan's reference silhouette in the same right through lane. Compare the black sedan against those reference positions even if another actor is absent or misplaced. This check assesses the represented black sedan's motion; lead-vehicle omissions and the foreground silver sedan's omission or trajectory errors alone are outside its scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "Relative to static road markings and landmarks, ego stays stationary through at least 3.0 s, shows at most barely perceptible creep during 3.0–3.75 s, and develops clear sustained forward acceleration within 3.75–5.0 s after the blue lead sedan departs. During 4.0–7.958333 s it advances straight within the center through lane and ends with the reference position of the first near-side transverse crossing/limit line in the lower foreground just ahead, without passing through the near crossing into the junction box. The crossing location is defined by the reference geometry, independently of whether reconstructed crossing paint exists.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "The nearby white/silver four-door sedan begins beside ego in the right foreground, queued behind the black lead sedan in the same right through lane during 0.0–2.5 s. It remains stationary through 2.5 s, begins slow forward creep followed by acceleration within 2.5–4.0 s, and travels straight so its front and main body cross the near-side crossing into the junction by 7.958333 s. As it advances longitudinally ahead of ego, its visible aspect progresses from a close side-door/window profile during 0.0–3.0 s to an ahead-right rear three-quarter view during 6.0–7.958333 s, exposing its trunk, rear bumper/plate area, and rear lamps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "During 0.0–2.5 s, a metallic grey two-door coupe is beside ego in the left through lane, queued behind the white pickup's reference position. It remains stationary through at least 3.5 s. During ego's subsequent advance it stays in that lane upstream of the near crossing, with at most slow forward creep, while ego draws ahead. It is visible in the lower-left foreground at 4.5 s, recedes toward the left border, remains partly visible at 7.0 s and has left the field of view by 7.25 s. The reference establishes ego passing it, not a precise creep onset or uninterrupted world-space creep interval; leftward image motion must not be interpreted as reversing or a cut-in. The initial queue position is assessed against the reference even if the pickup is absent.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "By 4.5 s, a distinct dark passenger sedan is clearly visible in the far-left turn pocket, left of the grey coupe's through-lane reference alignment. In the exposed sequence it advances along the pocket; by 6.0 s its front extends beyond the median nose into the near-side two-line crossing band toward the farther boundary. It then holds through the 7.75 s observation, allowing progressive clipping at the left image edge, without turning or crossing the junction. At 7.5 s, a clipped front portion including the front wheel remains visible. Its earlier exact motion onset is not established while occluded. The hold and lane positions are defined by the reference geometry independently of reconstructed crossing paint or the coupe. The concurrent leftmost far-span red indication is context only, without an asserted control relationship or another signal-state requirement.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.75
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "During 3.0–7.958333 s, the outer dark oncoming sedan advances along the far-left opposing corridor, opposite ego's travel direction, moving relative to the fixed corner frontage. Its late trajectory has the following reference sightline: at 7.0 s it is to the right of the ASSEMBLY monument sign's reference region on the far-left office frontage; at 7.5 s it projects across the lower sign region while leaving the upper name band exposed; by 7.958333 s it has progressed farther left and exposed the frontage again. Use the sign's reference position and silhouette if the reconstructed sign is absent or incorrect; sign errors alone are outside this trajectory check. Assess the outer sedan's trajectory only when it is represented; its omission is outside this check, and any single route or sightline error of a represented sedan is assessed once in this unified trajectory.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, a dark SUV/crossover waits on the right cross-street approach near the corner signal pole, oriented along that street with its front directed leftward toward the junction. It remains stationary in world coordinates and does not enter the junction, with normal partial occlusion by the advancing foreground silver sedan.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Vehicle Brake and Rear-Lamp States",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "D2",
+          "criterion": "The three lead vehicles release their bright rear brake indications in a staggered sequence. The center blue sedan is brightly braked through 2.0 s, dims or extinguishes the bright brake level within 2.0–3.0 s, and stays at running-tail-lamp or unlit-brake level through 3.5 s. The white pickup is brightly braked through 2.4 s and releases within 2.4–3.0 s, after the blue sedan and before the black sedan. The right black sedan visibly shows both bright horizontal rear strips and its high-mounted center brake light through 3.0 s, then releases within 3.0–3.4 s, last among the three. Assess lamp emission only on represented lead vehicles; whole-vehicle omission is outside this lamp-state check and does not prevent comparison of the remaining vehicles with the reference release intervals and sequence.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D2",
+          "criterion": "During 4.5–7.0 s, the exposed rear of the dark far-left turn-pocket sedan shows illuminated red tail/brake lamps as it slows and waits near the junction entrance. Assess lamp emission only when this sedan is represented and its rear is exposed; whole-vehicle omission and the slowing/waiting motion itself are outside this lamp-state check.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.0
+          }
+        }
+      ]
+    }
+  ]
+}

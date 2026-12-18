@@ -1,0 +1,282 @@
+{
+  "case_id": "it2c_095",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout ego's road travel during 0–8 s, its rear-axle-projection origin lies on the corresponding local road surface and its attitude remains road-supported, without unsupported levitation, sinking or overturning. A sloped road does not require world Z = 0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Choose your own world frame (Blender world axes, Z up).\n\nText: From 0 to about 1.8 seconds, the recording vehicle travels at a steady, fairly fast road speed\n\nText: From about 1.8 to about 4.5 seconds, the recording vehicle continues at the same fairly fast road speed\n\nText: From about 4.5 to about 6.2 seconds, the recording vehicle continues at a steady, fairly fast road speed\n\nText: From about 6.2 to 8 seconds, the recording vehicle keeps travelling at the same fairly fast road speed"
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and environmental structures have no obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Normal white-model assembly, harmless mesh overlap, hidden contact or insufficient evidence alone does not establish a defect. Distinguish a source-supported collision event from persistent passage through solid bodies caused by a modelling error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During normal travel within 0–8 s, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking. Occluded contact alone does not establish a defect.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: both the recording vehicle and the van continue forward without stopping.\n\nText: The van keeps moving ahead with only a gradual increase in apparent size\n\nText: The van continues moving forward with bright red side brake lamps and an illuminated high central brake light.\n\nText: The van continues forward with the bright side brake lamps and high central brake light illuminated, and the following gap continues to narrow gradually.\n\nText: The gray car moves from left to right along the more distant stretch of roadway, with the dark cabin visible above the barrier and the lower body partly hidden."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable intervals within 0–8 s, moving participants maintain continuous world position, heading and physical scale without unsupported teleportation, orientation snapping, rescaling or existence flicker, including across occlusion. A genuine abrupt maneuver is not by itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nText: Around 7 seconds, a small gray car begins emerging from behind the trees farther ahead and to the left of the van, beyond a short further section of metal guardrail."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed roads, walls, barriers, roadside markers, terrain and vegetation remain fixed in world coordinates, with camera-consistent perspective changes rather than camera-following motion, sliding or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Forest-road Alignment, Unmarked Surface and Travelled-Surface State",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At t = 0, a narrow exposed-asphalt carriageway bends gently right between the left metal guardrail and the close right retaining wall.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Road from the visible foreground to the van: exposed dark asphalt, snowy margins, left metal guardrail and right retaining-wall base tracing the gentle right bend. The hood-occluded nearest strip is excluded."
+        },
+        {
+          "id": "CP010",
+          "criterion": "From about 1.8 to about 6.2 s, the travelled road is nearly straight. During about 4.5–6.2 s, a gentle rightward continuation is visible farther ahead around the wooded bank; during about 6.2–8 s, the route starts to lead into that right bend.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 1.8 to about 4.5 seconds, the recording vehicle continues at the same fairly fast road speed as the road becomes nearly straight\n\nText: From about 4.5 to about 6.2 seconds, the recording vehicle continues at a steady, fairly fast road speed behind the light gray high-roof van along the nearly straight forest road.\n\nText: The route begins to lead gently right around the wooded bank farther ahead.\n\nText: From about 6.2 to 8 seconds, the recording vehicle keeps travelling at the same fairly fast road speed along the right-hand part of the forest road, following the light gray high-roof van as the route starts to lead gently right."
+        },
+        {
+          "id": "CP_9ea590ac716f207c5a9d39a1",
+          "criterion": "Throughout the drive, the exposed asphalt remains an unmarked carriageway, without a clearly painted center divider or painted edge lines. Snow margins, gutters, barrier edges and reflected highlights are distinguished from pavement markings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: No center dividing line or painted edge line is clearly visible.\n\nText: From about 1.8 to about 4.5 seconds, the recording vehicle continues at the same fairly fast road speed as the road becomes nearly straight, following the light gray high-roof van along the right-hand portion of the unmarked asphalt.\n\nText: Bright pale sky remains above the shaded road, and the unmarked asphalt retains a subdued sheen between the snow margins.\n\nFirst frame: Visible native asphalt between the left guardrail and right wall, excluding the bottom hood strip."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Throughout 0-8 s the travelled carriageway remains exposed dark, slightly reflective asphalt with snow confined to the margins, gutters and roadside banks rather than covering the driving surface, and no falling snow is visible at any time.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The asphalt is dark and slightly reflective, with snow confined mainly to the margins rather than covering the driving surface.\n\nText: The asphalt remains exposed and slightly reflective, with a pale longitudinal sheen leading toward the braking van.\n\nText: The road and the near forest remain largely in shade, with no visible falling snow.\n\nFirst frame: Asphalt between the left guardrail and the right wall: dark, wet-look surface with snow only outside the driving strip."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Early Roadside Slope and Retaining-Wall Enclosure, Railing and Extent",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_956ebf1e8c100f6b503ecf23",
+          "criterion": "During the opening forest-road stretch, a close snow-covered wooded slope rises beyond the left guardrail. This uphill enclosure continues into the approximately 1.8–4.5 s section, giving way to a more open view only toward that section's end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A silver metal guardrail runs beside the left edge, with a steep, snow-covered wooded slope rising beyond the guardrail.\n\nText: The left guardrail continues beside the snow-covered wooded slope, with the ground rising behind the nearby rail and trunks.\n\nText: Toward the end of the interval, the close left-hand slope gives way to a more open view through the trees beyond the guardrail.\n\nFirst frame: Native left roadside: snowy ground climbs behind the metal guardrail into closely spaced tree trunks."
+        },
+        {
+          "id": "CP_d83494970b22b253ccb30e0a",
+          "criterion": "During the opening road section and the approximately 1.8–4.5-second approach toward the retaining wall's end, a thin metal railing follows the upper edge of the right retaining wall above the close roadside stonework.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Snow covers the top of the wall and the steep bank above, where a thin metal railing follows the upper edge.\n\nText: From about 1.8 to about 4.5 seconds, the recording vehicle continues at the same fairly fast road speed as the road becomes nearly straight, following the light gray high-roof van along the right-hand portion of the unmarked asphalt.\n\nText: The retaining wall fills much of the immediate right roadside, with irregular stone faces, scattered snow, and the metal railing above.\n\nFirst frame: The initial right retaining-wall upper edge with visible metal posts and horizontal rails beneath the snowy wooded bank."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The right stone retaining wall remains beside the ego vehicle through the approximately 1.8-4.5 s section while its upper edge slopes downward farther ahead to expose a lower snowy roadside bank beyond the stonework; the tapering end of the wall passes down the right side at about 5 s, and the open snow-covered right bank with scattered rocks appears only after the wall end has passed.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 6.0
+          },
+          "input_basis": "Text: The tapering end of the retaining wall passes down the right side at about 5 seconds, leaving a snow-covered bank rising directly from the narrow shoulder into dense dark trees.\n\nText: The retaining wall fills much of the immediate right roadside, with irregular stone faces, scattered snow, and the metal railing above.\n\nText: The upper edge of the right retaining wall slopes downward farther ahead, exposing a lower snowy roadside bank beyond the stonework."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Late Open Roadside Corridor: Barrier Transition, Roadside Markers, Banks, Trees and Ridge",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "On the left, a silver metal guardrail runs continuously beside the left edge of the carriageway from t = 0 and ends in a downturned terminal that approaches and passes the ego vehicle near the end of the about 4.5-6.2 s interval; only after it passes does the immediate left roadside open onto the wider snow-covered verge with thin bare trees.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: On the left, the downturned end of the metal guardrail approaches and passes near the end of the interval, opening the immediate roadside onto a wider snowy verge with thin bare trees and darker woodland beyond.\n\nText: A silver metal guardrail runs beside the left edge, with a steep, snow-covered wooded slope rising beyond the guardrail."
+        },
+        {
+          "id": "CP_2e97d00574659f8d9b4a357b",
+          "criterion": "During approximately 4.5–8 seconds, short white delineators with dark upper patches mark the margins of the exposed asphalt, providing visible edge guidance beside the snowy verges as the enclosing roadside barriers end.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Short white delineators with dark upper patches and taller slender poles mark the road margins.\n\nText: White roadside delineators grow larger and pass toward the lower edges as the recording vehicle advances, including a close delineator on the right that leaves the view before the end."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 6.2-8 s, the near-left roadside is an open snow-covered verge with thin bare trees, while the right roadside rises as a patchily snow-covered bank beneath closely spaced evergreen trunks whose bases stand supported by the local bank terrain.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The near left verge is now open and snow-covered, with thin bare trees allowing more of the distant wooded ridge to show through. On the right, closely spaced dark evergreen trunks rise above a steeper bank, where brown ground and small rocks interrupt the patchy snow."
+        },
+        {
+          "id": "CP_i3_28122d8e93c276569195",
+          "criterion": "During approximately 4.5-8 seconds, the widening opening beyond the nearer trees on the left reveals a low, continuous forested ridge that forms the distant skyline beyond the snowy verge, keeping its coarse wooded terrain character. That wooded cover lies on the distant ridge itself, seen as massed tree crowns over its slopes or a tree-serrated crest, distinct from the nearer verge trees standing in front of it.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: More pale sky and the low forested ridge become visible through the widening opening between the trees.\n\nText: The near left verge is now open and snow-covered, with thin bare trees allowing more of the distant wooded ridge to show through.\n\nText: On the left, the downturned end of the metal guardrail approaches and passes near the end of the interval, opening the immediate roadside onto a wider snowy verge with thin bare trees and darker woodland beyond."
+        },
+        {
+          "id": "CP025",
+          "criterion": "After the retaining wall's tapering end passes, a tall reddish marker pole stands beside the newly exposed right-hand snow margin and approaches and passes the ego vehicle shortly afterward, within about 4.5-6.5 s.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A tall reddish marker pole beside the newly exposed right-hand snow margin approaches and passes shortly afterward."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Ego-Van Following Travel and Braking Interaction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "Throughout 0–8 s, ego travels forward at a steady, fairly fast road pace along the right-hand part of the exposed asphalt, staying behind the lead van without overtaking or departing onto the snowy margin.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.8 seconds, the recording vehicle travels at a steady, fairly fast road speed along the right-hand part of a narrow forest road, following a light gray high-roof van through a gentle rightward bend.\n\nText: From about 1.8 to about 4.5 seconds, the recording vehicle continues at the same fairly fast road speed as the road becomes nearly straight, following the light gray high-roof van along the right-hand portion of the unmarked asphalt.\n\nText: From about 4.5 to about 6.2 seconds, the recording vehicle continues at a steady, fairly fast road speed behind the light gray high-roof van along the nearly straight forest road.\n\nText: The recording vehicle stays on the right-hand part of the road without overtaking or moving onto the snow.\n\nText: From about 6.2 to 8 seconds, the recording vehicle keeps travelling at the same fairly fast road speed along the right-hand part of the forest road\n\nText: The recording vehicle continues steadily behind the moving, braking van to the end, with no visible slowing, stop, overtaking, or change of position across the road."
+        },
+        {
+          "id": "CP017",
+          "criterion": "The van initially presents narrow dim red side rear lamps and an unlit high central position, matching the first-frame baseline. Near the end of the about 1.8-4.5 s section, the side lamps brighten together and the high central brake light above the dark rear glazing illuminates; the bright side brake lamps and the high central brake light then remain illuminated through the clip end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Rear of the lead van, with narrow red features at its lower sides; no inference about future braking is made from this still.\n\nText: The light gray high-roof van is already ahead, with broad dark rear glazing, pale lower rear panels, narrow red rear lamps, and small red lights near the upper rear corners.\n\nText: Near the end of the interval, the van's high central brake light illuminates above the dark rear glazing, and the rear lamps on both sides brighten together.\n\nText: The van continues moving forward with bright red side brake lamps and an illuminated high central brake light.\n\nText: The van continues forward with the bright side brake lamps and high central brake light illuminated, and the following gap continues to narrow gradually.\n\nFirst frame: Rear of the lead van at t = 0: narrow dim red side lamps, unlit high centre."
+        },
+        {
+          "id": "CP024",
+          "criterion": "From about 4.5 s to the end, the following gap between the recording vehicle and the lead van narrows gradually and continuously, observed as a steady growth of the van's apparent size in the view.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: As the van brakes while the recording vehicle holds the previous pace, the following gap gradually narrows.\n\nText: The van continues forward with the bright side brake lamps and high central brake light illuminated, and the following gap continues to narrow gradually."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Road Participants and Their Roles",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "The light gray high-roof van starts ahead with its rear toward ego. During 0–about 1.8 s it follows the gentle right bend while maintaining its right-hand lateral position; throughout 0–8 s it continues forward along the road, including during braking, without stopping.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Single light gray high-roof van ahead at the right bend, rear glazing facing the camera and body located on the right-hand part of the exposed road.\n\nText: The van follows the bend without changing position across the road\n\nText: both the recording vehicle and the van continue forward without stopping.\n\nText: The van keeps moving ahead with only a gradual increase in apparent size\n\nText: The van continues moving forward with bright red side brake lamps and an illuminated high central brake light.\n\nText: The van continues forward with the bright side brake lamps and high central brake light illuminated, and the following gap continues to narrow gradually."
+        },
+        {
+          "id": "CP019",
+          "criterion": "Around 7 s, one small gray car begins emerging from behind trees on the farther roadway ahead and left of the van, beyond a short further metal guardrail, with a pale front lamp visible at its right-facing end. It moves from left to right with its cabin above the barrier and lower body partly hidden, and remains visible farther away and left of the van at the end without passing the van or ego.",
+          "time_scope": {
+            "start_s": 7,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 7 seconds, a small gray car begins emerging from behind the trees farther ahead and to the left of the van, beyond a short further section of metal guardrail. The gray car moves from left to right along the more distant stretch of roadway, with the dark cabin visible above the barrier and the lower body partly hidden.\n\nText: The gray car remains farther away and is still visible to the left of the van at the end, without passing the van or the recording vehicle.\n\nText: A pale front lamp becomes visible at the right-facing end of the gray car."
+        },
+        {
+          "id": "CP023",
+          "criterion": "Throughout 0-8 s no junction, crossing, traffic signal or road sign appears anywhere in the view, and no pedestrian, cyclist or additional vehicle other than the stated participants (the recording vehicle, the lead van and, late, the distant gray car) enters or stands on the roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: No junction, crossing, or traffic signal is visible along the nearby stretch.\n\nText: No pedestrian or cyclist enters the roadway.\n\nFirst frame: Whole first frame: no road signs, no traffic signals, no people, no parked vehicles."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "case_id": "v2c_049",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Nighttime and Winter Conditions",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene depicts a nighttime urban environment under a dark sky, with active streetlamp and vehicle illumination, wet reflective asphalt, and patchy roadside snow, without a heavy active snowstorm.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the render camera uses the supplied f-theta projection and its forward/backward polynomials, the principal point (634.79834, 507.501709) on the 1280×720 reference grid with uniform resolution scaling, and the exact supplied camera_to_ego transform. Interpret that transform using the stated Blender camera convention, with local -Z forward and +Y up; convert optical +Z-forward/+Y-down coordinates explicitly rather than applying the matrix to the wrong axis convention.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle and camera rig maintain source-consistent grounded support height and smooth roll/pitch alignment with the local roadway during the forward approach and left turn, without floating, sinking, or unsupported wobble.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, applicable vehicles, including ego, the departing estate car, the first oncoming dark car, and the turning white van, remain free of unintended solid-body interpenetration with one another and with raised barriers, curbs, sidewalk or pavement slabs, and utility or streetlamp poles. Normal tire-to-road contact and assembled vehicle-part contact are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Moving Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout their visible travel within 0.0–7.958333 s, moving non-ego vehicles, including the departing estate car, first oncoming dark car, and white panel van, maintain tire support on the local drivable surface and appropriate body pitch/roll across all four wheels, without floating, sinking, or remaining horizontally locked over a sloped road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Rolling Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During visible rolling travel, the departing estate car and first oncoming dark car within 0.0–1.5 s, and the white panel van within 1.25–7.958333 s, have wheels rotating forward about their axles relative to their bodies consistently with traveled distance, including the van's turn.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, ego and moving traffic maintain continuous world-space positions and orientations over their active intervals, and applicable vehicles retain fixed physical dimensions and proportions, without unsupported teleportation, heading snaps, rescaling, or stretching. Perspective changes remain natural.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, static road surfaces, pavement markings, the concrete barrier, utility and streetlamp poles, signs, and the commercial building remain anchored in world coordinates without drifting or unnatural visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road and Lane Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "During 0.0–5.0 s, the main-road approach has a white right-edge stripe beside the barrier and a flush single dashed white line bordering ego's lane on the left. During 1.25–5.5 s, the broken white boundary continues flush across the junction. During 0.0–6.375 s, a second dashed line diverges across the junction toward the inner edge of the opposing through lane, producing the source V-shaped single-to-double arrangement rather than uniformly close parallel foreground dashes. During 0.0–5.5 s, at the far edge of the junction beside the opposing straight arrow, the centerline includes a continuous solid white line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.375
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "The opposing approach has an elongated triangular gore painted flush on the asphalt, with white nested V-shaped chevrons pointing toward its tip. Its base terminates before the side-road turning throat, leaving the entrance open and unmarked rather than extending the painted island across it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "From 3.5–6.0 s, a white straight-ahead pavement arrow is present in the inner opposing main-road through lane, just left of the centerline beside the gore tip.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During 6.25–7.958333 s, the side-road pedestrian crossing near the main-road junction has transverse white zebra stripes. In the clearer late views from about 7.0 s, short oblique white dashes/approach-border markings are also visible on its near, main-road side. Preserve that visible paint layout; the native images do not reliably resolve a complete row of triangular shark's-teeth yield markings.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "In the late side-road view, longitudinal centerline/splitter markings maintain two directional corridors through the near throat and crossing zone during 6.75–7.958333 s: the right-hand lane leads away from the main road and the left-hand lane leads toward it. From 6.625–7.958333 s, a continuous solid white centerline extends downstream immediately from the far edge of the zebra crossing, without a delayed start or sparse dashed substitute.",
+          "time_scope": {
+            "start_s": 6.625,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Junction Connectivity and Drivable Channels",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "From 5.5–7.958333 s, the left-hand side road connects to the main road through an open, flush, at-grade asphalt mouth, without a continuous raised sidewalk band, curb step, wall, or barrier spanning the drivable entrance.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During 3.75–5.75 s, the opposing main-road approach provides two distinct paved channels around the gore: an inner through lane between the centerline and gore, and an outer curbside turning channel between the gore's outer-left boundary and the left roadside curb.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "During 6.75–7.958333 s, a narrow central splitter/refuge area separates the two directional halves of the side-road crossing, to the image-left of the van entering the right-hand outbound lane. Its low curb-like edges and slim signposts/panel silhouettes, clearer from 7.25 s, form one installation. Preserve the narrow separation and the unobstructed outbound passage. Exact curb height, the extent of snow on this narrow divider, and the sign legends are not reliably resolved; the broader adjoining snowy verge must not be expanded across the outbound lane.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic and Roadside Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "During 0.0–1.25 s, a rectangular hazard board is mounted at the near end of the right concrete barrier facing ego's approaching lane. During 0.0–1.125 s, its visible face clearly displays three bright red left-pointing chevrons alternating with white chevrons.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "During 0.0–0.25 s, a near right-side pole at the upper-right image edge carries a rectangular sign panel with a small white rectangular supplementary plate directly beneath it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.25
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "The right verge beyond the barrier and downstream of the side-road mouth has a post-mounted, pale inverted-triangular yield-form sign during 0.0–5.5 s. During 0.0–4.5 s, a separate upright triangular warning-form sign is visibly discernible immediately to its image-left, in the source downstream/inboard ordering. Preserve the two panels' visible orientations and pale surfaces; their exact border colors and any internal pictogram are not reliably resolved in the native reference views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "During 0.0–4.5 s, a post-mounted rectangular blue road-direction sign with small white, predominantly vertical arrow-like graphics on its visible surface is present farther downstream on the right verge beyond the yield-form and warning-form triangular pair. Preserve the visible blue-and-white graphic layout and panel orientation; the native views do not reliably resolve individual arrow-tip directions, a precise arrow count, or small lettering.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "During 0.0–4.5 s, a visibly discernible post-mounted rectangular brown/warm-toned information board stands along the right corridor upstream, or image-right, of the right-path pedestrian and inverted-triangle yield sign.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S4",
+          "criterion": "From 7.375–7.958333 s, a post-mounted triangular traffic sign stands on the left curb/verge immediately adjacent to the outer left end of the side-road zebra crossing.",
+          "time_scope": {
+            "start_s": 7.375,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S4",
+          "criterion": "During 7.125–7.958333 s, a post-mounted diamond-shaped traffic-sign panel with a pale visible surface and a smaller rectangular supplementary panel directly below on the same post stands on the right-hand verge beyond the far edge of the side-road zebra crossing. This assembly is separate from the signposts on the narrow central divider of the side-road crossing and the triangular sign at the crossing's outer left end. Preserve its observed oblique presentation from the side-road entrance. The native views do not reliably resolve a yellow-inner/white-border priority-road face or the supplementary legend, and the silhouette alone does not establish which traffic has priority.",
+          "time_scope": {
+            "start_s": 7.125,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "During 0.0–7.5 s, illuminated blue-and-yellow LIDL commercial signage is present on the left commercial frontage, on the roadside pylon and/or building facade, with a yellow disc inside a blue square. Preserve the recognizable 'LIDL' logo identity; its individual letters need not remain separately readable in the distant, oblique, or glare-softened reference views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Roadside Infrastructure and Commercial Frontage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "A continuous low concrete barrier bounds the right edge of ego's main-road lane during 0.0–6.0 s without unsupported gaps or premature termination. During 0.0–4.5 s, immediately behind it, a continuous visibly pale snow-covered verge and raised curb border separate the road edge from the parallel utility/tram corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.75 s, the right-side utility corridor outside the concrete barrier includes a row of tall utility and streetlamp poles, parallel corridor rails/fence, and overhead corridor and cross wires spanning above the roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "During 0.0–7.958333 s, a tall utility pole stands at the right-hand corner of the left side-road mouth, outside the painted gore and drivable turning lane. During 5.5–7.958333 s, its base is enclosed by a raised, snow-covered curbed corner island/verge that bounds the side-road entrance and physically separates it from the commercial parking area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "During 0.0–7.958333 s, a low-rise commercial building mass stands on the left side of the main road, set back behind the junction corner and frontage parking area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S5",
+          "criterion": "During 0.0–7.0 s, the main-road junction approach has a prominent tall streetlamp mast beside the left painted gore emitting warm yellow light, while downstream streetlamp masts emit cooler white light, actively illuminating the roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Downstream Traffic Signal Installation",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "S3",
+          "criterion": "During 0.0–6.0 s, the downstream main-road signal installation beyond the nearer side-road mouth presents an elevated indication above the forward lane and a smaller lower indication on its right toward ego's initial approach. The elevated indication is red in the opening views through 2.375 s, then visibly green from 2.416667 s in the inspected sequence and in later views through 6.0 s; use the broader 2.25–2.875 s transition interval rather than demanding a frame-exact switch. The lower indication is red/warm in the early views and green in the later clear views, without a reliably resolved switching frame. Its small native footprint does not establish lens geometry, turn-arrow content or whether it shares a pole with the elevated head. These indications are farther down the main road and do not by themselves establish control of ego's nearer side-road turn.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Opening Vehicle Departures and Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "D1",
+          "criterion": "At the extreme left side-road opening during 0.0–0.25 s, a white/light-colored estate or hatchback passenger car has its rear toward the main road and front pointing outward into the side road. It actively departs in that direction during 0.0–0.5 s and leaves the left image edge by 0.5 s rather than remaining parked.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "D1",
+          "criterion": "The first oncoming vehicle is a dark passenger car in the opposing main-road lane during 0.0–1.0 s, facing opposite ego's initial travel direction. It proceeds straight past ego on the left without turning and exits the front view between 1.0 and 1.5 s, well before ego's later left-turn initiation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "White Van Approach and Side-Road Turn",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "D1",
+          "criterion": "The second oncoming vehicle, visible from about 1.25 s, resolves on approach as a white/light-colored compact panel van. During 3.5–5.25 s it follows the outer opposing channel between the left curb and painted gore. Around 5.0–7.958333 s it turns right from its own perspective into the left side road, following open asphalt around the gore rather than traversing its chevrons. During 6.5–7.958333 s its view changes from side-on toward a rear-quarter view as it enters the right-hand lane leading away from the main road. At the end it is still angled, with its front reaching the outbound half of the zebra crossing and other stripes extending to its image-left; full straightening or complete crossing clearance is not required. During 7.5–7.958333 s a visible gap separates its rear from the utility pole at the right-hand corner of the side-road mouth, on the van's image-right.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Traffic Distribution and Parking",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "S1",
+          "criterion": "During 0.0–5.0 s, ego's near forward lane from the recording vehicle to the side-road junction mouth is free of lead vehicles, parked cars, and obstacles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "During 0.0–5.5 s, at least two distinguishable same-direction passenger vehicles are present far downstream beyond the junction in the right-hand forward main-road lane, traveling away along the main road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "During 4.0–7.958333 s, the commercial frontage parking area behind the left curbed snowy verge contains a stationary group of at least three vehicles across the clear views: a light-colored vehicle nearest the side-road corner, a red car farther along the frontage to its image-right, and darker vehicle bodies farther right, partly obscured by vegetation or the passing van. Preserve their separation along the frontage and setback outside the through and turning lanes. The red car presents mainly a side view, while the nearer light vehicle presents a more end-on/oblique view; exact front-versus-rear headings and bay angles are not reliably resolved. Throughout their visible portions of 0.0–7.958333 s, these frontage vehicles show no conspicuous illuminated front-headlamp pairs or beams. The tiny green/cyan frontage points do not establish vehicle lamps or a specific fixture type.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–6.0 s, including 3.75–6.0 s while the white panel van approaches and begins turning, at least two distant oncoming vehicles with approaching white headlights remain far downstream in the opposing main-road corridor beyond the van.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S1",
+          "criterion": "During 6.5–7.958333 s, additional vehicles are visible beyond the side-road zebra crossing, separate from the parked group along the commercial frontage on the main road's left side. They include a light-colored passenger car on the farther access roadway and another vehicle indicated by white headlights farther to the left. Through about 7.5 s the light car progresses to image-right relative to the fixed diamond-sign assembly on the right-hand side-road verge beyond the crossing, before becoming occluded by the turning white panel van. Preserve this farther traffic and its separation from the van's foreground turn; do not require the light car or the whole background population to remain parked. Its earlier identity and complete start/end lanes are not established by this view.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Vehicle Light States",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "D2",
+          "criterion": "During 0.0–5.5 s, when the distant same-direction main-road vehicles are present and visible, they display illuminated red rear tail lamps toward ego, rather than white front headlights or dark rear ends. This checks lamp color/state only; vehicle presence and count are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D2",
+          "criterion": "During the departing light estate's visible portion of 0.0–0.458333 s, a modest red rear-lamp glow is visible, without intense brake-lamp glare or a prominent red reflection streak across the wet lower-left foreground. Do not require a completely dark or unlit rear lamp, and do not infer a braking event from the red color alone.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.458333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D2",
+          "criterion": "During 0.0–0.75 s, while the first oncoming dark car's front is visible, it displays two illuminated white front headlights.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D2",
+          "criterion": "The white panel van displays two illuminated white or warm-white front headlights while its front is visible during 1.25–6.0 s, and illuminated red rear tail lamps while its rear quarter/doors are visible during 6.75–7.958333 s. The changing view does not imply an unsupported headlamp switch-off or additional lamp-transition event.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Pedestrian Activity and Crossing Clearance",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "D3",
+          "criterion": "During 0.0–4.0 s, an upright dark-clothed pedestrian is visibly discernible on the separated right-side path beyond the barrier, between the rectangular information-board pole and the inverted-triangle yield-sign pole, walking slowly away along the path.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D3",
+          "criterion": "During 6.25–7.958333 s, the visible portions of the side-road zebra crossing and turning roadway ahead of the white panel van turning into the side road and ego show no pedestrians crossing, standing, or obstructing the vehicle path. Areas occluded by the van or outside the camera view are not constrained by this observation.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Ego Approach and Following Left Turn",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "D1",
+          "criterion": "During the initial approach, approximately 0.0–4.5 s, ego advances along the right-hand main-road lane between the concrete barrier and dashed centerline and slows near the side-road junction. The foreground barrier chevron board leaves the right image edge within 1.35–1.85 s; it is still partly visible at 1.583333 s and absent at 1.666667 s. The approach transitions into the left turn around 4.5–5.0 s rather than requiring a perfectly straight heading through 5.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D1",
+          "criterion": "A left turn develops around 4.5–5.0 s and continues through 7.958333 s: ego yaws and translates left across the opposing main-road corridor into the nearer side road, before reaching the downstream signals. During 5.0–6.25 s the visible inner opposing through lane in the immediate turn area has no additional nearby straight-through oncoming car, although farther opposing traffic remains on the main road. The white van turns into the same side-road mouth first; ego follows behind without cutting ahead or overtaking. By 7.333333–7.958333 s, open side-road asphalt occupies the lower foreground as ego enters the throat behind the still-turning van. The clip does not establish a completed, fully aligned ego turn or passage beyond the zebra crossing.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

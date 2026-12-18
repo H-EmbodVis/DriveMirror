@@ -1,0 +1,386 @@
+{
+  "case_id": "nuscenes_it2c_028",
+  "rubrics": [
+    {
+      "id": "RB001",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8 second drive, the ego rig maintains its declared rear-axle-origin relationship to the supporting local road and a road-consistent attitude, without unsupported floating, sinking or overturning. This is a local-road relationship, not a requirement that the rig remain at global world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle on the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: The recording vehicle remains in forward motion through the intersection behind the white compact sedan, still gathering speed gently at the end."
+        }
+      ]
+    },
+    {
+      "id": "RB002",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, applicable participants and structures avoid unintended solid-body interpenetration, including unintended coincident overlap of separate sign faces. Ordinary image occlusion, legitimate support, mounting, holding and contact between parts of one entity are not violations.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB003",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including rises, without evident floating or sinking. Ego support is excluded from this checkpoint.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 2. Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The white compact sedan continues toward the gently rising onward road."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, ego and all applicable moving participants maintain continuous world position, heading and physical scale, including across temporary occlusion, without unsupported teleportation, snapping or rescaling. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 4. Vehicles and other road objects: every road user or object the text mentions or the first frame shows, with the correct category, count, position, size and orientation, including parked vehicles, cones, barriers and signs, and the motion relations between the vehicles.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates. Its image displacement and visibility changes follow camera motion and genuine occlusion, not camera-following scenery, movement of the world to fake ego travel or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB006",
+      "title": "Junction Road Space, Enclosing Frontages and Roadside Elements Along Them",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the three-lane approach lies to the right of a narrow raised median ending beside the near crossing, with an opposing carriageway on its left. Beyond the crossing, the approach connects to a broad cross street extending both left and right and to a gently rising onward road between the buildings, forming a four-arm junction rather than only a longitudinal corridor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground approach and median, roadway left of the median, junction pavement beyond the crossing and continuation between the cream tower and glass complex; traffic partly occludes the right arm.\n\nText: Solid white lines separate the three approach lanes.\n\nText: Beyond the crossing, the wide cross street runs left and right, while the onward road rises gently between large buildings.\n\nText: A black SUV with illuminated front lamps curves through the left side of the junction, changing from an oblique rightward heading to a more head-on approach on the opposite side of the median."
+        },
+        {
+          "id": "CP019",
+          "criterion": "At time zero, the road is framed by a low railed frontage on the left with a much taller rectangular tower behind it, a stepped glass complex across the junction ahead-right above a low fenced frontage, and a close building with a roadside low wall and sidewalk along the right approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Full-frame massing: low left frontage and tower behind, stepped glass masses ahead-right, low fenced far frontage and close right building with its roadside wall.\n\nText: A gray building stands close beside the right approach, with dark recessed openings and small windows. A low wall and sidewalk run along the building"
+        },
+        {
+          "id": "CP_d7b453e6f8c227f6840f17fb",
+          "criterion": "At time zero, the left-side signal installation and adjacent streetlight stand along the building-side edge of the opposing carriageway. The opposing roadway separates these fixtures from the narrow raised median beside the recording vehicle's approach lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: The left signal and streetlight installation at the striped-building frontage, the opposing roadway in front of it, and the separate raised median in the foreground.\n\nText: Slim streetlights, signal poles, and roadside signs line the junction, and several small light-colored vehicles are visible on the rising continuation beyond the main traffic."
+        },
+        {
+          "id": "CP_ccbb23fb3520e330730c3848",
+          "criterion": "During the visible late passage at approximately 6.6–8 seconds, the right signal pole beside the stacked 93 and 90 route shields is placed outside the usable junction roadway, on a roadside area or protected island.",
+          "time_scope": {
+            "start_s": 6.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A green street sign reads \"SUMMER ST\", and blue route shields marked 93 and 90 are stacked beside the right signal pole above small green panels with indistinct white markings and a straight-ahead arrow.\n\nText: The last crossing stripes slip below the camera, leaving open dry cross-street pavement, round utility covers, and short white lane dashes ahead.\n\nText: The distant pedestrian in the gray top remains visible along the low gray building on the far sidewalk beyond the white low-roofed sedan, continuing to walk rightward along the sidewalk."
+        },
+        {
+          "id": "CP037",
+          "criterion": "At time zero the nose of a light-colored utility vehicle is partly visible behind the corner of the close gray building on the right, above the roadside low wall, and during the opening approach of about 0-4 seconds more of that standing light-colored van-type vehicle becomes exposed behind the wall and fence as the low-roofed white sedan moves ahead.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: A gray building stands close beside the right approach, with dark recessed openings and small windows. A low wall and sidewalk run along the building, and the nose of a light-colored utility vehicle remains partly visible behind the building corner.\n\nFirst frame: Light-colored cab nose with dark windshield partly visible behind the close right building's corner, above the roadside low wall."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Approach and Junction Pavement Markings, Crossings and Carriageway Surfaces",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, two solid white longitudinal dividers separate the three approach lanes, and a yellow edge line follows the roadway beside the median's right curb rather than serving as an interior lane divider.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Two white lines flanking the central sedan's lane and the yellow line immediately beside the raised median's right curb."
+        },
+        {
+          "id": "CP032",
+          "criterion": "At time zero the left approach lane beside the raised median carries a large left-turn arrow and the right approach lane carries a combined straight-ahead and right-turn arrow, while the middle lane's straight-ahead arrow is initially hidden beneath the white compact sedan and becomes exposed on the pavement behind the sedan as it advances, clearly visible by about 2-2.5 seconds; no lane shows an arrow belonging to another lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: The lane beside the narrow raised median on the left has a large left-turn arrow, the recording vehicle's lane has a straight-ahead arrow initially hidden beneath the compact sedan, and the lane on the right has a combined straight-ahead and right-turn arrow.\n\nFirst frame: Left-turn arrow painted in the median-side left lane and combined straight-plus-right arrow in the right lane; the middle lane's arrow lies under the lead sedan."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At time zero a transverse white stop line and a broad ladder-striped pedestrian crossing span the three-lane approach ahead of the ego vehicle between the median tip and the cross street, partly occluded by the lead sedan and the bus, and the crossing's stripes continue to the left of the median tip across the opposing carriageway, with the median tip serving as a pedestrian refuge between the two crossing segments.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A transverse white stop line and a broad ladder-striped pedestrian crossing span the approach ahead.\n\nFirst frame: Ladder crossing bars and the transverse stop line across the approach, interrupted by the lead sedan and the bus, between the median tip and the cross street."
+        },
+        {
+          "id": "CP_5eee2228bbe02a2f6317eb16",
+          "criterion": "During approximately 6.6–8 seconds, after the near pedestrian crossing stripes slip below the camera, the intersection roadway ahead along the forward path consists of open cross-street pavement with short white lane dashes leading toward the onward road, without a second transverse striped pedestrian crossing spanning across the forward lanes ahead.",
+          "time_scope": {
+            "start_s": 6.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.6 to 8 seconds, the recording vehicle continues straight from the near crossing into the broad intersection at a moderate city speed, now much faster than the opening crawl and still gathering speed gently toward the end. The recording vehicle follows the white compact sedan without stopping or changing lanes. The last crossing stripes slip below the camera, leaving open dry cross-street pavement, round utility covers, and short white lane dashes ahead.\n\nFirst frame: Open dark junction pavement beyond the near pedestrian crossing leading into the rising onward road without a far-side transverse crosswalk."
+        },
+        {
+          "id": "CP_ae5a55c57adb862c445a6fc5",
+          "criterion": "During approximately 6.6–8 seconds, the separate paved carriageway rising along the left side of the narrow raised island maintains an unobstructed drivable road surface outside the island's left curb, without bushes or shrubs placed on the carriageway pavement to the left of the island.",
+          "time_scope": {
+            "start_s": 6.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The onward roadway becomes clearer around a narrow raised island to the left of the forward-moving traffic. The forward traffic passes to the right of the island, while a separate paved carriageway rises along the left side of the island.\n\nFirst frame: Rising paved carriageway to the left of the narrow island on the onward road."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Vehicle Signal Heads, Facing and Displayed Green Aspects",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP_dbf9b8a639136400b7caada2",
+          "criterion": "At time zero, three distinguishable vertical signal heads are arranged left to right on the overhead arm above the approach, with their lamp faces directed toward approaching ego traffic.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Three approach-facing vertical signal heads across the overhead arm, above the lead sedan and bus."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At time zero, the left-side installation above the roadway across the median includes two distinguishable signal heads presenting their backs to ego, not approach-facing lamp fronts; their hidden lamp colors are unspecified.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Two dark signal backs against the upper-left striped frontage and cream tower, separated across the left-side overhead installation."
+        },
+        {
+          "id": "CP_5aea784a1a460094b6b953d3",
+          "criterion": "At time zero, the right-hand corner beside the close gray building carries two distinguishable side-on vertical vehicle signal heads. In the forward view, one head sits above and to the right of the other.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Two side-on vehicle signal heads beside the close right building, one lower-left and one upper-right."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Throughout 0–8 seconds, the approach-facing overhead signals retain the described green permissions: a left arrow on the left head, straight-ahead and left arrows on the neighboring middle head, and a circular green farther right, without an invented phase change.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The overhead signals facing the approach display a green left arrow, green straight and left arrows on the neighboring head, and a circular green farther right.\n\nText: The overhead green arrows and circular green remain illuminated\n\nText: The overhead green arrows and circular green stay lit."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Junction Signs: Regulatory, Keep-Right, Street-Name and Island Guide",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "At time zero, the rectangular sign beside the median-side left approach lane faces approaching traffic and communicates the visible 'MUST TURN LEFT' restriction for that lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Rectangular regulatory sign near the left image edge above the median, showing MUST TURN LEFT.\n\nText: A rectangular sign beside the left lane reinforces the left-turn-only use of the lane."
+        },
+        {
+          "id": "CP_de71f290d6cb20ce6c923f96",
+          "criterion": "During approximately 6.6–8 seconds, the white keep-right sign on the narrow raised island faces approaching traffic and carries a black bent arrow directing that traffic toward the passage on the right of the island.",
+          "time_scope": {
+            "start_s": 6.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The forward traffic passes to the right of the island, while a separate paved carriageway rises along the left side of the island. The island has a pale rounded curb, a dark-based lamp post, sign backs, and a white keep-right sign with a black bent arrow."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During the late passage at approximately 6.6-8 seconds a green street sign reading 'SUMMER ST' is visible on the right, and beside the right signal pole blue route shields marked 93 and 90 are stacked above small green panels carrying a straight-ahead arrow; the lettering and numerals are legible at this range.",
+          "time_scope": {
+            "start_s": 6.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A green street sign reads \"SUMMER ST\", and blue route shields marked 93 and 90 are stacked beside the right signal pole above small green panels with indistinct white markings and a straight-ahead arrow."
+        },
+        {
+          "id": "CP036",
+          "criterion": "A small green guide sign with white lettering faces the approaching traffic from posts at the narrow island on the onward road: visible as a small distant green panel at time zero and enlarging during the late passage without its lettering becoming readable.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small green guide sign with white lettering faces the approach from posts at a narrow island on the onward road; the lettering is too distant to read.\n\nFirst frame: Small green sign on posts at the distant island centre above the onward road."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Approach-Phase Traffic Around Ego: Own Traversal, Lead Sedan and Opposing SUV",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "Across 0–8 seconds, ego follows the white compact sedan straight from the middle approach lane without changing lanes or turning. It initially crawls at roughly walking pace, begins gently gaining speed around 1.5–2 seconds, accelerates steadily during approximately 2.8–6.6 seconds and passes the stop line and near crossing without stopping late in that interval, then continues into the junction at moderate city speed with gentle further acceleration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.8 seconds, the recording vehicle creeps straight ahead at roughly walking pace in the middle approach lane of a broad signal-controlled urban intersection, following a white compact sedan with a pale rectangular roof sign and small dark markings on the trunk. The recording vehicle begins gathering speed gently around 1.5 to 2 seconds, remaining slow and in the same lane at the end of the interval.\n\nText: From about 2.8 to about 6.6 seconds, the recording vehicle accelerates steadily along the same straight approach, increasing from slow travel toward a moderate city speed while following the white compact sedan toward the stop line and pedestrian crossing.\n\nText: Late in the interval, the recording vehicle passes the stop line and rolls across the near crossing without stopping.\n\nText: From about 6.6 to 8 seconds, the recording vehicle continues straight from the near crossing into the broad intersection at a moderate city speed, now much faster than the opening crawl and still gathering speed gently toward the end. The recording vehicle follows the white compact sedan without stopping or changing lanes."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The white compact sedan initially directly ahead in the middle lane advances toward the crossing during approximately 0-2.8 seconds, crosses into the junction and opens its gap from the accelerating ego vehicle during approximately 2.8-6.6 seconds, then continues toward the rising onward road during approximately 6.6-8 seconds with forward traffic using the passage to the right of the narrow island, keeping ordinary lane discipline during its junction passage without persistently straddling the divider between adjacent lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: White compact sedan with roof sign directly ahead between the two white lane dividers.\n\nText: The white compact sedan advances toward the crossing directly ahead.\n\nText: The white compact sedan rolls across the crossing and into the open junction, increasing the following gap despite the recording vehicle's acceleration.\n\nText: The white compact sedan continues toward the gently rising onward road.\n\nText: The forward traffic passes to the right of the island, while a separate paved carriageway rises along the left side of the island."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During approximately 0–2.8 seconds, the black SUV curves through the junction's left side from an oblique rightward heading as seen from ego to a more head-on opposing approach. It stays across the median, passes to ego's left and leaves the left image edge by the end of the interval, without entering ego's lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "First frame: Black SUV partly cropped at the left edge on the roadway across the median.\n\nText: A black SUV with illuminated front lamps curves through the left side of the junction, changing from an oblique rightward heading to a more head-on approach on the opposite side of the median. The black SUV passes along the left side of the recording vehicle and disappears beyond the left edge by the end of the interval, without entering the recording vehicle's lane."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During the black SUV's visible opening passage within approximately 0–2.8 seconds, its front lamps are illuminated.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: A black SUV with illuminated front lamps curves through the left side of the junction"
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Right-Lane Traffic and Van Encounter",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_2df18a40617e1c5c840f0b68",
+          "criterion": "Across 0–8 seconds, the off-white bus progresses ahead on the right with the low-roofed white sedan behind it. The sedan advances from beside ego and opens a gap during approximately 0–2.8 seconds, then follows the bus during approximately 2.8–6.6 seconds. In approximately 6.6–8 seconds the bus continues toward the far side on the right, while the sedan remains nearer to ego and right of the compact lead sedan; neither completes a visible turn.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Bus farther ahead in the right lane and white low-roofed sedan close to ego on the right behind it.\n\nText: A large off-white city bus, with a flat rear, a dark rear ventilation grille, circular rear lamps, and a long row of dark side windows, travels ahead in the lane to the right.\n\nText: A white low-roofed sedan with dark windows, narrow red rear light clusters, and a dark lower bumper is initially close beside the recording vehicle on the right, behind the bus. The white low-roofed sedan moves forward and opens a gap from the recording vehicle while remaining to the right of the white compact sedan.\n\nText: The off-white bus continues ahead to the right with the right rear indicator still flashing, and the white low-roofed sedan advances behind the bus.\n\nText: The off-white bus continues toward the far side on the right with the right rear indicator flashing, while the white low-roofed sedan remains nearer and to the right of the compact sedan.\n\nText: No completed turn by the bus, white high-roof van, or low-roofed sedan is visible."
+        },
+        {
+          "id": "CP_7d6cfedcbc6001d14962ea2c",
+          "criterion": "During its visible passage through approximately 0–8 seconds, the off-white bus gives an intermittent right-rear turn indication. During the opening approximately 0–2.8 seconds, its left rear lamp remains red while the right indicator flashes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The bus's right rear indicator flashes intermittently while the left rear lamp remains red.\n\nText: The off-white bus continues ahead to the right with the right rear indicator still flashing, and the white low-roofed sedan advances behind the bus.\n\nText: The off-white bus continues toward the far side on the right with the right rear indicator flashing, while the white low-roofed sedan remains nearer and to the right of the compact sedan."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During approximately 2.8–8 seconds, a white high-roof van enters close on the right and draws alongside ego in the right lane behind the low-roofed sedan without crossing the solid divider. It stays alongside through the middle approach, begins falling back relative to the accelerating ego late in approximately 2.8–6.6 seconds, and its front corner recedes out of the extreme right shortly before the end, without a completed visible turn.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A tall white high-roof van enters close along the right edge, showing a large dark side window, a black mirror, black lower trim, and the front wheel. The white high-roof van draws alongside the recording vehicle in the right lane behind the white low-roofed sedan, without crossing the solid white lane divider. The white high-roof van stays close alongside through the middle of the approach, then begins dropping back relative to the accelerating recording vehicle late in the interval.\n\nText: The accelerating recording vehicle continues drawing ahead of the white high-roof van; the van's front corner drops back toward the extreme right and disappears from view shortly before the end. No completed turn by the bus, white high-roof van, or low-roofed sedan is visible."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Pedestrians at the Median and Far Sidewalk with the Pedestrian Signal",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "During the visible approach through approximately 6.6 seconds, the backpacked pedestrian initially at the raised-median tip beside the crossing stays standing there rather than entering the traffic lanes. Initially facing approaching traffic and holding a small object near chest height, the pedestrian turns side-on toward the crossing over the approach lanes by about 0.5 seconds, then farther away so the backpack faces ego by about 4 seconds, with the hands remaining near the upper torso.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.6
+          },
+          "input_basis": "First frame: Pedestrian in a light top and dark trousers on the pointed median end left of the lead sedan, beside the near crossing.\n\nText: The backpacked pedestrian initially faces back toward the approaching traffic, holding a small object near chest height. By about 0.5 seconds, the backpacked pedestrian turns side-on to face right toward the crossing over the approach lanes. The backpacked pedestrian makes small adjustments of stance but stays on the median tip without stepping into the road.\n\nText: The backpacked pedestrian in the light gray top turns farther away, with the dark backpack facing the recording vehicle by about 4 seconds. The backpacked pedestrian remains standing on the median tip, with hands near the upper torso and no step into the traffic lanes."
+        },
+        {
+          "id": "CP030",
+          "criterion": "From becoming distinguishable during approximately 2.8-6.6 seconds through the final passage to eight seconds, the distant gray-topped pedestrian walks rightward along the far-right sidewalk relative to the low building's windows and fence uprights, rather than merely shifting with ego's view.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The distant pedestrian in the gray top walks rightward along the far sidewalk, passing the building windows and fence uprights as the frontage enlarges during the recording vehicle's approach.\n\nText: The distant pedestrian in the gray top remains visible along the low gray building on the far sidewalk beyond the white low-roofed sedan, continuing to walk rightward along the sidewalk."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During approximately 2.8–8 seconds, the separate pedestrian signal on the right displays an illuminated orange raised hand whenever its face is exposed.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: a separate pedestrian signal on the right shows an orange raised hand.\n\nText: The orange raised-hand pedestrian signal remains illuminated."
+        }
+      ]
+    }
+  ]
+}

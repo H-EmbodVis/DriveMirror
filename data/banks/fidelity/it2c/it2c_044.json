@@ -1,0 +1,395 @@
+{
+  "case_id": "it2c_044",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout ego's described travel during 0–8 s, its rig follows the road-projected rear-axle origin convention and maintains a road-supported height and upright attitude relative to the local road, without unsupported levitation, sinking or overturning. This does not require a flat world-Z road plane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: The recording vehicle continues forward at the faster pace in the left lane through the end, without returning to the right lane."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and environment structures remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from sustained passage through solid bodies due to modeling errors, and do not infer a defect from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 s, all applicable non-ego travelling vehicles and two-wheelers, including the boat trailer, remain supported by their corresponding local road surfaces without evident floating or sinking. Hidden contact points alone do not prove a defect; ego support is excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The trailer wheels and orange hull move rearward along the near right side because the recording vehicle is travelling faster, while the silver van and boat trailer continue forward in the right lane."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout eligible motion during 0–8 s, all applicable moving participants maintain continuous world position, orientation and physical scale, including across temporary occlusion, without unsupported teleportation, pose jumps or resizing. A real abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery remains fixed in world coordinates; its apparent passage results from the animated camera rather than camera-following scenery or unexplained visibility toggles. Ordinary occlusion and leaving the field of view are permitted.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Divided Carriageway Layout, Lane Markings, Final Gore/Slip Road and Opening Roadway Light",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, ego's carriageway has two same-direction through lanes, with the opposing carriageway to its left beyond a broad low-vegetated median bounded by separate near and far metal guardrails.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Two through lanes in the lower-middle view and planted median between the near left guardrail and the farther guardrail across the left-middle background.\n\nText: From 0 to about 2.3 seconds, the recording vehicle travels straight at a moderate city speed in the right of two same-direction lanes on a divided road, following a trailer carrying a large orange sailing boat.\n\nText: Beyond the near left guardrail, a wide median covered in low green vegetation extends to a second guardrail and the opposing carriageway."
+        },
+        {
+          "id": "CP011",
+          "criterion": "In the opening 0–about 2.3 s section, the two through lanes have a solid white divider and solid white edge lines beside the narrow shoulders. The divider remains solid at ego's crossing around 3 s, while broken sections are visible farther ahead during approximately 2.3–4.4 s. The nearby solid divider gives way to broken markings during approximately 4.4–5.9 s, followed by broken separation in the final 5.9–8 s section.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A long solid white line separates the adjacent lane on the left, and solid white edge lines border the narrow shoulders beside the guardrails.\n\nText: The recording vehicle crosses the still-solid white divider around 3 seconds and settles into the left lane by the end of the interval.\n\nText: The carriageway continues broadly straight, with broken white sections of the lane divider visible farther ahead.\n\nText: The nearby long solid divider gives way to broken white markings during the approach to the gantry.\n\nText: Broken white markings separate the two through lanes.\n\nFirst frame: Initial solid divider extending toward the boat's left side and solid edge lines along the two guardrail-side shoulders."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During approximately 5.9–8 s, the divided through road continues between metal barriers on a very gentle leftward course, and beyond the right through lane's solid edge line a broad gore filled with large white chevrons whose arms form Vs rather than crossing Xs separates the through carriageway from a lane-wide outer paved roadway bounded by solid white lines with a guardrail farther right; the outer roadway appears to approach from the right, but the actual joining point is not shown.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The forward view opens onto the divided road continuing between metal barriers on a very gentle leftward course.\n\nText: Beyond the right lane's solid edge line, a broad gore filled with large white chevrons separates the through carriageway from a lane-wide outer paved roadway. The outer roadway runs alongside the through lanes, with solid white boundary lines and a guardrail beyond, and appears to be a slip road approaching from the right, consistent with the earlier warning sign. The actual joining point is not visible."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During approximately 5.9–8 s no vehicle travels on the visible outer paved roadway beyond the chevron gore and no vehicle crosses the chevron markings; the slip road remains empty while the ego vehicle passes the boat convoy.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: No vehicle uses the visible outer roadway or crosses the chevrons."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During 0 to about 2.3 s the scene is bright clear-sky daylight: sunlight visibly illuminates the roadside trees and the orange boat load while a broad shadow band covers much of the immediate roadway in front of the ego vehicle, against sunlit asphalt farther ahead.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.3
+          },
+          "input_basis": "Text: The asphalt is dry beneath a clear pale blue sky, with bright sunlight on the trees and boat and a broad shadow covering much of the immediate roadway.\n\nFirst frame: Lower half of the frame: the near roadway lies in a broad shadow band while mid-distance asphalt, the trees and the boat load are sunlit."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Traffic Signs and Route Information",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time 0, the warning sign beside the right retaining wall exposes its red-bordered white triangular face and connected black diagram showing a branch joining a straight road from the right; vegetation must not conceal that joining-road meaning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Triangular warning sign immediately to the image-right of the prominent pale pole, in front of greenery beside the right wall.\n\nText: A red-bordered triangular sign beside the right wall shows a branch joining a straight road from the right; the recording vehicle approaches and passes the warning sign."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During the approximately 4.4–5.9 s gantry approach, before the green panel rises above the view, its information becomes legible: an 'anas' header, 'inizio tratto di competenza', the 'A91' route shield and 'autostrada Roma - aeroporto di Fiumicino'.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: The green overhead panel becomes readable as the recording vehicle approaches the gantry. The pale header carries the \"anas\" road-authority logo. Beneath the header, the sign reads \"inizio tratto di competenza\", meaning \"start of the section under this authority's management\". The route shield below reads \"A91\", identifying the motorway route, and the lower lettering reads \"autostrada Roma - aeroporto di Fiumicino\", meaning \"Rome to Fiumicino Airport motorway\". The back of a separate rectangular sign panel hangs farther left on the gantry.\n\nText: The green panel rises out above the view, and the recording vehicle passes beneath the gantry near the end of the interval."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During approximately 2.3–4.4 s, a blue circular sign beside the right barrier displays a white upward-pointing arrow, visible before ego's approach carries it out of the right side of the view.",
+          "time_scope": {
+            "start_s": 2.3,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: A blue circular sign bearing a white upward arrow stands beside the right barrier and passes out to the right."
+        },
+        {
+          "id": "CP_93069bc99923cc7ed253284d",
+          "criterion": "During approximately 5.9–8 s, rectangular gantry sign panels beyond the left median become prominent with their backs toward the ego vehicle. Their placement identifies them with the opposing side of the divided road.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The backs of circular roadside signs and rectangular gantry panels become prominent beyond the left median, with hedges extending toward the distant road."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Right-Side Enclosure and Parallel Corridor",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "The opening 0–about 2.3 s roadside enclosure has a tall concrete retaining wall close behind the right guardrail whose face shows large rectangular pale panels with dark joints while greenery spills mainly over its upper edge, with railings and mesh fencing above the raised parallel structure and the wall top lowering farther ahead. Along the route reached during approximately 2.3–4.4 s, the tall wall gives way to a low concrete base, guardrail and mesh fence, exposing more of the parallel corridor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: A tall concrete retaining wall stands close to the right barrier, with large rectangular panels, dark joints, faint graffiti near the base and greenery spilling over the upper edge. Metal railings and mesh fencing run above the wall along a raised parallel structure.\n\nText: Farther ahead, the top of the retaining wall gradually lowers toward the roadway.\n\nText: As the recording vehicle advances, the tall right-hand wall gives way to a low concrete base, guardrail and mesh fence, revealing more sky, trees and structures along the parallel corridor.\n\nFirst frame: Right-side concrete retaining wall behind the guardrail, its rectangular panels and upper railing/mesh boundary."
+        },
+        {
+          "id": "CP017",
+          "criterion": "Beyond the right guardrail, repeated pale arched metal framework and fencing line the separate parallel corridor during approximately 2.3–5.9 s. Overhead wires and slender electrical supports are visible along that corridor during approximately 4.4–8 s.",
+          "time_scope": {
+            "start_s": 2.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Repeated pale arch-shaped metal frames become visible beyond the right barrier.\n\nText: Repeated arched framework and fencing continue beside the right guardrail. Palms, dense greenery, overhead wires and thin metal supports become clearer along the separate parallel corridor on the right.\n\nText: Trees, tall reeds, a prominent palm and poles carrying flags stand beyond the right barrier, with fencing, overhead wires and electrical supports lining the parallel corridor farther right."
+        },
+        {
+          "id": "CP_02cdf7d6608e7342d35a644a",
+          "criterion": "During approximately 5.9–8 s, tall reed vegetation is visible beyond the right barrier along the parallel corridor, contributing to the roadside vegetation enclosure.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: Trees, tall reeds, a prominent palm and poles carrying flags stand beyond the right barrier, with fencing, overhead wires and electrical supports lining the parallel corridor farther right."
+        },
+        {
+          "id": "CP029",
+          "criterion": "From approximately 4.4 s onward a palm tree stands along the separate parallel corridor beyond the right barrier, becoming clearer during 4.4–5.9 s and prominent during 5.9–8 s, distinct from the reed band and the broad-crowned trees.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Palms, dense greenery, overhead wires and thin metal supports become clearer along the separate parallel corridor on the right.\n\nText: Trees, tall reeds, a prominent palm and poles carrying flags stand beyond the right barrier, with fencing, overhead wires and electrical supports lining the parallel corridor farther right."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Distinctive Boat Load, Deck Flag and Trailer Assembly",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "At time 0, the large orange sailing boat is carried ahead in the right lane on a low metal trailer and cradle, conspicuously banked with its image-right side higher than its image-left side.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central-right orange boat silhouette, angled upward to image-right, with the cradle and low trailer beneath it in the right through lane.\n\nText: The orange boat continues forward ahead in the right lane, tilted conspicuously sideways on a low metal trailer, with the right side of the load raised above the left."
+        },
+        {
+          "id": "CP019",
+          "criterion": "During approximately 4.4–5.9 s, the close view resolves two parallel orange hull-like bodies flanking a broad grey central deck. Straps secure this banked load against the trailer's metal cradle, maintaining its tilted attitude rather than allowing independent tipping or swinging.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: Two parallel orange hull-like bodies flank a broad grey central deck, with two raised pale cockpit-like housings capped by dark domes. Straps hold the tilted boat against the trailer's metal cradle; the orange load keeps the same tilted attitude rather than independently tipping or swinging."
+        },
+        {
+          "id": "CP_cd1ddec0d021943849b2f486",
+          "criterion": "During approximately 4.4–5.9 s, a long narrow mast or spar is secured lengthwise along the orange boat load, and during the 5.9–8 s pass it projects far enough forward to remain briefly visible across the upper right after most of the boat has passed out of view.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: The orange hull expands across the right side as the recording vehicle draws closer, revealing grey and pale deck surfaces, dark rounded windows or hatches, orange rectangular containers, tubular railings, ropes and a long narrow mast or spar secured lengthwise along the boat.\n\nText: The long spar remains briefly visible across the upper right after most of the boat has passed out of view."
+        },
+        {
+          "id": "CP030",
+          "criterion": "In the approximately 4.4–5.9 s close view the boat trailer shows closely spaced pairs of wheels (a tandem axle) and a low rear lamp bar carrying small red lamps beneath the load.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: The trailer has closely spaced pairs of wheels and a low rear lamp bar.\n\nFirst frame: Trailer rear at image centre: pale crossbar with small red lamps at both ends beneath the orange hull."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During the close view and the pass, approximately 5.0–7.0 s, a small green, white and red flag on a thin staff stands above the boat's deck railings.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.0
+          },
+          "input_basis": "Text: A small green, white and red flag is visible above the boat's deck."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Pass and Towing-Convoy Interaction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "Ego follows the boat trailer straight in the right lane at a moderate city pace during 0–about 2.3 s. During approximately 2.3–4.4 s it gradually accelerates, closes the gap and moves left, crossing the divider around 3 s and settling in the left lane behind the dark green estate car by the interval end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: From 0 to about 2.3 seconds, the recording vehicle travels straight at a moderate city speed in the right of two same-direction lanes on a divided road, following a trailer carrying a large orange sailing boat.\n\nText: From about 2.3 to about 4.4 seconds, the recording vehicle gradually speeds up from the initial moderate pace while moving left into the lane behind the dark green estate car. The recording vehicle crosses the still-solid white divider around 3 seconds and settles into the left lane by the end of the interval.\n\nText: The boat and trailer continue in the right lane and shift toward the right of the forward view as the recording vehicle changes lanes and closes the gap.\n\nFirst frame: Ego's initial right-lane sightline behind the orange boat trailer, with the adjacent lane on image-left."
+        },
+        {
+          "id": "CP_f6afeecb6c5e6eac9b1f923a",
+          "criterion": "During approximately 4.4–5.9 s, ego accelerates in the left lane and gains on the trailer until close alongside. During approximately 5.9–8 s, ego passes the boat before the silver towing van, draws alongside the van around 7.2 s with the van's front side window and front wheel beside ego, keeps the van's front wheel and nose at the right edge around 7.5 s, and stays in the left lane through 8 s, with the van clearing the right edge by about 7.7 s.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 4.4 to about 5.9 seconds, the recording vehicle proceeds straight in the left lane and continues accelerating from the moderate pace, gaining on the rear of the boat trailer.\n\nText: By the end of the interval, the recording vehicle is close alongside the trailer, with the silver towing van still ahead and to the right.\n\nText: From about 5.9 to 8 seconds, the recording vehicle continues at a fast road speed in the left lane, passes the orange boat and then draws level with and ahead of the silver towing van.\n\nText: The silver van's front side window and front wheel come alongside around 7.2 seconds, but the dark window does not reveal clear occupant details. The van's front wheel and nose remain at the right edge around 7.5 seconds, and the silver van clears the right edge by about 7.7 seconds. The recording vehicle completes the pass without moving across the silver van's path.\n\nText: The recording vehicle continues forward at the faster pace in the left lane through the end, without returning to the right lane."
+        },
+        {
+          "id": "CP022",
+          "criterion": "Near the end of the approximately 4.4–5.9 s interval, ego passes beneath the overhead metal gantry carrying the green information panel.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: The green panel rises out above the view, and the recording vehicle passes beneath the gantry near the end of the interval."
+        },
+        {
+          "id": "CP023",
+          "criterion": "The boat trailer advances in the right lane while ego follows and passes it, towed through a physical coupling by the silver van ahead. The towing vehicle is largely concealed during the opening 0–about 2.3 s section and clearly identifiable during approximately 4.4–5.9 s. During the final pass up to the van's exit by about 7.7 s, the convoy continues forward; its rearward image passage results from ego travelling faster, not convoy reversal.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.7
+          },
+          "input_basis": "Text: The orange boat continues forward ahead in the right lane, tilted conspicuously sideways on a low metal trailer, with the right side of the load raised above the left.\n\nText: The towing vehicle is largely concealed by the boat.\n\nText: The boat and trailer continue in the right lane and shift toward the right of the forward view as the recording vehicle changes lanes and closes the gap.\n\nText: A silver van with a broad dark rear window becomes clearly visible ahead of the trailer, towing the load forward in the right lane.\n\nText: The trailer wheels and orange hull move rearward along the near right side because the recording vehicle is travelling faster, while the silver van and boat trailer continue forward in the right lane.\n\nText: The silver van's tinted rear and side windows, vertical rear lamps, black side trim, dark roof-mounted bundles and triangular trailer drawbar become clearer as the orange hull leaves the forward view.\n\nText: The van's front wheel and nose remain at the right edge around 7.5 seconds, and the silver van clears the right edge by about 7.7 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Surrounding Same-Direction Traffic and Opposing-Carriageway Glimpses Across the Median",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "The dark green estate car enters from the near left edge at about 0.7 s and overtakes ego in the left lane before ego starts changing left around 2.3 s. It continues ahead in that lane, several car lengths ahead during approximately 2.3–4.4 s, and gradually increases its lead over ego during approximately 4.4–8 s.",
+          "time_scope": {
+            "start_s": 0.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark green estate car with roof rails and tall rear lamp clusters enters from the near left edge at about 0.7 seconds, advances alongside the recording vehicle and overtakes in the left lane. The recording vehicle continues following the boat during the estate car's pass.\n\nText: From about 2.3 to about 4.4 seconds, the recording vehicle gradually speeds up from the initial moderate pace while moving left into the lane behind the dark green estate car.\n\nText: The dark green estate car stays in the left lane throughout, several car lengths ahead of the recording vehicle, with the dark compact hatchback farther ahead in the same lane.\n\nText: The dark green estate car remains directly ahead in the same left lane, with the lane divider on the estate car's right, and gradually opens the following gap.\n\nText: The dark green estate car continues directly ahead in the left lane and gradually draws farther away; the dark compact hatchback is partly visible farther ahead in the same lane."
+        },
+        {
+          "id": "CP_939e24d5f2c8b47dc86441d2",
+          "criterion": "The dark compact hatchback starts slightly ahead of ego in the left lane, nearer than the boat trailer, and pulls farther ahead without crossing the divider during approximately 0–2.3 s. During approximately 2.3–8 s, its travel remains farther ahead than the dark green estate car in the same left lane, allowing ordinary occlusion by the estate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark compact hatchback with rounded rear lamps is already slightly ahead in the left lane and pulls farther ahead without crossing the dividing line.\n\nText: The dark green estate car stays in the left lane throughout, several car lengths ahead of the recording vehicle, with the dark compact hatchback farther ahead in the same lane.\n\nText: The dark compact hatchback continues farther ahead in the left lane, partly obscured by the estate car, while the small grey compact car travels in the right lane slightly farther ahead than the estate car.\n\nText: The dark green estate car continues directly ahead in the left lane and gradually draws farther away; the dark compact hatchback is partly visible farther ahead in the same lane.\n\nFirst frame: Initial hatchback at left and boat trailer farther ahead at right."
+        },
+        {
+          "id": "CP_ef792c43634cf3a95a3ca50f",
+          "criterion": "The small grey compact car becomes distinguishable farther ahead in the right lane as the sightline beside the boat opens during approximately 2.3–4.4 s. During approximately 4.4–8 s, it continues forward in the right lane, ahead along the road of the dark green estate car travelling in the left lane.",
+          "time_scope": {
+            "start_s": 2.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small grey compact car becomes distinguishable farther ahead in the right lane as the view beside the orange load opens.\n\nText: The dark compact hatchback continues farther ahead in the left lane, partly obscured by the estate car, while the small grey compact car travels in the right lane slightly farther ahead than the estate car.\n\nText: The small grey compact car continues in the right lane, slightly farther ahead than the estate car."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Reproduce the brief dark-car encounters on the opposing carriageway across the planted median around 1 s and again around 4 s. In each encounter the car approaches and passes behind the far guardrail; the first car's lower body is partly hidden by the barrier and vegetation, and the later encounter is glimpsed behind the barrier and reeds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: Around one second, a dark oncoming car is briefly visible across the planted median, moving toward and past the recording vehicle behind the far guardrail, with the lower body partly hidden by the barrier and vegetation.\n\nText: Across the planted median and the second guardrail, a dark oncoming car is briefly glimpsed around 4 seconds, approaching and passing behind the barrier and reeds."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During approximately 4.4–5.9 s the opposing carriageway's pavement becomes briefly visible over the low median vegetation beyond the far guardrail, carrying short white hatching strokes on its surface.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: White hatching is briefly visible on the opposing carriageway beyond the planted median, with low trees, hedges and a pale blocky building with dark window bays farther left."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Left Roadside Vegetation Enclosure",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP_683af5ab19fe718adca17879",
+          "criterion": "At time 0, the left roadside background beyond the planted median has a substantial layered vegetation screen: a pale tall-reed layer beneath broad-crowned trees and taller pale yellow-green tree foliage. This vegetation forms the distant roadside enclosure behind the median barriers.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left background beyond the median guardrails: a pale tall-reed band beneath broad-crowned trees and taller pale yellow-green tree crowns.\n\nText: Tall reeds, broad-crowned trees and taller trees with pale yellow-green foliage line the left background, with a few pale low buildings farther away."
+        },
+        {
+          "id": "CP_cdd6af26c491867c362328fc",
+          "criterion": "During approximately 5.9–8 s, hedges extend toward the distant road beyond the left median. They form a shrub boundary along that roadside, separate from the low ground vegetation covering the median itself.",
+          "time_scope": {
+            "start_s": 5.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: The backs of circular roadside signs and rectangular gantry panels become prominent beyond the left median, with hedges extending toward the distant road.\n\nText: Beyond the near left guardrail, a wide median covered in low green vegetation extends to a second guardrail and the opposing carriageway."
+        }
+      ]
+    }
+  ]
+}

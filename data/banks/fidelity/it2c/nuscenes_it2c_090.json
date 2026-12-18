@@ -1,0 +1,425 @@
+{
+  "case_id": "nuscenes_it2c_090",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described drive, keep the ego rig's specified rear-axle-centre origin on its corresponding local road surface, with road-consistent attitude and without unsupported floating, sinking or overturning. Do not substitute a fixed world Z=0 requirement for local road support.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle on the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame, and parent the camera to it with exactly the given camera-to-ego transform, so the camera height, pitch and mounting come from the calibration.\n\nText: From 0 to about 3.4 seconds, the recording vehicle travels straight forward at a slow pace through a wet signal-controlled urban junction toward a divided bridge, gently picking up during roughly the first second to an unhurried moderate city pace without stopping.\n\nText: From about 3.4 to about 5.8 seconds, the recording vehicle continues forward at the same unhurried moderate city pace, clears the crossing, and enters the bridge while travelling mostly in the left lane with the broken white divider beneath the recording vehicle's right side.\n\nText: From about 5.8 to 8 seconds, the recording vehicle keeps moving at much the same unhurried moderate city pace but begins steering gently right, drifting across the broken white divider toward the right-hand lane rather than continuing straight within a single lane."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent passage through solids caused by modelling errors. Do not infer penetration from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During each eligible normal-travel phase, every applicable non-ego vehicle and two-wheeler maintains wheel contact with its corresponding local road surface, including slopes, without unsupported floating or sinking. Ego support is assessed only by B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: A white sedan carrying a small upright roof sign proceeds away ahead, nearer the right side of the forward roadway, while a dark grey hatchback with red rear lamps continues ahead-left.\n\nText: The recording vehicle is still moving forward and right across the divider when the recording ends, while the white work pickup, dark grey hatchback, and white roof-sign sedan continue along the bridge ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across applicable movement intervals, participants maintain continuous world position, orientation and physical scale, including through occlusion, without unsupported teleportation, pose jumps or rescaling. A real abrupt manoeuvre is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "World-fixed Scenery",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery, including roads, buildings and fixtures, remains fixed in world coordinates rather than following the camera or toggling without explanation. Ordinary occlusion and leaving the field of view are permitted.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Divided Approach Cross-section at Time Zero",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the approach connects directly to a bridge with two forward lanes and an opposing carriageway on their left. A low rail-topped median separates the carriageways, beginning with a broad yellow end beyond the crossing in ego's forward direction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Forward road corridor, opposing box truck on the left, rail-topped median and partially exposed yellow nose beyond the crossing beside the hatchback.\n\nText: The approach opens onto two forward lanes separated by a broken white line, with opposing traffic to the left of a low central barrier.\n\nText: The central divider begins with a broad yellow end beneath a small white arrow sign, then continues as a low barrier topped with metal rails."
+        },
+        {
+          "id": "CP_i3_ddacf89c88050b2ad0b8",
+          "criterion": "At time zero, the far-left pavement beside the low dark building lies outside the opposing carriageway. A roadside railing separates this pedestrian space from the oncoming traffic surface. Wherever this pavement is exposed between the oncoming box truck and the hatchback, the railing runs continuously along its kerb edge, so no stretch of that pavement opens directly onto the oncoming lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Small pedestrian figures are also visible beside the low dark building on the far-left pavement beyond the opposing carriageway, partly hidden by passing vehicles and railings.\n\nFirst frame: Far-left low building frontage and pavement beyond the oncoming box truck, with the roadside railing visible through the exposed gaps to the truck's right.\n\nFirst frame: In the exposed gap between the oncoming box truck's rear and the dark grey hatchback, a continuous roadside railing (a top rail above a low parapet) spans the whole gap along the far-left pavement edge, with small pedestrian figures standing behind it."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Road Marking Ownership and Guidance",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "At time zero, the longitudinal white crossing bars span the forward approach and terminate at the median alignment. The exposed opposing roadway beside the box truck instead has a transverse white line, not a continuation of those longitudinal zebra bars.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Crossing beneath the forward cars contrasted with the exposed opposing-road strip between the box truck and hatchback, where the white marking runs transversely."
+        },
+        {
+          "id": "CP011",
+          "criterion": "The two forward lanes are separated by a broken white divider during the approach and bridge travel. During about 3.4–5.8 seconds, a continuous white edge line becomes visible beside the right guardrail and continues along that edge during about 5.8–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The approach opens onto two forward lanes separated by a broken white line, with opposing traffic to the left of a low central barrier.\n\nText: From about 3.4 to about 5.8 seconds, the recording vehicle continues forward at the same unhurried moderate city pace, clears the crossing, and enters the bridge while travelling mostly in the left lane with the broken white divider beneath the recording vehicle's right side.\n\nText: The wet road continues straight between parallel barriers, and a continuous white edge line becomes visible along the right guardrail.\n\nText: The bridge remains straight, with the broken divider and continuous right edge line leading toward dark angular bridge supports and a metal cross-braced structure farther ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Approach Work Zones and Road-space Boundaries",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_49ae97e992d23907d2551001",
+          "criterion": "During the initial approach, the separate orange-railed roadway enclosure beyond the crossing occupies nearly the whole right forward lane. Its footprint extends from the right curb toward the broken divider, leaving only a narrow roadway strip beside that divider.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "Text: A separate orange-railed enclosure just beyond the crossing occupies nearly the whole right-hand traffic lane, extending from the curb toward the broken divider. The enclosure surrounds a gravel-filled work patch with a cone inside, leaving only a narrow strip of roadway beside the divider.\n\nFirst frame: Orange roadway enclosure beyond the crossing, extending left from the right curb toward the broken divider, immediately before the postal truck."
+        },
+        {
+          "id": "CP_752bf4ea5c17fe85bc0efc61",
+          "criterion": "During the 0 to about 3.4-second approach, the separate orange-railed roadway enclosure remains beyond the white pedestrian-crossing bars and separated across the crossing from the near-right pavement rails, leaving the pedestrian-crossing bars clear of orange rail barriers rather than bridged or blocked by orange rails running across the crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "Text: Broad white pedestrian-crossing bars span the approach.\n\nText: A gravel strip beside the building is bounded by new kerbing, orange rails on white supports, and orange-and-white cones. A separate orange-railed enclosure just beyond the crossing occupies nearly the whole right-hand traffic lane, extending from the curb toward the broken divider.\n\nFirst frame: Right side of the pedestrian crossing between the near-right kerbed gravel strip/orange rails and the separate orange-railed roadway enclosure beyond the crossing bars."
+        },
+        {
+          "id": "CP_88283025878770063d07fe22",
+          "criterion": "During the visible approach, the black lamp and signal posts occupy roadside or divider space, with their bases clear of the usable traffic passage around the crossing. Their placement preserves a drivable carriageway for the approaching and departing vehicles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "Text: A dark-clothed pedestrian walks behind the orange rails and soon becomes hidden by the broad bases of the black lamp and signal posts.\n\nText: The approach opens onto two forward lanes separated by a broken white line, with opposing traffic to the left of a low central barrier.\n\nFirst frame: Roadway crossing and its adjoining left walkway, central divider nose and right pavement; the visible post bases belong to roadside or divider spaces."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Signal Installations, Controlled Directions and Displayed Aspects",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "At time zero, the overhead mast arm carries three signal heads, with a close pair on the left and one nearer the middle, and the overhead lamp faces are not readable as lit aspects.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Three heads along the upper mast arm, a close pair on the left and one nearer the middle.\n\nText: A dark overhead mast arm carries three signal heads across the top of the opening view, but the overhead lamp faces cannot be read."
+        },
+        {
+          "id": "CP_d39dabc1be8f1ffc27dffade",
+          "criterion": "At time zero, the red head beside the near-right green approach signal faces crossing traffic, sideways to the ego vehicle’s approach. Its controlled direction is distinct from that of the adjacent approach-facing green head.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A sideways-facing head beside the green signal on the right shows a red lamp toward crossing traffic.\n\nFirst frame: Near-right signal pole: the small oblique red lamp above-left of the bright green approach lamp."
+        },
+        {
+          "id": "CP025",
+          "criterion": "From the initial frame through the approach to about 3.4 seconds, the two ego-facing signal heads—one on the near-right pole and one beside the central divider—show green for their source-visible portions.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "Text: The signal heads facing the recording vehicle on the right pole and beside the central divider show green throughout the approach.\n\nFirst frame: Green indications on the median-side head and near-right approach-facing head."
+        },
+        {
+          "id": "CP_i3_5e402a5104a49d21e323",
+          "criterion": "At time zero, besides the three heads on the overhead arm, the tall black pole that carries that mast arm at the near right holds a separate dark signal head, bracketed to the pole partway up, well below the arm.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right edge of the view: the tall black pole that carries the overhead mast arm, standing in front of the stone building's glass frontage, has a dark three-section signal head bracketed to its shaft roughly a quarter of the way down the image, well below the arm and above the grey-umbrella pedestrian to its left.\n\nText: A dark overhead mast arm carries three signal heads across the top of the opening view, but the overhead lamp faces cannot be read."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Roadside Signs: Guidance and Route Information",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_dbf20014e279bfd2b77506de",
+          "criterion": "During the 0 to about 3.4-second approach, the small white arrow sign identifies the entrance to the central divider and directs approaching traffic to pass to the divider's right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "Text: The central divider begins with a broad yellow end beneath a small white arrow sign, then continues as a low barrier topped with metal rails.\n\nFirst frame: The small white keep-right graphic beside the median-side green head at the partly occluded yellow entrance end."
+        },
+        {
+          "id": "CP_72ede3be6de29a73b672c54b",
+          "criterion": "During about 5.8–8 seconds, the work-zone sign assembly is carried by a lamp post along the right bridge edge, with an orange upper sign and a white plate beneath it.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: An orange sign on a right-side lamp post appears to read \"END ROAD WORK\", above a white plate that appears to read \"DOUBLE FINES END\"; the lettering is blurred by distance and moisture."
+        },
+        {
+          "id": "CP036",
+          "criterion": "On the left beyond the central divider, a dark blue oval sign stands during the approach. During about 3.4-5.8 seconds it grows larger beside the left railing and disappears at the left edge around the middle of that interval. Its existence, dark blue oval shape, left-of-divider side and this pass-by behaviour are required; legibility of its lettering is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: Beyond the divider on the left, a dark blue oval sign reads \"WELCOME TO FORT POINT\".\n\nText: The dark blue oval welcome sign becomes larger beside the left railing before disappearing at the left edge around the middle of the interval.\n\nFirst frame: Small dark blue oval sign on the left of the median nose, beyond the central divider."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Bridge Edge Boundaries, Structures and Lamp Posts",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "As the roadway work enclosure falls behind during about 3.4–5.8 seconds, the exposed right bridge edge has a metal roadside guardrail, a narrow walkway outside it and a separate dark outer railing. This layered boundary continues in the final interval.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The orange enclosure expands toward the lower right and falls behind, exposing the right lane beyond the work patch, the bridge curb, and the metal roadside guardrail.\n\nText: A narrow walkway with a dark outer railing follows the right side, beyond which trees, low structures, and the pale horizontally banded building remain visible.\n\nText: The right guardrail borders the narrow walkway and the dark outer railing, with greenery and low pale buildings behind."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During about 5.8–8 seconds, dark angular bridge supports and a metal cross-braced structure stand farther ahead along the straight bridge corridor.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The bridge remains straight, with the broken divider and continuous right edge line leading toward dark angular bridge supports and a metal cross-braced structure farther ahead."
+        },
+        {
+          "id": "CP037",
+          "criterion": "Along the bridge (about 3.4-8 seconds), black lamp posts carrying glowing lanterns repeat along the roadway edges, with a paired-lantern post near the bridge entrance. The lanterns remain lit as the posts pass outward with the ego vehicle's motion.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Black posts carrying warm glowing lanterns repeat along the bridge, with paired lanterns near the entrance.\n\nText: The lit black lamp posts grow larger and pass outward as the recording vehicle advances and changes lateral position.\n\nFirst frame: Double-lantern black post at the median entrance and single-lantern black posts with glowing lanterns along the right side."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Route Through the Junction and Rightward Lane Transition",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_8a6fc5de23ff07fa26a819fa",
+          "criterion": "From the initial approach through about 5.8 seconds, ego travels straight through the junction into the bridge's left lane without stopping or turning. At the crossing and during bridge entry, the broken divider lies beneath ego's right side; the crossing bars pass underneath around the end of the approach, about 3.4 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: From 0 to about 3.4 seconds, the recording vehicle travels straight forward at a slow pace through a wet signal-controlled urban junction toward a divided bridge, gently picking up during roughly the first second to an unhurried moderate city pace without stopping.\n\nText: As the recording vehicle reaches the crossing, the recording vehicle lines up just left of the broken divider, with the divider beneath the recording vehicle's right side rather than travelling wholly in the right lane.\n\nText: By the end of the interval, the crossing bars are passing underneath the recording vehicle, the white work pickup is pulling ahead-left, and the orange enclosure stands close to the recording vehicle's right.\n\nText: From about 3.4 to about 5.8 seconds, the recording vehicle continues forward at the same unhurried moderate city pace, clears the crossing, and enters the bridge while travelling mostly in the left lane with the broken white divider beneath the recording vehicle's right side.\n\nText: The recording vehicle does not stop or turn at the junction."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During about 3.4–5.8 seconds, ego passes between the work pickup overtaking close on its left and the orange enclosure on its right, then passes well left of the parked postal truck with a clear strip of right-lane roadway between ego and that truck.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 5.8
+          },
+          "input_basis": "Text: The recording vehicle passes through the restricted space between the white work pickup overtaking close on the left and the orange enclosure on the right.\n\nText: The recording vehicle passes well to the left of the parked white postal truck, with a clear strip of empty right lane between the recording vehicle and the postal truck."
+        },
+        {
+          "id": "CP_a54ec1dee0726823c175a652",
+          "criterion": "During about 5.8–8 seconds, the ego vehicle continues forward while steering gently right toward the right-hand lane. The broken divider shifts from the ego vehicle's right toward its left during this movement, and forward-rightward travel continues through the ending.",
+          "time_scope": {
+            "start_s": 5.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.8 to 8 seconds, the recording vehicle keeps moving at much the same unhurried moderate city pace but begins steering gently right, drifting across the broken white divider toward the right-hand lane rather than continuing straight within a single lane.\n\nText: The divider shifts from beneath the recording vehicle's right side toward the left as the recording vehicle advances diagonally across the lane boundary.\n\nText: The recording vehicle is still moving forward and right across the divider when the recording ends, while the white work pickup, dark grey hatchback, and white roof-sign sedan continue along the bridge ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Forward Traffic and Curbside Encounter",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "The white extended-cab work pickup with an open bed and small amber roof beacon enters from the lower left during roughly the first second and advances close alongside ego on the left. During about 3.4–5.8 seconds it completes the overtake, then continues ahead-left behind the dark grey hatchback in the left lane through the ending, without crossing the broken divider.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: During the first second, the front of a white extended-cab work pickup enters from the lower left and advances close alongside the recording vehicle. The white work pickup has dark company lettering on the doors, a small amber beacon on the cab roof, and an open cargo bed.\n\nText: The white work pickup completes the overtake and proceeds ahead-left behind the dark grey hatchback, without crossing the broken divider.\n\nText: The white work pickup continues ahead-left in the left lane behind the dark grey hatchback, while the white sedan with the roof sign proceeds farther ahead in the right lane that the recording vehicle is entering.\n\nText: The recording vehicle is still moving forward and right across the divider when the recording ends, while the white work pickup, dark grey hatchback, and white roof-sign sedan continue along the bridge ahead."
+        },
+        {
+          "id": "CP027",
+          "criterion": "The initially rear-facing dark grey hatchback ahead-left and white sedan with a small upright roof sign ahead-right proceed away along their respective forward lanes and continue along the bridge ahead through the ending.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Rear views of the dark hatchback ahead-left and white roof-sign sedan ahead-right near the crossing.\n\nText: A white sedan carrying a small upright roof sign proceeds away ahead, nearer the right side of the forward roadway, while a dark grey hatchback with red rear lamps continues ahead-left.\n\nText: The white work pickup completes the overtake and proceeds ahead-left behind the dark grey hatchback, without crossing the broken divider. The white sedan with the roof sign continues farther ahead on the right.\n\nText: The white work pickup continues ahead-left in the left lane behind the dark grey hatchback, while the white sedan with the roof sign proceeds farther ahead in the right lane that the recording vehicle is entering.\n\nText: The recording vehicle is still moving forward and right across the divider when the recording ends, while the white work pickup, dark grey hatchback, and white roof-sign sedan continue along the bridge ahead."
+        },
+        {
+          "id": "CP028",
+          "criterion": "The tall white postal truck, initially facing forward against the right curb immediately beyond the work enclosure, remains stationary during ego's approach and pass. It leaves the camera's right edge around 5.8 seconds because ego passes it, not because it pulls into traffic.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "First frame: Tall white postal truck showing its rear immediately beyond the orange enclosure at the right curb.\n\nText: A tall white postal delivery truck is parked facing forward against the right curb immediately beyond the enclosure.\n\nText: The postal truck remains fixed beside the curb while the recording vehicle approaches.\n\nText: The postal truck remains stationary throughout the pass.\n\nText: The postal truck grows large and moves toward the right edge because the recording vehicle advances, not because the postal truck pulls into traffic.\n\nText: The recording vehicle maintains forward motion as the front of the parked postal truck nears the extreme right edge.\n\nText: The parked postal truck disappears behind the right edge around the start of the interval, leaving the right lane ahead open."
+        },
+        {
+          "id": "CP038",
+          "criterion": "While its rear faces the camera during the approach (about 0-3.4 seconds), the parked white postal truck's paired upper lamps in the two rear-corner light stacks flash on and off together (a synchronised blink cycle), rather than remaining steadily lit or steadily dark throughout.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "Text: The postal truck has a square rear door, a blue postal emblem, and paired upper lamps in the rear-corner light stacks that flash on and off together.\n\nText: The square rear door and flashing rear-corner lamps give way to a broad white side panel with a blue postal emblem, a red-and-blue horizontal stripe, and a dark front-side window."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Opposing Encounters",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "criterion": "A plain white pickup, distinct from the same-direction work pickup, approaches beyond the central barrier with illuminated headlights during about 3.4–5.8 seconds, then completes its pass and leaves at the left edge during about 5.8–8 seconds.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the low central barrier, a plain white oncoming pickup approaches with illuminated headlights, distinct from the white work pickup travelling ahead-left.\n\nText: The plain white oncoming pickup completes the pass beyond the central barrier and leaves at the left edge."
+        },
+        {
+          "id": "CP033",
+          "criterion": "Around five seconds, an oncoming truck's red cab is visible near the left bridge supports before partial occlusion by the nearer white work pickup. During the last second, it reappears more fully beyond the left barrier, reveals a pale rounded tank and continues approaching ahead-left through the ending.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 5 seconds, the red cab of an oncoming truck is visible near the left bridge supports, before becoming partly hidden by the nearer white work pickup.\n\nText: During the last second, the red-cab truck reappears more fully in the opposing carriageway beyond the left barrier, revealing a pale rounded tank, and continues approaching ahead-left through the end."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During the initial approach, a white box-bodied truck approaches in the opposing carriageway at the left edge of the view and passes out of view early in the interval (within roughly the first 1.5 seconds), before the ego vehicle reaches the pedestrian crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "Text: A white box-bodied truck approaches in the opposing carriageway at the left edge and passes out of view early in the interval.\n\nFirst frame: White box-bodied truck with its cab toward the camera in the opposing carriageway at the left edge."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Pedestrian Routes Near Right and Far-left Walkway Appearance",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "criterion": "During the approach, the dark-clothed pedestrian on the near-right pavement walks behind the orange rails and remains on the pavement side of the works.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "First frame: Dark-clothed pedestrian behind the near-right orange rails near the black posts, separate from the umbrella pedestrian.\n\nText: Two pedestrians occupy separate positions on the right pavement. A dark-clothed pedestrian walks behind the orange rails and soon becomes hidden by the broad bases of the black lamp and signal posts.\n\nText: Neither pedestrian steps toward the carriageway."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During the approach, the separate pedestrian beneath a grey umbrella moves slowly along the pavement beside the near-right building's glass frontage and leaves the view at the right while remaining on that pavement route.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "First frame: Grey-umbrella pedestrian beside the near-right glass frontage, distinct from the pedestrian near the black posts.\n\nText: A pedestrian beneath a grey umbrella remains beside the building's glass frontage, moving slowly along the pavement before passing out of view at the right during the approach. Neither pedestrian steps toward the carriageway."
+        },
+        {
+          "id": "CP041",
+          "criterion": "Pedestrians beneath umbrellas appear on the far-left walkway beyond the opposing carriageway only in the final interval (about 5.8-8 seconds); during the approach (0-3.4 seconds) the figures on that walkway are plain small pedestrians without umbrellas.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Small pedestrian figures are also visible beside the low dark building on the far-left pavement beyond the opposing carriageway, partly hidden by passing vehicles and railings. The distant figures are too small and intermittently obscured to distinguish clothing or individual walking directions.\n\nText: As the oncoming pickup clears the view, several pedestrians can be distinguished along the far-left walkway, including two pedestrians beneath separate dark umbrellas closer to the low building and a pedestrian in blue nearer the diagonal bridge supports.\n\nFirst frame: Far-left walkway beyond the opposing carriageway beside the low dark building, with tiny pedestrian figures and no umbrella canopies."
+        }
+      ]
+    }
+  ]
+}

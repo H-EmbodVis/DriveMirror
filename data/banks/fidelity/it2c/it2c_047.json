@@ -1,0 +1,411 @@
+{
+  "case_id": "it2c_047",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During ego travel over 0–8 s, the ego rig maintains its calibration-defined road-relative origin and supported attitude, without unsupported floating, sinking or overturning. The local road need not lie at world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 4.2 seconds, the recording vehicle creeps straight ahead at roughly walking pace along the right-hand side of a narrow two-way street, gradually approaching a dark compact hatchback in the traffic ahead.\n\nText: From about 4.2 to about 6.7 seconds, the recording vehicle continues straight at a crawl behind the dark lead hatchback while the white marked passenger car approaches and passes along the opposing side.\n\nText: From about 6.7 to 8 seconds, the recording vehicle keeps creeping straight along the same right-hand path as the white-cab box truck reaches the foreground and passes close on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Physical Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and structures are free of obvious unintended solid-body interpenetration with one another or the environment, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish any source-supported collision event from a modeling error involving persistent passage through solid bodies. Harmless mesh overlap, hidden contact or insufficient evidence does not establish a violation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 s, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including any slopes, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The white panel van grows steadily larger, passes between the left pavement and the recording vehicle, and continues straight past the recording vehicle's left side.\n\nText: From about 4.2 to about 6.7 seconds, the recording vehicle continues straight at a crawl behind the dark lead hatchback while the white marked passenger car approaches and passes along the opposing side.\n\nText: From about 6.7 to 8 seconds, the recording vehicle keeps creeping straight along the same right-hand path as the white-cab box truck reaches the foreground and passes close on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable motion phases within 0–8 s, the ego rig and moving participants maintain continuous world position, heading and physical scale, including across ordinary occlusion, without unsupported teleportation, pose jumps or sudden resizing. A real abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed scenery and parked participants remain fixed in world coordinates; their apparent movement and visibility changes follow camera motion and physical occlusion, rather than camera-following drift or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing.\n\nText: The grey hatchback's apparent movement toward the right edge results from the recording vehicle passing the parked car."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Two-Way Street Corridor, Markings and Travelled Road Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, a straight, narrow two-way street provides the ego-direction corridor on the right and the opposing corridor on the left, between the left pavement and a right kerbside snowy parking strip outside the travelled roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Street between the snowy left pavement and the right parked row; opposing van lies left of the rear-facing lead vehicle, with the right kerb and snowy parking margin outside the wet travel corridor.\n\nText: From 0 to about 4.2 seconds, the recording vehicle creeps straight ahead at roughly walking pace along the right-hand side of a narrow two-way street, gradually approaching a dark compact hatchback in the traffic ahead."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time 0, parallel longitudinal tyre tracks cut through thin snow on the wet, partly slushy roadway, leaving visible snow outside the wheel tracks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground roadway above the hood, particularly the left travelled half, where darker longitudinal wheel tracks run through remaining thin snow.\n\nText: Snow coats the pavements, the roadside vegetation, and the parked cars, while the travelled road surface is wet and partly slushy. Parallel tyre tracks cut through the thin snow on the roadway."
+        },
+        {
+          "id": "CP026",
+          "criterion": "At time 0, no clearly painted centre divider line is distinguishable on the snow-dusted wet travelled roadway; the two-way separation reads only from traffic positions, snow and glare, so no longitudinal centre marking may appear.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The straight street carries a stream of traffic in each direction, but a clear painted centre divider cannot be distinguished through the snow and glare.\n\nFirst frame: Whole travelled roadway between the snowy left pavement and the right parking strip at t=0; no longitudinal centre marking is visible on the snow-dusted wet surface."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Throughout 0-8 s, the wet travelled roadway carries long red reflections stretching back from the lead and queue rear lamps, beside white streak reflections from oncoming headlights.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Long red reflections extend back from the traffic ahead, beside white reflections from approaching headlights.\n\nFirst frame: Roadway centre at t=0: a red streak under the lead/queue rear lamps and white streaks under the oncoming headlights."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Left Masonry Wall, Gate, Wall Opening and Background Building",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time 0, a pale masonry wall with capped pillars and a dark metal gate in its nearest opening borders the narrow snowy left pavement; bare snow-coated branches rise behind the wall against darker trees.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left foreground gate and pale wall along the pavement, with capped pillars and an exposed snow-coated branching layer above the wall in front of darker trees.\n\nText: A pale masonry wall with recessed rectangular panels and square capped pillars borders the narrow snow-covered pavement on the left. A dark metal gate occupies the nearest opening in the wall.\n\nText: Bare snow-coated branches and darker trees rise behind the wall, partly concealing a peaked roof with small chimney-like projections."
+        },
+        {
+          "id": "CP_b6c7d3f6fc3c0f412b17002e",
+          "criterion": "At time 0, the building beyond the left masonry wall keeps the low, pale background form visible in the source, preserving the background enclosure along that side of the street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Beyond the wall, a low pale building with a horizontal band of upper windows is visible through the glare.\n\nFirst frame: Low pale building beyond the left wall, with its horizontal upper-window band visible above the approaching headlights."
+        },
+        {
+          "id": "CP036",
+          "criterion": "The left masonry wall line shows a darker opening, a recessed gap between capped pillars, at the stretch where the portable metal barriers stand, rather than a continuously closed wall behind them, while that stretch is visible during 0-about 5 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: Farther ahead, a pair of portable metal barriers stand along the same pavement near a darker opening; a small circular sign near the farther barrier has no clearly readable face.\n\nFirst frame: Wall stretch behind the portable barriers on the left pavement; recessed darker gap between capped pillars, glare-limited at night."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Left Pavement Street Furniture, Signs and Off-Road Barriers",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "criterion": "At time 0, a round roadside sign on a thin post stands beside the snow-covered left pavement in front of the masonry wall, turned so that its plain back, without a readable face, is presented toward the recording vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A tall slender greenish streetlamp and the back of a round roadside sign stand beside the pavement.\n\nFirst frame: Round disc on a thin post rooted in the left pavement in front of the wall, seen from behind."
+        },
+        {
+          "id": "CP029",
+          "criterion": "At time 0, a tall slender lit streetlamp with a greenish pole and glowing head stands on the left pavement in front of the masonry wall, and as the recording vehicle creeps forward to about 6.7 s this nearest lamp slides rearward out of the upper-left view while smaller lamp lights remain farther down the street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: A tall slender greenish streetlamp and the back of a round roadside sign stand beside the pavement.\n\nText: The nearest tall streetlamp has moved out toward the upper-left edge, while smaller lamps remain visible farther down the street.\n\nFirst frame: Tall greenish lamp pole on the left pavement with a glowing head and halo; two smaller lamp glows farther down the street."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During 0–about 6.7 s, two portable metal barriers stand beside the left pavement near a darker opening, outside the travelled roadway rather than blocking it; passing vehicles may temporarily obscure them.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: Farther ahead, a pair of portable metal barriers stand along the same pavement near a darker opening; a small circular sign near the farther barrier has no clearly readable face.\n\nText: The marked hatchback and the approaching truck successively hide portions of the left pavement, metal barriers, and pale building beyond the wall.\n\nText: The barriers remain beside the pavement rather than obstructing the travelled road."
+        },
+        {
+          "id": "CP035",
+          "criterion": "A small circular sign with no readable face stands on a thin post beside the snow-covered left pavement next to the farther of the two portable metal barriers, and remains in place while that pavement stretch stays visible during 0-about 5 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: Farther ahead, a pair of portable metal barriers stand along the same pavement near a darker opening; a small circular sign near the farther barrier has no clearly readable face.\n\nFirst frame: Small circular disc on a thin post rooted beside the left pavement next to the farther portable barrier, face unreadable."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Right Kerbside Parking Strip: Parked Row, Snow Cover and Bay Strokes",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time 0, the right snowy kerbside strip contains a parked row ordered forward as a grey hatchback then a dark red hatchback, outside the travelled corridor and immediately in front of a hedge beneath an overhanging snow-laden leafy canopy, both facing the ego's forward street direction; a further dark car beyond the red hatchback is text-stated and is assessed only where distinguishable in the evaluated frames.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right parked row: nearest grey hatchback rear, dark red hatchback rear farther forward and darker car beyond; hedge directly behind the row and large snow-laden canopy overhead.\n\nText: On the right, a dense hedge and a large leafy tree laden with snow overhang the parking margin. A small grey hatchback is parked on the snowy strip beside the right kerb, facing the same direction as the recording vehicle.\n\nText: Farther along the same edge, a dark red hatchback with patchy snow on the rear glass is parked ahead of the grey hatchback, and a dark car stands beyond the red hatchback beneath the hedge."
+        },
+        {
+          "id": "CP030",
+          "criterion": "At time 0, the parked grey hatchback on the right kerbside strip carries thick snow on its roof and rear window while its lower body, rear wiper area and tall red lamp housings remain visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Thick snow covers the roof and rear window, leaving the dark rear wiper, lower body, and tall red lamp housings visible.\n\nFirst frame: Rear three-quarter of the snow-capped grey hatchback on the right parking strip."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 4.2-6.7 s, short white parking-space strokes become visible among snow and tyre marks on the right parking strip in the gap between the grey and dark red parked hatchbacks, lying across the kerbside parallel-parking strip consistent with the hatchbacks' longitudinal alignment; partly snow-concealed strokes do not establish further bay limits.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: Short white parking-space strokes become visible among the snow and tyre marks between the grey hatchback and the parked dark red hatchback.\n\nFirst frame: Right kerbside parking strip and longitudinally aligned parked hatchbacks in front of the hedge."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Recording Vehicle Crawl, Lead-Queue Holding and Grey-Hatchback Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Throughout 0-8 s, ego creeps straight along the right-hand path behind the dark compact lead hatchback, between opposing traffic on the left and parked cars on the right, initially at roughly walking pace during 0-about 4.2 s and crawling through the end; the taller blue van farther ahead in the queue is text-stated and assessed only where identifiable in the evaluated frames.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Rear-facing dark hatchback in the travel corridor directly ahead, with the taller blue van farther forward and the right parked row alongside.\n\nText: From 0 to about 4.2 seconds, the recording vehicle creeps straight ahead at roughly walking pace along the right-hand side of a narrow two-way street, gradually approaching a dark compact hatchback in the traffic ahead.\n\nText: The recording vehicle stays between the opposing traffic on the left and the parked cars on the right, without a visible stop or turn.\n\nText: A taller blue van with pale graphics on the rear doors remains farther ahead near the right side of the line of traffic.\n\nText: From about 4.2 to about 6.7 seconds, the recording vehicle continues straight at a crawl behind the dark lead hatchback while the white marked passenger car approaches and passes along the opposing side.\n\nText: The dark lead hatchback and taller blue van stay ahead in the closely spaced traffic, and the dark lead hatchback's red lamps continue reflecting along the wet roadway.\n\nText: From about 6.7 to 8 seconds, the recording vehicle keeps creeping straight along the same right-hand path as the white-cab box truck reaches the foreground and passes close on the left.\n\nText: Red brake-light reflections from the dark lead hatchback remain stretched across the wet slush ahead of the recording vehicle, with the taller blue van and more red rear lights farther along the same road.\n\nText: The recording vehicle finishes still advancing at a crawl, with no completed turn or visible full stop, while the red box truck remains partly alongside on the left."
+        },
+        {
+          "id": "CP018",
+          "criterion": "The ego vehicle closes on the stationary grey hatchback on the right during 0-about 6.7 s, then draws alongside and gradually passes it during about 6.7-8 s, with the parked car staying on the kerb-separated snowy strip outside the travelled roadway and sliding toward the right edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle keeps crawling toward the parked grey hatchback while the dark lead hatchback remains directly ahead with brake lights glowing.\n\nText: The recording vehicle draws closer to the stationary grey hatchback, bringing the snow-covered rear and the clearer side-window area into the right foreground.\n\nText: The recording vehicle draws alongside the parked grey hatchback, leaving only part of the snow-edged side and a wheel at the extreme right as the grey hatchback is gradually passed."
+        },
+        {
+          "id": "CP037",
+          "criterion": "Throughout 0-8 s the dark lead hatchback stays directly ahead in the ego-direction queue, holding its lane between the opposing stream and the parked row with no lane change, turn or sudden gap change while the ego vehicle creeps toward it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 4.2 seconds, the recording vehicle creeps straight ahead at roughly walking pace along the right-hand side of a narrow two-way street, gradually approaching a dark compact hatchback in the traffic ahead.\n\nText: The recording vehicle keeps crawling toward the parked grey hatchback while the dark lead hatchback remains directly ahead with brake lights glowing.\n\nFirst frame: Dark lead hatchback directly ahead in the ego-direction queue, between the opposing stream on the left and the parked row on the right."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Ordered Oncoming Encounters and Vehicle Identification",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "During 0-about 4.2 s, the compact white panel van initially ahead-left of the dark lead hatchback approaches along the opposing side on the travelled roadway right of the left kerb, passes straight between the left pavement and ego without mounting the kerb or the snow-covered pavement, leaves the lower-left view front first then side and rear, and clears the left edge by about 4.2 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.2
+          },
+          "input_basis": "First frame: Front-facing white panel van in the opposing corridor ahead-left of the rear-facing dark lead hatchback.\n\nText: A compact white panel van approaches along the opposite half of the street, initially ahead-left of the dark lead hatchback. The white panel van grows steadily larger, passes between the left pavement and the recording vehicle, and continues straight past the recording vehicle's left side.\n\nText: The front passes out of the lower-left view first, followed by the side panel and rear near the end of the interval.\n\nText: The white panel van has cleared the left edge.\n\nFirst frame: Left kerb separating the snow-covered left pavement from the wet travelled roadway on which the opposing white panel van approaches."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During its 0-about 4.2 s approach and close pass, the compact white panel van shows blue curved stripes on its rear side panel and a dark side rubbing strip below the side windows.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.2
+          },
+          "input_basis": "Text: The white panel van has a black lower bumper, dark cab windows, a dark side rubbing strip, and blue curved stripes on the rear side panel."
+        },
+        {
+          "id": "CP021",
+          "criterion": "After the panel van clears around 4.2 s, the white marked low hatchback, identified by its yellow-orange lower front, diagonal yellow-orange side stripe and blue medical-style door star, approaches and passes on the travelled roadway of the opposing left side, right of the left kerb, during about 4.2-6.7 s, leaving the lower-left view front before rear near the interval's end.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: From about 4.2 to about 6.7 seconds, the recording vehicle continues straight at a crawl behind the dark lead hatchback while the white marked passenger car approaches and passes along the opposing side. The white panel van has cleared the left edge.\n\nText: The white marked passenger car is a low hatchback with a yellow-orange lower front, a diagonal yellow-orange side stripe, and a large blue medical-style star on the front door.\n\nText: As the marked hatchback draws alongside, the door emblem and dark side windows become clear; the front then disappears at the lower-left edge, followed by the rear near the end of the interval.\n\nText: Headlights from following oncoming vehicles remain visible behind the van, and a white passenger car with a yellow-orange lower front becomes distinguishable as the van clears."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During about 6.7–8 s, a pale-fronted oncoming passenger car follows behind the passing red-box truck and remains ahead-left, not yet reaching ego by the end.",
+          "time_scope": {
+            "start_s": 6.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the truck passes, a pale-fronted oncoming car becomes clearer behind the truck, with bright headlights and further approaching lights deeper along the street. Glare still obscures the following car's finer body details. The following car remains ahead-left and has not reached the recording vehicle by the end."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "White-Cab Red-Box Truck Close Pass",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "The white-cab truck with a tall red cargo box and raised white housing above the cab follows the marked hatchback and approaches ahead-left during about 4.2-6.7 s, then passes close on the opposing left side within the opposing travelled corridor right of the left kerb during about 6.7-8 s, without an apparent swerve. Its cab moves partly beyond the lower-left edge, while the truck remains partly alongside at the end.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white-cab box truck follows the marked hatchback, growing larger ahead-left with a high white housing above the cab, a dark lower bumper, a red cargo box, and bright upper marker lights.\n\nText: From about 6.7 to 8 seconds, the recording vehicle keeps creeping straight along the same right-hand path as the white-cab box truck reaches the foreground and passes close on the left.\n\nText: The tall red cargo box carries the large white name \"houra.fr\", a smaller slogan whose complete wording is unclear, and advertising graphics of a filled shopping bag, a phone, and a location-pin symbol.\n\nText: The cab passes toward and partly beyond the lower-left edge, while the broad red box fills much of the left foreground and temporarily blocks the wall and pavement.\n\nText: The truck continues in the opposing direction without an apparent swerve, while the recording vehicle holds the narrow remaining passage to the right.\n\nText: The recording vehicle finishes still advancing at a crawl, with no completed turn or visible full stop, while the red box truck remains partly alongside on the left."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 6.7–8 s, the passing truck's broad red box occupies much of the left foreground and temporarily obscures the wall and pavement, while the low pale building and snowy left roadside reappear through the space behind the truck.",
+          "time_scope": {
+            "start_s": 6.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The cab passes toward and partly beyond the lower-left edge, while the broad red box fills much of the left foreground and temporarily blocks the wall and pavement.\n\nText: The low pale building and snowy left roadside reappear through the space behind the truck."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During the close pass at about 6.7-8 s, the tall red cargo box carries the large white name \"houra.fr\" with advertising graphics of a filled shopping bag, a phone and a location-pin symbol, and the white cab front bears the \"IVECO\" lettering where its front is readable.",
+          "time_scope": {
+            "start_s": 6.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white cab front bears the lettering \"IVECO\"."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During the truck's close pass at about 6.7-8 s, a dark seated driver silhouette is briefly discernible through the cab's near-side window; fine clothing, facial detail and independent gestures are not required.",
+          "time_scope": {
+            "start_s": 6.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark seated driver silhouette is briefly visible through the cab's side window, without clear clothing or body movements."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Night Lamp States of the Lead Queue and Passing Vehicles",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Throughout 0–8 s, the dark lead hatchback displays illuminated red rear lamps when visible; its distinct high central brake light is also illuminated during 0–about 4.2 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark lead hatchback has bright red rear lamps and a glowing high central brake light.\n\nText: The recording vehicle keeps crawling toward the parked grey hatchback while the dark lead hatchback remains directly ahead with brake lights glowing.\n\nText: The dark lead hatchback and taller blue van stay ahead in the closely spaced traffic, and the dark lead hatchback's red lamps continue reflecting along the wet roadway.\n\nText: Red brake-light reflections from the dark lead hatchback remain stretched across the wet slush ahead of the recording vehicle, with the taller blue van and more red rear lights farther along the same road."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During the marked hatchback's approach and pass within about 4.2–6.7 s, its front headlights are illuminated while the front is visible.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: From about 4.2 to about 6.7 seconds, the recording vehicle continues straight at a crawl behind the dark lead hatchback while the white marked passenger car approaches and passes along the opposing side.\n\nText: Bright headlights cast white reflections along the slushy left wheel tracks."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The white-cab red-box truck displays illuminated upper marker lights during about 4.2–6.7 s, and illuminated headlights and upper white marker lamps during about 6.7–8 s while the corresponding surfaces are visible.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white-cab box truck follows the marked hatchback, growing larger ahead-left with a high white housing above the cab, a dark lower bumper, a red cargo box, and bright upper marker lights.\n\nText: The truck's headlights and upper white marker lamps flare through the moisture, and red reflections run along the box side."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 4.2-6.7 s, the white marked hatchback shows no flashing or rotating warning lights at any point of its approach and pass; only steady headlights are lit.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: No flashing warning lights are discernible on the marked hatchback."
+        },
+        {
+          "id": "CP_i3_df8365680fec851ce21a",
+          "criterion": "At time 0, the taller van queued beyond and ahead-right of the dark lead hatchback displays its own illuminated red lamp high on its upper rear, separate from and higher than the lead hatchback's lamps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Queue just right of image centre, beyond the rear-facing dark lead hatchback: the taller blue van ahead-right of the lead carries a small bright red lamp at the top of its rear (about x 716-723, y 463-467), higher than the lead's high brake light (about y 486), with red tail-lamp glows at its lower corners.\n\nText: A taller blue van with pale graphics on the rear doors remains farther ahead near the right side of the line of traffic.\n\nText: Additional vehicle roofs and red rear lights overlap in the distance, preventing a reliable count of the farther traffic."
+        }
+      ]
+    }
+  ]
+}

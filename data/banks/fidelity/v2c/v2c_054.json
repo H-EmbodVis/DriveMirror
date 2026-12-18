@@ -1,0 +1,507 @@
+{
+  "case_id": "v2c_054",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the building facades and dry street have diffuse overcast daytime illumination, with a pale cloud-covered sky above the rooftops and no nighttime darkness, falling precipitation, or harsh direct-sunlight shadows.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s-7.958333s, the camera matches the scene-bound 1280x720 f-theta calibration, including its forward and backward polynomials, principal point (637.7878823333333, 505.55065933333333), and supplied camera_to_ego matrix, or a uniformly scaled image equivalent. The mounting translation is approximately [2.129424, -0.033400, 1.600785] metres relative to the rear-axle ground projection. Apply the supplied Blender-camera matrix convention and the documented optical and ego axes consistently.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s-7.958333s, the recording vehicle maintains consistent road-supported height and stable roll and pitch aligned with the local street surface, without visible levitation, pavement sinking, or anomalous tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Level Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s-7.958333s, moving and parked vehicles and roadside structures avoid unintended solid-body interpenetration with one another and with walls, buildings, curbs, and posts, permitting normal tire-to-ground support contact.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "External Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "External vehicles remain supported on their local surfaces without floating or tire sinking: entrance-corner vehicles during 0.0s-2.85s, the oncoming hatchback during 0.5s-5.75s, the five-car mid-block row during 2.5s-7.75s, the distant utility vehicle/platform during 3.0s-7.958333s, and the four clearly visible downstream parked cars during 5.0s-7.958333s. Support follows the downstream descending grade and does not bury parked-car tires in raised sidewalk or curb geometry.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel-System Integrity",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During 0.0s-5.75s, the oncoming hatchback's front and rear wheels remain properly mounted within their wheel wells, with stable hub and axle alignment, and rotate forward about their axles consistently with chassis travel rather than sliding with frozen rims, detaching, drifting, or wobbling off-axis. During 3.0s-7.958333s, the distant utility vehicle/platform's wheel rotation is consistent with its chassis motion: still when stationary and rolling rather than rotationally locked if it translates.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Vehicle Trajectory and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Ego maintains continuous world-space position and orientation during 0.0s-7.958333s without teleportation or pose snaps. The oncoming hatchback maintains a continuous trajectory, travel-aligned orientation, and constant physical 3D scale during 0.0s-5.75s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Anchoring",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "During 0.0s-7.958333s, the road, curbs, buildings, masonry gateway wall, roadside signs, overhanging lamps, refuse containers, and planters remain fixed in world coordinates, with normal perspective parallax and no camera-following drift or unexplained appearance and disappearance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Street Topology and Access Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "The main street is one connected narrow, undivided, at-grade carriageway. During 0.0s-2.0s, continuous asphalt connects through ego’s right-curving entry without a raised curb or sidewalk blocking the visible mouth. During 0.5s-7.958333s, opposing traffic shares the corridor without a raised median, traffic island, physical lane barrier or grade separation. During 3.0s-7.958333s, a central passage remains between the left frontage and the occupied right road edge and continues toward the distant tree-lined area, with no barrier across its exposed surface. The layout of road branches beyond that visible corridor is unresolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "During 1.5s-3.6s, the recessed right-hand gate has a paved entrance setback beside the raised shop apron. In the exposed views around 2.8s-3.5s, this paving reaches the street beside the separate raised stone-curb corner carrying the light-colored railing and banner pole, rather than being replaced by an unbroken raised sidewalk slab across the exposed setback. Refuse containers and the railing partly obscure the gate threshold.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road and Parking-Bay Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s-7.958333s, the exposed central asphalt travelway remains unmarked, without longitudinal centerlines, lane-dividing stripes, stop lines, crosswalks, or lane arrows.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During 5.75s-7.75s, the right-curb asphalt around the fifth, light-colored compact hatchback in the cream shop block's parked row (counting from the near-end silver hatchback) carries a three-sided yellow parking-bay outline: the near transverse divider between the fourth and fifth cars, the outer longitudinal line, and the far-end transverse line. These sides are exposed successively as ego passes; portions hidden by the parked cars need not be simultaneously visible.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Unsignalized Street Controls",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s-7.958333s, the exposed roadway and roadside corridor contain no traffic signal poles or traffic light heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Roadside Sign Assemblies",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S4",
+          "criterion": "During 1.5s-3.0s, a small white rectangular sign bearing a blue circular emblem is mounted on the recessed right-hand private gate or fence behind the entrance-corner dark SUV. Its marked face points outward toward the street and is seen obliquely when not occluded by the SUV.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S4",
+          "criterion": "During 2.0s-4.5s, a vertical rectangular sign panel on a slender post stands at the right curb beside the silver hatchback's front bumper, presenting its blank rear face toward the approaching camera.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "During 4.5s-7.958333s, a no-parking sign assembly stands just beyond the light-colored hatchback, against the pale end wall adjoining the dark-gray two-story frontage at its junction with the cream apartment/shop block. It has a blue circular emblem with a red border and diagonal slash. During 6.0s-7.958333s, its symbol-bearing face is presented toward ego's approach and a white rectangular supplementary area is visible directly below the emblem; during 6.5s-7.958333s, a vertical support post is visible below the board where unobscured. In the clearer late views around 7.25s-7.666667s, two small blue square markings are visible side by side within the white supplementary area.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "During 6.5s-7.958333s, a dark rectangular signboard mounted on a vertical post rises above the distant right-hand ivy-covered stone or brick wall behind the downstream parked vehicles.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Street-Enclosing Architecture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "During 0.0s-4.0s, the left entry frontage forms a continuous adjoining row of the white tobacco shop, two-story ochre house, and three-story teal building. During 0.0s-4.5s, the ochre and teal buildings have projecting upper-floor balconies over the left street edge, including the ochre second-floor balcony and the teal building's long continuous balconies.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "During 3.0s-7.958333s, the left boundary beyond the teal building steps down to a lower masonry wall topped with railings and then rises to the taller weathered multi-story building. During 3.5s-6.75s, that lower wall contains a recessed arched courtyard gateway.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S5",
+          "criterion": "During 5.0s-7.958333s, adjoining multi-story houses continue along the left side beyond the tall weathered building toward the far corridor, including yellow, pink, and pale facades.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "During 0.75s-7.25s, a multi-story cream apartment/shop building with ground-floor shopfronts and stacked projecting upper balconies borders the right side behind the main five-car parking row.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "During 4.5s-7.958333s, immediately beyond the cream apartment building, a dark-gray two-story building with white-framed ground-floor doors and a projecting upper balcony borders the right-hand unparked frontage.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Edges and Streetscape Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "During 0.5s-7.958333s, the left-side street-lighting sequence includes at least three distinguishable wall-mounted, curved-arm overhanging lamps with shallow shades: one at the ochre/teal junction, one at the far end of the teal facade, and one on the weathered building's mid-level street face. Preserve these mounting locations as the respective facades come into view. The far-teal lamp remains attached to the teal facade even when its shade is projected against the weathered building in the image; the three lamps need not be simultaneously visible.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "During 0.0s-7.958333s, exposed asphalt runs close to the left tobacco shop, ochre house, teal building, gateway wall and weathered building. Narrow pale base or threshold strips and local corner projections occur along this edge, rather than a broad raised sidewalk. On the right, a narrow raised shop apron with steps and a curb runs beside the cream apartment/shop block, visible particularly during 3.0s-6.5s. In the late views around 7.0s-7.958333s, this raised frontage ends at the transition beyond the yellow bay to the dark-gray house, where asphalt meets a narrow doorstep strip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "During 1.5s-4.5s, green refuse containers and a red litter basket stand in front of the recessed right-hand private gate between the corner SUV and the silver hatchback.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "During 1.5s-3.6s, the recessed right-hand gated frontage has vertical metal fencing above a low masonry or concrete base, with a corner pier at the cream shop-apron junction. A tall pole carrying a vertical commercial banner stands at this corner, beside the separate light-colored railing.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.6
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "During 1.5s-4.5s, a low rectangular planter occupies the shop apron beside the silver hatchback and blank-backed signpost. During 2.5s-4.5s, a short dark rectangular metal step railing is placed transversely behind this planter on the raised apron, with open shopfront steps rather than a long white two-bar tubular guardrail extending longitudinally along the street edge behind the car.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "During 6.8s-7.958333s, two dark metal plant stands holding potted shrubs stand beside the white-framed ground-floor doorways along the dark-gray building's threshold.",
+          "time_scope": {
+            "start_s": 6.8,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "During 4.0s-7.958333s, an ivy- or foliage-covered stone or brick wall borders the distant right side behind the downstream parked vehicles.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "During 4.0s-7.958333s, tall garden trees, including broad umbrella-pine crowns, rise behind and frame the far end of the visible street.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Parked Vehicle Inventory and Configuration",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S6",
+          "criterion": "During 0.0s-1.38s, the first dark compact is parked nearer to ego than the black SUV at the right entrance corner. It appears as a heavily cropped front portion at the extreme lower-right image edge, including portions of its bonnet and windshield in the early views. It remains partly visible in the sampled views at approximately 1.0s and 1.17s and recedes toward the right image boundary near the end of this interval as ego turns into the street, before ego passes the SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.38
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S6",
+          "criterion": "The exposed left road margin remains free of parked passenger vehicles: along the tobacco shop, ochre and teal frontages through the weathered building during 0.0s-7.0s, and along the visible downstream houses during 5.0s-7.958333s. The moving oncoming hatchback passing this side is not a parked vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S6",
+          "criterion": "During the entrance views from 0.0s to about 2.75s, a dark Range Rover-style SUV is parked along the right road edge by the recessed gate, farther along than the foreground compact cropped at the lower-right image edge. Its grille, headlights, bonnet and windshield face ego’s approach, clearly visible around 1.0s-2.0s. Across the entrance sequence it stays fixed relative to the gate and railing as ego passes; it is distinct from the moving hatchback approaching along the left side of the street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S6",
+          "criterion": "As ego passes during approximately 2.0s-7.75s, exactly five parked passenger cars are revealed in a single longitudinal row along the right asphalt edge, street-side of the raised cream shop apron: silver hatchback facing ego with its nose slightly angled outward; dark-red compact with roof bars presenting its rear; black hatchback facing ego; red compact hatchback with a dark roof facing ego; then a light-colored tall compact hatchback facing ego. The fifth car is at the yellow bay near the end of the cream block. Across successive visible views, each car keeps its position relative to the adjacent curb and frontage; image movement comes from ego passing the row. The cars need not all be unobstructed in one frame.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.75
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S6",
+          "criterion": "During the downstream views from about 5.0s to 7.958333s, at least four parked passenger vehicles form a separate single-file group along the right asphalt edge beyond the dark-gray house, in front of the foliage-covered masonry wall. In the clearer late views from 7.0s to 7.958333s, an unparked longitudinal interval at the dark-gray doorways is visible separating this group from the five-car cream-block row. In the clearer 7.0s-7.958333s views, the near-to-far order is a dark-gray compact facing ego, a dark SUV/crossover facing ego, a silver compact showing its rear, then a darker compact/MPV whose heading is unresolved. Successive views preserve their registration with the frontage and wall, rather than showing them joining traffic.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Distant Utility Vehicle/Platform with a Pale Upright Element",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S1",
+          "criterion": "During 3.0s-7.958333s, a distant light-colored utility vehicle/platform-like assembly lies in the far street corridor near the end of the right-side wall and parked row. It has a low horizontal base beneath a tall narrow pale upright element; in late views around 7.5s and clip end, a low portion extends image-left of the upright. At 3.5s and 4.0s, the upright projects above the oncoming hatchback while the lower assembly is partly hidden; by the 5.0s view and after the pass at 6.0s, the base and upright are clear of that car. Ordered views from 4.0s to clip end keep the assembly approximately registered with the same far-road landmarks, with no rapid retreat. Its exact type, upright function and precise velocity are unresolved.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Progression and Oncoming Encounter",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "During 0.0s-2.5s, ego makes a right-curving entry into the narrow street: the initial view is angled toward the left tobacco-shop and ochre/teal facades, then becomes aligned down the corridor between the left teal frontage and the right cream apartment/shop building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "After the right-curving entry, ego advances through the corridor in the observed landmark order. The corner SUV is still partly in the right foreground at 2.5s and has cleared by the 3.0s view while the silver hatchback, first in the parked row beside the right-hand cream shop block, remains ahead. The silver car is alongside in the 5.0s view, reduced to an edge fragment at 5.25s, and cleared by 5.5s, when the roof-bar dark-red car is close on the right. Ego then passes the third black hatchback, prominent at 6.0s-6.5s, and the fourth dark-roof red compact, prominent at 7.0s and cleared by 7.5s. The fifth light compact is alongside at 7.5s, reduced to an edge fragment at 7.75s and cleared by the final 7.958333s view, when ego reaches the dark-gray doorway gap.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D1",
+          "criterion": "Exactly one moving oncoming passenger car, a dark hatchback, approaches from the far street during the opening sequence and continues along the left portion of the shared undivided corridor. It is distinct from the right-side parked SUV and black hatchback. During the close encounter around 3.5s-5.75s, it stays beside the left masonry boundary while ego continues forward through the space between it and the parked right row. At 5.0s-5.333333s it reaches the near-left foreground beside the lower gateway wall between the teal and weathered buildings, with the dark-red roof-bar car at ego’s right and the black parked hatchback next ahead. By 5.5s-5.75s its side passes through the lower-left view; it is gone by the 6.0s view. The observed sequence contains no stop, reversal, side-opening turn or cut-in from the parking row, and no crossing into the opposing vehicle’s path.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Oncoming Vehicle Front Lighting",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "D2",
+          "criterion": "While the oncoming hatchback's front is visible during 0.25s-5.333333s, its white angular daytime running lights/headlights are illuminated. During the close pass from approximately 5.33s to 5.5s, the still-exposed front-lamp portions remain illuminated until the front drops behind the lower foreground.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Absence of Human Road Users",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "Throughout 0.0s-7.958333s, the exposed roadway and curbside margins contain no pedestrians or cyclists standing, walking, crossing, or riding.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

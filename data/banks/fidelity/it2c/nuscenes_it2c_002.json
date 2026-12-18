@@ -1,0 +1,402 @@
+{
+  "case_id": "nuscenes_it2c_002",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During ego travel over 0–8 s, keep the rear-axle rig origin on the corresponding local road surface and the rig upright and supported, without unsupported floating, sinking or overturning. Follow the local road rather than imposing world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle on the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 1.7 seconds, the recording vehicle creeps ahead at walking pace in the right-hand lane of a broad city street, following a wheelchair user traveling close to the construction-lined right edge of the roadway.\n\nText: From about 1.7 to about 5.7 seconds, the recording vehicle continues at walking pace in the right-hand lane behind the pale-shirted wheelchair user, gradually angling slightly left within the lane as a white pickup truck overtakes on the left.\n\nText: From about 5.7 to 8 seconds, the recording vehicle keeps creeping at walking pace and edges farther toward the left side of the right-hand lane as a white sedan enters from the lower left and overtakes."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid Intersections",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and solid structures avoid obvious unintended solid-body interpenetration, including unintended terrain intersections and accidental intersections between components of the same entity. Legitimate contact, normal support, anchoring, seating, riding, holding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Ordinary image occlusion is not penetration. Do not infer an error from harmless mesh overlap, hidden contact or insufficient evidence. Distinguish source-supported collision events from persistent passage through solids caused by modeling errors. Vertical local-road support-height faults belong to B03 for ego and B05 for normally travelling non-ego wheeled participants.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During each applicable normal-travel phase within 0–8 s, all non-ego travelling vehicles and two-wheelers, including the manual wheelchair, remain supported by the corresponding local road surface without evident floating or sinking. Apply this to the whole eligible class, not only the named overtakers, and exclude ego support.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark sedan travels away in the adjacent left lane, following a light gray sedan toward a boxy white vehicle and several smaller dark and light cars farther down the street.\n\nText: The pale-shirted wheelchair user keeps rolling forward just left of the orange delineators, repeatedly reaching down beside the rear-wheel rims and returning the arms closer to the chair.\n\nText: The white pickup remains in the adjacent lane, passes left of the wheelchair user with clear lateral separation and continues toward the earlier dark sedan and light gray sedan.\n\nText: The white sedan stays left of the broken white divider, passes left of the pale-shirted wheelchair user and pulls farther ahead toward the crossing.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across each applicable moving participant's presence within 0–8 s, maintain continuous world position and orientation and stable physical scale, including through occlusion, without unsupported jumps, teleportation or abrupt rescaling. Distinguish a genuine abrupt maneuver from a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery remains fixed relative to the world and other fixed scenery, rather than drifting, following the camera or toggling visibility without explanation. Allow normal occlusion and field-of-view exit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Roadway Lane Markings and Corridor Continuity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, a broken white divider separates the two same-direction lanes, while double yellow centre lines lie farther left between those lanes and opposing traffic.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A broken white line separates the recording vehicle's lane from a same-direction lane on the left, while double yellow centerlines separate the opposing side farther left.\n\nFirst frame: Broken white foreground divider and the yellow centre-line pair farther to image left."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 2-6.5 s of the approach, the double yellow centre lines that separate the same-direction lanes from opposing traffic run continuously along the left side of those lanes up to the near edge of the pedestrian crossing, including the mid-corridor segment ahead of the overtaking white pickup, rather than stopping short in unmarked asphalt before the crossing.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A broken white line separates the recording vehicle's lane from a same-direction lane on the left, while double yellow centerlines separate the opposing side farther left.\n\nText: The crossing grows clearer ahead, continuing across the double yellow centerlines toward the left pavement.\n\nFirst frame: Double yellow centre-line pair running from the lower left up the mid corridor toward the distant crossing bars."
+        },
+        {
+          "id": "CP_06c2d78b43dd33d852763ea9",
+          "criterion": "At time zero and during about 1.7–8 s as the crossing grows clearer ahead, spaced longitudinal white crossing bars form a single aligned crosswalk spanning the full right-hand travel lane and continuing across the double yellow centerlines toward the left pavement, rather than ending inside the right lane or splitting into longitudinally offset segments with an unmarked centerline gap.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A yellow diamond sign with a walking-person symbol marks the crossing on the right, and broad white crossing bars are already visible farther along the street.\n\nText: The crossing grows clearer ahead, continuing across the double yellow centerlines toward the left pavement.\n\nText: The white crossing bars now stretch more broadly across the roadway ahead of the wheelchair, with the yellow pedestrian sign, short metal access railings and orange barrels still marking the right approach.\n\nFirst frame: Spaced longitudinal white crossing bars in the middle distance ahead of the wheelchair, extending from the right crossing approach across the double yellow centerlines toward the opposing side."
+        },
+        {
+          "id": "CP_73010725cff9aa28cb7b31fa",
+          "criterion": "Throughout the visible 0–8 s interval, the straight road has a coherent drivable continuation through and beyond the nearer pedestrian crossing between the enclosing building fronts. The continuing travel corridor should not terminate against a building wall across the roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Long brick buildings enclose both sides of the straight street.\n\nText: The road continues straight between the long brick blocks rather than opening into a nearby side street.\n\nText: The tan windowed building on the left and the ornate pale arches, dark canopies and projecting flag on the right continue to frame the straight street and distant towers.\n\nFirst frame: Road corridor through the near crossing into the depth between the long left and right building fronts."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Crossing Control Devices and Right-Approach Access",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, a yellow diamond sign bearing a walking-person symbol marks the right crossing approach, with its pole on the construction-side roadside edge rather than inside the open travel lane, and its broad marked face presented toward traffic approaching from the ego's side of the crossing rather than turned along the street nearly edge-on.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A yellow diamond sign with a walking-person symbol marks the crossing on the right, and broad white crossing bars are already visible farther along the street.\n\nFirst frame: Yellow pedestrian warning diamond on the right crossing approach: pole on the construction-side edge and broad marked face toward the approaching traffic."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 1.7-8 s, a small elevated traffic signal far beyond the nearer pedestrian crossing appears red above the more distant cars and keeps appearing red until the end; it remains small and distant, and no lane assignment is required of it.",
+          "time_scope": {
+            "start_s": 1.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: Far beyond the crossing, a small elevated traffic signal appears red above the more distant cars, although the lane assignment of the faraway signal is unclear.\n\nText: The small faraway signal continues to appear red beyond the nearer crossing and traffic."
+        },
+        {
+          "id": "CP_746fbef62d507e963283bf27",
+          "criterion": "During about 1.7–8 s, preserve the right-side pedestrian access enclosed by short metal railings beside the right end of the white pedestrian-crossing bars, marked by the dark rectangular bin or box near the curb and orange barrels at the crossing approach ahead of the wheelchair rather than displaced upstream behind intervening construction barriers.",
+          "time_scope": {
+            "start_s": 1.7,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: Short metal railings enclose the right-side pedestrian access beside the crossing, with a dark rectangular bin or box near the curb and orange barrels at the work-zone edge.\n\nText: The white crossing bars now stretch more broadly across the roadway ahead of the wheelchair, with the yellow pedestrian sign, short metal access railings and orange barrels still marking the right approach."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Street Enclosure and Depth",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero, the right building's ground-floor frontage has projecting, opaque dark curved canopies beneath the pale arches; preserve their solid covering surfaces rather than only exposed curved ribs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The right side has warm brickwork, gray-green ground-floor window panels, decorative pale stone arches and projecting dark curved canopies.\n\nFirst frame: Opaque dark curved canopy coverings over the right ground-floor bays beneath pale arches."
+        },
+        {
+          "id": "CP015",
+          "criterion": "At time zero, preserve the layered skyline: the pale tower left of the distant roadway rises above shorter blocks, while the additional upper-right tower is visible above the right roofline with its lower portion hidden by the intervening building, not exposed as a freestanding pillar down toward the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central sky gap: pale left tower above shorter blocks and the additional tower disappearing behind the upper edge of the right building."
+        },
+        {
+          "id": "CP_2462a387825cd10d2631ed62",
+          "criterion": "At time zero, substantial shorter dark buildings with horizontal bands of windows form the lower background ahead beneath the pale tower. Preserve their recognizable banded building fronts rather than substituting a broad, blank wall in the distant street view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A tall pale rectangular tower rises left of the distant roadway, above shorter dark buildings with horizontal bands of windows.\n\nFirst frame: Lower background down the street: dark window-banded fronts below and right of the pale tower."
+        },
+        {
+          "id": "CP_fceda041b6cc83569b160f3c",
+          "criterion": "At time zero, the right building has prominent pale-stone arched entrance surrounds above the dark projecting canopies. Preserve these substantial raised surrounds as part of the entrance frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The right side has warm brickwork, gray-green ground-floor window panels, decorative pale stone arches and projecting dark curved canopies.\n\nFirst frame: Large pale arched entrance surrounds projecting from the brick frontage above the right-side dark canopies; native first frame is 1280 by 720."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Right-Side Work Zone: Boundary Furniture, Unfinished Ground and Boundary Vehicle",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "At time zero, construction railings border the building-side walkways. On the right, orange-and-white delineators separate the open lane from the strip of boards, wrapped bundles and stacked orange barriers in front of the walkway railing. Larger cylindrical orange-and-white drums mark the crossing edges and the centre-line-side approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Railings along both pavements; right delineators in front of timber, wrapped bundles and orange stacks; larger round drums near the crossing and centre lines.\n\nText: Dark boards, white-wrapped bundles and stacks of orange barrier sections occupy the strip between the roadway and the building. Tall orange delineators with white bands and black bases separate the open lane from the materials, with narrow paper notices attached to several posts. Larger orange-and-white barrels stand farther ahead near the centerlines and at the edges of the pedestrian crossing."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 1.7–8 s, the work strip beside the wheelchair's route has exposed dark construction ground, gravel and newly formed pale curb sections, rather than a continuous finished raised sidewalk platform.",
+          "time_scope": {
+            "start_s": 1.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: White-wrapped bundles, dark stacked timber and orange barrier sections become more prominent beside an exposed dark strip of construction ground. Newly laid pale curb sections and gray gravel border the work area.\n\nText: The nearest white-wrapped bundles move out toward the right edge as the recording vehicle advances, leaving stacked orange barrier sections, newly formed curb edges, gravel and an open dark construction strip prominent beside the wheelchair's route."
+        },
+        {
+          "id": "CP_ea35fbd04047a667c3e8527f",
+          "criterion": "During 0-about 1.7 s, a dark vehicle stands farther ahead near the right-side construction boundary on the right-lane side of the broken white divider, distinct from the departing left-lane traffic queue; a coarse dark vehicle mass at that boundary is sufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.7
+          },
+          "input_basis": "Text: A dark vehicle remains farther ahead near the right-side construction boundary.\n\nFirst frame: Small dark vehicle mass at the right-side construction boundary ahead of the wheelchair, on the right-lane side of the broken divider; coarse evidence only."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Opposite-Curb Equipment and the Opening Left-Lane Traffic Stream",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_fdf31188d0ad170b2ee76739",
+          "criterion": "Throughout 0–8 s, retain the dark construction machine with its tall cab near the opposite curb, behind the ego-facing dark compact car. Its elevated cab remains recognizable in exposed views, allowing passing traffic to screen it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark construction machine with a tall cab stands near the opposite curb, partly visible behind and to the left of the departing dark sedan.\n\nText: Within the first second, the dark sedan pulls far enough ahead to uncover the dark compact car in front of the construction machine, with a bright headlamp facing the recording vehicle.\n\nText: The dark compact car with the bright headlamp and the tall-cab construction machine remain close to the opposite curb, without entering the recording vehicle's lane.\n\nText: The dark compact car facing back along the opposing side and the tall construction machine remain beside the far-left work area."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Within the first about 1-2 s, as the departing dark sedan pulls ahead, a dark compact car facing the ego vehicle is uncovered at the opposite (left) curb with a bright headlamp toward the ego vehicle; through 0-8 s it stays close to that curb and never enters the ego vehicle's lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Within the first second, the dark sedan pulls far enough ahead to uncover the dark compact car in front of the construction machine, with a bright headlamp facing the recording vehicle.\n\nText: The dark compact car with the bright headlamp and the tall-cab construction machine remain close to the opposite curb, without entering the recording vehicle's lane.\n\nFirst frame: Headlamp dot of the camera-facing dark compact car peeking left of the departing dark sedan at the opposite curb."
+        },
+        {
+          "id": "CP032",
+          "criterion": "At time zero a dark sedan travels away in the adjacent left lane ahead of the ego, following a light gray sedan and, farther ahead in the same left-lane stream, a boxy white vehicle with several smaller cars beyond; this same-direction queue keeps moving away through the clip rather than standing parked.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark sedan travels away in the adjacent left lane, following a light gray sedan toward a boxy white vehicle and several smaller dark and light cars farther down the street.\n\nText: The other dark and light vehicles stay farther ahead along the straight road.\n\nFirst frame: Same-direction left-lane queue ahead-left of the ego: dark sedan, light gray sedan and boxy white vehicle receding."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Ego-Wheelchair Identity, Progress and Interaction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "Over 0–8 s, the pale-shirted user in the manual wheelchair rolls forward toward the crossing while the ego follows at walking pace with a longitudinal gap, instead of drawing alongside or overtaking. The wheelchair travels close to the construction-lined right roadway edge during 0–about 1.7 s and just left of the delineators during about 1.7–5.7 s. At the end it remains ahead near the right edge, with the crossing still ahead of both participants; the ego does not stop or accelerate after the sedan passes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Pale-shirted seated user facing away in a black-backed manual wheelchair with large rear wheels, ahead-right beside the construction strip.\n\nText: From 0 to about 1.7 seconds, the recording vehicle creeps ahead at walking pace in the right-hand lane of a broad city street, following a wheelchair user traveling close to the construction-lined right edge of the roadway.\n\nText: The recording vehicle maintains space behind and slightly left of the wheelchair rather than drawing alongside.\n\nText: The pale-shirted wheelchair user keeps rolling forward just left of the orange delineators, repeatedly reaching down beside the rear-wheel rims and returning the arms closer to the chair. The recording vehicle follows at the same walking pace as the wheelchair user, staying behind the wheelchair without crossing the broken white divider.\n\nText: The pale-shirted wheelchair user continues forward with recurring arm movements beside the wheels and briefly turns the head toward the passing lane on the left.\n\nText: The recording vehicle maintains the following gap at walking pace without drawing alongside the wheelchair.\n\nText: The recording vehicle does not stop or accelerate after the passing sedan.\n\nText: The white crossing bars now stretch more broadly across the roadway ahead of the wheelchair, with the yellow pedestrian sign, short metal access railings and orange barrels still marking the right approach.\n\nText: At the end, the white sedan is farther ahead in the left lane at the near edge of the crossing and the wheelchair user remains ahead near the right edge of the roadway. The recording vehicle finishes near the left edge of the right-hand lane, with the heading still slightly left of the lane direction, continuing at walking pace behind the wheelchair user and short of the crossing."
+        },
+        {
+          "id": "CP019",
+          "criterion": "The ego stays within the right-hand lane over 0–8 s. Near the end of 0–about 1.7 s it begins angling slightly left, continuing that gradual angling during about 1.7–5.7 s. During the sedan's passage in about 5.7–8 s, it approaches but does not cross the broken white divider, widening its sideways gap to the wheelchair. In the final second it gently steers partly back toward the lane direction, finishing near the lane's left edge with a slightly leftward heading.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.7 seconds, the recording vehicle creeps ahead at walking pace in the right-hand lane of a broad city street, following a wheelchair user traveling close to the construction-lined right edge of the roadway.\n\nText: Toward the end of the interval, the recording vehicle begins angling very slightly left while remaining well within the right-hand lane.\n\nText: From about 1.7 to about 5.7 seconds, the recording vehicle continues at walking pace in the right-hand lane behind the pale-shirted wheelchair user, gradually angling slightly left within the lane as a white pickup truck overtakes on the left.\n\nText: While the white sedan passes, the recording vehicle moves closer to the broken white divider without crossing into the adjacent lane, opening a wider sideways gap to the wheelchair user near the construction boundary on the right.\n\nText: During the final second, the recording vehicle steers gently back toward the direction of the lane, partly reversing the earlier swing of the street view while continuing forward.\n\nText: The recording vehicle finishes near the left edge of the right-hand lane, with the heading still slightly left of the lane direction, continuing at walking pace behind the wheelchair user and short of the crossing."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Over 0–8 s, the wheelchair user makes recurring propulsion movements with the arms beside the rear-wheel rims and back toward the chair. During the opening 0–about 1.7 s, an arm briefly extends outward and returns toward the wheel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Facing away along the street, the pale-shirted wheelchair user rolls forward with repeated arm movements beside the rear wheels, briefly extending an arm outward before bringing the arm back toward the wheel.\n\nText: The pale-shirted wheelchair user keeps rolling forward just left of the orange delineators, repeatedly reaching down beside the rear-wheel rims and returning the arms closer to the chair.\n\nText: The pale-shirted wheelchair user continues forward with recurring arm movements beside the wheels and briefly turns the head toward the passing lane on the left."
+        },
+        {
+          "id": "CP033",
+          "criterion": "The key road user ahead of the ego travels in a manual wheelchair: two large silver-rimmed rear wheels flank the chair and a dark chair back largely hides the rider's lower body; the rider has short dark hair and a pale blue-gray shirt and faces away along the street whenever visible over 0-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The wheelchair user has short dark hair and wears a pale blue-gray shirt with exposed forearms. A black chair back largely hides the wheelchair user's lower body, and large silver-rimmed rear wheels flank the manual wheelchair.\n\nFirst frame: Manual wheelchair ahead-right of the ego: large silver-rimmed rear wheels, dark chair back and pale blue-gray shirted rider facing away."
+        },
+        {
+          "id": "CP_i3_ded515685fc88841849a",
+          "criterion": "During the white sedan's passage in about 5.7–8 s, the pale-shirted wheelchair user briefly turns the head toward the passing lane on the left and then faces along the street again, rather than keeping the head fixed in one forward-facing pose throughout the interval.",
+          "time_scope": {
+            "start_s": 5.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pale-shirted wheelchair user continues forward with recurring arm movements beside the wheels and briefly turns the head toward the passing lane on the left. The pale-shirted wheelchair user faces along the street again before making a further brief leftward head turn near the end.\n\nText: From about 5.7 to 8 seconds, the recording vehicle keeps creeping at walking pace and edges farther toward the left side of the right-hand lane as a white sedan enters from the lower left and overtakes."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Vehicle Passages and Overtakes Left of the Ego",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "At the opening, the rear quarter of the dark crossover at the extreme image-left edge finishes passing on the opposing side and disappears almost immediately within the 0–about 1.7 s section.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.7
+          },
+          "input_basis": "First frame: Cropped dark vehicle quarter and wheel at the extreme left edge beside the opposing roadway.\n\nText: At the extreme left edge, the rear quarter of a dark crossover finishes passing on the opposing side and disappears almost immediately."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 1.7–5.7 s, the white pickup with an open bed and tall ladder rack above the cab and bed enters from the lower left, overtakes in the adjacent left lane with clear lateral separation from the wheelchair, and proceeds across the crossing later in that interval. During about 5.7–8 s it is farther along among the earlier traffic.",
+          "time_scope": {
+            "start_s": 1.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pickup's front enters from the lower left, followed by the white cab, dark door lettering, open bed and tall metal ladder rack extending above the cab and bed.\n\nText: The white pickup remains in the adjacent lane, passes left of the wheelchair user with clear lateral separation and continues toward the earlier dark sedan and light gray sedan. Later in the interval, the white pickup proceeds across the white pedestrian-crossing bars while the recording vehicle remains well behind the crossing.\n\nText: The white pickup is already farther along the street among the earlier traffic."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 5.7–8 s, the white sedan enters from the lower left and overtakes the ego and wheelchair while staying left of the broken white divider. It finishes farther ahead in the left lane at the near edge of the crossing, without completing a rightward lane change or turn.",
+          "time_scope": {
+            "start_s": 5.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.7 to 8 seconds, the recording vehicle keeps creeping at walking pace and edges farther toward the left side of the right-hand lane as a white sedan enters from the lower left and overtakes.\n\nText: The white sedan stays left of the broken white divider, passes left of the pale-shirted wheelchair user and pulls farther ahead toward the crossing. Despite the flashing right indicator, the white sedan does not complete a rightward lane change or turn before the end.\n\nText: At the end, the white sedan is farther ahead in the left lane at the near edge of the crossing and the wheelchair user remains ahead near the right edge of the roadway."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During the white sedan's overtake in about 5.7–8 s, its right mirror indicator lights as it passes the ego, followed by intermittent right-rear indicator flashing once the trunk and rear-light clusters are visible.",
+          "time_scope": {
+            "start_s": 5.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small indicator on the sedan's right mirror lights as the sedan passes, and the right rear indicator flashes intermittently once the white trunk and rear-light clusters come into view."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Walkway Routes and Encounter",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_6625a66103af2258a94158c7",
+          "criterion": "Across 0–8 s, the nearer pale-trousered pedestrian walks away along the left frontage; during about 1.7–8 s, the dark-outfit pedestrian with bare lower legs walks toward the foreground. Their opposing routes place the bare-legged pedestrian on the foreground side of the pale-trousered pedestrian in the final interval, allowing traffic to obscure the passing instant.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the left pavement, a pedestrian in a dark top and pale trousers walks along the building frontage behind the construction railing, heading away down the street toward the crossing.\n\nText: The pedestrian in pale trousers continues away down the street along the left pavement, while the dark-outfit pedestrian with bare lower legs walks toward the foreground along the same frontage, drawing closer to the pedestrian in pale trousers.\n\nText: The dark-outfit pedestrian with bare lower legs is now on the foreground side of the pedestrian in pale trousers and continues toward the foreground, while the pedestrian in pale trousers continues away down the street.\n\nText: The exact moment of passing is obscured by traffic and railing elements."
+        },
+        {
+          "id": "CP_0ed80d05785dc116dce3957f",
+          "criterion": "Over 0–8 s, both the farther dark-clothed pedestrian and the pedestrian in a pale top remain along the left building frontage behind the construction railing in the segment beyond the nearer pedestrian pair and short of the pedestrian crossing whenever unobstructed by passing vehicles and posts.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: Farther along the same pavement, beyond the nearer pedestrians and short of the crossing, a dark-clothed pedestrian and a pedestrian in a pale top are also visible behind the railing. The more distant pedestrians walk along the building frontage, with the small figures partly interrupted by railing posts.\n\nText: The more distant dark-clothed pedestrian and pale-top pedestrian remain farther along the left building frontage, intermittently screened by the pickup and construction posts.\n\nText: The more distant dark-clothed pedestrian and pale-top pedestrian continue along the left frontage behind the railing, with parts of the figures intermittently obscured by traffic and work-zone equipment."
+        },
+        {
+          "id": "CP029",
+          "criterion": "Over 0–8 s, the burgundy-top pedestrian walks toward the foreground along the right building-side walkway behind the railing, continuing along the doorway frontage rather than entering the roadway. Allow partial screening by the railing and stored materials.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beneath a right-side canopy, a pedestrian in a burgundy upper garment is partly concealed by shade and the orange railing, walking along the building-side walkway toward the foreground.\n\nText: The pedestrian in the burgundy upper garment becomes easier to distinguish against the right-side doorway and continues toward the foreground along the narrow walkway behind the railing. The burgundy-clothed pedestrian's lower body remains partly hidden by the horizontal barriers and stacked materials, while the wheelchair user travels on the roadway side of the work zone.\n\nText: The burgundy-clothed pedestrian continues toward the foreground behind the right railing, passing along the doorway frontage without entering the roadway."
+        }
+      ]
+    }
+  ]
+}

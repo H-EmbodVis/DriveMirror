@@ -1,0 +1,559 @@
+{
+  "case_id": "v2c_056",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Dusk Illumination and Visibility",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene has dusk illumination with a warm pale-orange horizon glow beneath a darker blue-grey upper sky and clear visibility of distant buildings, poles, and traffic, without obscuring fog, snow, or falling precipitation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the render camera implements the supplied f-theta polynomial ray-to-pixel projection, with principal point cx=641.222941 and cy=500.87833666666666 on the 1280×720 source grid, uniform scaling and no non-uniform cropping. It uses the supplied camera-to-ego transform, approximately 1.827 m forward, -0.051 m lateral and 1.277 m above the rear-axle road-surface origin, with the calibration's stated optical, ego, and Blender-camera axis conventions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the ego vehicle rig maintains source-consistent support height and upright road-relative pitch and roll, allowing modest source-consistent body motion without unsupported levitation, sinking, or overturning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Level Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, moving and stationary vehicles, trailers, construction equipment, and pedestrians occupy distinct solid volumes without unintended solid-body interpenetration with one another or with raised divider islands, sidewalk curbs, utility or streetlight poles, signs, or buildings. Normal tire-to-ground, foot-to-ground, and trailer-hitch contact is permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Wheel-to-Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible intervals within 0.0–7.958333 s, all modeled non-ego vehicles, trailer wheels, and wheeled construction equipment maintain wheel-to-ground support within 0.05 m of their local road, ramp, or forecourt surface. Coverage includes forward and distant traffic, the right-turning pickup crossing the sloped right access ramp at 7.0–7.958333 s, parked vehicles, the backhoe, and opposing cars, the towing SUV and trailer, and the white heavy truck.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Motion-Consistent Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During normal rolling travel within 0.0–7.958333 s, every modeled moving vehicle and wheeled trailer, including distant cars, rotates its wheels about their local axles relative to the body. For close vehicles and trailers whose wheels are resolved, rotation is in the forward rolling direction and cumulative angular displacement matches vehicle root travel distance divided by wheel radius within 10%.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Participant Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, moving vehicles, the towed utility trailer, and moving pedestrians maintain continuous world positions and orientations, consistent 3D scale, and stable identity and visibility during unoccluded intervals inside the camera view, without teleportation, abrupt pose jumps, unexplained resizing, or flickering disappearance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Temporal Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, modeled static road surfaces, markings, curbed islands, signs, utility and streetlight poles, church structures, and roadside buildings remain fixed in world coordinates and continuously visible whenever unoccluded inside the camera view, without camera-following drift or unexplained visibility popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road and Lane Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a flush central separation zone bounded by longitudinal white lines and filled with white diagonal hatching separates the ego lane from opposing traffic on the left. At 0.0–4.5 s, its hatch bars slant from near-left on the opposing-side boundary toward far-right on the ego-side boundary. At 4.5–7.958333 s, the hatching remains confined to the central buffer, leaving unhatched opposing asphalt between it and the left curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "From 0.0 s to 1.0 s, a longitudinal broken white line separates the outer and inner opposing lanes on the foreground carriageway to the left of the central median boundary.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During the approach and passage at approximately 2.5–5.5 s, one zebra pedestrian crossing spans the opposing carriageway, the flush central hatched zone, and the ego lane. Broad white bars are clearer on the opposing side; in the ego lane a heavily worn rectangular bar remains aligned with the same crossing.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "During 0.0–1.75 s, white zebra-crosswalk stripes cross the mouth of the lateral side road joining the main road from the ego vehicle’s right beside the church.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road Topology and Side-Access Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "From 0.0 s to 1.0 s, the central separation zone narrows toward the foreground, leaving two distinct opposing travel lanes to its left before the median widens farther ahead.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "During 0.0–1.75 s, a paved lateral side road beside the church joins the main carriageway from the right, before the raised right-hand divider begins. Its mouth meets the main asphalt at road level, with no curb or vertical step blocking this connection or protruding into the ego through lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "From 1.0 s to 7.958333 s, raised curbed islands or strips along the ego lane's right edge separate the main carriageway from the parallel right-side road/parking area. In the downstream section visible during 6.0–7.958333 s, a paved access opening interrupts that divider and connects the main lane to the right-side area.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "Between 0.0 s and 2.0 s, a pole-mounted circular red no-entry sign with a horizontal white bar stands beside the initial right-hand church-side crosswalk. Its fixed face points across the side-road mouth rather than toward main-road traffic, appearing in narrow edge profile at 0.0–0.375 s and as an obliquely foreshortened red disc and white bar at 1.0–2.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "During 2.5–5.25 s, a square blue pedestrian-crossing sign stands on a post on the right raised divider island, facing approaching ego-lane traffic. Its post is separate from the adjacent taller streetlight pole.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Controls at Right-Hand Crossings",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "S3",
+          "criterion": "No traffic-signal heads are visibly installed at either right-hand crossing site: the initial church-side road mouth during 0.0–2.0 s and the raised-divider pedestrian crossing during 2.5–5.5 s. At these sites, the visible sign posts and adjacent streetlights do not form signal-controlled crossing installations.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Architecture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S5",
+          "criterion": "Between 0.0 s and 4.0 s, a large church with multiple domed or spired towers topped with crosses stands on the right side of the road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, multi-story apartment/building blocks form the corridor's residential backdrop: blocks line the left roadside, and flat-roofed multi-story blocks are visible in the right-hand background beyond the church and forecourt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Utilities, Boundaries, and Works",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, the roadside utility and lighting network includes tall left-side utility/streetlight poles with overhanging lamp arms and overhead wires, and right-side poles with attached luminaires along the divider and footway. The right side includes the slim crossing-sign-adjacent streetlight passed around 5.0–5.4 s, and a distinct downstream utility/streetlight pole near the backhoe with an angled lamp arm, attached luminaire, and overhead wires. During 7.5–7.958333 s, the downstream pole remains ahead as the ego vehicle approaches; it is not passed before the clip ends.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "Between 0.0 s and 0.75 s, low white inverted-U pedestrian barrier rails line the far-left roadside beside the foreground opposing lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Between 0.5 s and 7.958333 s, an unfinished strip of earth and broken paving or rubble runs along the right-hand divider island between the main-road curb and the paved footway.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Roadside Parking and Construction-Area Actors",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S6",
+          "criterion": "During their respective visible intervals within approximately 0.0–5.5 s, a dark SUV/crossover and a white box van with green/red side panels remain parked on the right church-side forecourt, outside the main lane beyond the footway. The SUV is nearer the main roadway and image-left/foreground of the van, with its grille facing generally toward the approaching ego vehicle; the van is seen side-on with its cab at the image-left end. Their image overlap changes as ego passes, with the SUV partly obscuring the van’s cab in later views. The van leaves the right image edge around 5.0 s; the SUV remains partly visible at that edge at 5.5 s. The pair need not remain simultaneously visible through the end of the interval.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S1",
+          "criterion": "During their unoccluded views from approximately 4.0 s until the late tanker pass, two vehicles remain parked together along the left blue-fascia commercial frontage, outside the opposing travel path: a white cab-over utility vehicle on the upstream/image-left side and a separate passenger car on the downstream/image-right side. The utility vehicle is presented largely side-on with its cab toward image-right; the passenger car is seen obliquely from the rear. Their positions relative to the frontage remain fixed as the tanker progressively obscures the group.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S6",
+          "criterion": "During 4.5–7.958333 s, a stationary orange backhoe loader occupies the right-hand paved side area. Its cab and raised articulated rear digging boom are visible. In the closer views during 5.5–7.958333 s, the rear boom lies image-left of the cab, while the broad front loader bucket lies image-right/foreground of the cab and presents its wide face toward the approaching ego camera.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S6",
+          "criterion": "Between 5.75 s and 7.958333 s, a stationary light-colored passenger car is parked behind and partially occluded by the backhoe's rear digging arm, visible on the roadway/image-left side of the cab.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S6",
+          "criterion": "Between 5.75 s and 7.0 s, a stationary white passenger car is parked near the far-right edge of the paved lot, to the image-right of the two pedestrians, with visibly open pavement separating the pedestrians from the car.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Forward Traffic and Downstream Access",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the ego vehicle travels continuously straight forward in the main right-hand through lane between the central separation zone and right-hand islands, without completely stopping, reversing, entering a side access, or changing lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, a dark passenger estate/hatchback remains ahead of the ego vehicle and travels continuously forward in the same main through lane, without completely stopping, reversing, entering a right-hand access, or changing into the opposing corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D1",
+          "criterion": "Between 6.0 s and 7.958333 s, a separate dark pickup/passenger vehicle ahead of and distinct from the lead car turns right from the main forward lane into the downstream right-hand access, rotating from a rear view to a left-side/rear-three-quarter view and clearing to the right of the through lane.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S6",
+          "criterion": "Between 6.0 s and 7.958333 s, a separate stationary/waiting passenger car, distinct from the lead car and turning pickup, sits outside the main through lane within the paved downstream right-hand access opening used by the pickup. Its nose faces the main carriageway; it is not displaced onto adjacent sidewalk or forecourt outside the access corridor.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Opposing Traffic Layout and Passing Events",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "S6",
+          "criterion": "In the early opposing sequence at 0.0–3.5 s, three distinct passenger cars precede the trailer-towing SUV in this order: a black hatchback, a silver/grey station wagon, and a dark-grey car. At the opening they are ordered nearest to farthest in that order. The first two follow the same outer, curb-side opposing lane in succession; their different image positions at the opening reflect their different distances along the approach, not occupancy of separate inner and outer lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "Between 0.0 s and 0.75 s, the first oncoming black hatchback travels straight through the left foreground and completely exits the left side of the camera view before 0.75 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "Between 0.0 s and 2.05 s, the second oncoming silver/grey station wagon travels straight along the opposing corridor, passes to the ego vehicle's left, and completely clears the left image edge by approximately 2.0–2.05 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.05
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "Between 1.25 s and 3.55 s, the third oncoming dark-grey passenger car follows the silver wagon straight along the opposing corridor, passes to the ego vehicle's left, and exits the left image edge by approximately 3.55 s. During 1.625–3.5 s, its wheels and body remain on unhatched opposing pavement to the image-left of the central hatched buffer rather than riding over the hatching.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 3.55
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "From approximately 2.75 s, a light-colored SUV approaches in the opposing corridor; its attached low open tandem-axle utility trailer becomes clear during the closer pass around 4.0–5.8 s. The coupled combination travels straight past ego on the left on unhatched opposing pavement to the left of the central buffer, and the trailer clears the left image edge around 5.9 s, before 6.0 s.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S6",
+          "criterion": "Between 4.0 s and 5.5 s, the entire oncoming light-colored SUV and attached utility-trailer combination is longitudinally closer to the foreground than the front cab of the approaching white heavy truck.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "Between 3.75 s and 7.958333 s, a large white-cab articulated truck with an attached cylindrical tanker semi-trailer approaches continuously and straight along the opposing corridor. During 4.5–7.958333 s its front cab faces the ego vehicle, opposite the lead car's heading. During 7.25–7.958333 s it passes the lead car's longitudinal position into the left foreground while remaining entirely left of the ego-lane boundary, and remains partially visible at the final frame.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Vehicle Lighting States and Sequences",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "D2",
+          "criterion": "The lead car shows normal red left/right running lamps with brake and high-mounted center stop lamps unlit during 0.0–4.5 s. Bright outer brake lamps and the center stop lamp illuminate at about 4.75 s and persist until their release around 7.6–7.7 s. After that release, the center stop lamp is dark and normal red running lamps remain through 7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D2",
+          "criterion": "From 4.0 s, the lead car’s rear indicators stay unlit until the oncoming SUV and trailer have cleared the left image edge near 5.9 s. Its amber right-rear indicator then flashes repeatedly during approximately 5.9–7.958333 s, with intervening off states, while its left indicator remains unlit.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D2",
+          "criterion": "Between 0.0 s and 3.5 s, during their visible approaches, all three early oncoming passenger cars—the black hatchback, silver/grey station wagon, and dark-grey car—display illuminated front headlights.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D2",
+          "criterion": "During 4.5–7.958333 s, while its front cab is visible, the approaching white heavy truck displays two continuously illuminated lower-front headlights.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Right-Side Pedestrian Events",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "D3",
+          "criterion": "A single adult pedestrian is present on the initial right-hand sidewalk beside the church-side crosswalk during 0.0–2.5 s. During the 0.0–2.55 s walking segment, the pedestrian advances toward the foreground, opposite the ego travel direction, with alternating leg strides, stays entirely on the right sidewalk/curb area outside the main carriageway, and exits the right image edge around 2.3–2.6 s without reappearing or stepping into the main lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.55
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "Between 4.0 s and 7.958333 s, two adult pedestrians occupy the right-hand paved forecourt/sidewalk area to the right of the parked backhoe and remain to the right of the raised divider island without stepping into or crossing the main carriageway.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Overhead Bird Flock and Spatial Distribution",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP050",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, a large flock of hundreds of small dark flapping birds streams overhead across the dusk sky. During 1.5–4.0 s, the same flock maintains dense silhouettes in the lower-left sky wedge across and beneath the utility-wire span between the left image edge and the first utility pole, immediately above the left trees and apartment roofline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

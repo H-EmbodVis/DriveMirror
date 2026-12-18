@@ -1,0 +1,366 @@
+{
+  "case_id": "it2c_089",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During ego's approximately 5.7–8 second advance, its rig preserves the prescribed road-projected rear-axle origin and a road-supported attitude, without floating or sinking relative to the local road. Road slope is not itself a support error.",
+          "time_scope": {
+            "start_s": 5.7,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From about 5.7 to 8 seconds, the recording vehicle starts creeping forward, then gathers speed gently while continuing straight through the intersection at a slow speed."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and structures remain free of unintended solid-body interpenetration. Ordinary occlusion, legitimate support, riding contact and intended joints within one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nText: The rider sits upright with hands on the handlebars and the left foot planted on the asphalt."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every applicable normal-travel phase, all non-ego vehicles and two-wheelers retain wheel support on their corresponding local road surfaces, including slopes, without evident floating or sinking. Ego support is assessed only by B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road.\n\nText: The white delivery truck enlarges rapidly, passes along the recording vehicle's left side, and clears the left edge by about 3.2 seconds.\n\nText: The scooter continues away along the right side of the road with the dark-hooded rider seated and the rear storage box visible, increasing the separation from the recording vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "All applicable moving participants maintain continuous world position, heading and physical scale through their motion and ordinary occlusions, without unsupported teleportation, pose jumps or rescaling. A genuine abrupt maneuver is not by itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery remains fixed in world coordinates. Image changes arise from camera motion or legitimate occlusion, not scenery following the camera, drifting or toggling visibility without explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Carriageway Geometry, Markings and Worn Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At frame zero, the broad at-grade junction connects the straight two-way main road to cross-street branches on both sides, with ego's through-going side on the right and the opposing corridor on the left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Exposed junction, left branch beside the guardrail, right branch in front of the fenced building, and straight central continuation.\n\nText: A cross street extends to both sides, and the main road continues straight beyond the junction between low buildings, trees, and utility poles.\n\nText: The recording vehicle holds a through-going position with opposing traffic on the left and a waiting motor scooter alongside on the right."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At frame zero, longitudinal paint is faint across the exposed open junction, with yellow centre paint farther ahead on the main-road continuation and short white transverse markings across the right-hand side-street mouth. This does not specify paint beneath the source hood.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Exposed central junction above the hood, distant main-road centre, and right street mouth between the fenced frontage and scooter.\n\nText: Lane paint is faint across the open junction, with a worn yellow centre marking visible farther ahead and short white transverse markings at the right-hand side-street entrance."
+        },
+        {
+          "id": "CP030",
+          "criterion": "At frame zero, dark parallel wear streaks and patched seams run longitudinally along the right portion of the roadway on the recording vehicle's side, giving a visibly worn surface rather than a uniform bare one; pole and cable shadows lying across the road do not count as these streaks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Dark parallel streaks and patched seams run along the right portion of the roadway; individual lane boundaries across the intersection are difficult to distinguish.\n\nFirst frame: Right half of the carriageway ahead of the hood: broad longitudinal dark streaks and seam lines on the worn asphalt."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Junction Signal Installations and Street-name Signs",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At frame zero, a support on the right roadside beyond the cross street carries a leftward mast over the main road with two spaced horizontal signal heads facing ego's approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Forward mast above the main road, its support on the right beyond the junction, and the two separated horizontal heads to its left."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At frame zero, the near-right corner pole's leftward cross-street arm and the arm entering the upper-left foreground each carry two horizontal signal housings seen obliquely or from behind, rather than clear active lamp faces directed toward ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-right arm beside the NW 58 ST sign and the foreground arm crossing the upper-left border; each has two rear/obliquely viewed housings.\n\nText: Additional signal arms extend over the cross street, with the nearer housings viewed obliquely or from behind rather than showing a clear lamp colour."
+        },
+        {
+          "id": "CP013",
+          "criterion": "At frame zero, the far-left cross-street installation has a vertical support at its inner-right end and a mast extending leftward over that approach carrying spaced horizontal signal heads, and the heads that are visible against the sky show lit red lamps as in the source view; a head hidden behind roadside tree canopy is not counted for or against the installation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Far-left mast left of the small green sign: two spaced horizontal heads whose visible lamps are lit red at frame zero; the outer head sits just above the tree-canopy line."
+        },
+        {
+          "id": "CP014",
+          "criterion": "At frame zero, the green street-name sign on the near-right signal arm reads \"NW 58 ST\", and the smaller green sign beside the forward signals is present at the right-hand support of that mast with the character of a green street-name sign; the smaller sign's own lettering is not required to be legible, and font replication is not required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Green sign on the near-right mast and smaller green sign by the right support of the forward mast.\n\nText: A green sign on the near right-hand arm reads \"NW 58 ST\", and the smaller green sign beside the signals ahead reads \"NW 82 AV\"."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Junction-corner Roadside Environment and Enclosures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "At frame zero, the near-right road edge turns around a rounded kerb corner with a narrow grass strip and pavement; beyond the cross street, the long flat-roofed beige building stands behind its tall black frontage fence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right corner beside the scooter and signal-pole base, with the cross street in front of the fenced beige frontage.\n\nText: The rounded right-hand corner has a narrow grass strip, a kerb, and pavement beside a substantial signal pole.\n\nText: A long, flat-roofed beige building stands beyond the corner behind a tall black metal fence, with a blue wall emblem and narrow dark vertical openings."
+        },
+        {
+          "id": "CP016",
+          "criterion": "At frame zero, the parked rows of vehicles on the left occupy the enclosed area behind the low roadside guardrail and chain-link fence, with trees behind them; they are not the vehicles waiting or turning on the left entrance roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left enclosure beyond the guardrail, behind the grey pickup and turning low-roof van; parked vehicles sit below the tree canopy.\n\nText: Across the left side, a low metal guardrail borders grass and a chain-link fence. Rows of parked light and dark vehicles, red metal framework, palms, and dense rounded tree canopies fill the enclosed area."
+        },
+        {
+          "id": "CP035",
+          "criterion": "The long flat-roofed beige building behind the right-hand black fence carries a blue wall emblem and a row of narrow dark vertical openings on its road-facing facade.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Beige building facade beyond the right-hand black fence: blue square emblem between narrow dark vertical slits.\n\nText: A long, flat-roofed beige building stands beyond the corner behind a tall black metal fence, with a blue wall emblem and narrow dark vertical openings."
+        },
+        {
+          "id": "CP036",
+          "criterion": "A light-coloured parked utility vehicle with roadside items beside it sits under the trees farther along the right verge beyond the fenced property, and remains stationary there while the ego vehicle advances.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Right verge beyond the fenced property: pale parked vehicle with dark items beside it under the trees.\n\nText: A light-coloured parked utility vehicle and an irregular cluster of roadside items remain under the trees farther along the right verge.\n\nText: The black fence, dark equipment, stones, trees, and overhead wires remain alongside the beige building, with the parked light utility vehicle and roadside items farther ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Forward Signal Change and Ego Departure",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "The two forward-facing signal heads show red during the opening interval, change to green at about 4 seconds, and remain green through the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two horizontal signal heads suspended ahead show red toward the recording vehicle.\n\nText: From about 4 to about 5.7 seconds, the recording vehicle remains stationary in the same straight-ahead position after both forward-facing signal heads change from red to green.\n\nText: Both forward-facing signals remain green."
+        },
+        {
+          "id": "CP018",
+          "criterion": "Ego holds its near-side straight-ahead position until about 5.7 seconds, including after the signal change, then creeps forward and gently gains speed straight through the intersection, still travelling slowly at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 4 seconds, the recording vehicle remains stationary at the near side of a broad signal-controlled intersection, facing straight along the right-hand half of a two-way urban road.\n\nText: From about 4 to about 5.7 seconds, the recording vehicle remains stationary in the same straight-ahead position after both forward-facing signal heads change from red to green.\n\nText: From about 5.7 to 8 seconds, the recording vehicle starts creeping forward, then gathers speed gently while continuing straight through the intersection at a slow speed.\n\nText: At the end, the recording vehicle is still travelling forward slowly"
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Left Entrance and Turning Procession",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "The grey pickup initially near the left edge exits through that edge in the opening moments, revealing the dark compact SUV on the far-left entrance roadway. From its reveal through about 5.7 seconds, the SUV waits facing right toward the junction while nearby traffic turns into the side street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.7
+          },
+          "input_basis": "Text: A grey pickup already near the left edge passes out of view during the opening moments. As the grey pickup clears, a dark compact SUV becomes visible waiting at the far-left side-street entrance, facing right toward the junction.\n\nText: The dark compact SUV continues waiting at the far-left entrance while the turning traffic passes nearby."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During approximately 0–4 seconds, the low-roof white cargo van arcs left from the left half of the junction into the side street beside the guardrail, with the blue pickup following it. The pickup continues left into that street during approximately 4–5.7 seconds and disappears farther into it during approximately 5.7–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther across the left half of the junction, a low-roof white cargo van follows a leftward arc into the side street beside the guardrail.\n\nText: A blue pickup becomes clearer behind the passing traffic and follows the low-roof white cargo van toward the left-hand side street.\n\nText: The blue pickup continues left into the side street, and the bronze crossover follows around the same corner, changing from an approaching front view to a side-on view beside the guardrail.\n\nText: The blue pickup disappears farther into the left side street, and the bronze crossover continues left past the fenced, tree-lined corner."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During approximately 4–5.7 seconds, the bronze crossover follows the blue pickup around the left corner, changing from an approaching front view to a side-on view beside the guardrail; during approximately 5.7–8 seconds, it continues left past the fenced, tree-lined corner.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The blue pickup continues left into the side street, and the bronze crossover follows around the same corner, changing from an approaching front view to a side-on view beside the guardrail.\n\nText: The blue pickup disappears farther into the left side street, and the bronze crossover continues left past the fenced, tree-lined corner."
+        },
+        {
+          "id": "CP_4da7af9519cb4be7d7df77a7",
+          "criterion": "As the low-roof white cargo van turns into the left side street during approximately 0–4 seconds, its longitudinal body direction remains compatible with its movement along the road through the turn.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: Farther across the left half of the junction, a low-roof white cargo van follows a leftward arc into the side street beside the guardrail.\n\nText: From 0 to about 4 seconds, the recording vehicle remains stationary at the near side of a broad signal-controlled intersection, facing straight along the right-hand half of a two-way urban road."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Opposing Corridor Passes on the Two-way Main Road",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "The boxy white delivery truck approaches from the opposing road, passes along ego's left and clears the left edge by about 3.2 seconds. The dark grey sedan follows the same oncoming path, reaches the near-left foreground near 4 seconds, and completes its pass and left-edge exit during approximately 4–5.7 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.7
+          },
+          "input_basis": "Text: A boxy white delivery truck with a broad dark windscreen, a blue emblem, and a thin red-and-blue side stripe advances from the opposite approach. The white delivery truck enlarges rapidly, passes along the recording vehicle's left side, and clears the left edge by about 3.2 seconds. A dark grey sedan follows the white delivery truck along the same oncoming path and is passing across the near-left foreground by the end of the interval.\n\nText: The dark grey sedan completes the close pass and clears the left edge."
+        },
+        {
+          "id": "CP_i3_2703ea67a8331917df65",
+          "criterion": "During approximately 4–5.7 seconds, the light silver minivan advances on the outer part of the opposing approach, to the left of the red tractor nearer the main-road centre; during approximately 5.7–8 seconds, it advances near the tractor before being obscured by the larger truck. Throughout that 4–5.7 second interval, the minivan's light silver body remains visible as a separate vehicle to the left of the tractor, not already hidden behind it.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A bronze crossover, a light silver minivan, and a red tractor pulling a tall white box trailer approach farther back.\n\nText: The light silver minivan advances on the outer portion of the opposing approach, to the left of the red tractor and white trailer. The red tractor continues toward the junction nearer the centre of the main road.\n\nText: The light silver minivan advances near the red tractor before becoming obscured by the larger truck."
+        },
+        {
+          "id": "CP026",
+          "criterion": "The red tractor pulling its tall white box trailer approaches near the main-road centre during approximately 4-5.7 seconds, then passes straight along ego's left during approximately 5.7-8 seconds as one coupled vehicle. As the cab moves partly beyond the left edge, the trailer fills much of the left view and hides the left-hand corner; the trailer has not finished passing at the end.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A bronze crossover, a light silver minivan, and a red tractor pulling a tall white box trailer approach farther back.\n\nText: The red tractor continues toward the junction nearer the centre of the main road.\n\nText: The red tractor and tall white trailer continue straight along the opposing side and pass close to the recording vehicle's left. The red cab's dark bonnet and large grille grow prominent before the cab moves partly beyond the left edge. The long white trailer, with a row of small red reflective marks along the lower side, fills much of the left view and hides the left-hand corner, waiting dark SUV, and portions of the other traffic.\n\nText: the white trailer has not yet finished passing along the left."
+        },
+        {
+          "id": "CP_f2f5a97a0d6bbd2f4c8f2d55",
+          "criterion": "While the red tractor tows the tall white box trailer past ego during approximately 5.7–8 seconds, any landing/support legs on the trailer remain clear of the roadway in a travelling configuration.",
+          "time_scope": {
+            "start_s": 5.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The red tractor and tall white trailer continue straight along the opposing side and pass close to the recording vehicle's left.\n\nText: A bronze crossover, a light silver minivan, and a red tractor pulling a tall white box trailer approach farther back."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Right Cross-street Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "criterion": "The dark crossover initially partly visible behind the near-right signal pole travels rightward along the cross street and disappears beyond the right edge during approximately the opening second.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1
+          },
+          "input_basis": "Text: Meanwhile, a dark crossover already partly visible behind the near right-hand signal pole travels rightward along the cross street and disappears beyond the right edge during the opening second."
+        },
+        {
+          "id": "CP028",
+          "criterion": "Around 3 seconds, the white high-roof cargo van enters leftward along the right cross street behind the scooter and near-right pole, on the road rather than through the fenced property. During approximately 4–5.7 seconds, it slows toward the short white mouth markings beyond the scooter's forward path. By roughly the middle of the 5.7–8 second interval, it stops at the mouth and waits angled left through the end without crossing ego's route.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 3 seconds, a white high-roof cargo van enters from the right along the cross street, with the van's nose pointing left toward the junction. The white high-roof cargo van advances behind the waiting scooter and the right-hand pole rather than emerging from the fenced building.\n\nText: The white high-roof cargo van continues moving leftward from the right side street and slows as the van approaches the short white markings at the street mouth. The van stays beyond the scooter's forward path.\n\nText: The white high-roof cargo van slows to a stop at the right-hand side-street mouth by roughly the middle of the interval, remaining angled left toward the junction without crossing the recording vehicle's route.\n\nText: the high-roof white van is waiting at the side road"
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Waiting Scooter and Rider at the Right Kerb",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "The black-and-silver scooter carrying one rider and a rear storage box starts slightly ahead and well to ego's right, facing along the main road near the kerb. It waits until about 5.1 seconds, departs before ego with a shallow inward movement, and continues away on the right of the straight road. During approximately 5.7–8 seconds, it increases its lead while ego follows behind and to its left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Single scooter with one seated rider and rear box beside the near-right kerb.\n\nText: The scooter is slightly ahead and well to the right of the recording vehicle, close to the kerb and pointed forward along the main road.\n\nText: The scooter and rider remain in the same kerbside position throughout the red-light interval.\n\nText: At about 5.1 seconds, the black-and-silver motor scooter begins pulling away before the recording vehicle. The rider in the dark hooded top lifts the left foot from the asphalt onto the scooter's footboard and guides the scooter forward with a shallow movement inward from the kerb. The scooter moves away from the rounded corner toward the right side of the main road's straight continuation, rather than turning into the side street.\n\nText: The recording vehicle follows behind and to the left of the departing black-and-silver scooter without turning into either side street.\n\nText: The scooter continues away along the right side of the road with the dark-hooded rider seated and the rear storage box visible, increasing the separation from the recording vehicle."
+        },
+        {
+          "id": "CP020",
+          "criterion": "The dark-hooded rider initially sits upright with hands at the handlebars and the left foot planted on the asphalt. At the scooter's departure around 5.1 seconds, the rider lifts that foot onto the footboard while keeping both hands at the handlebars through the departure to about 5.7 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.7
+          },
+          "input_basis": "First frame: Near-right rider's torso, hands at the handlebars, and left leg extending to the road.\n\nText: The rider sits upright with hands on the handlebars and the left foot planted on the asphalt.\n\nText: At about 5.1 seconds, the black-and-silver motor scooter begins pulling away before the recording vehicle. The rider in the dark hooded top lifts the left foot from the asphalt onto the scooter's footboard and guides the scooter forward with a shallow movement inward from the kerb.\n\nText: The rider keeps both hands at the handlebars, and the rounded rear storage box remains visible as the scooter becomes smaller and opens a gap ahead."
+        }
+      ]
+    }
+  ]
+}

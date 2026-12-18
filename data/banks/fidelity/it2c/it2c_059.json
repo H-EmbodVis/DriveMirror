@@ -1,0 +1,343 @@
+{
+  "case_id": "it2c_059",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the 0–8 second reverse maneuver, the ego rig maintains road-consistent height and attitude relative to the local pavement, using the calibrated rear-axle road-projection origin rather than an arbitrary fixed world height.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame, and parent the camera to it with exactly the given camera-to-ego transform, so the camera height, pitch and mounting come from the calibration.\n\nText: From 0 to about 4.2 seconds, the recording vehicle creeps backward in a straight line from a nose-in parking space facing a vegetation-covered fence.\n\nText: From about 4.2 to about 6.2 seconds, the recording vehicle continues reversing straight out of the bay between the dark gray sedan on the left and the glossy black sedan on the right, increasing from a gentle creep to roughly walking pace around 5.5 to 6 seconds.\n\nText: From about 6.2 to 8 seconds, the recording vehicle eases off while continuing straight backward between the stationary sedans, returning to a gentle creep by about 7.5 seconds and remaining in backward motion until the end."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable scene participants and structures are free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; ordinary image occlusion is not solid-body penetration. Intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 4. Vehicles and other road objects: every road user or object the text mentions or the first frame shows, with the correct category, count, position, size and orientation, including parked vehicles, cones, barriers and signs, and the motion relations between the vehicles.\n\nTask instructions: 10. Realise every stated condition, including counts, relative positions and order. Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During any source-supported normal-travel phase, all applicable non-ego vehicles and two-wheelers remain supported by the corresponding local road surface without floating or sinking. This scene establishes no such non-ego travel phase.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Both sedans remain stationary, with the fronts directed toward the fence.\n\nText: Both sedans remain in the neighboring nose-in spaces, with no distinct brake-light or indicator change.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable moving intervals, all moving participants, including the ego viewpoint, maintain continuous position and orientation and consistent physical scale, without numerical jumps, teleportation or sudden resizing. A source-supported abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery remains fixed in world coordinates; apparent motion and visibility changes follow the camera and occlusion rather than independent drift, camera-following or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: 4. Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Vacated-Bay Ground Topology and Revealed Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "During about 4.2–6.2 seconds, the retreating view reveals a low continuous kerb at the fence-facing end of the central bay, separating the asphalt from the narrow grass-and-weed strip against the fence slats.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: Dark, mostly matte asphalt begins opening ahead of the hood, and the low continuous kerb beneath the fence becomes visible beyond the middle of the bay. Grass and weeds crowd the narrow strip against the slats.\n\nTask instructions: Treat the hood only as an occluder of the first frame."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During about 6.2–8 seconds, white painted lines are exposed along both sides of the vacated central bay and extend toward the kerb beneath the fence.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: White painted lines emerge from behind the hood along both sides of the vacated bay, extending toward the kerb beneath the fence.\n\nTask instructions: Treat the hood only as an occluder of the first frame."
+        },
+        {
+          "id": "CP_ba3f048a11de502593f44cea",
+          "criterion": "During about 6.2–8 seconds, the retreating view reveals the fence-facing parking area without revealing an exit opening or a road junction. The exit sign supplies direction while the actual outlet remains outside the visible scene.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The right-pointing exit sign stays left of the central sapling and becomes smaller; the view still does not reveal the exit opening or a road junction.\n\nText: The sign indicates an exit direction, but the exit opening is not visible."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Forward Fence Boundary, Exit Sign and Architectural Backdrop",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, a tall gray fence with closely spaced vertical slats forms the forward parking boundary, with dense ivy draping down over its central slats and a thin, sparsely leafed sapling near the middle in front of the ivy.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-middle forward fence: exposed gray vertical slats beside the sign, dense central ivy descending over the fence, and the thin branching sapling near image center in front of that ivy."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During the opening 0-about 4.2 seconds a pale rectangular sign on the fence to the left of the central sapling carries a green right-pointing arrow with the wording \"EXIT ONLY\" legible above the arrow, and keeps that position to the left of the sapling as the ego vehicle retreats.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.2
+          },
+          "input_basis": "Text: A pale rectangular sign on the fence to the left of the sapling carries a green right-pointing arrow. The lettering is initially indistinct but soon becomes legible; the sign reads \"EXIT ONLY\" above the arrow.\n\nFirst frame: Pale rectangular sign left of the central sapling with a green right-pointing arrow and dark lettering blocks above it."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At time zero a broad, low, pale-gray building with a flat roofline stands behind the vegetated fence, its facade carrying a high, approximately central dark rectangular inset with thick yellow trim and four small compact white wall lamps (the leftmost partly cropped); the inset and the glowing wall lamps remain beyond the ivy throughout the retreat.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Broad pale building behind the ivy across the middle-upper image; yellow-trimmed dark inset high near center; four compact white lamp cores across the facade, including the partly cropped far-left core. Diffuse glare is excluded from fixture geometry.\n\nText: Behind the fence stands a broad, low, pale gray building with a flat roofline.\n\nText: Four small white wall lamps are spaced across the facade, with the leftmost lamp initially partly cropped, producing diffuse halos and diagonal streaks of glare.\n\nText: A dark rectangular inset with thick yellow trim stands out high on the building near the middle.\n\nText: The headlight wash stays across the lower fence and weeds, while the gray building, yellow-trimmed inset, railing, pale duct and glowing wall lamps remain beyond the ivy."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Throughout 0-8 seconds the night sky above the building's flat roofline stays empty and dark foliage appears only beyond the building's right end; no tree canopy stands beside the building's left end or rises behind or above the roofline at any time.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Sky band above the roofline at t=0 is empty dark; the only dark foliage mass sits at the right beyond the building's right end; the far-left edge shows only faint wire and pole fragments.\n\nText: A tall pole and overhead wires are partly cropped along the far left edge, and dark foliage extends beyond the building on the right.\n\nText: Behind the fence stands a broad, low, pale gray building with a flat roofline."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The tall utility pole and overhead wires partly cropped along the far-left edge remain present through the whole retreat and become clearer as the ego vehicle backs away, staying at the left edge without drifting toward the middle of the view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Far-left edge at t=0: only faint pale wire and pole fragments, partly cropped.\n\nText: A tall pole and overhead wires are partly cropped along the far left edge, and dark foliage extends beyond the building on the right.\n\nText: The utility pole and overhead wires become clearer on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Parked-Sedan Exposure, Support and Front/Side Body Appearance",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "The two neighboring sedans—the dark-gray car on the left and glossy black car on the right—are progressively exposed by the ego's retreat: initially their low front-body portions occupy the lower image corners with cabins mostly outside the side borders; during about 4.2–6.2 seconds their front-wheel and side-cabin regions, followed by rear side windows, come into view; during about 6.2–8 seconds their boot and rear-lamp regions are revealed while the outer rear corners remain partly side-cropped and frame the central bay.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Extreme lower-left and lower-right dark bodywork margins outside the central ego-hood occlusion; complete adjacent cabins and tire contacts cannot be established from I0.\n\nText: Low slivers of dark car bodywork are already present at both lower corners. As the recording vehicle backs away, the slivers gradually resolve into the front portions of a dark gray sedan parked beside the space on the left and a glossy black sedan parked beside the space on the right.\n\nText: The dark gray sedan's amber-colored front corner and the glossy black sedan's rounded bonnet become clearer, with the cabin areas still mostly beyond the sides of the view.\n\nText: More of the parked sedans' front wheels, windscreens, side mirrors and door panels comes into view, followed by the rear side windows as the viewpoint moves backward along the adjacent spaces.\n\nText: The dark gray sedan's rear window, small fin-shaped roof antenna, boot lid and angular red-and-clear rear-lamp housings become visible at the lower left. On the right, the glossy black sedan's rear side windows, rounded rear quarter, boot lid and broad red rear-lamp housings are progressively revealed.\n\nText: The rear corners remain partly cropped at the sides and frame the open center bay.\n\nTask instructions: Treat the hood only as an occluder of the first frame."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 4.2–6.2 seconds, both neighboring parked sedans rest at road-supported height in their bays, with their tires meeting the local pavement rather than their bodies being suspended above it or sunk into it, and their exposed wheels show silver-toned rims in the wheel arches.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: More of the parked sedans' front wheels, windscreens, side mirrors and door panels comes into view, followed by the rear side windows as the viewpoint moves backward along the adjacent spaces. Both sedans remain stationary, with the fronts directed toward the fence.\n\nTask instructions: 4. Vehicles and other road objects: every road user or object the text mentions or the first frame shows, with the correct category, count, position, size and orientation, including parked vehicles, cones, barriers and signs, and the motion relations between the vehicles.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The dark gray sedan has silver wheels and dark reflective windows. The glossy black sedan has silver multi-spoke wheels and bright trim around the side windows."
+        },
+        {
+          "id": "CP_e991d1edc92fc6f398c084cd",
+          "criterion": "During the opening 0-about 4.2 seconds, as the two sedan noses become clearer beside the retreating ego vehicle, the dark-gray sedan's amber-colored front corner is integrated into its front-corner contour rather than standing proud as an external block beyond the nose, and the glossy black sedan presents a rounded bonnet rather than a flat faceted wedge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.2
+          },
+          "input_basis": "Text: The dark gray sedan's amber-colored front corner and the glossy black sedan's rounded bonnet become clearer, with the cabin areas still mostly beyond the sides of the view."
+        },
+        {
+          "id": "CP_2f79ceaba6a9d756ec6b6af8",
+          "criterion": "During about 4.2–6.2 seconds, as the neighboring parked sedans' front wheels, windscreens, side mirrors and door panels come into view, the side mirrors are attached at the front of the cabin beside the windscreen and front door rather than floating detached or mounted forward on the front fender ahead of the windscreen.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: More of the parked sedans' front wheels, windscreens, side mirrors and door panels comes into view, followed by the rear side windows as the viewpoint moves backward along the adjacent spaces."
+        },
+        {
+          "id": "CP_0335b8be5776c7c468f9e4c0",
+          "criterion": "During about 4.2-6.2 seconds, as the cabins come into view, bright trim borders the glossy black sedan's exposed side windows along the glazing perimeter, while the left dark-gray sedan's side glazing presents distinct front and rear dark reflective windows.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: The dark gray sedan has silver wheels and dark reflective windows. The glossy black sedan has silver multi-spoke wheels and bright trim around the side windows."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Parked-Sedan Rear-End Reveal: Cabin Form, Lamps and Roof Details",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_b67ae7724b731a6b9c31ec19",
+          "criterion": "During about 6.2-8 seconds, as the rear windows, rear side windows and boot lids become visible, both sedans' rear cabin glazing, roof pillars and upper boot surfaces form physically integrated enclosures without protruding pillar rods, detached trim bars or open gaps between cabin and lower body, and the glossy black sedan's rear quarter reads as a rounded body contour.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark gray sedan's rear window, small fin-shaped roof antenna, boot lid and angular red-and-clear rear-lamp housings become visible at the lower left.\n\nText: On the right, the glossy black sedan's rear side windows, rounded rear quarter, boot lid and broad red rear-lamp housings are progressively revealed."
+        },
+        {
+          "id": "CP_f0aeda75cd5b450716a69f14",
+          "criterion": "During about 6.2-8 seconds, as the rears become visible, the dark-gray sedan on the left shows angular rear-lamp housings with both red and clear or light-colored lens portions, and the glossy black sedan on the right shows broad red rear-lamp housings forming a continuous flush assembly wrapping the rear corner rather than disconnected side and tail fragments.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark gray sedan's rear window, small fin-shaped roof antenna, boot lid and angular red-and-clear rear-lamp housings become visible at the lower left.\n\nText: On the right, the glossy black sedan's rear side windows, rounded rear quarter, boot lid and broad red rear-lamp housings are progressively revealed."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During about 6.2-8 seconds the dark-gray sedan's roof carries a small fin-shaped antenna and no pale roof pad, while the glossy black sedan's roof carries a small pale rectangular marker.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark gray sedan's rear window, small fin-shaped roof antenna, boot lid and angular red-and-clear rear-lamp housings become visible at the lower left.\n\nText: A small pale rectangular marker sits on the black sedan's roof, and small light-colored stickers are visible near the rear windows."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Ego Straight Reverse: Route, Pace, Bay Alignment, Empty Gap and Headlight Wash",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "Across 0–8 seconds, the ego reverses straight out of its central fence-facing nose-in bay, flanked by neighboring nose-in spaces, while retaining its fence-facing heading and backward motion through the end. By the end it has retreated by most of a car length, bringing the neighboring sedans' rear lamps roughly beside its front end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 4.2 seconds, the recording vehicle creeps backward in a straight line from a nose-in parking space facing a vegetation-covered fence.\n\nText: From about 4.2 to about 6.2 seconds, the recording vehicle continues reversing straight out of the bay between the dark gray sedan on the left and the glossy black sedan on the right, increasing from a gentle creep to roughly walking pace around 5.5 to 6 seconds. The recording vehicle remains aligned with the parking space and keeps facing the fence, without beginning an exit turn.\n\nText: From about 6.2 to 8 seconds, the recording vehicle eases off while continuing straight backward between the stationary sedans, returning to a gentle creep by about 7.5 seconds and remaining in backward motion until the end. The recording vehicle keeps the same heading and does not stop or begin a turn.\n\nText: Both sedans remain in the neighboring nose-in spaces, with no distinct brake-light or indicator change.\n\nText: By the end, the recording vehicle has backed out by most of a car length, bringing the neighboring sedans' rear lamps roughly beside the recording vehicle's front end.\n\nTask instructions: 3. Output format: `render.mp4` has 1280x720 pixels (the size of the first frame), 24 fps and exactly 192 frames (8 s), and output frame f (1-based) shows clip time (f − 1)/24 s; frame 1 shows the moment of the first frame."
+        },
+        {
+          "id": "CP017",
+          "criterion": "The reverse speed follows the described progression: during 0–about 4.2 seconds it is barely perceptible initially, becomes more noticeable, briefly eases around 3 seconds and picks up again from about 3.5 seconds while remaining below a brisk walking pace; during about 4.2–6.2 seconds it increases to roughly walking pace around 5.5–6 seconds; from about 6.2 seconds it eases back to a gentle creep by about 7.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The retreat is barely perceptible at first and gradually becomes more noticeable, briefly eases around 3 seconds, then picks up again from about 3.5 seconds.\n\nText: Throughout this opening movement, the recording vehicle remains at a creep, below a brisk walking pace, and keeps the same heading toward the fence rather than turning toward an exit.\n\nText: From about 4.2 to about 6.2 seconds, the recording vehicle continues reversing straight out of the bay between the dark gray sedan on the left and the glossy black sedan on the right, increasing from a gentle creep to roughly walking pace around 5.5 to 6 seconds.\n\nText: From about 6.2 to 8 seconds, the recording vehicle eases off while continuing straight backward between the stationary sedans, returning to a gentle creep by about 7.5 seconds and remaining in backward motion until the end."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Throughout 0-8 seconds the ego vehicle's backward path stays centered inside the vacated bay between the two white bay lines and remains aligned with that bay rather than angling toward either neighboring parking space.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle remains aligned with the parking space and keeps facing the fence, without beginning an exit turn.\n\nText: the recording vehicle continues reversing straight out of the bay between the dark gray sedan on the left and the glossy black sedan on the right"
+        },
+        {
+          "id": "CP_4ee6602fafa7b764fb62c503",
+          "criterion": "During the opening 0–about 4.2 seconds, no pedestrian or moving traffic enters the gap between the neighboring parked sedans as the ego vehicle creeps backward from its fence-facing space.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.2
+          },
+          "input_basis": "Text: The recording vehicle continues creeping backward as the fence sign and near vegetation become smaller; no pedestrians or moving traffic enter the gap.\n\nText: From 0 to about 4.2 seconds, the recording vehicle creeps backward in a straight line from a nose-in parking space facing a vegetation-covered fence."
+        },
+        {
+          "id": "CP019",
+          "criterion": "Throughout the 0–8 second reverse maneuver, the ego headlights continue illuminating the lower fence and its low vegetation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle's headlights wash a broad pale band across the lower slats and vegetation, while the hood conceals most of the pavement.\n\nText: The building's white wall lamps continue glowing through broad nighttime glare, and the recording vehicle's headlights continue illuminating the fence base and low vegetation.\n\nText: The headlight wash stays across the lower fence and weeds, while the gray building, yellow-trimmed inset, railing, pale duct and glowing wall lamps remain beyond the ivy."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Parked Sedans Remain Inert During the Reverse",
+      "primary_group": "D4",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "Throughout 0–8 seconds, the two neighboring sedans remain stationary in their respective nose-in bays, with the dark-gray sedan on the left and glossy black sedan on the right as viewed facing the fence, and both fronts directed toward that fence. Their apparent movement is caused by the ego retreating between them.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the recording vehicle backs away, the slivers gradually resolve into the front portions of a dark gray sedan parked beside the space on the left and a glossy black sedan parked beside the space on the right.\n\nText: Both sedan noses point toward the fence.\n\nText: Both sedans remain stationary, with the fronts directed toward the fence.\n\nText: Pale greenish reflections from the illuminated surroundings stretch along the parked sedans' doors; the apparent movement of the parked cars is caused by the recording vehicle retreating between the adjacent spaces.\n\nText: From about 6.2 to 8 seconds, the recording vehicle eases off while continuing straight backward between the stationary sedans, returning to a gentle creep by about 7.5 seconds and remaining in backward motion until the end.\n\nText: Both sedans remain in the neighboring nose-in spaces, with no distinct brake-light or indicator change."
+        },
+        {
+          "id": "CP028",
+          "criterion": "While the two neighboring sedans stay parked, their exposed wheels do not rotate: across consecutive frames the spoke pattern of each visible wheel keeps the same orientation while only the viewpoint moves.",
+          "time_scope": {
+            "start_s": 4.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: Both sedans remain stationary, with the fronts directed toward the fence.\n\nText: Both sedans remain in the neighboring nose-in spaces, with no distinct brake-light or indicator change."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During about 6.2-8 seconds, as the parked sedans' rear ends are revealed, neither sedan shows a brake-light or indicator illumination change: the rear-lamp lenses keep a constant unlit dark-red appearance with no new glow and no blinking.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: Both sedans remain in the neighboring nose-in spaces, with no distinct brake-light or indicator change."
+        }
+      ]
+    }
+  ]
+}

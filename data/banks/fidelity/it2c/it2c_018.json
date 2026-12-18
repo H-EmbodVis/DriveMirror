@@ -1,0 +1,384 @@
+{
+  "case_id": "it2c_018",
+  "rubrics": [
+    {
+      "id": "RB001",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the approach, stopped wait and closing advance, the ego vehicle's viewpoint must stay at a road-supported height above the local carriageway, without visibly floating above or sinking into the road surface.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.4 seconds, the recording vehicle approaches a guarded pedestrian crossing at about walking pace, travelling straight along the single usable passage between parked vehicles and orange cones on a narrow city street.\n\nText: From about 2.4 to about 4.5 seconds, the recording vehicle remains stationary in the same straight passage, behind the paddle-holding guard and short of the crossing.\n\nText: From about 4.5 to 8 seconds, the recording vehicle starts creeping forward again just after the beginning of the interval, then gradually gathers speed and proceeds straight at a slow speed through the crossing."
+        }
+      ]
+    },
+    {
+      "id": "RB002",
+      "title": "Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the sequence, applicable participants, props and structures must avoid unintended solid-body penetration. Ordinary occlusion, legitimate support or held-prop contact, and connections between parts of one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB003",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During the normal-travel phases of the sequence, the clearly visible travelling non-ego vehicles, in this scene above all the lead silver minivan, must remain supported by their corresponding local road surfaces without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver minivan continues slowly ahead beyond the pedestrian.\n\nText: The silver minivan remains ahead as the recording vehicle pulls away and is clearly rolling slowly by about 6 seconds, at roughly the recording vehicle's pace.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "The camera and all applicable moving participants must maintain continuous world position, heading and physical scale across the sequence, including through occlusion, without numerical jumps, teleportation or sudden rescaling. A source-supported abrupt maneuver is not itself a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Output format: `render.mp4` has 1280x720 pixels (the size of the first frame), 24 fps and exactly 192 frames (8 s), and output frame f (1-based) shows clip time (f − 1)/24 s; frame 1 shows the moment of the first frame."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the sequence, all source-fixed scenery, parked vehicles and fixed roadside objects must retain their world-space placement. Apparent displacement and visibility changes must follow camera motion or ordinary occlusion, not independent drift, camera attachment or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nText: The parked dark grey SUV enlarges and shifts toward the left border because the recording vehicle advances alongside, not because the SUV moves."
+        }
+      ]
+    },
+    {
+      "id": "RB006",
+      "title": "Channelized Passage and Onward Street to the Distant Junction",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, preserve one usable passage between the parked vehicles and orange channelizers. Along the left kerb, the partly cropped white SUV is nearest ego, followed by the dark grey SUV facing away and the receding parked row; delineators and cones border that row, with staggered orange-and-white cones on the passage's right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left-edge white SUV, dark grey SUV ahead, receding left parked row and adjoining orange delineators; the open central passage and staggered right cone line."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During the opening approach, the straight carriageway must remain open and continue beyond the guarded crossing toward the distance instead of being closed by a building face, barrier or dead end; the far junction itself may remain partly screened by the parked rows, foliage and the silver minivan.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.4
+          },
+          "input_basis": "Text: The straight road continues toward a distant cross street, although the parked rows, foliage, and silver minivan partly screen the junction."
+        },
+        {
+          "id": "CP040",
+          "criterion": "From about 3.5 seconds onward, a long white bus with a dark window band must be partly visible across the partly screened distant cross street behind the nearer parked rows and the silver minivan, with much of the bus screened so that its independent movement or crossing direction is not clearly revealed.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The orange cones still define the narrow route ahead, and a long white bus with a dark window band begins to become distinguishable across the partly screened distant junction.\n\nText: The long white bus with a dark window band is partly visible at the distant cross street behind the nearer traffic. The parked row and nearer vehicles screen much of the bus, and the changing exposed portion does not clearly reveal the bus's independent movement or crossing direction."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Roadside Signs and Crossing Control Presentation",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, an upright portable fluorescent yellow-green SCHOOL CROSSING sign with a black schoolchildren symbol must face ego near the right gutter, supported by its pale frame and dark base; the traffic text must be legible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Portable yellow-green sign near the right gutter, immediately right of the crossing pedestrian, including SCHOOL CROSSING text, children symbol and base."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At time zero, the roadway guard's hand-held paddle must present a red octagonal face toward ego with legible white STOP lettering; whenever the paddle face is toward the camera later, including the lowered phase beside a leg and near knee height during ego's passage, the STOP lettering must stay correctly oriented and legible rather than mirrored or reversed, and a turned-away paddle must show a plain red back.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Red octagonal STOP paddle beside the roadway guard's head near the centre of the first frame.\n\nText: A red octagonal paddle faces the recording vehicle near the guard's head height and reads \"STOP\" in white.\n\nText: ... the paddle-holding guard begins lowering the red paddle from above shoulder level to beside a leg ...\n\nText: ... lowers the hand while keeping the red paddle hanging near knee height.\n\nTask instructions: Traffic-control meaning: signs, signals, hand-held paddles, gestures, cones and markings must carry the meaning the text and the first frame give. Text, shape and colour each carry meaning, so reproduce all three, and keep decisive text legible from the camera."
+        },
+        {
+          "id": "CP013",
+          "criterion": "A yellow diamond road-hump warning sign with a smaller plaque underneath stands beside the right pavement and becomes more clearly exposed as the ego vehicle advances during the closing advance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: On the right, the iron fence, sunlit red-brick frontage, street trees, parking restriction signs, and yellow road-hump warning sign continue beside the raised pavement and dry leaves.\n\nText: As the recording vehicle draws nearer, the yellow diamond sign reads \"SPEED HUMP\" and the smaller yellow plaque underneath reads \"15\"."
+        },
+        {
+          "id": "CP016",
+          "criterion": "At time zero, the roadway paddle-holding guard's torso must be turned across the street toward image-right, presenting a right-facing or oblique profile rather than a square back view toward ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Roadway guard immediately left of the minivan: torso and head are oblique/profile toward image-right while the STOP face is turned toward the camera."
+        },
+        {
+          "id": "CP041",
+          "criterion": "Red-and-white parking restriction signs with smaller notices must be attached to pavement poles on both sides of the street, along the left parked row and along the right pavement beside the iron fence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Red-and-white parking restriction signs and smaller notices are attached to pavement poles, and a yellow diamond-shaped road-hump warning sign is visible farther ahead on the right.\n\nText: On the right, the iron fence, sunlit red-brick frontage, street trees, parking restriction signs, and yellow road-hump warning sign continue beside the raised pavement and dry leaves.\n\nFirst frame: Pavement poles with red-and-white parking restriction signs on the left pavement (approx x 380-400, y 250-300) and on the right pavement beside the iron fence (approx x 800-815, y 285-330)."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Street Enclosure, Pedestrian Boundaries and Left-Streetscape Reveal",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero, raised pavements and kerbs must separate pedestrian space from the carriageway on both sides. On the right, the walkway must lie between the road kerb and the iron fence, with the red-brick frontage behind the fence, rather than placing the fence between the road and the pavement users.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Raised kerbs/pavements on both sides; especially the right guard and walkway in front of the iron fence, with red-brick frontage behind it."
+        },
+        {
+          "id": "CP_ba1ae9e2bec6f7e48262a8e1",
+          "criterion": "At time zero, the left side of the street must show a receding row of tall building masses including a distinct brown building beyond the nearer pale frontage, and that nearer pale frontage must display the prominent columned stone entrance beneath a red vertical banner.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Tall pale and brown buildings rise on the left, with repeated rows of windows, balconies near the camera, black pavement railings, and a prominent columned stone entrance beneath a red vertical banner with a white illustration.\n\nFirst frame: Near pale frontage with columned entrance, a distinct tall brown building farther along the left street edge, and more distant pale building masses."
+        },
+        {
+          "id": "CP042",
+          "criterion": "During the closing advance, as the nearby parked dark grey SUV passes out of view, the dark entrance canopy farther along the left pavement must become exposed above the left pavement, distinct from the nearer columned stone entrance.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: More of the left pavement, dark entrance canopy, fire hydrant, small planted beds, and parked silver cars becomes exposed as the nearby SUV passes out of view."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Ego Yielding and Crossing Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Ego must approach straight at about walking pace, slow from about 1 second and stop around 2.4 seconds behind the raised-paddle guard and short of the crossing pedestrian's path. It must then remain stopped until about 4.5 seconds, continuing to wait after the paddle is lowered and the free hand is raised while the guard clears the central path.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: From 0 to about 2.4 seconds, the recording vehicle approaches a guarded pedestrian crossing at about walking pace, travelling straight along the single usable passage between parked vehicles and orange cones on a narrow city street. The recording vehicle slows from about 1 second and comes to a complete stop at about 2.4 seconds behind a crossing guard holding a raised stop paddle, short of the pedestrian's path.\n\nText: From about 2.4 to about 4.5 seconds, the recording vehicle remains stationary in the same straight passage, behind the paddle-holding guard and short of the crossing.\n\nText: The recording vehicle continues waiting after the paddle is lowered and the hand is raised, remaining stopped until about 4.5 seconds as the guard clears the central travel path."
+        },
+        {
+          "id": "CP020",
+          "criterion": "Just after about 4.5 seconds, the ego vehicle must restart with a creep and gradually gather speed while proceeding straight between the guard beside the left dark grey SUV and the portable sign on the right. By the closing moments, both crossing guards and the portable sign must have left the side edges, while the ego vehicle remains short of the distant cross street and keeps moving slowly forward without turning or changing lanes.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 4.5 to 8 seconds, the recording vehicle starts creeping forward again just after the beginning of the interval, then gradually gathers speed and proceeds straight at a slow speed through the crossing.\n\nText: The recording vehicle passes between the paddle-holding guard beside the parked dark grey SUV on the left and the portable school crossing sign on the right.\n\nText: By the closing moments, both crossing guards and the portable sign have left the side edges, exposing a clearer view along the continuing coned passage.\n\nText: The distant junction remains beyond the silver minivan and parked rows; the recording vehicle does not reach the cross street.\n\nText: The recording vehicle is moving slowly forward behind the silver minivan at the end, without turning or changing lanes."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Lead Minivan Progression, Passing and Lamp Signals",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "The silver minivan must creep away during the opening approach, become almost stationary near the parked right-side crossover by about 3.5 seconds, and be clearly rolling slowly again by about 6 seconds at roughly ego's pace. A brief pause or extremely slight creep is acceptable during the remaining wait.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver minivan continues slowly ahead beyond the pedestrian.\n\nText: By about 3.5 seconds, the silver minivan appears almost stationary against the parked crossover and nearby cones; a brief pause and extremely slight creep cannot be distinguished during the remaining wait.\n\nText: The silver minivan remains ahead as the recording vehicle pulls away and is clearly rolling slowly by about 6 seconds, at roughly the recording vehicle's pace."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During the closing passage, the minivan must edge slightly left to pass the stationary silver-grey crossover parked facing away at the right kerb beyond the crossing, while staying on the same street. Ego must follow without overtaking and retain the following order at the end.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A silver-grey crossover is parked facing away against the right kerb beyond the crossing, with the upper part of a taller boxy vehicle visible farther ahead.\n\nText: The silver minivan edges slightly left to pass the stationary silver-grey crossover while remaining on the same street, and the recording vehicle follows without overtaking.\n\nText: The recording vehicle is moving slowly forward behind the silver minivan at the end, without turning or changing lanes."
+        },
+        {
+          "id": "CP031",
+          "criterion": "The silver minivan's rear brake lamps and high central brake lamp must be dark at time zero, glow red from about 1 second while it creeps and stands near the parked crossover, and go dark again around 5.5-6 seconds as it rolls slowly.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 1 second, the rear brake lamps and high central brake lamp glow red as the minivan creeps farther along the street.\n\nText: The minivan's bright brake lamps go dark around 5.5 to 6 seconds.\n\nFirst frame: Minivan rear at time zero with dark (unlit) corner lamps and high strip."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Controlled Pedestrian Crossing and Release",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_3b76596eb6c62510210e9563",
+          "criterion": "The long-haired pedestrian must complete the right-to-left crossing behind the departing silver minivan and beyond the roadway guard, reaching the left kerb area around the end of the stopped wait; during the closing advance she must appear on the left pavement and continue toward the recessed columned entrance, remaining visible beside the doorway in the closing moments.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A long-haired pedestrian wearing a pale long-sleeved top, blue-grey jeans, and white trainers is already crossing from the right pavement toward the left, immediately behind a silver minivan travelling away ahead.\n\nText: The long-haired pedestrian walks across the far side of the paddle-holding guard, and the guard briefly obscures the pale top as the pedestrian passes through the middle of the road.\n\nText: As the long-haired pedestrian approaches the left kerb around 3.3 seconds, the paddle-holding guard begins lowering the red paddle from above shoulder level to beside a leg and walks diagonally left toward the front end of the parked dark grey SUV.\n\nText: The long-haired pedestrian passes beside an orange delineator and steps onto the pavement by about 4 seconds, continuing toward the columned entrance.\n\nText: The long-haired pedestrian reaches the recessed entrance and remains visible beside the doorway in the closing moments.\n\nFirst frame: The crossing pedestrian immediately behind the minivan and beyond the paddle-holding roadway guard."
+        },
+        {
+          "id": "CP026",
+          "criterion": "The roadway guard in the reflective vest must keep the paddle near head or above-shoulder height while turning progressively toward the street's left and away from ego during the crossing and early wait. Around 3.3 seconds, the guard must begin lowering the paddle beside a leg, subsequently keeping it lowered near knee height during ego's passage until leaving view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Reflective-vest roadway guard with the paddle face raised beside and above the head.\n\nText: The paddle-holding guard keeps the paddle raised and turns progressively toward the left side of the street.\n\nText: The long-haired pedestrian continues toward the left kerb while the paddle-holding guard turns away from the recording vehicle.\n\nText: The guard still holds the red stop paddle up during the pedestrian's remaining steps across the roadway.\n\nText: As the long-haired pedestrian approaches the left kerb around 3.3 seconds, the paddle-holding guard begins lowering the red paddle from above shoulder level to beside a leg and walks diagonally left toward the front end of the parked dark grey SUV.\n\nText: The paddle-holding guard finishes stepping aside toward the SUV, briefly holds the free hand raised toward the recording vehicle, then lowers the hand while keeping the red paddle hanging near knee height.\n\nText: By the closing moments, both crossing guards and the portable sign have left the side edges, exposing a clearer view along the continuing coned passage."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Starting around 3.3 seconds, the roadway guard must walk diagonally left toward the front end of the parked dark grey SUV and clear the central travel path as ego waits. By about 4 seconds, the guard must turn back toward ego and raise the free hand near shoulder/face height, briefly retain that gesture into the post-4.5-second passage, then lower the hand, remain beside the SUV and keep looking across the roadway as ego approaches and passes.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: ... walks diagonally left toward the front end of the parked dark grey SUV.\n\nText: By about 4 seconds, the paddle-holding guard turns back toward the recording vehicle and raises the free hand near shoulder and face height, while the red paddle remains lowered.\n\nText: The paddle-holding guard finishes stepping aside toward the SUV, briefly holds the free hand raised toward the recording vehicle, then lowers the hand ...\n\nText: The guard remains beside the SUV and looks across the roadway as the recording vehicle approaches and passes."
+        },
+        {
+          "id": "CP032",
+          "criterion": "The long-haired crossing pedestrian's path must run on the far side of the paddle-holding guard, so that around 1-2.5 seconds the guard's body briefly obscures part of her pale top as she passes through the middle of the road.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: The long-haired pedestrian walks across the far side of the paddle-holding guard, and the guard briefly obscures the pale top as the pedestrian passes through the middle of the road.\n\nFirst frame: Crossing pedestrian behind the minivan, right of the paddle guard at t=0."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Guard and Pedestrian Activity on the Flanking Pavements",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "criterion": "The separate right-pavement guard in a dark uniform and reflective vest must stand at time zero beside the black iron fence with arms folded on the raised right pavement, remain near the same fence post through the wait, and stay on the pavement without stepping into the carriageway until ego passes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Right-pavement guard with folded arms beside the iron fence at time zero.\n\nText: By about 2.5 seconds, the right-pavement guard has returned to folded arms and remains near the same fence post while the masked pedestrian walks past.\n\nText: The right-pavement guard does not step into the carriageway."
+        },
+        {
+          "id": "CP_16d12c362ecb2bb710b8d7d0",
+          "criterion": "The right-pavement guard must perform both described hand-to-face gestures: around 2 seconds a slight turn with one hand briefly brought to the side of the face and a return to folded arms by about 2.5 seconds at the same fence post, and during the closing interval a turn toward the nearby pedestrian with one hand raised to the side of the face while the other arm stays across the body, remaining on the pavement throughout.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 2 seconds, the right-pavement guard turns slightly and briefly brings one hand to the side of the face.\n\nText: By about 2.5 seconds, the right-pavement guard has returned to folded arms and remains near the same fence post while the masked pedestrian walks past.\n\nText: The right-pavement guard stays beside the fence, turns toward the nearby pedestrian, and raises a hand to the side of the face while keeping the other arm across the body.\n\nFirst frame: Folded-arm baseline posture of the right-pavement guard at time zero."
+        },
+        {
+          "id": "CP030",
+          "criterion": "A separate light-haired pedestrian in a dark jacket must become distinguishable in the shaded right gate area behind the masked pedestrian during the wait. During the closing advance, this person must take a few steps near the gate, supported by the pavement with ordinary foot placement, and leave the right edge as the ego vehicle passes the gate area.",
+          "time_scope": {
+            "start_s": 2.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A light-haired pedestrian in a dark jacket and dark blue trousers becomes distinguishable in the shaded gate area behind the masked pedestrian, with a small pale item held near the front of the torso.\n\nText: The light-haired pedestrian in the dark jacket takes a few steps near the gate with the small pale item held near the torso and also leaves the right edge as the recording vehicle passes the gate area.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        },
+        {
+          "id": "CP033",
+          "criterion": "The masked pedestrian in a charcoal top and tan trousers, carrying a low-hanging white shopping bag, must at time zero stand partly concealed behind the right-pavement guard, then emerge and walk toward the camera along the right pavement beside the fence without entering the carriageway, and leave the right image edge as the ego vehicle draws nearer.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Right pavement at time zero: masked pedestrian with white bag partly concealed behind the right-pavement guard.\n\nText: A pedestrian in a charcoal top and tan trousers, with a pale face covering and a low-hanging white shopping bag, is partly concealed behind the right-pavement guard and begins to emerge toward the camera along the pavement.\n\nText: the masked pedestrian carrying the white shopping bag walks past the right-pavement guard toward the camera, staying beside the fence rather than entering the road\n\nText: The masked pedestrian carrying the white shopping bag continues toward the camera along the right pavement and leaves the right edge as the recording vehicle draws nearer."
+        },
+        {
+          "id": "CP039",
+          "criterion": "The dark-clothed pedestrian with light shoes on the left pavement must keep walking away from the ego vehicle toward the dark entrance canopy through the approach, the stopped wait and the closing advance, staying visible beside the left railings and parked cars for as long as that pavement stretch remains in view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: Farther along the left pavement, a dark-clothed pedestrian with light shoes walks away toward a dark entrance canopy.\n\nText: The dark-clothed pedestrian farther along the left pavement continues away beside the railings and parked cars.\n\nText: The dark-clothed pedestrian with light shoes continues away along the left pavement, while the more distant pedestrian in a lighter top remains partly hidden near the parked row.\n\nFirst frame: Left pavement beyond the parked silver cars: dark-clothed pedestrian with light shoes walking away (approx x 500-520, y 340-375)."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Street Lighting and Road-Surface Appearance",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "criterion": "Bright sunlight must fall on the right pavement and part of the carriageway while deep building shadow covers the left pavement and much of the carriageway, with clear blue sky visible between the tall buildings, through the approach, the wait and the closing advance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Clear blue sky shows between tall buildings, bright sunlight illuminates the right pavement and part of the road, and deep building shadows cover the left pavement and much of the carriageway.\n\nText: Sunlight continues across the right pavement and the pale road repairs, contrasting with the shaded stone entrance and left parked row.\n\nFirst frame: Whole frame at t=0: left carriageway and pavement in deep shadow, sunlit wedge centre-right and right gutter, blue sky between buildings."
+        },
+        {
+          "id": "CP038",
+          "criterion": "The immediate passage must show dry, mottled asphalt with pale repairs and must not contain a clearly defined centre line or a sharply marked zebra crossing at the guarded crossing; the only channelisation in the immediate passage is the cones and delineators.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The asphalt is dry, rough, and mottled with pale repairs. The immediate passage has no clearly defined centre line or sharply marked zebra crossing.\n\nFirst frame: Carriageway surface at t=0: dry mottled asphalt, no centre line, no zebra stripes."
+        }
+      ]
+    }
+  ]
+}

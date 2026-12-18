@@ -1,0 +1,373 @@
+{
+  "case_id": "it2c_021",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described ego travel over 0–8 s, the ego rig maintains height and attitude consistent with the local road and the supplied rear-axle-projection origin convention, without unsupported floating, sinking or overturning. Local road support does not require a constant world Z coordinate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 2.8 seconds, the recording vehicle advances steadily at a moderate speed in the narrow leftmost lane of a wet divided motorway, following the slight leftward alignment of the temporary lanes without changing lanes or stopping.\n\nText: From about 2.8 to about 4.5 seconds, the recording vehicle continues forward in the same narrow leftmost lane at a moderate pace.\n\nText: From about 4.5 to 8 seconds, the recording vehicle continues at a moderate speed, remaining in the leftmost through lane and gradually closing on the dark gray sedan in the middle lane."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and environmental structures avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration. Intended assembly does not exempt accidental self-interpenetration. Distinguish source-supported collision events from persistent erroneous passage through solid bodies; do not infer a penetration error from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During applicable normal-travel phases within 0–8 s, all non-ego travelling vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking. This rule excludes ego support.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Vehicles and other road objects: every road user or object the text mentions or the first frame shows, with the correct category, count, position, size and orientation, including parked vehicles, cones, barriers and signs, and the motion relations between the vehicles.\n\nText: The silver hatchback travels forward more slowly than the recording vehicle, remains within the middle lane, and moves toward the lower right of the view as the recording vehicle draws level with the left side.\n\nText: The black compact car moves forward distinctly more slowly than the recording vehicle, with bright red rear lamps and a pale rear registration area.\n\nText: The white compact van moves forward with traffic in the rightmost lane beside the guardrail, remaining aligned with the roadway rather than entering the recording vehicle's path.\n\nText: The dark oncoming vehicle approaches with bright white headlights, rapidly enlarges, and sweeps past on the opposite side of the divider toward the lower left."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, the ego rig and all applicable moving participants maintain continuous world position, orientation and physical scale, including across temporary occlusion, without unsupported teleportation, heading snaps or sudden resizing. A genuine abrupt manoeuvre is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed road surfaces, markings, structures, signs and vegetation remain fixed in world coordinates. Apparent movement and visibility changes follow camera movement or genuine occlusion, rather than scenery following the camera or toggling without explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Temporary Work-Zone Cross-Section and Lane Separators",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, three temporary same-direction lanes follow a shallow leftward alignment: a narrow leftmost lane, a middle lane and a rightmost lane using the original shoulder beside the right guardrail. A separate opposing carriageway lies to their left beyond the low divider and striped-board row, with a higher concrete barrier at its far-left boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Roadway between the left median and right guardrail, the lane occupied by the foreground silver car, the shoulder-side traffic beyond it, and the opposing headlight corridor to the left with its outer barrier.\n\nText: Three temporary lanes carry traffic in the recording vehicle's direction.\n\nText: From 0 to about 2.8 seconds, the recording vehicle advances steadily at a moderate speed in the narrow leftmost lane of a wet divided motorway, following the slight leftward alignment of the temporary lanes without changing lanes or stopping.\n\nText: Farther right, a second broken yellow line runs immediately to the right of an older continuous white line, separating the middle lane from a rightmost traffic lane occupying the original shoulder space beside a metal guardrail.\n\nText: Approaching headlights occupy the opposing carriageway beyond the striped boards, with a higher pale concrete barrier along the far-left side."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time 0, the low pale divider close beside the leftmost lane carries closely spaced yellow reflectors. Taller white boards with diagonal red stripes stand separately at intervals a short gap farther left on the opposing side, rather than being mounted on the divider.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-left pale divider and yellow reflector sequence, with the nearest tall red-and-white board standing separately on pavement to its left and further boards receding ahead.\n\nText: A low pale temporary divider runs close beside the leftmost lane, carrying closely spaced yellow reflectors. A separate row of taller white marker boards with diagonal red stripes stands a short gap farther left, just beyond the low divider on the oncoming side. The striped boards pass at intervals rather than being attached to the divider."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Temporary Lane Markings and Outer Edge Line",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "During 0–about 2.8 s, broken yellow lines define the leftmost/middle and middle/rightmost temporary lane boundaries. At the latter boundary, the yellow dashes lie immediately to the right of an older continuous white line. Older broken white markings remain inside the temporary layout along ego's forward path, rather than replacing the yellow lane separators.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: A broken yellow line separates the narrow leftmost lane from the middle lane occupied by the silver hatchback. Farther right, a second broken yellow line runs immediately to the right of an older continuous white line, separating the middle lane from a rightmost traffic lane occupying the original shoulder space beside a metal guardrail.\n\nText: Older broken white markings also remain visible within the temporary layout, including along the recording vehicle's forward path."
+        },
+        {
+          "id": "CP_8c642e64fe068f9283377e91",
+          "criterion": "During 0–about 4.5 seconds, a thin yellowish outer edge line follows the guardrail side of the rightmost temporary traffic lane. It marks the outside of that lane separately from the separator between the middle and rightmost lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A thin yellowish edge line follows the road close to the guardrail.\n\nText: The thin outer edge line and metal guardrail continue beside grass and dark vegetation.\n\nFirst frame: Exposed right-hand road margin beyond the nearby silver hatchback, beside the guardrail and vegetation."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Blue Direction Sign: Roadside Placement and Route/Service Content",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "As the blue direction sign becomes prominent above the dark gray sedan during about 4.5–8 s, its upper group legibly associates \"Hamburg Hannover Kassel Dortmund\" with a long straight-ahead arrow and route shield 7.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The blue direction sign becomes prominent above the dark gray sedan and shifts toward the upper right as the recording vehicle approaches. The upper destination group reads \"Hamburg Hannover Kassel Dortmund\" beside a long straight-ahead arrow and a route shield numbered 7.\n\nTask instructions: Text, shape and colour each carry meaning, so reproduce all three, and keep decisive text legible from the camera."
+        },
+        {
+          "id": "CP014",
+          "criterion": "As the blue direction sign becomes prominent during about 4.5–8 s, its two rightward branches remain distinguishable: the higher branch accompanies the legible destinations \"Berlin Dresden Erfurt Bad Hersfeld\" and route shield 4; the lower branch accompanies \"Kirchheim Niederaula\" and a small yellow route panel. No unspecified number is required on the yellow panel.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A higher rightward branch accompanies \"Berlin Dresden Erfurt Bad Hersfeld\" and a route shield numbered 4. Lower lettering reads \"Kirchheim Niederaula\" beside a second rightward branch.\n\nText: A small yellow route panel accompanies the lower branch, and a small pale distance plate sits at the foot of the sign.\n\nTask instructions: Text, shape and colour each carry meaning, so reproduce all three, and keep decisive text legible from the camera."
+        },
+        {
+          "id": "CP015",
+          "criterion": "As the blue direction sign becomes prominent during about 4.5–8 s, the framed service panel below the lower destination group legibly reads \"Kirchheim\" and contains a recognizable fuel-pump symbol.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A framed panel below the lower destination group reads \"Kirchheim\" and contains a fuel-pump symbol.\n\nTask instructions: Text, shape and colour each carry meaning, so reproduce all three, and keep decisive text legible from the camera."
+        },
+        {
+          "id": "CP026",
+          "criterion": "From time 0 a tall narrow blue direction sign with a white border stands beside the right side of the motorway ahead, mounted at the roadside rather than spanning the roadway; it grows and shifts toward the upper right as the recording vehicle approaches and remains visible at the upper right through 8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Small blue direction-sign panel with white border right of the vanishing region, above the distant middle-lane car.\n\nText: A dark gray sedan is already visible farther ahead in the middle lane, near the base of a tall blue direction sign.\n\nText: The blue direction sign becomes prominent above the dark gray sedan and shifts toward the upper right as the recording vehicle approaches."
+        }
+      ]
+    },
+    {
+      "id": "RB_59c5876623d1bab2",
+      "title": "Left-Side Gantry and Opposing-Side Sign Structures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_23a2a5acf5a77387af7d0933",
+          "criterion": "At the opening of the passage, the rectangular skeletal metal gantry extends over the roadway to the left of the temporary divider. Its open span belongs above that roadway, rather than entirely beyond the outer roadside boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A rectangular skeletal metal gantry stands over the roadway to the left, beyond the temporary divider.\n\nFirst frame: The open rectangular gantry above the roadway left of the near temporary divider; the supports flank its spanned area."
+        },
+        {
+          "id": "CP_c58b6cc7b956430cf34dcde6",
+          "criterion": "The rectangular skeletal metal gantry over the roadway left of the temporary divider is positioned along the route so that ego reaches and passes its location during about 2.8–4.5 seconds. It enlarges toward the upper left and leaves the view during that passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A rectangular skeletal metal gantry stands over the roadway to the left, beyond the temporary divider.\n\nText: From about 2.8 to about 4.5 seconds, the recording vehicle continues forward in the same narrow leftmost lane at a moderate pace.\n\nText: The metal gantry enlarges toward the upper left and leaves the view as the recording vehicle passes the gantry's position.\n\nFirst frame: Rectangular open metal gantry across the left-hand roadway, above the opposing carriageway and beyond the temporary divider."
+        },
+        {
+          "id": "CP_56096bc387fc3957723a375c",
+          "criterion": "Near the end of the passage, a large dark rectangular sign panel is visible from behind on posts beyond the far-left concrete barrier. Its broad panel forms a solid-backed roadside sign structure.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the end, a large dark rectangular sign panel on posts, seen from behind, becomes clearer beyond the far-left concrete barrier and grows toward the left edge as the recording vehicle approaches."
+        }
+      ]
+    },
+    {
+      "id": "RB_c569c95a35fc750b",
+      "title": "Closing Sedan Rear Profile and Body Colour",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_ce908ec083b83132bbf21373",
+          "criterion": "During about 4.5–8 seconds, the dark gray sedan ahead-right has a sedan rear profile, with a sloping rear window leading to a distinct short boot. This body configuration remains recognizable as ego closes the gap.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark gray sedan has a sloping rear window, a short boot, bright red rear lamp clusters, and pale alloy wheels.\n\nText: The dark gray sedan grows larger diagonally ahead-right as the separation decreases, but the recording vehicle does not complete a pass of the sedan."
+        },
+        {
+          "id": "CP_683c8cabe3ae343a0fb90660",
+          "criterion": "During about 4.5–8 seconds, as the recording vehicle closes on the sedan ahead-right in the middle lane, the sedan has a dark gray exterior body that remains visibly darker than the white compact van ahead-right and its own pale rear registration area.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 4.5 to 8 seconds, the recording vehicle continues at a moderate speed, remaining in the leftmost through lane and gradually closing on the dark gray sedan in the middle lane.\n\nText: The dark gray sedan has a sloping rear window, a short boot, bright red rear lamp clusters, and pale alloy wheels.\n\nText: A white boxy compact van with dark rear windows and an illuminated high red brake lamp becomes clearer ahead and to the right of the dark gray sedan.\n\nFirst frame: Dark-bodied middle-lane sedan ahead beneath the blue direction sign."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Night-Wet Appearance and Headlight-Lit Roadside",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "Throughout 0-8 s the scene stays a dark night motorway: the sky and the surrounding landscape remain dark while headlights illuminate glossy wet asphalt, the vehicles ahead cast long red reflections along the wet surface, and moisture softens lights into halos and vertical streaks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Overall night look: dark sky, wet glossy asphalt with long red tail-light reflections and haloed lights.\n\nText: The sky and the surrounding landscape are dark. Headlights illuminate the glossy road surface, and the vehicles ahead cast long red reflections along the wet asphalt. Moisture softens the lights into halos and vertical streaks."
+        },
+        {
+          "id": "CP025",
+          "criterion": "At time 0 and through the clip, a grass and low-vegetation verge lies behind the right-hand guardrail and catches the headlight glow as a lit greenish strip to the right of the thin outer edge line; the right roadside is not a bare dark paved shoulder without any vegetation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Headlight-lit green grass strip outside the thin outer edge line on the right, with dark vegetation beyond the guardrail.\n\nText: Grass and low vegetation lie behind the right guardrail, with indistinct trees and scattered lights farther back in the dark landscape."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Ego Passage and Successive Vehicle Interactions",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "Throughout 0–8 s, ego advances steadily at a moderate pace along the continuing shallow motorway alignment in the narrow leftmost through lane, with the immediate passage ahead open. It stays on that route without stopping or crossing the broken yellow lane boundary; the signed exit is not reached or taken during the passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.8 seconds, the recording vehicle advances steadily at a moderate speed in the narrow leftmost lane of a wet divided motorway, following the slight leftward alignment of the temporary lanes without changing lanes or stopping.\n\nText: The lane immediately ahead of the recording vehicle remains open while the silver hatchback falls behind.\n\nText: From about 2.8 to about 4.5 seconds, the recording vehicle continues forward in the same narrow leftmost lane at a moderate pace. The speed remains moderate, with no stop, turn, or lane change.\n\nText: The dark gray sedan continues steadily forward in the middle lane under the growing blue sign, with an open stretch of the leftmost lane separating the recording vehicle from the denser traffic farther ahead.\n\nText: From about 4.5 to 8 seconds, the recording vehicle continues at a moderate speed, remaining in the leftmost through lane and gradually closing on the dark gray sedan in the middle lane. The recording vehicle follows the continuing roadway without stopping, turning off, or crossing the broken yellow lane divider.\n\nText: The recording vehicle's lane remains clear immediately ahead.\n\nText: The motorway immediately ahead remains continuous; the recording vehicle does not reach or take a signed exit during the visible passage."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During 0–about 2.8 s, ego overtakes on the left of the silver five-door hatchback initially close ahead in the middle lane, recognizable by its hatchback body, broad rear window and silver-gray paint with two horizontal red rear lamp clusters and a pale rear registration area (distinctly silver-gray, not white or cream). The hatchback continues forward more slowly within that lane; its rear leaves the right image edge before its side and front corner, with the front corner clearing around 2.8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "First frame: Foreground silver hatchback ahead-right, including its broad dark rear window, silver-gray paint, two horizontal red rear lamp clusters and pale plate with blue strip, to the right of ego's yellow dashed boundary.\n\nText: The recording vehicle gains on the traffic to the right and overtakes a silver five-door hatchback initially close ahead in the middle lane.\n\nText: The silver hatchback has a broad rear window, horizontal red rear lamps, and a pale rear registration area.\n\nText: The silver hatchback travels forward more slowly than the recording vehicle, remains within the middle lane, and moves toward the lower right of the view as the recording vehicle draws level with the left side. The rear of the silver hatchback leaves the right edge before the side doors and front corner, with the remaining front corner disappearing around the end of the interval."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During the early part of the opening silver-hatchback pass, the black tall-backed compact car farther ahead in the rightmost lane near the guardrail is partly hidden by the silver hatchback. Once the silver hatchback has cleared, the black car is unobstructed by it. During about 2.8–4.1 s, ego passes this same black car on its left. The black car continues forward distinctly more slowly within the rightmost lane; its rear leaves the right edge before its side and front, with final clearance at about 4.1 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.1
+          },
+          "input_basis": "First frame: Partly exposed black vehicle beyond the foreground silver hatchback, toward the right guardrail.\n\nText: A black tall-backed compact car travels farther ahead in the rightmost lane near the guardrail, partly hidden by the silver hatchback during the early part of the pass.\n\nText: The recording vehicle overtakes the black tall-backed compact car two lanes to the right. With the silver hatchback cleared, the black compact car is unobstructed in the rightmost temporary traffic lane between the old continuous white line and the guardrail.\n\nText: The black compact car moves forward distinctly more slowly than the recording vehicle, with bright red rear lamps and a pale rear registration area. The black compact car stays within the rightmost lane without changing lanes. As the recording vehicle passes along the left side, the black compact car's rear moves beyond the right edge first, followed by the side and front.\n\nText: A wiper sweep briefly hides the black compact car's remaining front corner; the front corner reappears briefly before disappearing through the right edge at about 4.1 seconds."
+        },
+        {
+          "id": "CP019",
+          "criterion": "The dark gray sedan starts farther ahead in the middle lane near the blue sign and continues forward in that lane through the middle section. During about 4.5–8 s, it travels steadily somewhat slower than ego, which gradually closes the gap. At the end, ego remains close behind and to the left of the sedan's rear corner, without drawing level or completing a pass.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: More distant middle-lane car beneath the tall blue sign, beyond the foreground silver hatchback.\n\nText: A dark gray sedan is already visible farther ahead in the middle lane, near the base of a tall blue direction sign.\n\nText: The dark gray sedan continues steadily forward in the middle lane under the growing blue sign, with an open stretch of the leftmost lane separating the recording vehicle from the denser traffic farther ahead.\n\nText: The dark gray sedan moves steadily forward in the middle lane between the yellow lane separators, only somewhat slower than the recording vehicle, so the gap closes gradually.\n\nText: The dark gray sedan grows larger diagonally ahead-right as the separation decreases, but the recording vehicle does not complete a pass of the sedan.\n\nText: At the end, the recording vehicle remains moving close behind and to the left of the dark gray sedan's rear corner, without drawing level with the sedan."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Continuing Right-Hand Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "During about 4.5–8 s, a white boxy compact van with dark rear windows becomes clearer ahead and to the right of the dark gray sedan. It continues forward with traffic in the rightmost lane beside the guardrail and remains ahead through the end, rather than entering ego's path.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white boxy compact van with dark rear windows and an illuminated high red brake lamp becomes clearer ahead and to the right of the dark gray sedan. The white compact van moves forward with traffic in the rightmost lane beside the guardrail, remaining aligned with the roadway rather than entering the recording vehicle's path.\n\nText: The white compact van remains ahead in the rightmost lane, the denser queue continues farther forward, and the blue direction sign remains visible at the upper right."
+        },
+        {
+          "id": "CP021",
+          "criterion": "When the white boxy compact van becomes clearer ahead-right during about 4.5–8 s, its high-mounted red brake lamp is illuminated. This lamp state does not require an additional braking manoeuvre or an invented switching time.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white boxy compact van with dark rear windows and an illuminated high red brake lamp becomes clearer ahead and to the right of the dark gray sedan."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During 0-about 2.8 s, several smaller cars and a pale box truck in the distant same-direction queue continue forward, and the truck remains visible above the smaller cars through about 8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Several smaller cars and a pale box truck in the distant queue continue ahead, with closely spaced red rear lights stretching toward the vanishing point.\n\nText: The pale box truck remains visible above the smaller cars in the distant queue."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Opposing Traffic on the Same-Grade Opposing Carriageway",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "During 0–about 2.8 s, oncoming traffic approaches along the opposing carriageway beyond the separate striped-board row, with headlights facing the approaching ego vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: Approaching headlights occupy the opposing carriageway beyond the striped boards, with a higher pale concrete barrier along the far-left side.\n\nFirst frame: White headlights along the left-hand opposing roadway beyond the separated striped boards and low divider."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During the later part of about 4.5–8 s, a dark tall-silhouette passenger vehicle with a roof-mounted cargo box becomes the nearest oncoming vehicle beyond the divider and rapidly passes toward the lower-left image edge. Its white headlights are visible on approach; by the end most of the vehicle has left the left edge, leaving a small rear portion with a red rear lamp visible. Another dark oncoming vehicle remains farther back along the opposing carriageway.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: During the later part of the interval, a dark passenger vehicle with a tall silhouette and a roof-mounted cargo box becomes the nearest oncoming vehicle beyond the temporary divider. The dark oncoming vehicle approaches with bright white headlights, rapidly enlarges, and sweeps past on the opposite side of the divider toward the lower left. By the end, most of the dark oncoming vehicle has passed beyond the left edge, with a small part of the rear and a red rear lamp still visible at the extreme left. A following dark oncoming vehicle remains visible farther along the opposing carriageway, ahead of several more pairs of headlights."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Throughout 0-8 s the opposing carriageway beyond the low divider and the striped-board row is a same-grade roadway at about the level of the ego lanes: oncoming vehicles and their headlight glare travel behind the divider and the boards and sweep past the ego vehicle continuously, rather than riding on a raised embankment whose top stands above the low divider.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A separate row of taller white marker boards with diagonal red stripes stands a short gap farther left, just beyond the low divider on the oncoming side.\n\nText: Approaching headlights occupy the opposing carriageway beyond the striped boards, with a higher pale concrete barrier along the far-left side.\n\nText: During the later part of the interval, a dark passenger vehicle with a tall silhouette and a roof-mounted cargo box becomes the nearest oncoming vehicle beyond the temporary divider.\n\nFirst frame: Left headlight corridor beyond the low divider and the striped-board row, at about the level of the ego lanes."
+        }
+      ]
+    }
+  ]
+}

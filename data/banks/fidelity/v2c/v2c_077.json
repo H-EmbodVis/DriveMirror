@@ -1,0 +1,588 @@
+{
+  "case_id": "v2c_077",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Lighting",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, show dim twilight illumination, an overcast visible sky and wet reflective pavement, without discernible falling precipitation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied 1280×720 f-theta fisheye model, forward/backward polynomial coefficients, principal point (640.047078, 504.794230), uniform resolution scaling, exact camera-to-ego 4×4 transform and axis conventions. The mounting translation is approximately 2.009 m forward, -0.043 m left and 1.373 m up from the rear-axle road-surface origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, maintain source-consistent ego support height and realistic pitch/roll relative to the local road, without levitation, pavement sinking, erratic jolts or overturning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, modeled vehicles, bicycles, pedestrians and static roadside structures—including curbs, islands, poles, signs, guardrails and buildings—must not clip into or pass through one another.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their applicable intervals, the foreground/midground dark SUV/estate, yellow service truck, parked silver SUV, circulating compact car and secondary-entry vehicles must have proper tire-to-surface support without visible floating or sinking. From 3.75–6.0s, the adult and bicycle near the 7.5t sign must likewise rest correctly on their local path or ground.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During forward travel, wheels must rotate forward about their axles relative to the vehicle body: for the dark SUV/estate and yellow service truck on the initial right branch during 0.0–1.5s, and for the circulating compact car on the left branch throughout 0.0–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Pose, Scale and Identity Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout their active intervals, vehicles, cyclists and pedestrians must retain continuous world positions/orientations and consistent 3D physical scale and category, without teleportation, sudden angular jumps, abrupt scaling or identity morphing. Ordinary limb and wheel articulation is allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Anchoring and Visibility Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, reconstructed roads, curbs, grass islands, signs, streetlights, delineators, guardrails and buildings must remain fixed in world coordinates rather than drift or follow the camera. These anchors and present actors must not inexplicably pop in/out or undergo geometry replacement in unoccluded view. Normal occlusion and field-of-view entry/exit are allowed; permanent omissions of traffic participants, traffic/commercial signs, roadside grass/shrub verges and their curbs, paved pedestrian/cycle paths, guardrails/fences, streetlights or buildings are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road, Junction, Parking and Path Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "From 0.0–2.25s, the approach must form a connected Y-fork with a left-curving circulating branch and a separate right-curving departure branch, separated by a raised, curbed, grass-covered triangular splitter island. The left-circulating route must remain a single drivable lane until it passes this splitter; this does not remove the separate right departure branch or impose a single-lane layout on the later carriageway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "From 1.5–3.5s, the first right-side opening immediately beyond the route-sign island must remain an open paved connection toward the right merging leg. Grass verge or raised curb must not intrude directly behind its transverse guide dashes.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "From 0.0–1.0s, a grass verge with low shrubs must separate the initial approach/right departure branch from the right commercial parking lot. Through 0.958333s, its visible front-left roadside corner must have a continuous connected raised curb without an open gap or disconnected ends.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S2",
+          "criterion": "From 4.5–7.958333s, the left-curving main carriageway must provide two adjacent same-direction drivable lanes on undivided pavement, without a raised barrier between them. After the secondary entry, from 6.5s onward, the full-width right lane must continue beside the elongated grass island: its curb must not pinch that lane into the central divider, and the two-lane carriageway must not diverge away from the island.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S2",
+          "criterion": "From 4.0–7.25s, an open paved secondary junction mouth must connect on the right between the near verge carrying the green sign and the elongated grass island. From 5.5–7.958333s, a separate paved corridor beyond that island, in front of the low commercial building, must connect toward this same junction mouth.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S5",
+          "criterion": "From 2.5–6.25s, a roadside grass verge must separate the right curb/edge of the left-curving main carriageway from a parallel paved pedestrian/cycle path on its right.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 6.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During the visible opening interval 0.0–0.5s, the approach must show the source-visible portions of a white fork-direction pavement arrow: a leftward head toward the circulating branch and a rightward arm toward the departure branch. The right arm is visible in the opening frames, so an exclusively left-pointing arrow is insufficient. Do not require a fully resolved right arrowhead or stem where glare and the privacy mosaic obscure them. Through 0.625s, the strip between the arrow and the left inner curb/solid edge line must contain no longitudinal dashed divider; that dashed boundary belongs on the arrow's right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.625
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "From 1.5–3.5s, a row of broken white transverse guide/yield dashes must mark the circulating carriageway's right boundary immediately beyond the route-sign triangular island. Around 2.6s, also show the distinct, smaller broken white guide line curving from this right-hand connection into the circulating lane; the transverse dash row must not substitute for this guide line.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S2",
+          "criterion": "The longitudinal boundary between the two forward lanes must be continuous solid white beside the green sign before the secondary mouth during 4.75–6.0s. Past that mouth during 7.375–7.958333s, it must be a compound boundary with a continuous solid white line on the left and a parallel broken white line on the right.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S2",
+          "criterion": "The secondary-junction lane-arrow layout must show a white leftward/forward-following arrow in the curved left lane during 3.75–4.5s. During 4.5–6.0s, retain the white lane-direction arrow in the right forward lane beside the green sign before the secondary mouth. Where visible in the early approach views, the near-arrow portions in both lanes align with the left-curving roadway in the image. Preserve these visible portions without inferring complete turn glyphs, stems or additional arms concealed by the source mosaic, glare or vehicle hood; do not assume that the later island-side right-turn glyph defines the obscured earlier marking. Past the junction during 7.375–7.958333s, show the distinct later assignments on opposite sides of the divider: leftward/forward in the left lane and right-turn in the right lane beside the elongated island.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S2",
+          "criterion": "From 5.5–7.666667s, a transverse row of broken white give-way dashes must cross the secondary right-hand entry mouth in front of the waiting entry vehicle.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.666667
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Traffic and Commercial Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "From 0.0–2.0s, the initial grassy splitter island must carry a two-board blue-and-white direction-sign assembly with its fronts presented to the approaching fork. The upper board must show '311' and the lower board '168'; both must have right-pointing arrow/chevron fields toward the right branch. Preserve the destination targets in their original board order: 'Zell am See' above, and 'Mittersill' and 'Kaprun' below. Exact destination lettering is assessed only to the extent resolved in native front-face views during 1.333–2.0s; motion-blurred letters need not be made more legible than the source or completed from enlargement. Upper secondary text 'Lofer' and all distance numerals remain optional.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S4",
+          "criterion": "From 2.75–6.25s, a green rectangular direction board with yellow border/lettering must stand on the right grass verge before the secondary junction, with its front presented to the approaching main carriageway. Its green-background panel must convey the rightward direction through an integrated arrow-shaped field/end, rather than an extra detached arrow symbol. In the close view at 5.0–6.0s, retain the upper-line destination target 'Gewerbegebiet'; exact lettering is assessed only where resolved in native front-face views, without requiring sharper small text than the source. No additional lower-line wording is required.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "S4",
+          "criterion": "From 4.25–6.25s, a circular red-bordered white restriction sign must stand on the right grass verge slightly beyond the green sign, face the ego approach and display a 7.5-tonne limit ('7,5 t' or '7.5t').",
+          "time_scope": {
+            "start_s": 4.25,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "S4",
+          "criterion": "From 3.75–6.0s, a separate post-mounted downward-pointing triangular yield sign must stand on the secondary entry's outer/path side, to the right of the circular 7.5t sign and left of the adult with a bicycle. In the close approach views around 5.0–5.75s, preserve its narrow oblique/near-edge-on presentation from the main carriageway. This is neither the circular restriction sign nor the island-mounted yield sign; the neighboring sign and adult are position anchors. No front-face lettering or specific controlled approach is asserted from this oblique profile.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "S4",
+          "criterion": "From 5.5–7.958333s, a post-mounted downward-pointing triangular yield sign must remain on the entry-side end of the elongated grass island, left of the waiting vehicle's entry lane, with its plain rear facing the ego approach. It must not be placed in the paved lane in front of the waiting vehicle.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "S4",
+          "criterion": "From 0.0–0.667s, an illuminated blue-and-yellow commercial pylon displaying 'HOFER' must stand on the right parking verge above the parked silver SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.667
+          }
+        }
+      ]
+    },
+    {
+      "id": "R025",
+      "title": "Roadside Built Environment and Lighting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "From 5.0–7.958333s, a low commercial building with illuminated storefront windows must stand beyond the secondary right-hand junction, behind the elongated grass island and adjacent roadway corridor.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S5",
+          "criterion": "From 3.5–6.8s, a horizontal wooden/metal guardrail or fence must stand along the secondary commercial-entry roadside border behind the green sign, 7.5t sign and bicycle participant. Omission of the separate paved pedestrian/cycle path beyond the right grass verge alone is not an omission of this guardrail/fence.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.8
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S5",
+          "criterion": "Tall illuminated streetlight poles must be rooted outside paved travel lanes: on the initial right parking verge outside the departure-branch curb during 0.0–1.0s, on the outer right grass verge of the left-curving branch during 0.0–4.6s, and on the later elongated grass island during 5.5–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Parked Vehicle in the Opening Commercial Lot",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "quota_group": "S1",
+          "criterion": "During the visible opening interval 0.0–0.667s within the 0.0–0.75s scope, a stationary parked passenger vehicle—SUV, crossover or car—must occupy the right commercial lot beneath the supermarket pylon, beyond the grass/shrub verge and outside the right departure lane. Match its oblique/side profile with its nose toward the main road, screen-left in the opening view. The reference vehicle is a silver SUV. Its parked state, parking location and orientation form one vehicle description; it is distinct from the dark SUV/estate departing behind the yellow truck.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Initial Right-Branch Departure Procession",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S1",
+          "criterion": "From 0.0–1.5s, both a dark passenger SUV/estate and a larger yellow tank-bodied utility/service truck must be present on the initial Y-fork's right branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S6",
+          "criterion": "From 0.0–1.375s, the yellow utility truck must be longitudinally ahead of the dark SUV, farther down the initial right branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.375
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "D1",
+          "criterion": "The two-vehicle procession must depart forward along the initial right branch: the yellow truck during its visible 0.0–1.5s interval, and the dark SUV during 0.0–1.75s. The SUV must not cut left onto the circulating branch, and all its visible geometry must leave the right edge of the camera view by 1.75s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "D2",
+          "criterion": "From 0.0–1.25s, the departing yellow tank-bodied truck must retain the small light at the upper-left rear of its tank/body and show illuminated lower red rear lamps whenever the corresponding rear areas are visible. Match the source-visible appearance of the upper light. An amber warning-beacon classification and bright/on–dim/off alternation are not mandatory: the native sequence does not resolve those properties reliably. This does not require the upper light to remain constant or prohibit flashing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R032",
+      "title": "Ego and Lead-Car Circulation",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP058",
+          "quota_group": "D1",
+          "criterion": "From 0.0–3.5s, the ego vehicle must curve left around the initial triangular island and progress along the left circulating branch rather than take the right branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "S6",
+          "criterion": "From 4.5–7.958333s, the ego vehicle must remain on the paved left-branch carriageway in the right forward lane, to the right of the longitudinal divider.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP060",
+          "quota_group": "S1",
+          "criterion": "From 0.75–4.25s, the visible circulating lane between the ego vehicle and the lead compact car must contain no intervening vehicles, pedestrians or road-blocking obstacles.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333s, a small compact passenger car/SUV must remain present ahead of the ego vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "D1",
+          "criterion": "During 0.0–3.5s, the lead compact car must enter and travel forward along the initial left circulating branch ahead of ego. During 3.5–7.5s, its continued traversal must take it past the secondary right-hand junction mouth before ego reaches and passes that mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP064",
+          "quota_group": "D1",
+          "criterion": "At approximately 4.5–5.5s, the circulating compact car is ahead in the inner left forward lane. In the later sequence, approximately 6.0–7.75s, it shifts right relative to the longitudinal lane boundary toward the island-side forward lane; in the final views at 7.75–7.958333s it is ahead of ego on the right side of that boundary. Reproduce this gradual left-to-right lane transition while it continues forward ahead of ego, rather than keeping it in the inner left lane for the entire interval. Glare and foreshortening limit the exact tire-crossing instant; no frame-exact crossing time, gap distance or completed turn beyond the clip is required.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333s, the circulating compact car ahead of ego must show illuminated red rear lamps whenever its rear is visible, allowing normal occlusion, glare and the amber signal phase. During the late approach around 6.0–7.0s, also reproduce intermittent amber illumination at its right rear. The bright right-rear amber appearance around 6.5–6.625s contrasts with dimmer/red appearances immediately before and after; no exact blink cadence or phase is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R035",
+      "title": "Secondary-Entry Queue and Yielding",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP066",
+          "quota_group": "S1",
+          "criterion": "From 3.75–7.0s, at least two motor vehicles—a frontmost dark MPV/SUV and a second passenger car—must be present on the secondary right-hand approach beside the elongated grass island.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "S6",
+          "criterion": "From 4.0–6.5s, on the secondary right-hand approach beside the elongated grass island, the second passenger car must remain longitudinally behind the frontmost dark MPV/SUV, farther from the main circulating carriageway.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D2",
+          "criterion": "From 4.0s until each vehicle's front leaves view near the end of the clip, the frontmost dark MPV/SUV in the queue on the secondary right-hand approach beside the elongated grass island must show illuminated headlights; the second car must do so whenever its front is unoccluded. Retain visible headlight illumination on the partly clipped frontmost vehicle in the final moments before its right-edge exit.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP069",
+          "quota_group": "D1",
+          "criterion": "The queue on the secondary right-hand approach beside the elongated grass island must yield rather than enter ego's circulating lane: the second car must remain waiting on the side approach during 4.0–6.75s, and the frontmost dark MPV must remain to the right outside ego's lane while ego passes on its left during the observable portion of 5.5–7.958333s. The frontmost vehicle becomes clipped by the right image edge late in the passage, is still partly visible at 7.875s, and is outside the view by the final 7.958333s frame. Its rightward image displacement during ego passage must not be turned into a cut-in across ego's lane.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R037",
+      "title": "Right-Side Non-Motorized Occupancy",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP071",
+          "quota_group": "S1",
+          "criterion": "From 3.75–6.25s, an adult accompanied by a bicycle must be present on the road's right side near the circular 7.5t restriction sign.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "D3",
+          "criterion": "From 3.75–6.25s, the adult with the bicycle must wait stationary off the main carriageway beyond the right grass verge, without riding/walking away along the roadside or entering/crossing the main carriageway. Omission of the separate paved pedestrian/cycle path beyond the right grass verge alone does not establish a violation of this waiting/non-crossing behavior.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "S1",
+          "criterion": "From 0.0–6.25s, no motor vehicles may occupy or move on the narrow right pedestrian/cycle path or the visible grass field behind and to its right, around the bicycle participant, green sign, 7.5t sign and central streetlight. Vehicles on the main paved branches or separate commercial approach in front of the building are excluded from this prohibition.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R038",
+      "title": "Vehicle on the Separated Commercial Corridor",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP073",
+          "quota_group": "S6",
+          "criterion": "From 6.25–7.958333s, a dark motor vehicle distinct from the two-car queue on the secondary right-hand approach beside the island must be present on the separated roadway beyond the elongated island, in front of the illuminated commercial building. It must lie left of the island-mounted yield sign/right junction mouth, with its front and illuminated headlights facing rightward along that corridor.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R039",
+      "title": "Opposing Traffic on the Initial and Later Approaches",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP075",
+          "quota_group": "S1",
+          "criterion": "At 6.875s and 7.958333s, at least four simultaneously distinguishable queued or oncoming vehicles, including the light-colored vehicle near the left approach curve, must occupy the curving opposing approach left of the outbound lane of the compact car ahead of ego. Do not count vehicles on the separated roadway behind the elongated grass island.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "S1",
+          "criterion": "During 1.25–2.0s, at least one front-facing passenger vehicle with illuminated headlights must be visible on the opposing side of the initial right-hand road, beyond the route-sign splitter island and across from the departing truck/SUV lane. Keep it on that paved opposing approach, distinct from the departure pair and the parked lot vehicle. Do not require an exact count of more distant headlight pairs or assign this vehicle a later identity outside the observed interval.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 2.0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "case_id": "navsim_it2c_009",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the stationary 0–8-second interval, keep the ego rig supported relative to the local road with the supplied rear-axle origin about 0.3 m above that surface, without unsupported lifting, sinking or overturning. This is a local-road relationship, not a requirement that the road have world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nText: The recording vehicle and both waiting sedans remain motionless.\n\nText: From about 2.6 to about 5.5 seconds, the recording vehicle stays stationary in the same approach lane behind the black sedan, with the red signals still lit across the dry intersection.\n\nText: From about 5.5 to 8 seconds, the recording vehicle remains stationary behind the black sedan in the same approach lane while cross traffic continues after the cyclist has disappeared at the right corner."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and structures avoid unintended solid-body penetration or unstated collisions. Legitimate support, riding and holding contact, ordinary occlusion, and connections between parts of one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every eligible normal-travel phase within 0–8 seconds, all non-ego travelling vehicles and two-wheelers remain supported by their corresponding road, driveway or curb-ramp surface rather than floating or sinking. Sloped supporting surfaces are permitted; ego support belongs only to B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The broad, nearly level cross street carries several parallel streams of traffic, with the nearer vehicles moving left to right and the more distant vehicles moving right to left.\n\nText: At the end, the recording vehicle remains motionless behind the black sedan, the red approach signals remain illuminated, and traffic continues crossing in both directions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Within 0–8 seconds, all applicable moving participants maintain continuous world positions, orientations and physical scales, including across occlusion, without unsupported teleportation, pose jumps or sudden rescaling. A source-supported abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Take the ego motion and the events from the text, and the objects' sizes and positions from the text and the first frame.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed scenery remains fixed in world coordinates without unexplained drift or existence toggles. Traffic occlusion and the described flag flutter are not static-world instability.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nText: The flag high in front of the horizontally banded building flutters, while passing vehicles repeatedly conceal and reveal the entrance lamps, shrubs, and pedestrians."
+        }
+      ]
+    },
+    {
+      "id": "RB100",
+      "title": "Junction Road Space, Entrance Openings and Temporary Control Line",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the ego approach opens onto a broad, nearly level cross street with continuous passage space to image left and right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Approach mouth, broad cross-street pavement, and road surface beneath crossing vehicles and around the right-side drums.\n\nText: The broad, nearly level cross street carries several parallel streams of traffic, with the nearer vehicles moving left to right and the more distant vehicles moving right to left."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero, the opposite entrance connects to the cross street through two driveway openings, one on each side of the planted island with its rounded trimmed tree and low shrubs; both openings lead into the recessed entrance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Opposite entrance under the central signals: planted island and the driveway pavement opening on each side."
+        },
+        {
+          "id": "CP011",
+          "criterion": "At time zero, faint transverse pavement markings extend ahead of the waiting approach cars, while the cross-street lane divisions are also faint. Preserve these distinct placements without inventing a clearly specified crosswalk pattern, lane count or bold striping.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Faint transverse lines beyond the waiting sedans and low-contrast divisions in the cross-street asphalt to the right.\n\nText: Faint transverse pavement markings extend ahead of the waiting cars.\n\nText: Individual lane divisions across the intersection are faint."
+        },
+        {
+          "id": "CP043",
+          "criterion": "Throughout 0–8 seconds, the slender temporary delineator standing among the upright orange-and-white drums that mark off part of the cross street keeps the slender low-post form and about the same height it shows at time zero.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther across the road, upright orange-and-white drums and a slender temporary delineator mark off part of the cross street; one orange drum lies on the pavement with a round black base exposed.\n\nFirst frame: Slender temporary delineator standing between the upright orange-and-white drums on the far side of the cross street.\n\nText: The near-right barrier, rounded curb, rough pavement strip, upright drums, fallen orange drum, bronze-brown building, and ornamental entrance stay in the same positions relative to the recording vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB101",
+      "title": "Near-right Corner Access, Work-zone Ground and Waiting Adults",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_190a0fadab7da3d3a456187c",
+          "criterion": "At time zero, the pale curb-ramp area beside the near-right orange barrier provides a connected sloping transition from street level into the corner, consistent with its function as a curb ramp.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The white rental box truck clears the right edge while the cyclist reaches the pale curb-ramp area next to the orange barrier.\n\nFirst frame: The rounded near-right corner, pale ramp area and orange barrier, including the exposed connection with the road surface."
+        },
+        {
+          "id": "CP_39decc1f83c54855b604251b",
+          "criterion": "At time zero, retain the rough, pale unfinished ground strip bordered by orange slatted barriers beside the rounded near-right curb. The unfinished strip should remain distinguishable from the finished corner sidewalk and the roadway, without requiring fine surface texture.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Orange slatted plastic barriers border a rough, pale strip of ground beside the rounded near-right curb.\n\nFirst frame: Native near-right corner crop shows orange slatted barriers bordering exposed rough pale ground within the rounded curb."
+        },
+        {
+          "id": "CP037",
+          "criterion": "Throughout 0-8 seconds, two adults stand behind the near-right orange slatted barrier, one in a dark blue top with a pale cap and one in a light short-sleeved top; the barrier hides their lower bodies and neither adult steps into the roadway, with only small posture changes over time.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Two adults stand behind the near-right orange barrier, one in a dark blue top and a pale cap and one in a light short-sleeved top. The barrier obscures the lower bodies, and neither adult steps into the road.\n\nText: The adults behind the barrier remain at the corner with small changes in posture.\n\nText: The small group beside the far-right signal and the two adults behind the near-right barrier continue waiting away from the moving traffic."
+        }
+      ]
+    },
+    {
+      "id": "RB102",
+      "title": "Junction Signal Hardware, Pedestrian Display and Arm-mounted Sign",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the upper-right mast arm carries five distinguishable vertical signal heads facing obliquely toward image left along the cross street, with the lens hoods projecting left of their housings as in I0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Five oblique upper-right signal housings and the side bearing their projecting lens hoods, against the trees."
+        },
+        {
+          "id": "CP_2fc12411bac1c3d5941093a3",
+          "criterion": "At time zero, the pole-mounted pedestrian display on the far-right sidewalk presents a recognizable pale pedestrian pictogram on its dark face toward the junction approach. Preserve the pedestrian indication without requiring fine icon detail.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Native far-right sidewalk crop: the pedestrian display is on the slender pole above the temporary drums and behind passing cross traffic."
+        },
+        {
+          "id": "CP_9a008b612a649bbb484092e4",
+          "criterion": "At time zero, retain the separate pale rectangular traffic sign suspended between the two leftmost signal heads of the oblique assembly entering from the upper right. Its small symbol and lettering are outside this requirement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Upper-right oblique signal arm; the narrow pale sign hangs between its two image-left signal heads."
+        }
+      ]
+    },
+    {
+      "id": "RB104",
+      "title": "Cross-traffic Vehicle Structure",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_5d8ed153f761a67168746ea8",
+          "criterion": "At time zero, the charcoal-gray boxy pickup crossing in front of the waiting cars has a short open cargo bed behind its cab, and through its visible crossing to about 2 seconds the bed stays open-topped with its interior visible above the side walls, carrying no cover, canopy or box on the bed rails while remaining attached at a constant height behind the cab.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "Text: Farther into the crossing, a charcoal-gray, boxy four-door pickup with a short open bed travels left to right.\n\nFirst frame: Charcoal pickup in front of the waiting black sedan; its rear cargo bed occupies the left part of the vehicle.\n\nText: Shortly after the box truck appears, the charcoal-gray boxy pickup reaches the near-right barrier at about 2 seconds and disappears to the right."
+        },
+        {
+          "id": "CP_65fd641f6b6e3fea534b47c0",
+          "criterion": "During the exposed middle portion of its crossing, the white rental box truck has a recognizable driver cab with a windshield providing forward visibility onto the road, distinct from its tall cargo box.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A white rental box truck enters from the left, displaying a broad orange side stripe, large colored graphics, and dark lettering near the top of the box side.\n\nText: The white rental box truck crosses behind the cyclist in a parallel left-to-right stream, moving through the center of the junction and then toward the right edge."
+        }
+      ]
+    },
+    {
+      "id": "RB105",
+      "title": "Stopped Approach and Sustained Red Control",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Throughout 0–8 seconds, ego remains stopped directly behind the black sedan, while the white sedan remains stopped in the neighboring approach lane on the left. Preserve this queue relationship without advancing or changing lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Black sedan immediately ahead in the lower center and white sedan in the adjacent left approach.\n\nText: The recording vehicle and both waiting sedans remain motionless.\n\nText: From about 2.6 to about 5.5 seconds, the recording vehicle stays stationary in the same approach lane behind the black sedan, with the red signals still lit across the dry intersection. The black sedan's rear lamps and high brake strip remain illuminated, and the white sedan in the neighboring left lane also stays stopped.\n\nText: From about 5.5 to 8 seconds, the recording vehicle remains stationary behind the black sedan in the same approach lane while cross traffic continues after the cyclist has disappeared at the right corner. The black sedan stays stopped with the red rear lamps and high brake strip illuminated, and the white sedan in the left lane remains stopped alongside. The queue does not move toward the cross street."
+        },
+        {
+          "id": "CP018",
+          "criterion": "From the opening through the end of the 0–8-second scene, the approach-facing signals across the opposite entrance and the lower signals beside the left cream facade and right tree-lined sidewalk remain illuminated red. Traffic occlusion is not a lamp-state change.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Red signal heads hang across the far side of the junction, with lower red signals beside the cream facade on the left and the tree-lined sidewalk on the right.\n\nText: From about 2.6 to about 5.5 seconds, the recording vehicle stays stationary in the same approach lane behind the black sedan, with the red signals still lit across the dry intersection.\n\nText: The approach signals remain red.\n\nText: At the end, the recording vehicle remains motionless behind the black sedan, the red approach signals remain illuminated, and traffic continues crossing in both directions."
+        },
+        {
+          "id": "CP040",
+          "criterion": "Throughout 0-8 seconds the stopped black sedan directly ahead keeps its rear lamps illuminated red and keeps the narrow illuminated brake strip above the cloud-reflecting rear window lit, without adding extra illuminated strips on the trunk deck and without shifting these lamps to another colour.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The black sedan stays stopped with a chrome strip across the rear, small white lettering on the rear bumper, illuminated red rear lamps, and a narrow illuminated brake strip above the cloud-reflecting rear window.\n\nText: The black sedan's rear lamps and high brake strip remain illuminated, and the white sedan in the neighboring left lane also stays stopped.\n\nText: The black sedan stays stopped with the red rear lamps and high brake strip illuminated, and the white sedan in the left lane remains stopped alongside."
+        }
+      ]
+    },
+    {
+      "id": "RB106",
+      "title": "Rightward Cross-traffic Relationships",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "During the opening 0–about 2.6 seconds, a gray sedan and a larger black conventional pickup follow the rightward traffic in neighboring cross-street lanes. During about 2.6–5.5 seconds, both continue ahead of the white rental box truck.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A gray sedan and a larger black conventional pickup follow through neighboring cross-traffic lanes.\n\nText: The gray sedan and the larger black pickup continue ahead of the box truck; the charcoal-gray boxy pickup and the pink advertising-wrapped compact SUV have already left the view."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 5.5–8 seconds, a distinct boxier orange advertising minivan with a tall roof board enters from the left and advances rightward into the center-right of the junction, passing in front of and partly hiding an orange advertising sedan travelling leftward in the farther opposing lanes.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A boxier orange advertising minivan with a tall roof board enters from the left farther across the road and progresses into the center-right of the junction. An orange advertising sedan also moves right to left in the farther lanes, partly hidden behind the boxier orange minivan."
+        },
+        {
+          "id": "CP038",
+          "criterion": "At time zero, a pink advertising-wrapped compact SUV with yellow side lettering and a rectangular roof sign travels left to right in a stream slightly farther across the road than the charcoal-gray boxy pickup; it passes behind the near-right barrier and leaves the view at about 1.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.6
+          },
+          "input_basis": "Text: A pink advertising-wrapped compact SUV with yellow side lettering and a rectangular roof sign travels in the same direction slightly farther across the road.\n\nText: The pink advertising-wrapped compact SUV passes behind the near-right barrier and leaves the view at about 1.5 seconds."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During about 5.5-8 seconds, a long dark gray sedan crosses rightward through the nearer cross-traffic lanes, followed by a silver sedan entering from the left; the silver sedan passes directly ahead of the stopped black sedan, and the dark gray sedan disappears off the right edge before the end of the scene.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The long dark gray sedan continues rightward through the nearer cross-traffic lanes, followed by a silver sedan entering from the left.\n\nText: The dark gray sedan reaches the right side as the silver sedan crosses directly ahead of the black sedan, then disappears off the right edge before the end of the interval."
+        }
+      ]
+    },
+    {
+      "id": "RB107",
+      "title": "Opposing Lane Allocation and Leftward Farther Passages",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_f75af14ec269da7fb7daaf27",
+          "criterion": "Throughout the crossing traffic in 0–8 seconds, retain the opposing streams’ depth ordering relative to the stationary ego vehicle: the nearer stream moves left to right, and the farther stream moves right to left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The broad, nearly level cross street carries several parallel streams of traffic, with the nearer vehicles moving left to right and the more distant vehicles moving right to left.\n\nText: A white crossover and a dark crossover continue right to left farther away, repeatedly masking the driveway pedestrians.\n\nText: An orange advertising sedan also moves right to left in the farther lanes, partly hidden behind the boxier orange minivan.\n\nText: At the end, the recording vehicle remains motionless behind the black sedan, the red approach signals remain illuminated, and traffic continues crossing in both directions.\n\nFirst frame: Cross-street streams in front of the entrance, with the gray pickup and pink SUV nearer the waiting queue."
+        },
+        {
+          "id": "CP026",
+          "criterion": "During about 2.6–5.5 seconds, a white crossover and a separate dark crossover travel right to left in the farther lanes, repeatedly masking the entrance-driveway pedestrians.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A white crossover and a dark crossover continue right to left farther away, repeatedly masking the driveway pedestrians."
+        },
+        {
+          "id": "CP042",
+          "criterion": "During about 5.5–8 seconds, a gray sedan travels leftward in front of the tree-lined right sidewalk in the farther opposing stream, with the opposing orange advertising sedan following behind it in the same leftward stream.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther back, a gray sedan travels leftward in front of the tree-lined sidewalk, followed by the opposing orange advertising sedan.\n\nFirst frame: Tree-lined right sidewalk band beyond the cross street, in front of which the closing leftward pair passes."
+        }
+      ]
+    },
+    {
+      "id": "RB108",
+      "title": "Cyclist, Rental Truck and Corner Passage",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_d9a1ebf1c36cced6ae486edb",
+          "criterion": "During 0–about 2.6 seconds, the blue-helmeted cyclist crosses rightward from beside the waiting white sedan; the black sedan hides the bicycle and most lower body while the helmet and shoulders remain above its roof. During about 2.6–5.5 seconds, the cyclist emerges to the sedan’s right, handlebars and front wheel first, reaches the rounded corner past the waiting adults, and disappears through progressive barrier-and-pole occlusion near that interval’s end, remaining out of view during about 5.5–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A cyclist in a blue helmet, light gray short-sleeved top, dark trousers, and a black backpack is already crossing from the left beside the front of the waiting white sedan.\n\nText: As the cyclist reaches the center of the approach, the black sedan hides the bicycle and most of the cyclist's lower body, while the blue helmet and shoulders continue moving above the roof.\n\nText: The cyclist in the blue helmet emerges progressively to the black sedan's right: the handlebars and front wheel appear first, followed by the pedaling legs and the rest of the bicycle. The cyclist continues toward the rounded right corner rather than turning toward the waiting cars.\n\nText: The cyclist rides past the two waiting adults, and the orange barrier and a narrow upright pole progressively obscure the bicycle and then the cyclist's torso. The blue helmet and backpack remain briefly visible beyond the adults before disappearing off the right edge around the end of the interval.\n\nText: The cyclist and the white rental box truck remain out of view.\n\nFirst frame: Blue-helmeted cyclist already crossing beside the waiting white sedan at the opening."
+        },
+        {
+          "id": "CP030",
+          "criterion": "The white rental box truck with the orange side stripe enters from the left during 0–about 2.6 seconds. During about 2.6–5.5 seconds it crosses rightward behind the cyclist in a parallel stream and clears the right edge while the cyclist reaches the pale curb ramp, before the cyclist rides past the waiting adults. The truck remains out of view during about 5.5–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white rental box truck enters from the left, displaying a broad orange side stripe, large colored graphics, and dark lettering near the top of the box side.\n\nText: The white rental box truck crosses behind the cyclist in a parallel left-to-right stream, moving through the center of the junction and then toward the right edge.\n\nText: The white rental box truck clears the right edge while the cyclist reaches the pale curb-ramp area next to the orange barrier. The cyclist rides past the two waiting adults, and the orange barrier and a narrow upright pole progressively obscure the bicycle and then the cyclist's torso.\n\nText: The cyclist and the white rental box truck remain out of view."
+        },
+        {
+          "id": "CP_i3_76fcaf1eb783ebf22c96",
+          "criterion": "At time zero, the narrow upright pole standing just behind the near-right orange slatted barrier, beside the two waiting adults, is a short post whose top ends well below the upper-right overhead signal arm; it does not continue upward as a tall mast to the top edge of the image.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-right corner at about x 1185-1205: a thin upright post (reddish upper part with a pale vertical panel) rises from behind the orange slatted barrier just left of the two waiting adults and ends at about y 305, far below the upper-right signal arm; only foliage appears above it, and no pole continues to the top edge of the image.\n\nText: The cyclist rides past the two waiting adults, and the orange barrier and a narrow upright pole progressively obscure the bicycle and then the cyclist's torso.\n\nText: Two adults stand behind the near-right orange barrier, one in a dark blue top and a pale cap and one in a light short-sleeved top."
+        }
+      ]
+    },
+    {
+      "id": "RB109",
+      "title": "Entrance Driveway Circulation",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "criterion": "During 0–about 2.6 seconds, the small white sedan within the opposite entrance moves away from the cross street and begins curving left behind the planted island. During about 2.6–5.5 seconds it continues around the back and becomes partly hidden by the rounded tree. During about 5.5–8 seconds it comes into the left entrance lane and ends angled toward the main road behind the pedestrians.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small white sedan within the entrance moves away from the cross street and starts curving left behind the planted island.\n\nText: The small white sedan continues curving left around the back of the planted island and becomes partly hidden by the rounded tree.\n\nText: The small white sedan, having curved left behind the planted island, comes around into the left entrance lane and ends angled toward the main road behind the pedestrians."
+        },
+        {
+          "id": "CP033",
+          "criterion": "Across 0–8 seconds, the main pedestrian group walks left from beside the planted island across the driveway toward the cream building as a loose group of several pedestrians, led in the opening and middle sections by the reddish-top pedestrian; during about 5.5–8 seconds it approaches the building side while the gray-clad trailing pedestrian is still crossing behind.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Gaps between the moving vehicles reveal a larger loose group walking leftward across the entrance driveway beside the planted island. A pedestrian in a reddish top and dark shorts walks ahead of the group toward the cream building.\n\nText: Across the road, gaps behind the box truck reveal a line of roughly eight to ten pedestrians walking left across the driveway mouth toward the cream building, including the reddish-top pedestrian at the front and a gray-clad pedestrian trailing near the island.\n\nText: The leftward-walking pedestrian group approaches the cream building's side of the entrance, with the trailing gray-clad pedestrian still crossing behind the main group."
+        },
+        {
+          "id": "CP034",
+          "criterion": "Across 0–8 seconds, the separate pedestrian in a dark top and blue-gray trousers walks rightward across the other, right-hand driveway opening and reaches the tree-lined right sidewalk near a white cone-topped lamp during about 5.5–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A separate pedestrian in a dark top and blue-gray trousers walks rightward across the other driveway opening.\n\nText: The separate dark-top pedestrian continues right across the other driveway mouth.\n\nText: The separate dark-top pedestrian reaches the tree-lined right sidewalk near a white cone-topped lamp."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During about 2.6–5.5 seconds, a distinct pair of pedestrians becomes visible near the planted island's right edge and starts across the right driveway. During about 5.5–8 seconds, this pair continues side by side across the opening, intermittently hidden by the orange advertising minivan.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pair of pedestrians becomes visible near the right edge of the planted island and also starts across the right driveway opening.\n\nText: The pair following from the island continues side by side across the right driveway opening, intermittently hidden by the orange advertising minivan."
+        }
+      ]
+    }
+  ]
+}

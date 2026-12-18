@@ -1,0 +1,400 @@
+{
+  "case_id": "it2c_057",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Surface Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During 0–8 seconds, the ego vehicle keeps a support-consistent height and attitude relative to the local surface beneath it, the concrete workshop floor indoors, the doorway threshold and the wet outdoor apron, without unsupported floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 4.5 seconds, the recording vehicle advances at walking pace across a concrete workshop floor toward a fully open roller doorway, gently steering left during the approach to align with the opening.\n\nText: From about 4.5 to about 6.5 seconds, the recording vehicle continues creeping through the open roller doorway and onto the wet outdoor apron, maintaining a clear path between the parked vehicles beside the exit.\n\nText: From about 6.5 to 8 seconds, the recording vehicle keeps creeping forward across the hatched apron toward the transverse parking aisle, continuing a gentle rightward adjustment rather than completing a turn along the aisle."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Solid-Body Relationships",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants, equipment and structures are free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During source-supported normal travel around 7–8 seconds, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local roadway, without evident floating or sinking; concealed wheel contact need not be made visible.",
+          "time_scope": {
+            "start_s": 7,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 7 seconds, a distant white panel van starts to appear behind vegetation on the higher roadway beyond the fence at the right. The white panel van is briefly partly hidden by a rounded shrub, then becomes clearer to the left of the shrub and travels steadily from right to left past the utility pole. The raised ground and boundary fence conceal the van's wheels and lower body.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "During their applicable movement within 0–8 seconds, all moving participants, including the ego rig, maintain continuous world position, orientation and physical scale through motion and occlusion, without unsupported teleportation, pose jumps or sudden resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed structures, stored equipment and parked vehicles remain fixed in world coordinates. Their changing exposure follows camera motion and occlusion, not camera-following drift, invented movement or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing.\n\nText: The workshop equipment remains stationary while the recording vehicle's advance carries the yellow post and white sedan toward the left edge and the fan, tyres and shelving toward the right edge.\n\nText: The surrounding cars remain stationary within the painted bays."
+        }
+      ]
+    },
+    {
+      "id": "RB_JOINT_06",
+      "title": "Indoor Approach Corridor, Floor and Left Foreground",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "From time zero until the doorway leaves the view, a clear concrete passage between the white sedan on the left and the equipment on the right leads to the fully open roller doorway offset left of the ego vehicle's forward direction, and the raised roller shutter remains open and still while the doorway is in view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "First frame: Clear lower-central concrete passage, white sedan to its left, equipment to its right, and fully raised roller opening left of image centre.\n\nText: From 0 to about 4.5 seconds, the recording vehicle advances at walking pace across a concrete workshop floor toward a fully open roller doorway, gently steering left during the approach to align with the opening.\n\nText: The raised roller shutter stays open and still."
+        },
+        {
+          "id": "CP_82cfc075bf4b3f91ef02a558",
+          "criterion": "During the approach from 0 to about 4.5 seconds, yellow diagonal floor markings border the workshop work area on the left of the clear vehicle passage, and dark damp patches and tracks on the concrete floor lead toward the roller-doorway exit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: From 0 to about 4.5 seconds, the recording vehicle advances at walking pace across a concrete workshop floor toward a fully open roller doorway, gently steering left during the approach to align with the opening.\n\nText: Yellow diagonal floor markings border the work area on the left, and dark damp patches and tracks lead toward the exit.\n\nFirst frame: Yellow diagonal floor lines beneath and to the route-facing side of the left white sedan and yellow post, with dark damp floor patches leading to the doorway."
+        },
+        {
+          "id": "CP028",
+          "criterion": "At time zero, the left foreground of the workshop shows a tall yellow support post with black hazard stripes around its base standing alongside the white sedan, with a grey folding chair set in front of the sedan.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A tall yellow support post with black hazard stripes around the base stands alongside the sedan. A grey folding chair and a small rear corner of a dark parked car occupy the extreme left foreground.\n\nFirst frame: Left foreground: yellow post with black chevron band beside the white sedan, grey folding chair in front of the sedan, dark parked-car rear corner at the extreme left edge."
+        }
+      ]
+    },
+    {
+      "id": "RB_JOINT_08",
+      "title": "Right-Wall Equipment and Storage",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_7e9e871602fde8e7d7c2794c",
+          "criterion": "At time zero, the rectangular ventilation duct immediately right of the roller doorway descends along the wall behind the pedestal fan to the level of the adjacent workbench.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Rectangular wall duct behind the fan, reaching the adjacent workbench level.\n\nText: Large round metal ventilation ducts cross overhead, with a rectangular silver duct descending along the wall to the right of the doorway."
+        },
+        {
+          "id": "CP029",
+          "criterion": "At time zero, immediately right of the roller doorway, a green wheeled bin stands beside long-handled tools leaning below a horizontal wall rail, and a small white off-road motorcycle with a red frame and black saddle leans beside the wall, partly overlapped by a large black circular fan on a pedestal that stands nearer the camera.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: To the right of the roller opening, a green wheeled bin stands beside long-handled tools leaning below a horizontal wall rail. A small white off-road motorcycle with a red frame and black saddle leans beside the wall, partly overlapped by a large black circular fan on a pedestal.\n\nFirst frame: Right of the roller doorway: green wheeled bin, wall rail with leaning tool handles, white/red motorcycle and black pedestal fan overlapping the motorcycle's rear."
+        },
+        {
+          "id": "CP_i3_1bf45fa66d6787f75426",
+          "criterion": "At time zero, beyond the pedestal fan along the right wall, the workshop shows from left to right a long workbench with shallow cardboard trays and dark wheeled storage cabinets, a stack of black tyres, an orange extension ladder leaning against the wall, and red-framed shelves holding dark bulky parts; a dark wheeled cabinet stands under the left part of the workbench, to the left of the tyre stack.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Farther right are a long workbench with shallow cardboard trays, dark wheeled storage cabinets, a stack of black tyres, an orange extension ladder and red-framed shelves holding dark bulky parts.\n\nFirst frame: Right wall beyond the fan: workbench with trays, dark wheeled cabinets, black tyre stack, orange ladder on the wall and red-framed shelving with dark parts.\n\nFirst frame: Below the left part of the tray-topped workbench, immediately right of the pedestal fan and left of the black tyre stack, a dark cabinet unit standing on small casters."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Overhead Structures Along the Route",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "criterion": "At time zero and through the indoor approach, the workshop ceiling shows large round metal ventilation ducts crossing overhead among exposed timber beams and silver roof insulation, with bright rectangular ceiling light strips along the pale walls; these overhead structures stay fixed while the camera advances.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Bright ceiling strips illuminate pale walls, exposed timber beams, silver roof insulation and black utility pipes. Large round metal ventilation ducts cross overhead, with a rectangular silver duct descending along the wall to the right of the doorway.\n\nFirst frame: Upper band of the first frame: round metal ducts crossing overhead, timber beams, foil insulation panels and bright rectangular ceiling light strips."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 4.5–6.5 seconds, a bare white canopy framework projects above the workshop exit and passes overhead, with open spaces between its members rather than a solid roof covering.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A bare white canopy framework projects above the exit and passes overhead."
+        }
+      ]
+    },
+    {
+      "id": "RB_JOINT_10",
+      "title": "Workshop Sedan Maintenance State and Left Storage",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_a1627d7d168ed2c8c60ffa7c",
+          "criterion": "At time zero, the white workshop sedan stands beside the indoor exit route in its parked maintenance configuration with both the bonnet and the boot lid raised; wiring and equipment are exposed in the open luggage compartment, a dark cable hangs down from the rear toward the floor, and a low metal framework with small upright fittings sits on the roof.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A white sedan stands side-on to the left of the route, with the nose pointing left and both the bonnet and boot lid raised.\n\nText: Wiring and equipment are exposed in the open luggage compartment, a dark cable hangs down from the rear, and a low metal framework with small upright fittings sits on the roof.\n\nFirst frame: Left workshop sedan with raised bonnet and raised boot lid, exposed wiring in the open compartment, dark cable at the rear and low roof framework with uprights."
+        },
+        {
+          "id": "CP_aeeca83dd0b42b1c81bd6f9b",
+          "criterion": "During the visible indoor approach from 0 to about 4.5 seconds, the white sedan's raised boot opens a separate luggage compartment behind an enclosed passenger cabin, with rear cabin glazing belonging to the fixed cabin rather than a raised hatch-like rear door.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A white sedan stands side-on to the left of the route, with the nose pointing left and both the bonnet and boot lid raised.\n\nFirst frame: Native indoor sedan rear body, fixed passenger roof and open boot behind the yellow post."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During the 0–about 4.5 second approach, a storage group behind the white sedan becomes clearer as a group, comprising a light drawer/cabinet unit, stacked dark equipment cases and a tall tan panel that belong to the wall storage beside the route rather than to cargo inside the sedan; members that remain hidden behind the sedan are not treated as missing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: White drawers, dark stacked equipment cases and a tall tan panel also become clearer behind the sedan.\n\nText: Wiring and equipment are exposed in the open luggage compartment, a dark cable hangs down from the rear, and a low metal framework with small upright fittings sits on the roof."
+        }
+      ]
+    },
+    {
+      "id": "RB_JOINT_11",
+      "title": "Pedestrian-Door Wall Safety Area",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "During the 0–about 4.5 second approach, the changing view past the yellow post and the white sedan reveals a dark bicycle stored against the wall beside the closed pedestrian door.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: As the recording vehicle passes the yellow post and approaches the rear of the white sedan, the changing angle exposes a dark bicycle stored against the wall beside a closed pedestrian door."
+        },
+        {
+          "id": "CP_df3ce67db87b6065dc210231",
+          "criterion": "During the indoor approach from 0 to about 4.5 seconds, a sign with a green face is mounted above the closed pedestrian door beside the stored bicycle and legibly reads EXIT.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: The green sign above the pedestrian door reads \"EXIT\"; a red fire extinguisher is fixed beside the door, and a yellow folding caution sign stands near the bicycle.\n\nText: As the recording vehicle passes the yellow post and approaches the rear of the white sedan, the changing angle exposes a dark bicycle stored against the wall beside a closed pedestrian door.\n\nFirst frame: Green EXIT sign above the pedestrian door immediately left of the roller opening."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During the indoor approach from 0 to about 4.5 seconds, the wall area beside the closed pedestrian door carries a red fire extinguisher fixed below the green EXIT sign, while a yellow folding caution sign stands on the floor near the stored bicycle; both stay in place as the view passes the door area.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: The green sign above the pedestrian door reads \"EXIT\"; a red fire extinguisher is fixed beside the door, and a yellow folding caution sign stands near the bicycle.\n\nText: As the recording vehicle passes the yellow post and approaches the rear of the white sedan, the changing angle exposes a dark bicycle stored against the wall beside a closed pedestrian door.\n\nFirst frame: Left wall beside the closed pedestrian door: small red extinguisher body below the green EXIT plaque area and the floor area in front of the stored bicycle."
+        }
+      ]
+    },
+    {
+      "id": "RB_JOINT_12",
+      "title": "Exit-Side Parked Vehicles",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_i3_d9951d18087aee3f960c",
+          "criterion": "During about 4.5–6.5 seconds, the fully exposed silver-grey sedan flanks the exit on the left, side-on to the ego route with its nose obliquely left, so that its body side and wheels, rather than its rear end with tail lights and number plate, face the approaching ego vehicle; a substantially larger beige SUV is parked behind it, also pointing left beside the low hedge.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The silver-grey sedan beside the exit becomes fully exposed on the left, with the nose pointing obliquely left and the side facing the recording vehicle's route. A much larger beige SUV with dark side windows remains parked behind the silver-grey sedan, also pointing left, beside a low clipped hedge.\n\nText: Through the doorway, a silver-grey sedan is partly visible close to the left side of the exit.\n\nText: The recording vehicle passes between the silver-grey sedan and the white SUV; neither parked vehicle pulls out or turns.\n\nFirst frame: Left edge of the doorway opening: the grey sedan just beyond the left jamb shows its body side with a wheel toward the camera, not a rear face with tail lights."
+        },
+        {
+          "id": "CP022",
+          "criterion": "Near the end of the 0–about 4.5 second approach, the edge of the tall white SUV with a pale rooftop box starts to emerge beyond the right jamb. During about 4.5–6.5 seconds, that SUV occupies the near right side of the exit, pointing obliquely right with a long pale rooftop box and a red upright panel attached near its rear.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Near the end of the approach, the edge of a tall white SUV with a pale rooftop box starts to emerge beyond the right jamb.\n\nText: The tall white SUV now occupies the near right side, with the front pointing obliquely right, dark windows, large black tyres, a long pale rooftop box and a red upright panel attached near the rear."
+        },
+        {
+          "id": "CP_7a4ff3aa05bbde448b174f2f",
+          "criterion": "During the visible doorway passage and apron approach, the parked silver-grey sedan beside the left side of the exit rests on the local parking surface through its tyres, with a supported stance throughout its exposed stationary phase.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 7
+          },
+          "input_basis": "Text: The silver-grey sedan beside the exit becomes fully exposed on the left, with the nose pointing obliquely left and the side facing the recording vehicle's route.\n\nText: The recording vehicle passes between the silver-grey sedan and the white SUV; neither parked vehicle pulls out or turns.\n\nText: The silver-grey sedan slips mostly out at the lower left, the beige SUV remains partly visible behind the silver-grey sedan, and the white SUV with the rooftop box becomes increasingly cropped at the right."
+        },
+        {
+          "id": "CP_22b0eb8d5d630689474f4b0a",
+          "criterion": "During the doorway passage at about 4.5–6.5 seconds, the parked silver-grey sedan on the left of the exit stands within its space alongside the blue-marked accessible parking bay, without straddling across painted blue bay boundary lines or parking over the accessible bay surface.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The silver-grey sedan beside the exit becomes fully exposed on the left, with the nose pointing obliquely left and the side facing the recording vehicle's route.\n\nText: Blue lines and a wheelchair symbol identify an accessible parking space beside the silver-grey sedan.\n\nText: The white hatch lines and \"NO PARKING\" lettering pass down beneath the hood, while the blue accessible-space markings remain alongside the silver-grey sedan."
+        }
+      ]
+    },
+    {
+      "id": "RB_JOINT_07",
+      "title": "Exit Apron Surface, Markings and Circulation",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "From the approach through the doorway until the apron crossing, during 0–6.5 seconds, the outdoor apron carries its stated pavement markings: a yellow-painted patch at the left edge of the doorway threshold, white diagonal stripes filling the clear apron across the workshop exit with two distinct white ground inscriptions reading NO PARKING, and blue lines with a wheelchair symbol identifying the accessible parking space beside the silver-grey sedan on the left of the exit.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: White diagonal hatching and blue parking outlines cover the apron immediately outside, with a yellow-painted patch at the left edge of the threshold.\n\nText: Adjacent white diagonal stripes fill the clear apron across the workshop exit, with two white ground inscriptions reading \"NO PARKING\".\n\nTask instructions: Text, shape and colour each carry meaning, so reproduce all three, and keep decisive text legible from the camera.\n\nText: Blue lines and a wheelchair symbol identify an accessible parking space beside the silver-grey sedan."
+        },
+        {
+          "id": "CP_4fee73cfd826c671ac28d0ba",
+          "criterion": "During the doorway passage at about 4.5–6.5 seconds, the exposed blue accessible-space markings, wheelchair symbol and white apron hatching function as pavement graphics lying along the parking surface, without forming raised solid obstacles across the bay or exit apron.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Blue lines and a wheelchair symbol identify an accessible parking space beside the silver-grey sedan.\n\nText: Adjacent white diagonal stripes fill the clear apron across the workshop exit, with two white ground inscriptions reading \"NO PARKING\"."
+        },
+        {
+          "id": "CP_65e80c27dd1d931930c08625",
+          "criterion": "During the doorway passage at about 4.5–6.5 seconds, the transverse parking aisle provides a continuous corridor wide enough for vehicle circulation across the exit, separating the striped apron from the opposite parked row.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: From about 4.5 to about 6.5 seconds, the recording vehicle continues creeping through the open roller doorway and onto the wet outdoor apron, maintaining a clear path between the parked vehicles beside the exit.\n\nText: Beyond the striped apron, an unmarked parking aisle runs across the recording vehicle's path in front of the opposite row."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 4.5–8 seconds, the wet black asphalt of the exit apron and the parking aisles shows glossy reflections of the parked cars and the pale overcast sky, with damp reflections remaining beneath the parked vehicles.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The wet black asphalt reflects the parked cars and pale overcast daylight.\n\nText: Damp reflections remain beneath the cars, and no pedestrian or moving car enters the gap ahead.\n\nText: Wet reflections and overcast light persist, without clearly visible falling rain, and no person or cyclist crosses the recording vehicle's route."
+        }
+      ]
+    },
+    {
+      "id": "RB_JOINT_13",
+      "title": "Opposite Parking Row and Lot Background",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "In the wider outdoor view at about 6.5–8 seconds, the opposite parked row reads, from left to right, as a small white car and a taller dark-grey utility vehicle at the far left, then a pale blue-grey front-facing sedan, a low dark-grey front-facing sedan and a dark rear-facing sedan, then the front-facing white compact car near the middle, and to its right two dark rear-facing cars followed by a grey front-facing sedan and a darker car farther right.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The front-facing white compact car stands near the middle, with a dark rear-facing sedan immediately to the left. A low dark grey front-facing sedan and a pale blue-grey front-facing sedan occupy adjacent spaces farther left, followed by a taller dark grey utility vehicle and a small white car.\n\nText: To the right of the white compact car, two dark rear-facing cars stand beside a grey front-facing sedan and a darker car farther right."
+        },
+        {
+          "id": "CP_1ca20dc16e811b580ced04a0",
+          "criterion": "In the wider outdoor view at about 6.5–8 seconds, the surrounding parked cars across the opposite row stand within visibly delineated painted parking bays on the asphalt, rather than sitting on unmarked pavement or straddling painted bay dividing lines.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.5 to 8 seconds, the recording vehicle keeps creeping forward across the hatched apron toward the transverse parking aisle, continuing a gentle rightward adjustment rather than completing a turn along the aisle.\n\nText: The wider outdoor view exposes the parked cars across the glossy aisle more clearly.\n\nText: The surrounding cars remain stationary within the painted bays."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 6.5–8 seconds, large leafy trees rise behind the brown screened parking boundary while a tan raised verge, sections of wire fencing and a low broad dark building extend behind the trees toward the right; a utility pole marks that right-hand background, with overhead wire spans counted where they are silhouetted against exposed sky and not treated as missing where foliage covers them.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Large leafy trees rise behind the brown screened fence, with pale buildings partly exposed between the trunks on the left. A tan raised verge, sections of wire fencing and a low broad dark building extend behind the trees toward the right, with a utility pole and overhead wires silhouetted against the grey sky.\n\nText: From about 6.5 to 8 seconds, the recording vehicle keeps creeping forward across the hatched apron toward the transverse parking aisle, continuing a gentle rightward adjustment rather than completing a turn along the aisle."
+        }
+      ]
+    },
+    {
+      "id": "RB_JOINT_15",
+      "title": "Workshop Exit and Separated Road Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_b4000f55bb50d2c4dc3c5ee6",
+          "criterion": "From 0 to about 4.5 seconds, the ego advances at walking pace without stopping, gently steering left toward the roller doorway. Around 4.5–6.5 seconds, it creeps between the silver-grey sedan and white SUV, straightens and starts a small rightward correction without pausing. Around 6.5–8 seconds, it continues across the hatched apron toward the transverse aisle, gently adjusting right and ending still advancing toward the opposite row without completing an aisle turn.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 4.5 seconds, the recording vehicle advances at walking pace across a concrete workshop floor toward a fully open roller doorway, gently steering left during the approach to align with the opening. The doorway begins left of the recording vehicle's forward direction and grows steadily larger as the recording vehicle approaches without stopping.\n\nText: From about 4.5 to about 6.5 seconds, the recording vehicle continues creeping through the open roller doorway and onto the wet outdoor apron, maintaining a clear path between the parked vehicles beside the exit.\n\nText: The recording vehicle straightens from the gentle leftward approach and begins a small rightward steering correction while clearing the doorway, without a visible pause.\n\nText: The recording vehicle passes between the silver-grey sedan and the white SUV; neither parked vehicle pulls out or turns.\n\nText: From about 6.5 to 8 seconds, the recording vehicle keeps creeping forward across the hatched apron toward the transverse parking aisle, continuing a gentle rightward adjustment rather than completing a turn along the aisle.\n\nText: The recording vehicle is still advancing at the end, facing the opposite parked row without a sustained stop."
+        },
+        {
+          "id": "CP_9a55f691f176895008705b61",
+          "criterion": "During the doorway passage at about 4.5–6.5 seconds, the gap ahead between the silver-grey sedan and white SUV remains clear of entering pedestrians or moving cars as the ego creeps through the workshop exit.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: From about 4.5 to about 6.5 seconds, the recording vehicle continues creeping through the open roller doorway and onto the wet outdoor apron, maintaining a clear path between the parked vehicles beside the exit.\n\nText: The recording vehicle passes between the silver-grey sedan and the white SUV; neither parked vehicle pulls out or turns.\n\nText: Damp reflections remain beneath the cars, and no pedestrian or moving car enters the gap ahead."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Around 7 seconds, a distant white panel van starts appearing behind vegetation on the higher roadway beyond the fence at the right. It is briefly partly hidden by a rounded shrub, becomes clearer to the shrub's left and travels steadily right-to-left past the utility pole. Raised ground and the boundary fence conceal its wheels and lower body; it remains visible on the background route at the end, without entering the parking area.",
+          "time_scope": {
+            "start_s": 7,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 7 seconds, a distant white panel van starts to appear behind vegetation on the higher roadway beyond the fence at the right. The white panel van is briefly partly hidden by a rounded shrub, then becomes clearer to the left of the shrub and travels steadily from right to left past the utility pole. The raised ground and boundary fence conceal the van's wheels and lower body. The white panel van remains visible in the background at the end and never enters the parking area."
+        }
+      ]
+    }
+  ]
+}

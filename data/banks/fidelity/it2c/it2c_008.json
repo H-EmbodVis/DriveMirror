@@ -1,0 +1,393 @@
+{
+  "case_id": "it2c_008",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8 second drive, the ego vehicle retains a road-supported upright attitude, without unsupported levitation, sinking or overturning. Support is relative to the local road, not a mandatory world Z=0 plane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame, and parent the camera to it with exactly the given camera-to-ego transform, so the camera height, pitch and mounting come from the calibration.\n\nText: From about 6 to 8 seconds, the recording vehicle continues straight beyond the stop line and past the signal island into the wider junction, easing again during the final second but still rolling slowly at the end."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and structures remain free of obvious unintended solid-body interpenetration, both between entities and between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish any source-supported collision from persistent passage through solid bodies, and do not infer an error from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every eligible normal-travel phase, all applicable non-ego vehicles and two-wheelers, including the tram, remain supported by their corresponding local road or rail surface, rather than visibly floating or sinking. Parked vehicles and unattended scooters are not required to travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark estate car with tall red rear lamps travels ahead in the left through lane. A light silver SUV with a dark rear window travels ahead and to the right in the turning lane, showing bright red brake lamps and a flashing amber right indicator as the SUV approaches the bend.\n\nText: A dark soft-top convertible enters close beside the recording vehicle from the lower left, overtakes in the adjacent left through lane and pulls ahead without crossing the recording vehicle's path.\n\nText: The remaining windowed sections of the oncoming tram pass along the far left, with part of the final white section still visible at the left border near the end."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across applicable moving phases, participants maintain continuous world position, orientation and physical scale, including through occlusion, without unsupported teleportation, pose resets or sudden scaling. Real abrupt maneuvers and legitimate entry, exit or changes in discernibility are not numerical jumps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery stays fixed in world coordinates and produces coherent camera-induced parallax, without independent drift, camera-following motion or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Carriageway, Cross-Street and Rail Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the three-lane approach divides at the triangular island into two approximately straight through lanes on the island's left and a rightward-curving branch on its right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground three-lane approach, pointed island ahead, and the SUV lane curving to the island's right."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During approximately 6–8 seconds, an open right-hand cross street connects beside the island, with roadway between the island and the construction-side frontage rather than one continuous raised paved area sealing the connection.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The right-hand cross street opens beside the island, and the stationary dark sedan and white estate car pass out toward the right edge rather than joining the through traffic.\n\nText: Around 2 seconds, a dark sedan and a white estate car become clearer standing along the far side of the right-hand cross street in front of the construction fencing."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During approximately 6–8 seconds, the rail area exposed behind the passing tram opens across the junction's left side with fanning rails, rather than remaining only a straight parallel corridor.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: More of the rails and the open left side of the junction are exposed behind the passing tram. Broad white bands of snow lie between and beside the fanning tram rails across the left side of the junction"
+        },
+        {
+          "id": "CP_0bcf11cb119bded791957810",
+          "criterion": "During approximately 6–8 seconds, the through carriageway beyond the signal island remains an open corridor for continued straight travel, with the roadway continuing through the junction ahead of the ego vehicle instead of a building or wall closing the visible through lane.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6 to 8 seconds, the recording vehicle continues straight beyond the stop line and past the signal island into the wider junction, easing again during the final second but still rolling slowly at the end.\n\nText: Narrow snow patches persist along the kerbs and track margins beneath the grey sky, while the recording vehicle's lane remains unobstructed."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Carriageway Surface Condition and Lane Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time 0, the painted approach allocation has straight-ahead arrows within the left and middle lanes and a right-turn arrow within the right lane; solid white boundaries flank the middle lane and lead toward the diagonally hatched gore before the island.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Visible foreground arrows above the hood, solid lines on both sides of the middle lane, and the narrow hatched separation immediately before the island."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During approximately 2.5–4.4 seconds, a white transverse stop line spans the two through lanes on the approach to the signal island.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: From about 2.5 to about 4.4 seconds, the recording vehicle continues straight in the right-hand through lane, easing off slightly around 2.5 to 3 seconds and rolling more slowly toward the island and the white transverse stop line across the two through lanes."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During approximately 6–8 seconds, broken white lane guides and short transverse, cross-shaped white markings continue along the ego route beyond the stop line.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: Broad white bands of snow lie between and beside the fanning tram rails across the left side of the junction, while broken white lane guides and short transverse, cross-shaped white markings continue along the recording vehicle's route."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Signal Island Platform, Mounted Signs and Junction Signal Indications",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "During approximately 2.5–4.4 seconds, continuous raised island paving extends behind and to the right of the striped hazard board to the branch-side kerb approached by the pedestrian pair.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: The pedestrians remain behind and to the right of the striped hazard board, heading toward the island's kerb beside the turning branch; the light silver SUV travels along the branch while the pedestrians are still on the raised paving."
+        },
+        {
+          "id": "CP016",
+          "criterion": "At time 0, the island has a red-and-white striped hazard board at its pointed end and a blue circular sign with a white straight-ahead arrow mounted below its signal heads.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Island nose near the pedestrian pair: striped upright board and blue circular direction sign beneath the signal assembly.\n\nText: The island carries a green straight-ahead arrow for the through lanes and a green right arrow for the branch, above a blue circular sign with a white straight-ahead arrow."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During approximately 2.5–4.4 seconds, a yellow diamond-shaped priority sign is visible above the island signal assembly.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: The blue straight-ahead sign and red-and-white hazard board grow larger, and a yellow diamond-shaped priority sign is visible above the island's signal assembly."
+        },
+        {
+          "id": "CP030",
+          "criterion": "From the opening until each assembly leaves view, the near-right pavement signal shows a green right arrow; the island's two approach-facing heads show green straight-ahead and right arrows; and the heads between the left through lane and the tram tracks show a green straight-ahead arrow beside a separate white vertical bar. These indications persist without a phase change while the assemblies remain in view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Near-right green-arrow signal by the tree, paired island heads, and the separate trackside road/tram signal heads.\n\nText: The signal beside the near right pavement displays a green right arrow. The island carries a green straight-ahead arrow for the through lanes and a green right arrow for the branch, above a blue circular sign with a white straight-ahead arrow. A further signal pole stands between the left through lane and the tram tracks, displaying a green straight-ahead arrow beside a separate head with a white vertical bar. The visible arrow signals remain unchanged as the recording vehicle approaches.\n\nText: The island's green straight-ahead and right-arrow signals remain lit, as does the green straight-ahead arrow beside the left tracks and the adjoining white vertical signal bar.\n\nText: The nearer right-pavement signal disappears toward the right as the recording vehicle passes the tree.\n\nText: passing over the line at about 6 seconds under the green straight-ahead signals.\n\nText: The red-and-white hazard board slips behind the right edge first, followed by the island's green arrow heads and blue straight-ahead sign around 7.2 seconds. The left-hand green arrow and white vertical signal bar also move out toward the left as the recording vehicle advances. No change of the visible through or right-turn arrow signals occurs before the signal heads leave the view."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Left Frontage Arcade and Pavement Pedestrian",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "At time 0, the tall pale building on the near left has a deeply recessed ground-floor arcade behind substantial pillars, rather than a flat ground-level frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower façade of the large left-edge building, with deep dark bays behind pale structural pillars."
+        },
+        {
+          "id": "CP034",
+          "criterion": "Around 1.5 seconds a separate dark-clothed person becomes visible standing under the deeply recessed arcade of the tall pale left-hand building, distinct from the person beside the parked cars at the left image edge.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: a separate dark-clothed person becomes visible standing under the arcade around 1.5 seconds"
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Near-Right Corner Pavement and Worksite Frontage",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "At time 0, the near-right unattended scooter group has one upright green scooter near the entrance and two fallen scooters beside the low railing: a lime-green scooter and a teal-and-red scooter.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-right paving around the low railing and recessed entrance: fallen scooter bodies and the upright green scooter.\n\nText: Several unattended electric scooters occupy the paving beside a low metal railing and a partly obscured pale upright object of unclear type: a lime-green scooter and a teal-and-red scooter lie on the ground, while a green scooter stands near the entrance."
+        },
+        {
+          "id": "CP_4e302ae73df0a17c6a5c0ee4",
+          "criterion": "From time 0 through approximately 4.4 seconds, the construction area in front of the brown stone building is bounded by red hoarding, timber-coloured panels and metal fencing, with the raised red crane boom rising externally in front of the building beside the arched entrance rather than inside the arch opening, and pale rectangular site cabins present within the worksite.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.4
+          },
+          "input_basis": "First frame: Construction zone in front of the brown stone landmark showing pale rectangular site structures between the island signals and the raised red crane boom to their right.\n\nText: Farther ahead, a substantial brown stone building with an arched entrance and rounded roof sections rises behind red construction panels, pale site structures and a raised crane boom.\n\nText: Stacked pale rectangular site cabins, a raised red crane boom, red hoarding, timber-coloured panels and metal fencing fill the construction area in front."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Ego Straight Progression and Left-Side Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "Over 0–8 seconds, ego rolls slowly straight from the middle approach lane into the right-hand through lane beside the island, without stopping or changing lanes. It eases around 2.5–3 seconds, continues the slower roll through 4.4–6 seconds, passes the transverse stop line at about 6 seconds, and eases again in the final second while still moving at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle travels straight at a slow speed in the middle lane of a broad urban approach, advancing toward a signal-controlled junction without stopping or changing lanes.\n\nText: From about 2.5 to about 4.4 seconds, the recording vehicle continues straight in the right-hand through lane, easing off slightly around 2.5 to 3 seconds and rolling more slowly toward the island and the white transverse stop line across the two through lanes.\n\nText: From about 4.4 to about 6 seconds, the recording vehicle maintains the slower forward roll in the same through lane, drawing alongside the pointed island without turning toward the right-hand branch.\n\nText: passing over the line at about 6 seconds under the green straight-ahead signals.\n\nText: From about 6 to 8 seconds, the recording vehicle continues straight beyond the stop line and past the signal island into the wider junction, easing again during the final second but still rolling slowly at the end."
+        },
+        {
+          "id": "CP024",
+          "criterion": "The dark estate car initially ahead of ego in the left through lane continues straight along that lane into the junction throughout the clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Rear-facing dark estate with tall rear lamps in the left through lane ahead of ego.\n\nText: A dark estate car with tall red rear lamps travels ahead in the left through lane.\n\nText: The dark estate car continues farther ahead in the left through lane, while the oncoming white-and-orange tram grows larger on the tracks beyond the left-hand signal pole.\n\nText: The dark estate car remains farther ahead as the dark soft-top convertible gains ground in the left lane.\n\nText: The dark soft-top convertible continues away in the left through lane behind the more distant dark estate car."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During approximately 4.4–6 seconds, a low dark convertible with its dark fabric soft top closed enters close from the lower left, overtakes ego in the adjacent left through lane and pulls ahead without crossing ego's path. During 6–8 seconds it continues away in that lane, still behind the more distant dark estate car.",
+          "time_scope": {
+            "start_s": 4.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark soft-top convertible enters close beside the recording vehicle from the lower left, overtakes in the adjacent left through lane and pulls ahead without crossing the recording vehicle's path. The convertible has a low body and a closed dark fabric roof.\n\nText: The dark estate car remains farther ahead as the dark soft-top convertible gains ground in the left lane.\n\nText: The dark soft-top convertible continues away in the left through lane behind the more distant dark estate car."
+        },
+        {
+          "id": "CP026",
+          "criterion": "At time 0 the left tracks run parallel to the left of the through carriageway behind a kerb and snow margin, with the oncoming tram's orange-red front and dark windscreen already visible far ahead on them. The tram is partly obscured by the estate around 1 second; its orange front reaches the near-left side and leaves left around 5 seconds, followed by long windowed white sections with orange doors; part of the final white section remains visible at the left border near the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: parallel rails left of the carriageway behind a kerb/snow margin; small orange-fronted tram far ahead\n\nText: Far ahead on the left-hand tracks, the orange-red front and dark windscreen of an oncoming white tram are already visible, partly obscured by the dark estate car around 1 second.\n\nText: At the same time, the oncoming white-and-orange tram reaches the near left side; the orange front passes out to the left around 5 seconds, followed by long windowed sections with orange doors and colourful advertising panels.\n\nText: The remaining windowed sections of the oncoming tram pass along the far left, with part of the final white section still visible at the left border near the end."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Turning Branch: Silver SUV and Right-Side Pedestrians",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "criterion": "The light silver SUV initially ahead and to ego's right in the turning lane follows the rightward branch around the outside of the island, away from ego's through route, and leaves the right edge around 5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "First frame: Rear-facing silver SUV ahead-right in the turning lane beside the middle ego lane.\n\nText: A light silver SUV with a dark rear window travels ahead and to the right in the turning lane, showing bright red brake lamps and a flashing amber right indicator as the SUV approaches the bend.\n\nText: The light silver SUV continues around the rightward-curving branch, following the curved road edge away from the recording vehicle's route.\n\nText: The light silver SUV completes the visible part of the rightward bend and leaves the right edge around 5 seconds."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During the opening 0–about 2.5-second approach to the bend, the silver SUV shows illuminated red brake lamps and a flashing amber right indicator. The right indicator is illuminated at time 0; no particular blink frequency is imposed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "First frame: Silver SUV rear, including red brake lamps and the illuminated amber right rear indicator.\n\nText: A light silver SUV with a dark rear window travels ahead and to the right in the turning lane, showing bright red brake lamps and a flashing amber right indicator as the SUV approaches the bend."
+        },
+        {
+          "id": "CP035",
+          "criterion": "Two dark-clothed pedestrians stand at time 0 near the pointed end of the signal island just to the left of the red-and-white striped hazard board and beyond the turning SUV; from about 1 second they walk rightward across the island's raised paving, and around 5.5-6 seconds they reach the island's branch-side snowy edge and leave at the far right without entering the through lanes or conflicting with the SUV.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6
+          },
+          "input_basis": "Text: Two dark-clothed pedestrians are already near the pointed end of the signal island, just to the left of a red-and-white striped hazard board and beyond the SUV.\n\nText: the two pedestrians are walking rightward past the board across the island's paved surface, not across the through lanes\n\nText: Around 5.5 to 6 seconds, the pair reaches the snowy edge of the island and disappears at the far right, without a clearly visible crossing of the branch roadway.\n\nFirst frame: two dark figures on the island left of the board at t=0"
+        },
+        {
+          "id": "CP036",
+          "criterion": "A separate dark-clothed pedestrian, distinct from the pair on the island, becomes discernible around 1 second on the far-right pavement beside the red construction hoarding and walks along that pavement toward the nearer right-hand corner, continuing rightward in front of the hoarding through 6-8 seconds while remaining outside the roadway.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Text: A separate dark-clothed pedestrian becomes discernible around 1 second on the far-right pavement beside the red construction hoarding, walking along the pavement toward the nearer right-hand corner.\n\nText: The separate dark-clothed pedestrian continues along the pavement beside the red hoarding, apart from the pair on the island.\n\nText: The separate dark-clothed pedestrian continues rightward along the pavement in front of the red hoarding and becomes clearer as the recording vehicle approaches, remaining outside the roadway."
+        },
+        {
+          "id": "CP_i3_b701f8d9f0efc6137aec",
+          "criterion": "During about 0–4.4 seconds, the light silver SUV travels in the right-turn lane to the right of the diagonally hatched separation and rounds the island's pointed end with clear roadway between its left side and the striped hazard board, rather than straddling the hatching with its left wheels or squeezing past flush beside the board and the island's snowy tip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.4
+          },
+          "input_basis": "First frame: Silver SUV seen from behind in the right-turn lane ahead and to the right, with the hatched separation and the island's pointed end carrying the striped hazard board ahead to its left.\n\nText: A light silver SUV with a dark rear window travels ahead and to the right in the turning lane, showing bright red brake lamps and a flashing amber right indicator as the SUV approaches the bend.\n\nText: White lane boundaries lead toward a paved triangular island, with diagonal white hatching filling the pointed separation between the through carriageway and the right-turn branch. The right-hand lane curves away around the island, while the two through lanes continue along the island's left side.\n\nText: Two dark-clothed pedestrians are already near the pointed end of the signal island, just to the left of a red-and-white striped hazard board and beyond the SUV.\n\nText: The light silver SUV continues around the rightward-curving branch, following the curved road edge away from the recording vehicle's route."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Kerb-Side Parked and Standing Vehicles",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "criterion": "At time 0 a small white hatchback is partly visible at the left image edge beside a parked dark compact car with a person in a dark jacket and lighter trousers beside it; all three slide out toward the left edge as the ego vehicle passes during 0-2.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "First frame: triple present at t=0 and sliding left as ego passes\n\nText: Beyond the tram tracks on the far-left side, a small white hatchback is partly visible at the edge beside a parked dark compact car. A person in a dark jacket and lighter trousers is beside the parked dark compact car\n\nText: The white hatchback, the parked dark compact car and the person in the dark jacket and lighter trousers move out toward the left edge as the recording vehicle passes."
+        },
+        {
+          "id": "CP_1406377c15ab52fd3e789c70",
+          "criterion": "Through its visible interval from the opening to approximately 4.4 seconds, the dark car with illuminated headlamps remains parked beside the far-left kerb below the canopy and near the striped barriers, as the oncoming tram approaches.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.4
+          },
+          "input_basis": "Text: Farther along the same kerb, a dark car with illuminated headlamps remains parked.\n\nText: The parked dark car with illuminated headlamps remains beside the far-left kerb, below the canopy and near the striped barriers, until the approaching tram and the edge of the view increasingly obscure the left frontage.\n\nFirst frame: Headlamp-lit dark car on the far-left kerb beyond the tracks, beneath the low canopy."
+        },
+        {
+          "id": "CP032",
+          "criterion": "The dark sedan and white estate car becoming clearer around 2 seconds on the far side of the right-hand cross street, in front of the construction fencing, remain stationary through their visible interval. Their movement toward the right edge during 6–8 seconds results from ego passage rather than joining through traffic.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 2 seconds, a dark sedan and a white estate car become clearer standing along the far side of the right-hand cross street in front of the construction fencing.\n\nText: Across the branch, the dark sedan and white estate car remain stationary beside the construction fence.\n\nText: Across the branch, the parked dark sedan and white estate car remain beside the fencing.\n\nText: The right-hand cross street opens beside the island, and the stationary dark sedan and white estate car pass out toward the right edge rather than joining the through traffic."
+        },
+        {
+          "id": "CP_i3_c584313f502e971b3d7d",
+          "criterion": "At time 0, a dark car is visible beyond the turning SUV on the right, in the open gap between the near-right pavement signal pole and the trunk of the large near-right tree, on the far side of the right-hand cross street in front of the construction frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right of the silver SUV, between the thin near-right signal pole carrying the green right arrow and the large tree trunk, a dark car is visible on the far side of the cross street in front of the construction frontage; the pale graffiti wall begins only to the right of the tree trunk.\n\nText: Around 2 seconds, a dark sedan and a white estate car become clearer standing along the far side of the right-hand cross street in front of the construction fencing.\n\nText: A few small light and dark vehicles occupy the road farther beyond the junction, including a line of cars close to the distant right-hand construction boundary."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,579 @@
+{
+  "case_id": "navsim_v2c_034",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Lighting",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, show daytime under an overcast/cloudy sky with diffuse illumination, no hard directional sunlight shadows, a dry road, and no visible falling rain or snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied pinhole intrinsics: fx=fy=1030.0, cx=640.0, cy=373.333333 on a 1280×720 grid, or an exact uniform scaling. Maintain the exact supplied rigid camera_to_ego transform, including translation [1.6824419903, -0.0147506878, 1.5354978501] m and the specified rotation under the documented Blender/ego axis conventions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Vehicle Ground Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, keep the ego rig supported by the local road at calibration-consistent height: rear-axle origin approximately 0.30 m above the road and camera approximately 1.84 m above it. Maintain level pitch and roll without levitation, sinking, or unsupported tilt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Geometric Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, prevent unintended solid-body interpenetration among vehicles, pedestrians, companion animals, furniture, poles/streetlamps, barriers, trees, curbs, and buildings. Include the far-left cylindrical bin, freestanding signs, hydrant, bicycle racks, benches, and cafe tables/chairs. Normal ground support, held-item contact, and seated surface contact are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Keep non-ego tires supported on their local ground surfaces without floating or sinking into pavement, curbs, or raised sidewalk slabs. The moving dark dump truck must maintain continuous tire contact and level chassis support on asphalt from 0.0–4.75 s. Stationary vehicles must remain supported throughout their applicable intervals, including the right-corner silver hatchback at 0.0–1.25 s and both streets' parked rows.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Dump Truck Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "From 0.0–4.5 s, as the dark dump truck moves forward, its wheels must rotate forward about their lateral axles relative to the body, rather than remain locked, spin backward, or rotate about another axis.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Dynamic Participant Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "During their visible intervals throughout the clip, the ego vehicle, moving dark dump truck, and all modeled pedestrians must have continuous world-space positions and orientations and constant 3D world scales, without teleportation, position jumps, orientation snaps, or sudden resizing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment World Rigidity",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, keep static road surfaces, curbs, tactile ramps, painted markings, buildings, concrete barriers, signs, the corner hydrant, bicycle racks, streetlamp poles, and parked vehicles fixed in world coordinates, without camera-following drift or unexplained visibility popping. This includes stationary curbside rows on both streets, with no pulling into travel lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Connectivity and Sidewalk/Parking Interfaces",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, connect the approach road to both the straight main-road continuation and a two-way side street branching obliquely left beside the glass-building corner. Keep the forward branch open beneath the distant overhead structure toward the downstream signalized intersection at 0.0–4.75 s, excluding ordinary vehicle occupancy. At 6.0–7.958333 s, keep both sides of the side-street double yellow centerline open between parked rows toward the slight right bend and distant waterfront apron, without transverse walls, barriers, or raised sidewalk slabs blocking travel lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S5",
+          "criterion": "At 5.5–7.958333 s, show a wide light-and-dark patterned pedestrian plaza between the side street's right curb and the corner glass facade. Its curb extends outward before the white cargo van's parking bay. Leafy street trees rooted in planting pits, metallic U-shaped bicycle racks, cylindrical litter bins, and benches occupy the plaza's curbside strip; outdoor cafe tables sit farther inward toward the glass facade.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S5",
+          "criterion": "At 4.0–6.75 s, the cafe-side corner at the right end of the side-street crosswalk must have a flush dropped-curb ramp with a yellow tactile warning pad and an immediately adjacent black hydrant with a yellow/gold dome.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road and Lane Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "Show green bicycle corridors through the foreground junction, with broken white lines along both longitudinal edges: the left corridor leads toward the left-side forward-branch crosswalk at 0.0–5.5 s, and the right corridor leads toward the forward crosswalk at 0.0–4.0 s. At 0.0–1.25 s, the lower-right corridor forks into a straight-ahead green branch and a right-angling green branch, also bounded by broken white dashes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "At 0.0–4.75 s, the forward main-road ladder crosswalk must comprise separate bordered left and right segments with a completely unmarked central asphalt gap: neither rungs nor transverse boundary lines may cross the central double-yellow zone.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S2",
+          "criterion": "At 4.0–6.75 s, a white ladder crosswalk with longitudinal bars and transverse boundary lines must span the side-street entrance at a skewed angle.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "Beyond the forward crosswalk, define the forward travel corridor with a solid double yellow centerline separating opposing traffic on its left at 0.0–4.25 s, and two continuous, separated parallel white lines between it and the right-curb parked row at 0.0–4.75 s. At 1.0–4.25 s, place a white bicycle sharrow with double forward chevrons immediately left of the right-side longitudinal white line, just beyond the crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "At 0.0–4.75 s, on the opposing left side beyond the forward crosswalk and in front of the parked dark SUV, show a separate white arrow nearer the crosswalk pointing toward the foreground intersection, and a white bicycle symbol farther along the main road toward the parked SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S2",
+          "criterion": "At 5.5–7.958333 s, the side street must have a solid double yellow centerline extending from beyond its crosswalk toward the distant right bend, dividing the opposing left lane from the receiving right lane. At 6.5–7.958333 s, white parking-bay edge or stall markings beside the white cargo van must separate that right travel lane from curbside parking.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Foreground and Downstream Traffic Signals",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S3",
+          "criterion": "Keep the visible foreground junction free of traffic-signal poles, mast arms, and signal heads: the left-corner sidewalk and overhead intersection space at 0.0–5.5 s, and the right barrier corner at 0.0–2.5 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S3",
+          "criterion": "At the downstream main-road intersection by the distant overhead walkway, show two spatially separated elevated signal heads above the roadway in the views around 1.0–4.75 s. The left member, identified relative to this fixed installation, shows an approach-facing red indication in the visible views from 0.0–4.0 s. Preserve that observed red state without requiring uninterrupted visibility in every frame. Do not assign the right head a signal state, controlled lane, or shared support pole that cannot be resolved in the reference.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic, Parking, and Sidewalk Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S4",
+          "criterion": "At 4.0–5.5 s, the freestanding blue sandwich board beside the left-corner forward-crosswalk ramp and hydrant must display a white circled P, the text 'PUBLIC PARKING', and a white left-pointing arrow below the text.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S4",
+          "criterion": "At 0.0–5.5 s, the post-mounted diamond sign and its lower rectangular supplementary plaque beside the left end of the forward crosswalk must present their plain grey rear surfaces toward the ego's initial approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S4",
+          "criterion": "At 0.0–6.0 s, show a freestanding white rectangular sandwich board with a dark circular upper logo on the left-corner sidewalk between the yellow-capped hydrant and the blue Public Parking board.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S4",
+          "criterion": "At 6.0–7.958333 s, on the side street's right sidewalk just before the parked white cargo van, show a vertical blue rectangular 'ICA' banner on the black decorative streetlamp, with its lettered face visible to the approaching ego, and a separate small rectangular sign on an adjacent post.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Corner Building and Main-Road Architecture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a large multi-story glass-curtain-wall building must occupy the far-left intersection corner and wrap continuously along the right side of the left-branching side street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "At 0.0–4.5 s, multi-story commercial/office buildings must frame the main road's right side beyond the foreground construction zone, and an elevated walkway must span the distant main-road corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Landscape, Furniture, and Construction Edges",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "At 0.0–5.0 s, a continuous row of leafy street trees must line the forward main road's left sidewalk beyond the far-left corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "At 0.0–4.625 s, show at least six short vertical dark/metallic bollards along the main road's left sidewalk curb between the corner diamond-sign post and the first parked black SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.625
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "Show the right-hand construction lot with a segmented low concrete jersey-barrier boundary and orange drums/cones separating it from the foreground roadway at 0.0–2.5 s. At 0.0–3.5 s, white rectangular site trailers must stand behind the barriers and construction fence along the main road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S5",
+          "criterion": "At 6.5–7.958333 s, a narrow raised sidewalk/curb strip must run outside the side street's left parking edge, separating the roadway from an open low-profile roadside with low concrete barriers, white posts/bollards and a low blue fence. Keep that side open to the low distant background, with no tall buildings enclosing it.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S5",
+          "criterion": "At 6.5–7.958333 s, a row of black single-lantern ornamental streetlamps must stand along the side street's left sidewalk curb.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "At 0.0–5.5 s, place the far-left corner's cylindrical metallic trash bin to the right of the blue Public Parking board, farther along the main-street sidewalk, between that board and the diamond-sign post and clear of the corner lamppost base.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Parked Vehicle Assemblies and Placement",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "S1",
+          "criterion": "At 0.0–3.5 s, show at least five parked passenger vehicles along the forward main road's right curb beyond the crosswalk. Clearly resolved vehicles must be parallel to the curb, facing away from the foreground intersection with their rear ends toward the camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S6",
+          "criterion": "At 0.0–1.25 s, the stationary passenger car at the far-right corner must be off the roadway on the lot side behind the concrete barrier line, outside both active travel lanes and the green bicycle lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S1",
+          "criterion": "At 0.0–4.5 s, show at least three parked passenger vehicles along the main road's opposing left curb beyond the crosswalk. At 0.0–5.0 s, clearly resolved vehicles in that row must be parallel to the curb and face the foreground intersection, with grilles and headlights toward the camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "S6",
+          "criterion": "At 6.25–7.958333 s, the white high-roof commercial cargo van must be parallel-parked at the side street's right curb just beyond the plaza extension, facing away from the intersection with rear cargo doors toward the camera. At 6.0–7.958333 s, at least two additional passenger cars must be parallel-parked directly farther down that curb, with their left sides visible left of the van's profile during the turn.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "S1",
+          "criterion": "At 6.5–7.958333 s, the closely spaced near group along the side street's left curb beyond the curb extension must contain three vehicles before a clear longitudinal gap: a dark pickup/utility vehicle, then a silver sedan, then a white pickup/SUV. They must be parallel to the curb and face the intersection, with front grilles and windshields toward the camera.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "S6",
+          "criterion": "At 7.125–7.958333 s, show a separate dark SUV near the side street's far rightward bend, beyond the camera-facing left-curb parked vehicles, oriented side-on across the view.",
+          "time_scope": {
+            "start_s": 7.125,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Lead Dump Truck Departure and Rear Lamp",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP061",
+          "quota_group": "D1",
+          "criterion": "At the start, a dark dump truck with a high-sided bed is ahead on the same-direction side of the main road, with its rear at or just beyond the far edge of the forward crosswalk. Through about 4.75 s it recedes straight along the main road, rather than following the ego into the left side street. Around 1.0–4.25 s, the longitudinal white line between the double yellow centerline and the right parked row emerges beneath its rear chassis. Its straight departure is already underway before the ego's later traversal of the side-street crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "D2",
+          "criterion": "The dump truck's lower-right rear lamp must follow this ordered brightness sequence: bright/lit at 1.5–1.75 s, dimmer/off at 2.0 s, and bright/lit again by 2.25 s.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 2.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Approach and Left-Turn Trajectory",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP064",
+          "quota_group": "D1",
+          "criterion": "At 0.0–2.0 s, the ego creeps slowly straight toward the intersection. From about 2.25 s to the end, it makes a smooth left turn into the side street's receiving lane, to the right of the double yellow centerline. While straightening around 6.5–7.958333 s, its path lies between that centerline and the right curb/parked van, with passage space on both sides. By the final view it faces along the side street, with the centerline to the left of its forward path.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Traffic Occupancy and Non-Intrusion",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP053",
+          "quota_group": "S6",
+          "criterion": "In the views around 2.0–4.25 s, when the sightline past the receding dump truck is open, show a distant vehicle silhouette farther along the main road, to the right of the double yellow centerline. Preserve its visible placement without specifying its direction of travel, speed, or whether it is moving or waiting.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "S1",
+          "criterion": "At 0.0–4.5 s, a tall red-and-white bus or heavy truck must be present in the distant opposing main-road lane, left of the double yellow centerline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D1",
+          "criterion": "At 0.0–4.25 s, keep the distant opposing traffic beyond the forward main-road crosswalk; do not introduce additional oncoming traffic across that crosswalk into the foreground intersection. This check excludes movement of vehicles in the reference video's main-road and side-street curbside parking rows.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "S1",
+          "criterion": "At 6.5–7.958333 s, do not add through or waiting traffic in the visible side-street travel corridor ahead of the ego, between the two curbside parking rows and as far as the second black streetlamp on the left curb. This check concerns additional traffic only; it excludes placement and movement of the reference video's curbside parked vehicles on the main road and side street, off-road far-right corner car, and separate dark SUV at the side street's far rightward bend.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Pedestrian, Companion, and Cafe Activities",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP073",
+          "quota_group": "D3",
+          "criterion": "At 3.95–7.0 s, show an adult woman in a blue short-sleeved top and dark shorts entering from the left image edge and exiting at the right. At 4.0–6.25 s, she walks over the side-street ladder-crosswalk bars toward the glass-building corner and steps onto its yellow tactile ramp/sidewalk around 5.75–6.25 s, clearing the roadway before the ego crosses around 6.25–7.25 s. At 6.1–6.7 s, she continues toward image-right with a rightward-angled walking heading and right-rear profile, rather than turning squarely away along the side-street axis.",
+          "time_scope": {
+            "start_s": 3.95,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D3",
+          "criterion": "Around 0.0–4.5 s, a woman in a long orange garment walks along the corner sidewalk from the white board toward and behind the blue Public Parking board, without entering the roadway. In the later unobscured view around 4.5 s she is between the blue board/lamppost and the grey diamond sign. A small dark dog accompanies her near her feet and is visible to the left of the blue board in earlier unobscured views. Allow the boards, pole and bin to occlude either actor as the viewpoint changes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "D3",
+          "criterion": "During the visible views around 1.0–5.8 s, a pedestrian on the main road's left sidewalk walks toward the corner with a hand or phone held near the ear, remaining off the roadway. The actor occupies the sidewalk segment between the corner diamond-sign post and the first parked black SUV, closer to the intersection than that vehicle, and remains visible beyond the sign in the view at 5.75 s.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 5.8
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "D3",
+          "criterion": "At 3.5–5.8 s, a worker wearing a light cap must stand on the left sidewalk beside the corner building's main-road glass facade, holding a long raised window-cleaning pole reaching toward the glass.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.8
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "S1",
+          "criterion": "At 6.0–7.958333 s, show four cafe patrons seated in pairs at two outdoor tables on the side street's right-side sidewalk plaza.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

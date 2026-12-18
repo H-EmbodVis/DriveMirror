@@ -1,0 +1,393 @@
+{
+  "case_id": "it2c_011",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8-second travel, the ego vehicle maintains support and a road-following attitude relative to its local road surface, including the rising entrance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: From 0 to about 1.5 seconds, the recording vehicle creeps forward at less than walking pace in the left-hand lane of a broad signal-controlled junction, beginning to gather a little speed toward the end of the interval.\n\nText: From about 1.5 to about 3.5 seconds, the recording vehicle builds from the initial creep to a slow forward roll, crosses the transverse white markings and enters the open junction while staying to the left of the through traffic.\n\nText: From about 3.5 to about 5.7 seconds, the recording vehicle makes a broad left turn at a slow speed across the junction toward the freeway entrance.\n\nText: From about 5.7 to about 6.9 seconds, the recording vehicle continues the slow leftward arc and rolls across the zebra crossing into the freeway entrance.\n\nText: From about 6.9 to 8 seconds, the recording vehicle straightens out of the left turn and proceeds along the clear freeway entrance at a slow speed, beginning to pick up pace as the ramp rises gently and bends slightly right."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable scene participants and structures are free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Source-supported collision events, if any, are distinguished from persistent passage through solids caused by modeling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every source-supported normal travelling phase, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: Small vehicle silhouettes move laterally along the top of the overpass. A grey sedan, already partly beyond the extreme left edge, clears the view almost immediately.\n\nText: The dark grey SUV pulls forward into the junction while the recording vehicle is still creeping, revealing the long enclosed rear body and increasing the gap ahead in the adjacent through lane.\n\nText: The silver sedan and black SUV also move away through the junction along the original road, keeping separate from the recording vehicle's developing left-turn path.\n\nText: The island signs briefly obscure portions of the exit pair; as the view clears, the white crossover and black off-road vehicle are advancing toward the junction."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable motion and occlusion phases, the ego rig and participants maintain continuous world positions, headings and physical scales without unsupported teleportation, numerical pose jumps or sudden rescaling. A genuine abrupt maneuver is not by itself a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "World-Fixed Scenery",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery remains fixed in world coordinates; its apparent motion and disappearance follow camera motion and ordinary occlusion rather than camera-following transforms or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction and Ramp Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the original road continues beneath the overpass, with a slender raised divider separating the opposing approach from the lanes travelling toward the underpass.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central underpass corridor and narrow raised divider immediately image-right of the opposing queue."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero, the left-hand opening has a raised grey island with a yellow nose separating the entrance on its image-right from the broader junction-bound exit on its image-left. Beyond the throat, visible ramp pavement continues away around the planted bank rather than ending at the crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left opening around the signed yellow-nosed island and crossing, with exposed curving pavement continuing behind the island toward the far-left planted bank."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 6.9–8 seconds, the entrance rises gently and bends slightly right. Beyond the hatched gore, a separate paved lane curves in from the right around the planted bank toward that ramp, whose right kerb follows the grassy, tree-lined bank; the unseen upstream course of the joining approach is not prescribed.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.9 to 8 seconds, the recording vehicle straightens out of the left turn and proceeds along the clear freeway entrance at a slow speed, beginning to pick up pace as the ramp rises gently and bends slightly right.\n\nText: Beyond the hatching, a separate paved lane curves in from the right around the planted bank toward the rising ramp, with the upstream course of the right-hand approach outside the view.\n\nText: The right-hand kerb follows the grassy bank, low spreading vegetation and tall trees, with a streetlight farther along the ramp."
+        },
+        {
+          "id": "CP_febcc88b116621824dc0bc93",
+          "criterion": "During the entrance turn and crossing from about 3.5 to 6.9 seconds, the yellow-edged island forms a single coherent median division between the exit roadway on its left and the entrance opening on its right, directly bordering the left end of the entrance zebra crossing rather than being separated from the entrance by a second parallel raised barrier and intermediate channel.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: The entrance leads through the opening to the right of the yellow-edged island, while a broader exit roadway approaches the junction on the left of the island.\n\nText: Wide white crossing stripes extend from the island across the entrance to the bicycle corner.\n\nText: The yellow-edged island passes close on the left, and the green entrance sign at the bicycle corner grows large on the right."
+        },
+        {
+          "id": "CP_71e0abc15c57986d5438f800",
+          "criterion": "During the close entrance-crossing view at about 5.7–6.9 seconds, the bicycle corner includes the lowered kerb beside the waiting rider. This corner provides a lowered connection between the roadside pedestrian surface and the roadway.",
+          "time_scope": {
+            "start_s": 5.7,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: The helmeted rider remains astride the red bicycle beside the lowered kerb, with the dark jacket, grey trousers and pale handlebar bundle clearer at close range."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Lane and Crossing Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, the ego approach has double yellow lines immediately left and a solid white divider right; these longitudinal boundaries terminate at the nearer of the two broad transverse white markings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground yellow and white longitudinal boundaries meeting the nearer transverse band above the hood."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During about 6.9–8 seconds, the entrance lane has a solid yellow left boundary and a solid white right boundary adjoining repeated diagonal white hatching in a tapering gore; farther ahead, a broken white divider separates the two uphill lanes.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: A solid yellow line marks the left edge of the entrance lane, while a solid white line and repeated diagonal white hatching mark a tapering gore on the right.\n\nText: Farther ahead, a broken white divider separates two lanes continuing up the ramp, and the recording vehicle stays in the left entrance lane."
+        },
+        {
+          "id": "CP_i3_47a265930870cff246c2",
+          "criterion": "During the entrance turn and crossing from about 3.5 to 6.9 seconds, the wide white zebra crossing stripes across the entrance extend across the right side of the entrance opening to reach the bicycle-corner kerb rather than terminating in mid-roadway at the right lane boundary or gore margin. Each stripe is a broad bar aligned with the entrance's direction of travel, the bars repeated side by side across the opening, not long bands lying crosswise over the lane.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: A broad zebra crossing spans the road opening on the left.\n\nText: Wide white crossing stripes extend from the island across the entrance to the bicycle corner.\n\nText: From about 5.7 to about 6.9 seconds, the recording vehicle continues the slow leftward arc and rolls across the zebra crossing into the freeway entrance.\n\nFirst frame: Entrance zebra crossing stripes spanning across the entrance opening to the bicycle-corner kerb.\n\nFirst frame: Left road opening, from the bicycle-corner area across the front of the yellow island nose toward the lower left: the zebra crossing appears as a row of separate, short, broad white bars laid side by side, not as a few long continuous bands."
+        },
+        {
+          "id": "CP040",
+          "criterion": "During about 3.5-8 seconds, once the left turn reveals the entrance, a large white straight-ahead arrow is painted on the entrance-lane pavement beyond the entrance's zebra crossing, aligned with the entrance lane the recording vehicle enters.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the crossing, a large straight-ahead arrow marks the entrance lane, with a pale paved margin along the right kerb and low groundcover and trees on the rising bank.\n\nText: The entrance's straight-ahead arrow, yellow left boundary and white right boundary now align in front of the hood.\n\nText: The large forward arrow approaches the hood and disappears beneath the recording vehicle."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Entrance Guidance and Restrictions",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "At time zero, paired green guide assemblies on the island and opposite kerb face the approach and identify “FREEWAY ENTRANCE”, route “22” and “WEST”, with arrows pointing down-right on the island and down-left opposite it into the entrance between them.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Green entrance assemblies near x=160–180 on the island and x=305–330 on the opposite kerb, including route panels and downward inward arrows."
+        },
+        {
+          "id": "CP018",
+          "criterion": "At time zero, the island's circulation-sign group has junction-facing red \"DO NOT ENTER\" and \"WRONG WAY\" signs on the exit side, a white panel bearing a rightward black arrow (the KEEP RIGHT panel) mounted above a yellow diamond marker, and a right-pointing black-and-white one-way sign.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Island sign cluster: red prohibitions on its image-left, white KEEP RIGHT panel and lower yellow diamond on its image-right, and low black-and-white right-arrow panel."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Major Roadside Enclosures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "At time zero, a low concrete overpass on broad pillars spans the road ahead, framed by grassy embankments on both sides and tall leafy trees along the left bank.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central low concrete bridge, broad piers, grassy banks on both sides and tall trees along the left bank."
+        },
+        {
+          "id": "CP022",
+          "criterion": "At time zero, connected chain-link fencing encloses the roadside frontage of the right-hand forecourt, containing a low canopy with a low building behind and a large elevated billboard above; isolated posts do not reproduce that enclosure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right-hand connected roadside fence, canopy forecourt, rear low building and elevated billboard, partly occluded by the adjacent SUV."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Signal Hardware and Facing",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "At time zero, the bicycle-corner signal assembly has an upper head suspended from a curved mast, viewed obliquely without an exposed red lamp toward the initial approach, and a separate lower pole-mounted left-arrow head facing the ego.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Curved mast and dark oblique suspended head above the bicycle corner, with the separate lower approach-facing arrow head on its upright."
+        },
+        {
+          "id": "CP_eeb481b30e2ef8f5ab7fb4ed",
+          "criterion": "At time zero, the canopy-property side has two distinct signal installations separate from the main approach mast: a lower frontage head by the fence in front of the canopy, seen obliquely without an exposed red lamp toward the initial approach, and a high vertical head beside the billboard at the far-right corner, seen in profile.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Signal poles and tall streetlights with long projecting arms surround the junction.\n\nFirst frame: Lower frontage signal head near x=1015, y=318–346 seen obliquely as a dark housing with projecting visors and no exposed red lamp toward the initial approach, and high vertical signal head near x=1150, y=220–270 seen in side profile beside the billboard."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Passage into the Freeway Entrance",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "During 0–about 1.5 seconds, the ego creeps below walking pace and begins gaining speed near the interval's end. During about 1.5–3.5 seconds, it builds to a slow roll left of through traffic, initially almost straight, and crosses the transverse markings, with the farther marking passing beneath it near the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: From 0 to about 1.5 seconds, the recording vehicle creeps forward at less than walking pace in the left-hand lane of a broad signal-controlled junction, beginning to gather a little speed toward the end of the interval.\n\nText: From about 1.5 to about 3.5 seconds, the recording vehicle builds from the initial creep to a slow forward roll, crosses the transverse white markings and enters the open junction while staying to the left of the through traffic. The more distant transverse marking passes beneath the hood near the end of the interval. The recording vehicle initially advances almost straight, then begins setting up the left turn."
+        },
+        {
+          "id": "CP_8f60276b53cf748fea08c561",
+          "criterion": "During about 3.5–6.9 seconds, the ego follows a broad, gradual leftward arc at slow speed across the front of the opposing approach and into the freeway entrance, passing between the island on its left and bicycle corner on its right without stopping.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: From about 3.5 to about 5.7 seconds, the recording vehicle makes a broad left turn at a slow speed across the junction toward the freeway entrance.\n\nText: The recording vehicle crosses in front of the waiting white SUV and black sedan without stopping, and the opposing queue stays behind the far stop line.\n\nText: From about 5.7 to about 6.9 seconds, the recording vehicle continues the slow leftward arc and rolls across the zebra crossing into the freeway entrance.\n\nText: The recording vehicle continues through rather than stopping on the crossing. The yellow-edged island passes close on the left, and the green entrance sign at the bicycle corner grows large on the right."
+        },
+        {
+          "id": "CP_1bb542614785b6f4ef28f39c",
+          "criterion": "During about 6.9–8 seconds, the ego straightens into slow forward travel in the left entrance lane along its clear continuation, beginning to gather pace. It remains moving with no vehicle immediately ahead when the view ends.",
+          "time_scope": {
+            "start_s": 6.9,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.9 to 8 seconds, the recording vehicle straightens out of the left turn and proceeds along the clear freeway entrance at a slow speed, beginning to pick up pace as the ramp rises gently and bends slightly right. The crosswalk falls behind, and the paired green entrance signs pass out along the sides. The large forward arrow approaches the hood and disappears beneath the recording vehicle.\n\nText: Farther ahead, a broken white divider separates two lanes continuing up the ramp, and the recording vehicle stays in the left entrance lane.\n\nText: The signalized junction, bicycle corner and overpass are now behind and to the right, and the recording vehicle remains moving forward with no vehicle immediately ahead on the gently rising entrance when the view ends."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Non-Ego Participants Around the Junction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "The large dark grey SUV with roof rails and dark tinted rear side windows over its long enclosed rear body is initially immediately alongside the ego on its right, aligned with the adjacent through lane. It pulls ahead of the creeping ego during 0-about 1.5 seconds, clears the foreground during about 1.5-3.5 seconds and continues on the original road toward the overpass during about 3.5-5.7 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.7
+          },
+          "input_basis": "First frame: Large dark SUV in the right foreground beside the ego, aligned with the original-road through lane.\n\nText: A large dark grey SUV with roof rails and dark rear windows is immediately alongside the recording vehicle on the right. The dark grey SUV pulls forward into the junction while the recording vehicle is still creeping, revealing the long enclosed rear body and increasing the gap ahead in the adjacent through lane.\n\nText: The dark grey SUV continues ahead toward the overpass. As the dark grey SUV clears the foreground, a light silver sedan becomes visible on the right of the dark grey SUV, and a shorter black SUV travels farther to the right.\n\nText: The dark grey SUV continues along the original road toward the bridge;"
+        },
+        {
+          "id": "CP_a114d179bf6e590517014b11",
+          "criterion": "During its visible through movement at about 1.5–5.7 seconds, the shorter black SUV travels on the paved original-road carriageway, with its path on the road side of the kerb bordering the fenced property.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.7
+          },
+          "input_basis": "Text: As the dark grey SUV clears the foreground, a light silver sedan becomes visible on the right of the dark grey SUV, and a shorter black SUV travels farther to the right.\n\nText: The silver sedan and black SUV also move away through the junction along the original road, keeping separate from the recording vehicle's developing left-turn path.\n\nText: The dark grey SUV continues along the original road toward the bridge; the silver sedan and shorter black SUV continue farther to the right and begin disappearing from view as the recording vehicle turns away.\n\nFirst frame: The paved original-road carriageway and its right edge alongside the fenced property; the shorter black SUV is not yet exposed here."
+        },
+        {
+          "id": "CP031",
+          "criterion": "The opposing white SUV and black sedan wait side by side facing the junction, initially with the black sedan nearer the raised median and a silver sedan plus several darker cars queued behind toward the bridge. Throughout their described visible interval from time zero to about 6.9 seconds, this opposing queue stays behind its stop line while the ego turns across its front.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.9
+          },
+          "input_basis": "First frame: Opposing white SUV and black sedan, the black sedan between the white SUV and raised median, with trailing cars toward the bridge.\n\nText: A tall white SUV and a black sedan with illuminated headlights wait side by side on the opposing approach in front of the underpass. A silver sedan and several darker cars form a queue farther back toward the bridge shadow.\n\nText: The white SUV and black sedan remain at the opposing stop line, with the silver sedan and darker queued cars extending toward the shaded opening beneath the bridge.\n\nText: The recording vehicle crosses in front of the waiting white SUV and black sedan without stopping, and the opposing queue stays behind the far stop line.\n\nText: The white SUV and black sedan remain behind the opposing line as the recording vehicle turns past, then slide out to the right with the underpass and the remaining original-road traffic."
+        },
+        {
+          "id": "CP032",
+          "criterion": "Near the end of the about 3.5–5.7-second turn, a white crossover and a black boxy off-road vehicle are clearly visible side by side facing the junction on the separate exit roadway left of the island, with the black vehicle nearer the entrance divider. During about 6.9–8 seconds, after brief partial occlusion by island signs, the pair is advancing toward the junction on that exit side, not turning across the ego's lane, and both remain visible on the left at the ending.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the end of the interval, a white crossover and a black boxy off-road vehicle become clearly visible side by side on the adjoining exit roadway to the left of the island, facing toward the junction. The black off-road vehicle occupies the exit lane nearer the entrance, with the white crossover farther to the left. The original white SUV and black sedan remain farther to the right beside the underpass, well separated from the exit roadway.\n\nText: The white crossover and black boxy off-road vehicle remain side by side facing the junction on the separate exit side to the left. The island signs briefly obscure portions of the exit pair; as the view clears, the white crossover and black off-road vehicle are advancing toward the junction. The black off-road vehicle is nearer the entrance divider, and neither exit vehicle turns across the recording vehicle's lane. The recording vehicle draws closer to the exit pair while remaining to the right of the yellow boundary, with both exit vehicles still visible on the left at the end."
+        },
+        {
+          "id": "CP039",
+          "criterion": "The helmeted rider in a dark jacket and grey trousers waits astride the red bicycle with its pale handlebar bundle at the initially far-left corner. Throughout the described visible interval to about 6.9 seconds, rider and bicycle remain beside the corner on the protected roadside-strip side of the white flexible-post row extending toward the opposing approach, rather than entering the roadway, zebra crossing or ego path.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.9
+          },
+          "input_basis": "First frame: Rider and bicycle near x=415 beside the lowered corner kerb and protected roadside strip, with the white flexible-post row continuing toward the opposing queue.\n\nText: A helmeted rider in a dark jacket and grey trousers waits astride a red bicycle at the far-left corner, beside the lowered kerb and a narrow roadside strip separated from traffic by short white flexible posts. A pale bundle hangs around the bicycle's handlebars.\n\nText: The helmeted rider remains with the red bicycle beside the white flexible posts, without entering the roadway.\n\nText: The helmeted rider and red bicycle are now closer and lie on the right side of the developing entrance view, still beside the corner rather than moving onto the crossing.\n\nText: The helmeted rider remains astride the red bicycle beside the lowered kerb, with the dark jacket, grey trousers and pale handlebar bundle clearer at close range. The bicycle stays outside the recording vehicle's path, and no pedestrian or bicycle crosses the entrance ahead.\n\nText: The white flexible posts continue from the corner along the original road toward the waiting traffic."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Signal Control During Passage",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "criterion": "The main overhead circular through signal and separate overhead left-arrow signal show green initially and remain green during the about 1.5–3.5-second forward roll and through most of the about 3.5–5.7-second left turn in their described visible views.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.7
+          },
+          "input_basis": "First frame: Initial main overhead green left-arrow and circular through faces.\n\nText: The circular signal facing the recording vehicle is green, and a separate overhead signal displays a green left arrow beside a no-U-turn sign.\n\nText: The round green signal and green left arrow remain visible above the sunlit junction.\n\nText: The through signal and left-arrow signal are still green during most of the turn."
+        },
+        {
+          "id": "CP035",
+          "criterion": "The lower left-arrow head on the bicycle-corner pole shows green at time zero; near the beginning of the about 5.7–6.9-second crossing interval, it changes from green to amber while the ego is already well into the left turn.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.9
+          },
+          "input_basis": "First frame: Lower green left-arrow head on the bicycle-corner upright.\n\nText: From about 5.7 to about 6.9 seconds, the recording vehicle continues the slow leftward arc and rolls across the zebra crossing into the freeway entrance. At about the beginning of the interval, the left-arrow signal on the near corner changes from green to amber while the recording vehicle is already well into the turn."
+        },
+        {
+          "id": "CP041",
+          "criterion": "During about 5.7-6.9 seconds, while the recording vehicle rolls across the entrance zebra crossing, the pedestrian display on the bicycle-corner signal pole shows a red raised hand (do-not-walk).",
+          "time_scope": {
+            "start_s": 5.7,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: A pedestrian display on the corner shows a red hand"
+        },
+        {
+          "id": "CP042",
+          "criterion": "During about 3.5-6.9 seconds, once the left turn reveals it, the separate overhead signal head suspended from the curved mast above the bicycle corner shows red and remains red while still visible, staying a distinct installation from the lower left-arrow head on the same corner pole.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.9
+          },
+          "input_basis": "Text: The turn also reveals a red signal head suspended from the curved mast above the bicycle corner, separate from the lower left-arrow signal on the corner pole.\n\nText: The separate overhead head above the bicycle corner remains red while still visible."
+        },
+        {
+          "id": "CP043",
+          "criterion": "During about 3.5–5.7 seconds, while the ego vehicle turns left across the junction, the differently oriented signal head beside the fenced canopy property shows red, distinct from the approach-facing circular and left-arrow heads that remain green.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.7
+          },
+          "input_basis": "Text: A differently oriented signal head beside the fenced property shows red."
+        }
+      ]
+    }
+  ]
+}

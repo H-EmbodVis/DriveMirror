@@ -1,0 +1,393 @@
+{
+  "case_id": "it2c_031",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described creeping travel during 0–8 s, the ego rig remains upright and supported relative to the local carriageway, using the calibrated rear-axle road-projection origin without unsupported floating or sinking. This does not require the carriageway to lie at global world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 1.8 seconds, the recording vehicle creeps forward at walking pace in the middle lane of a congested carriageway at night, initially following a silver-gray hatchback near the right side of the middle lane.\n\nText: From about 1.8 to about 4.5 seconds, the recording vehicle continues creeping forward at walking pace along the middle lane, following the advancing queue and leaving room ahead for the blue compact hatchback's rightward merge.\n\nText: From about 4.5 to about 7 seconds, the recording vehicle keeps creeping after the queue at walking pace and angles gently right toward the recording vehicle's right-hand lane line.\n\nText: From about 7 to 8 seconds, the recording vehicle continues creeping forward in the middle lane with a slight rightward alignment, following the blue compact hatchback and remaining short of the warning vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid-Body Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and structures avoid obvious unintended solid-body interpenetration, both between entities and between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 s, every applicable non-ego vehicle and two-wheeler remains supported by its corresponding local road surface, including any slope, without floating or sinking. Ego support is excluded from this checkpoint.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The articulated truck and the dark gray crossover progress along the paved strip at or beyond the solid line, with the crossover's left wheels following the line.\n\nText: The white high-roof van is ahead-right and still advancing slowly inside the right-hand lane between the dashed divider and the long solid line."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, all applicable moving participants maintain continuous world position, orientation and physical scale through their motion, entries and occlusions, without unsupported teleportation, pose jumps or sudden rescaling. A physically plausible abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed scenery remains fixed in world coordinates. Its image motion and visibility changes arise from camera motion, normal occlusion or the image boundary, not camera-following geometry or unexplained appearance toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: 4. Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Carriageway Cross-Section, Markings and Wet Night Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the essentially straight approach has three same-direction travel lanes, with ego in the middle lane. A narrow shoulder lies outside the left lane, while a broad, roughly lane-wide paved strip lies outside the right-hand travel lane. Metal guardrails bound the outer sides of the left shoulder and right paved strip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Carriageway between the left and right guardrails, from the foreground hatchbacks and crossover toward the warning vehicles and distant queue.\n\nText: Broken white lines separate the middle lane from a same-direction lane on each side. A solid white line bounds the narrow left shoulder beside a metal guardrail. To the right of the recording vehicle's dashed divider lies the right-hand lane, followed by a long solid white line and a broad paved strip extending to the right guardrail. The paved strip is roughly a lane wide and carries diagonal white hatching near the recording vehicle, but the paved strip is also occupied by queuing traffic. The visible road continues essentially straight ahead into the congestion."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time 0, broken white dividers separate the middle lane from its adjacent lanes. Solid white boundaries separate the left lane from the narrow shoulder and the right-hand lane from the outer paved strip; diagonal white hatching lies on the exposed near portion of that outer strip, beyond the right solid boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Broken divider beside the blue hatchback, broken divider behind/right of the silver hatchback, left solid shoulder edge, and right solid boundary with diagonal hatching beside and behind the crossover."
+        },
+        {
+          "id": "CP028",
+          "criterion": "Throughout 0-8 s the asphalt reads as a wet night road: mirror-like reflections of red rear lamps and of the intermittent amber and blue warning light, including coloured pools cast on the road during about 4.5-8 s, with broad halos and a hazy glare wash softening the dark distance and no clearly visible falling rain.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Wet asphalt reflects long red streaks from rear lamps and intermittent amber and blue light from warning vehicles ahead. Broad halos and a hazy wash of glare soften the dark distance, without clearly visible falling rain.\n\nText: Red reflections spread behind the braking cars across the wet road.\n\nText: Amber down-right arrows and blue flashes continue above the queue, casting alternating pools of colored light on the wet asphalt."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Roadside Lighting State and Open Verge Environment",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time 0, the nearer curved single-arm streetlight heads on both sides of the carriageway appear unlit, contrasting with the illuminated pair of lamps above the distant queue.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Dark nearer curved-arm lamp heads at the upper-left roadside and above the right-side trailer, contrasted with the bright distant lamp pair above the queue."
+        },
+        {
+          "id": "CP029",
+          "criterion": "At time 0, the roadside stays open: grass lies beyond the left guardrail, a leafy tree stands above the right verge, and no clearly distinguishable buildings appear in the dark background.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Grass lies beyond the left guardrail, and a leafy tree stands above the right verge.\n\nText: No buildings are clearly distinguishable.\n\nFirst frame: Left band beyond the left guardrail shows a green grass verge; right side shows a leafy tree above the right verge; dark background free of buildings."
+        },
+        {
+          "id": "CP040",
+          "criterion": "At time 0 the leafy tree above the right verge stands close beside the ego vehicle with its foliage filling the near right edge of the view; during the 0-8 s creep the ego vehicle passes the tree, and once the white high-roof van draws alongside the tree stays hidden behind the van or out of view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Grass lies beyond the left guardrail, and a leafy tree stands above the right verge.\n\nText: As the white van draws alongside, the large body increasingly hides the right guardrail, the near verge, and the outer strip.\n\nFirst frame: Right edge: large near leafy tree above the right verge, foliage filling the near right border."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Warning Boards, Cone Boundary and Flashing Displays",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time 0, each of the two warning vehicles supports an elevated square board with a contrasting red-and-pale border and a diagonal down-right arrow directing traffic past the right side of its obstruction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: The two elevated square framed boards above the staggered warning vehicles ahead-left, each showing a down-right directional arrow.\n\nText: Both warning vehicles carry elevated square boards with contrasting red and pale borders. Amber lamps form diagonal arrows pointing down to the right, directing traffic past the right sides of the obstructions."
+        },
+        {
+          "id": "CP_i3_c2b4163eeec85cc9bddb",
+          "criterion": "During 0-about 7 s, an orange-and-white cone stands upright on the road surface behind the nearer red warning van, and a short row of small cones borders the right side of the farther yellow-and-red warning vehicle, every cone resting on the carriageway without floating, tilting or sinking. During about 1.8-7 s that row becomes clearer as the ego vehicle approaches: cones visibly stand on the road at the farther vehicle's right side, between it and the queued cars.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "Text: The nearer red warning van stands in the left lane beside the solid left edge line, with red-and-white rear chevrons and an orange-and-white cone behind the red van.\n\nText: Small cones border the right side of the farther warning vehicle, partly hidden by the queued cars.\n\nText: The short row of small cones beside the farther warning vehicle becomes clearer during the approach, although the merging blue hatchback increasingly masks the lower rear of the nearer red warning van and the cone behind the red van.\n\nText: The farther dark car becomes more exposed beyond the silver-gray hatchback beside the cone line, with a bright central brake lamp as the queue compresses.\n\nText: The farther yellow-and-red warning vehicle still obstructs the left part of the middle lane, with small cones defining the right side of the warning area.\n\nFirst frame: Orange-and-white cone standing on the asphalt behind the nearer red warning van at t=0."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During 0–8 s, both elevated warning boards repeatedly blink their amber arrow arrays on and off while blue warning lamps around the boards and vehicles flash. At time 0, both amber arrays are illuminated and at least one blue lamp at the nearer red warning van is illuminated. No particular flash frequency or subsequent synchronization is required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Both amber arrow arrays are bright above the warning vehicles, with an illuminated blue warning lamp at the nearer red van.\n\nText: The amber arrows blink on and off while blue lamps flash around the boards and warning vehicles.\n\nText: The elevated arrows remain visible above the cars and continue flashing down and right, interspersed with blue flashes across the left guardrail, wet roadway, and nearby cars.\n\nText: Amber down-right arrows and blue flashes continue above the queue, casting alternating pools of colored light on the wet asphalt.\n\nText: Both elevated boards remain visible and keep flashing down-right amber arrows and blue lights"
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Stationary Warning Vehicles and Their Immediate Area",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "Throughout 0–8 s, the two warning vehicles remain stationary in their staggered obstruction positions: the nearer red warning van occupies the left lane beside its outer edge, while the farther yellow-and-red warning vehicle is displaced to its right into the left part of the middle lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Near red warning van in the left lane and farther yellow-and-red warning vehicle offset rightward into the middle-lane space, below their elevated boards.\n\nText: Two stationary warning vehicles form a staggered obstruction ahead-left. The nearer red warning van stands in the left lane beside the solid left edge line, with red-and-white rear chevrons and an orange-and-white cone behind the red van. The yellow-and-red warning vehicle stands slightly farther forward, displaced to the right into the left part of the recording vehicle's middle lane, beyond the silver-gray hatchback.\n\nText: The red warning van remains stationary in the closed left lane, and the yellow-and-red warning vehicle continues obstructing the left side of the middle lane.\n\nText: The farther yellow-and-red warning vehicle still obstructs the left part of the middle lane, with small cones defining the right side of the warning area.\n\nText: The red warning van and the cone behind the red van remain ahead-left, while the blue hatchback partly hides the lower body of the farther yellow-and-red warning vehicle."
+        },
+        {
+          "id": "CP031",
+          "criterion": "At time 0, a narrow red upright panel stands along the left side of the farther yellow-and-red warning vehicle, visible as a slim red vertical element separated from its chevron face.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A narrow red upright panel is visible along the left side of the farther warning vehicle.\n\nFirst frame: Slim red upright panel standing along the left side of the farther yellow-and-red warning body, separated from the chevron face."
+        },
+        {
+          "id": "CP032",
+          "criterion": "The blue warning lamps appear only on the boards and warning vehicles; no detached blue lamp or other stray object stands on the open carriageway between the merging blue hatchback and the nearer red warning van during 0-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The amber arrows blink on and off while blue lamps flash around the boards and warning vehicles.\n\nFirst frame: Open wet carriageway between the merging blue hatchback and the nearer red warning van at t=0; blue lamps sit only at board corners and vehicle edges."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During 0-8 s no clearly identifiable person (worker, pedestrian or driver on foot) emerges into the open space around the two warning vehicles, the cones or between the queued cars.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: No clearly identifiable person emerges into the open space around the warning vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Blue Compact Hatchback: Body Type, Merge Route, Signals and Ego Following",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "During 0–8 s, ego creeps at walking pace within the middle lane, initially following the silver-gray hatchback and leaving room for the blue hatchback's merge during about 1.8–4.5 s. During about 4.5–7 s, ego progresses slightly faster than at the start and gently aligns right without completing a lane change. During about 7–8 s, ego follows the merged blue hatchback with that slight rightward alignment and remains short of both warning vehicles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.8 seconds, the recording vehicle creeps forward at walking pace in the middle lane of a congested carriageway at night, initially following a silver-gray hatchback near the right side of the middle lane. Forward progress is very gentle at the beginning.\n\nText: From about 1.8 to about 4.5 seconds, the recording vehicle continues creeping forward at walking pace along the middle lane, following the advancing queue and leaving room ahead for the blue compact hatchback's rightward merge.\n\nText: From about 4.5 to about 7 seconds, the recording vehicle keeps creeping after the queue at walking pace and angles gently right toward the recording vehicle's right-hand lane line. Forward motion is slightly quicker than at the start, but the recording vehicle remains within the middle lane without completing a lane change.\n\nText: From about 7 to 8 seconds, the recording vehicle continues creeping forward in the middle lane with a slight rightward alignment, following the blue compact hatchback and remaining short of the warning vehicles.\n\nText: The recording vehicle is still creeping behind the merged blue compact hatchback when the recording ends, before passing either warning vehicle."
+        },
+        {
+          "id": "CP017",
+          "criterion": "Starting immediately ahead-left in the left lane, slightly angled right with its right side beginning to overlap the broken divider, the blue compact hatchback advances diagonally into the middle lane. It straddles the left-hand divider during about 1.8–4.5 s, continues forward and right during about 4.5–7 s, and clears the divider by about 7 s, remaining fully in the middle lane slightly left of ego's forward line during about 7–8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Blue compact hatchback in the lower-left foreground, angled toward the adjacent middle lane beside the broken divider.\n\nText: A blue compact hatchback is immediately ahead-left in the left lane, angled slightly right with the blue hatchback's right side beginning to overlap the broken divider beside the recording vehicle.\n\nText: The blue compact hatchback advances diagonally toward the middle lane, and the right rear indicator starts flashing amber around 1.5 seconds.\n\nText: The blue compact hatchback moves farther forward and steadily across the left-hand broken divider, straddling the marking during the interval.\n\nText: The blue compact hatchback continues moving forward and right across the dashed divider, progressively occupying the middle lane ahead of the recording vehicle, with intermittent amber flashes from the right rear indicator during the crossing.\n\nText: By about 7 seconds, the blue compact hatchback has cleared the left-hand divider and become the nearest car ahead in the middle lane, slightly left of the recording vehicle's forward line.\n\nText: The blue compact hatchback is directly ahead and slightly left, fully across from the left lane."
+        },
+        {
+          "id": "CP019",
+          "criterion": "During its rightward merge, the blue compact hatchback's right rear indicator starts flashing amber around 1.5 s and keeps flashing intermittently through the crossing to about 7 s, and its high central brake lamp lights near the beginning of the 1.8-4.5 s interval, remains bright during the gentler advance and dims before that interval ends.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7
+          },
+          "input_basis": "Text: The blue compact hatchback advances diagonally toward the middle lane, and the right rear indicator starts flashing amber around 1.5 seconds.\n\nText: Amber flashes continue at the blue hatchback's right rear.\n\nText: The blue compact hatchback continues moving forward and right across the dashed divider, progressively occupying the middle lane ahead of the recording vehicle, with intermittent amber flashes from the right rear indicator during the crossing.\n\nText: The blue hatchback's high central brake lamp lights near the beginning of the interval, remains bright during the gentler advance, and dims before the interval ends."
+        },
+        {
+          "id": "CP038",
+          "criterion": "Throughout 0-8 s the blue car merging from the left lane into the middle lane keeps a compact hatchback silhouette with a sloped tailgate, a short rear overhang and two side windows, not a long-roof estate body with an extra rear side window.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue compact hatchback is immediately ahead-left in the left lane, angled slightly right with the blue hatchback's right side beginning to overlap the broken divider beside the recording vehicle.\n\nFirst frame: Left region: blue compact hatchback with sloped tailgate, two side windows and short rear overhang."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Silver-Gray Hatchback: Body Type, Lane-Change Route and Signals",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "The silver-gray hatchback starts ahead near the right side of the middle lane and slowly edges right, reaching that lane's right-hand dashed divider around 2 s. During about 1.8–4.5 s, it crosses while straddling the divider along the narrow route to the right of the farther warning vehicle. During about 4.5–7 s, its left rear wheel crosses the marking; during about 7–8 s, it occupies the left part of the right-hand lane with the divider to its left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Silver-gray hatchback ahead near the center, still left of the prominent right-hand broken divider and in front of ego.\n\nText: The silver-gray hatchback moves slowly forward while edging toward the middle lane's right-hand dashed divider, with the right rear indicator already flashing intermittently during the initial approach.\n\nText: Meanwhile, the silver-gray hatchback makes a separate gradual move right: around 2 seconds the silver-gray hatchback's right side reaches the recording vehicle's right-hand dashed divider, and the silver-gray hatchback continues across the marking toward the right-hand lane with the right rear indicator flashing. The silver-gray hatchback straddles the divider while taking the narrow route to the right of the farther warning vehicle, vacating the middle-lane space into which the blue compact hatchback is moving.\n\nText: Around the middle of the recording, the silver-gray hatchback straddles the dashed line; the silver-gray hatchback then carries the left rear wheel across the marking and reaches the left part of the right-hand lane.\n\nText: The silver-gray hatchback is farther ahead-right in the left part of the right-hand lane, with the dashed divider passing to the left of the silver-gray hatchback."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The silver-gray hatchback's right rear amber indicator is illuminated at time 0 and flashes intermittently through the initial approach and rightward crossing to about 4.5 s; its high central brake lamp starts unlit or dim at time 0, brightens early in the opening 0-1.8 s interval and dims toward that interval's end, then brightens again near the end of 7-8 s, with no brake state prescribed between 1.8 s and 7 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Illuminated amber element at the silver-gray hatchback's outer right rear, near the center of the image.\n\nText: The silver-gray hatchback moves slowly forward while edging toward the middle lane's right-hand dashed divider, with the right rear indicator already flashing intermittently during the initial approach.\n\nText: Meanwhile, the silver-gray hatchback makes a separate gradual move right: around 2 seconds the silver-gray hatchback's right side reaches the recording vehicle's right-hand dashed divider, and the silver-gray hatchback continues across the marking toward the right-hand lane with the right rear indicator flashing.\n\nFirst frame: Silver-gray hatchback's high central rear brake-lamp region above the rear window, not brightly illuminated at time zero.\n\nText: The silver-gray hatchback's high central brake lamp brightens early and dims again toward the end of the interval.\n\nText: The silver-gray hatchback remains slightly ahead of the white van's front, and the silver-gray hatchback's central brake lamp brightens again near the end."
+        },
+        {
+          "id": "CP039",
+          "criterion": "Throughout 0-8 s the car changing from the middle lane into the right-hand lane keeps the silver-gray hatchback's sloped rear and short tail, not a long-roof estate body with a rear quarter window and a vertical tailgate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver-gray hatchback moves slowly forward while edging toward the middle lane's right-hand dashed divider, with the right rear indicator already flashing intermittently during the initial approach.\n\nFirst frame: Middle region: silver-gray hatchback with sloped tailgate and short rear overhang."
+        },
+        {
+          "id": "CP_i3_7a39947fc26aed731dd9",
+          "criterion": "At time 0 the silver-gray hatchback ahead near the right side of the middle lane shows a large dark rear window across the upper part of its sloped rear, above the tail lamps, clearly darker than its pale silver-gray body panels.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Silver-gray hatchback ahead near the image centre; a large dark rear window fills the upper part of its sloped rear above the red tail lamps, clearly darker than the silver-gray tailgate and bumper.\n\nText: From 0 to about 1.8 seconds, the recording vehicle creeps forward at walking pace in the middle lane of a congested carriageway at night, initially following a silver-gray hatchback near the right side of the middle lane."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "White High-Roof Van's Slow Pass: Kinematics, Appearance and Right-Side Masking",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_ce77fa897ba0e57b9b5a973d",
+          "criterion": "The white high-roof van enters front-first from behind at the extreme right near the start of about 1.8–4.5 s and slowly passes ego inside the right-hand lane through 8 s. Its left wheels stay well right of ego's dashed divider and its far side follows the outer solid line. During about 7–8 s, its front remains slightly behind the silver-gray hatchback.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white high-roof van begins entering from behind at the extreme right edge near the beginning of the interval. The white van's front corner appears first, followed by the cab door, dark cab window, large black rectangular side window, and long white body.\n\nText: The white high-roof van slowly overtakes the recording vehicle inside the right-hand lane, to the left of the long solid white line. The visible left wheels run around the middle of the right-hand lane, well beyond the recording vehicle's dashed divider rather than against the outer solid line. The white van's far right side follows the solid line beside the paved strip.\n\nText: The white high-roof van continues the slow pass inside the right-hand lane, with the visible left wheels well to the right of the dashed divider and the far right side alongside the long solid line. The white van's front moves farther ahead, and more of the long side and rear corner become visible.\n\nText: The white high-roof van is ahead-right and still advancing slowly inside the right-hand lane between the dashed divider and the long solid line. The tall plain rear doors, rear wheel, and narrow vertical rear lamp become visible as the rear of the white van comes into view.\n\nText: The silver-gray hatchback remains slightly ahead of the white van's front, and the silver-gray hatchback's central brake lamp brightens again near the end."
+        },
+        {
+          "id": "CP035",
+          "criterion": "While passing during about 2-8 s the white high-roof van shows a large black rectangular side window and small amber side marker lights along its lower body, and by about 7-8 s its tall plain rear doors, rear wheel and narrow vertical rear lamp come into view as its rear appears.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white van's front corner appears first, followed by the cab door, dark cab window, large black rectangular side window, and long white body.\n\nText: Small amber side markers glow along the lower body, and blue flashes reflect across the white panels.\n\nText: The tall plain rear doors, rear wheel, and narrow vertical rear lamp become visible as the rear of the white van comes into view."
+        },
+        {
+          "id": "CP036",
+          "criterion": "As the white high-roof van draws alongside during about 3-8 s, its tall body increasingly masks the right-hand scenery: the near right guardrail, the right verge and much of the outer paved strip, and partly the outer-strip queue.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the white van draws alongside, the large body increasingly hides the right guardrail, the near verge, and the outer strip.\n\nText: Grass and the left guardrail remain unobstructed, while the immediate right verge and much of the paved strip are masked by the van's tall body."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Right-Hand and Outer-Strip Queue Streams: Routes and Vehicle Identities",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "During 0–about 7 s, the dark compact car progresses slowly inside the right-hand travel lane, left of the long solid boundary and beside the dark blue articulated trailer. It is close to the trailer's rear-left during 0–about 1.8 s and beside its rear during about 1.8–4.5 s; during about 4.5–7 s, only the broader beside-the-trailer relationship is required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "First frame: Dark compact car immediately left of the trailer rear, inside the right-hand lane and left of the long solid boundary.\n\nText: A dark compact car with bright red rear lamps progresses ahead-right inside the right-hand lane, to the left of the long solid line and close to the rear-left side of a tall articulated truck.\n\nText: The dark compact car continues slowly in the right-hand lane beside the rear of the dark blue trailer.\n\nText: The farther dark car continues in the compressed queue beside the cones, while the dark compact car remains in the slow right-hand traffic beside the dark blue trailer."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The articulated truck's dark blue trailer initially occupies the outer paved strip at or just beyond the long solid boundary, and the truck progresses there during about 1.8–4.5 s. The separate dark gray crossover follows behind it along that strip during 0–about 7 s; through about 4.5 s, the crossover's left wheels track on or immediately beside the solid line with much of its body over the strip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          },
+          "input_basis": "First frame: Dark blue trailer beyond the right-hand solid boundary and the separate roof-railed dark gray crossover behind it over the outer paved strip.\n\nText: The articulated truck queues at or just beyond the long solid line, with the trailer occupying the paved strip toward the right guardrail rather than sitting wholly inside the right-hand lane. Behind the trailer, a dark gray crossover with roof rails and distinctive vertical red rear-light bars moves forward with the left wheels on or immediately beside the solid line and much of the body over the paved strip.\n\nText: The articulated truck and the dark gray crossover progress along the paved strip at or beyond the solid line, with the crossover's left wheels following the line.\n\nText: The dark gray crossover continues along the outer strip and becomes partly masked by the white van and the surrounding queue."
+        },
+        {
+          "id": "CP_da5b0891fe8f0e7c278982e7",
+          "criterion": "At time 0 the articulated truck's trailer is a dark blue curtain-sided body whose side curtain runs the length of the trailer, presenting a pale rear frame with vertical rear-door fittings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: The truck has a dark blue curtain-sided trailer, a pale rear frame, vertical rear-door fittings, and a small green marking high on the back.\n\nFirst frame: The tall exposed rear of the articulated trailer ahead-right, including its perimeter frame and vertical fittings."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At time 0 the vehicle queuing on the outer paved strip behind the articulated trailer is a dark gray crossover-type car with roof rails and distinctive vertical red rear-light bars on its tailgate.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Behind the trailer, a dark gray crossover with roof rails and distinctive vertical red rear-light bars moves forward with the left wheels on or immediately beside the solid line and much of the body over the paved strip.\n\nFirst frame: Crossover behind the trailer on the outer strip: roof rails and vertical red rear-light bars on each side of the tailgate."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Optional Docker Compose overlay for local GPU runs with Harbor's Docker environment.
+#
+# Harbor 0.23.0's Docker environment cannot allocate GPUs and refuses tasks whose task.toml requests one, so keep the
+# default export (no `gpus` line) and pass this file instead:
+#
+#   harbor run -p <export>/<task dir> --extra-docker-compose <export>/docker-gpu.compose.yaml -a ...
+#
+# It reserves one NVIDIA GPU for the agent container ("main"). The host needs an NVIDIA driver and the NVIDIA
+# Container Toolkit (`docker run --rm --gpus all ubuntu nvidia-smi` must work). Harbor does not apply extra overlays
+# to the separate verifier container, which needs no GPU.
+services:
+  main:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

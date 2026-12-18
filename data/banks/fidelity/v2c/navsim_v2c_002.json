@@ -1,0 +1,561 @@
+{
+  "case_id": "navsim_v2c_002",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Frame-Zero Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, depict diffuse daytime overcast illumination, dry asphalt and sidewalks, no hard direct-sun shadows, and clear visibility to the buildings across the junction without rain, snow, or dense fog.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use the supplied rectilinear pinhole calibration: 1280×720, fx=fy=1030.0, cx=640.0, cy=373.3333333333333, or uniform proportional scaling, and the supplied camera_to_ego transform relative to the rear-axle origin approximately 0.3 m above the road. Apply the declared camera-axis conventions consistently rather than substituting an inferred mounting.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, maintain consistent ego support height, approximately 0.3 m at the rear axle and 1.83 m at the camera, and stable roll/pitch relative to the local approach road. Maintain relative roll within 1.5 degrees without an artificial rig tilt relative to the road and lead vehicle.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Interpenetration Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, visible vehicles, pedestrians, cyclists, and static structures must remain free of unintended solid-body interpenetration. Ordinary projected occlusion, normal tire support, rider–bicycle contact, and intended same-entity component contact are permitted. Tire-to-support-surface floating or sinking is excluded from this interpenetration check.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Wheel-to-Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout their visible intervals, all non-ego motor vehicles during 0.0–7.958333 s and both bicycles during 5.25–7.958333 s must have their wheels supported by the local roadway or appropriate paved parking apron, without floating or sinking. Motor vehicles must not sit atop or straddle the raised pedestrian sidewalk; the near-left parked dark SUV belongs on its paved corner apron.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During their forward rolling intervals, the lead SUV, dark cross-street sedan, burgundy pickup, and right-branch crossover within 0.0–7.958333 s, and both bicycles within 5.25–7.958333 s, must rotate their wheels about their axles relative to their bodies or frames.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Pose and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, moving and parked motor vehicles, pedestrians, and cyclists must maintain continuous world-space positions and headings and consistent physical scale, including across occlusions, without unsupported teleportation, abrupt orientation snaps, or scale jumps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment World Fixation",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, source-static roads, curbs, sidewalks, pavement markings, buildings, signs, lamps, parking structures, and barriers must remain fixed in world coordinates, without camera-following drift or unexplained visibility toggles. Normal occlusion and leaving the field of view are permitted.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Junction and Parking-Access Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the two-way approach terminates at a cross street extending left and right, forming a T-junction. The far sidewalk and brick frontage close the straight-ahead direction. Preserve the usable approach corridor on both sides of the centerline: the ego and lead SUV occupy the right-hand lane, while the left-hand travel corridor remains open past the near-left parked sedan. Do not narrow this into a single shared passage or add a straight-through public road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Preserve the visible paved parking-access opening beside the far-left booth and white barrier, and the narrow paved passage beside the far building and parking area. Keep the visible entrance connected to the cross street rather than closing it with a continuous raised curb, solid wall or barrier. The route beyond the vehicles and buildings is occluded; no additional through-road connection is required.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout the visible approach, use two parallel faded solid yellow centerlines separating the right-hand approach lane from the opposing lane, without a periodic dashed pattern. Their near ends lie inside the image at 0.0 s and approach the bottom edge as the ego advances, while their forward extent reaches the stop-line region.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Place a transverse white stop marking on the approach side of the ladder crosswalk. Preserve the visible right-hand segment and, when exposed late in the clip, the separate left segment reaching slightly left of the double-yellow centerline, with an unpainted gap between the segments. Do not replace it with either one uninterrupted full-width bar or only the right-hand segment.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, a white ladder-style crosswalk spans the approach throat between the two corner curb ramps. Preserve its spaced longitudinal bars bounded by near and far transverse white lines and the exposed spacing on both sides of the lead SUV. Allow the reference vehicle and pedestrian occlusions; do not impose an exact total bar count from the hidden central portion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Preserve the cross street’s visible longitudinal marking layout. In the late views, the exposed gap between the burgundy pickup and right-branch crossover shows a yellow line closer to the far curb and a separate short white dash on the camera-near side of that line. The white dash is camera-near to the pickup path, not between that path and the far curb. The near junction mouth between the approach crosswalk and crossing-traffic path remains bare asphalt. Do not extend an invented double-yellow line through that near mouth; the obscured full lengths of the cross-street markings are unspecified.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "On the right cross-street branch beyond the right corner curb and tactile pad, retain the visible white curbside boundary marking, including its transverse/angled portion and its location beside the crossover. Match the exposed shape; do not turn this isolated boundary into an additional striped pedestrian crossing or infer an unseen complete parking layout.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Intersection Traffic Controls",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the observed approach throat, near corners, and visible far frontage contain no vehicle or pedestrian signal heads, signal mast arms, or traffic-signal poles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Facility Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a post-mounted red octagonal STOP sign with a white border and legible white STOP text stands on the right sidewalk before the corner, with its front face directed toward the ego approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "The near-left corner metal street-name post beyond the ornamental lamp carries an upper green CONGRESS blade, readable in the 0.0–5.5 s reference views, and a lower green blade with white lettering exposed during 3.5–5.5 s. Preserve the lower blade's visible lettering; its complete word is not securely resolved by the attached native views. ST suffixes on either blade remain optional. Both blades have white lettering and distinct angled orientations aligned with the intersecting streets. The assembly remains inside the left image edge during 6.75–7.958333 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, the ornamental lamp on the far sidewalk immediately left of the stone arch carries a horizontal green street-name blade below its lantern head.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "During 0.0–1.25 s, retain the red-and-white rectangular fire-connection plaque on the near-right brick wall above the twin metal standpipe connections. Preserve its wall-aligned marked face, readable FIRE heading and smaller white text lines when exposed in the reference view. The smaller lines are not securely transcribed by the supplied native view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, preserve the two distinct blue signs with white markings at the far-left parking entrance: one mounted at the booth roof peak and a separate vertically oriented blue sign on a post along the white barrier to its right. Retain their relative positions and marked-face orientations as visible from the approach. Do not collapse them into one sign or add duplicate copies of either assembly. Exact white glyphs and small legends are not securely readable in the supplied native views.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S4",
+          "criterion": "Include the additional small green sign in the distant parking-area vicinity, distinct from the near-left two-blade street-name assembly and the sign beside the stone arch. Do not infer an unreadable legend or an unsupported precise mounting specification.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Building and Booth Architecture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, preserve the multi-story brick building opposite and right of the approach throat, with its large semicircular pale-stone entrance arch, recessed entrance and horizontal white cornice. Retain the visible curved dark inscription as part of the arch appearance without requiring a literal transcription of its partly occluded wording.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "Throughout its reference exposure in 0.0–7.958333 s, preserve the small white parking-attendant booth near the far-left lot entrance, with visible windows and a pitched roof. It lies to the right of the lower left brick frontage and left of the light pickup; keep its exposed roof and windowed body visible through the final view, allowing normal vehicle and pole occlusion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, the near-right tall brick facade borders the back of the raised sidewalk from the foreground to the STOP-sign corner and restricts the view into the right branch. Preserve the deep recessed doorway before that corner and its relation to the adjacent tall window, so the facade retains the reference sidewalk edge and pedestrian occlusion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "During the exposed early views, preserve the near-left brick corner building’s square pier and pale horizontal lintel over an open ground-floor pedestrian arcade behind the ornamental lamp. The opening reveals the recessed pedestrian space and foliage; do not fill it with a solid frontage that closes that space or changes the corner sightline.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Sidewalks and Corner Access Geometry",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, raised concrete sidewalks with straight, unkinked granite curbs border both approach sides and lead into rounded corners. Preserve the paved apron beyond the near-left brick pier and the sloped curb cuts at both crosswalk ends, with yellow tactile pads flush within the ramps rather than raised on uncut curbs or overhanging the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Roadside Barriers and Lighting Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, the far-left parking perimeter has short white bollards connected by upper and lower horizontal pipe rails, following a stepped or angled frontage boundary in front of the parked silver pickup and white vans.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Preserve the ornamental roadside-light arrangement during 0.0–7.958333 s: a dark lantern lamp on the near-left sidewalk before the brick pier, another on the far sidewalk left of the stone arch, and a slim red-globe post to the left of that far lamp. Assess their appearance when within the reference field of view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, the far-left parking entrance behind the near-left street-name post includes a dark twin-lantern lamp in front of the booth and a tall metallic twin-arm lighting/utility pole against the background buildings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Vehicle Population and Spatial Arrangement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S1",
+          "criterion": "Preserve the junction's active motor-traffic occupancy: exactly one gray passenger SUV/wagon directly ahead in the right approach lane throughout 0.0–7.958333 s; exactly three cross-street traffic vehicles during 1.0–7.958333 s—the dark sedan, burgundy pickup, and gray crossover—excluding parked vehicles; and no oncoming or queued traffic in the opposing approach travel lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S6",
+          "criterion": "During 0.0–1.5 s, a stationary white passenger sedan is parked at the near-left foreground curb facing the ego, parallel to the approach road and immediately alongside the granite curb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S1",
+          "criterion": "Throughout its visible interval in 0.0–7.958333 s, preserve the single stationary dark SUV/crossover at the near-left corner beside the brick pier, on the camera-near side of the left cross-street branch. Its front points right toward the junction and is seen obliquely from the approach. It remains the same parked actor as the dark sedan moves rightward farther across the street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, retain the far-left surface-lot parked group behind the white rail: a light-colored pickup faces left, light vans/SUVs extend to its right, and additional light and dark parked vehicles occupy rows toward and behind the booth on the left. Match this distribution and the exposed vehicle orientations without requiring an exact count of occluded lot vehicles. The blue compact car alongside the far curb outside the front rail is at a separate parking location and is excluded from this lot-group check.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S6",
+          "criterion": "Preserve the stationary blue compact/hatchback car beside the far-left lot entrance, on the far-curb side of the cross street and outside/in front of the white lot rail, facing left approximately parallel to the cross street. In the later views, including 3.75–7.958333 s, its left/front portion remains exposed to the left of the right-facing dark sedan’s rear, rather than being completely hidden behind that sedan. Its parked location is distinct from the light pickup and vans inside the lot.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Vehicle Approach and Queue Motion",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "The ego creeps forward in the right approach lane during 0.0–approximately 1.75 s, pauses or barely crawls during approximately 1.75–3.5 s, then resumes creeping through 7.958333 s. Its calibrated camera remains on the approach side of the stop line, which stays above the bottom image border at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "The lead gray SUV/wagon faces forward in the right approach lane with its rear toward the camera. It holds nearly stationary during 0.0–approximately 1.75 s, with rear wheels on the approach side of the stop marking, then creeps forward in stages. By 6.75–7.958333 s its rear wheels are beyond the stop marking and its body straddles the ladder crosswalk, without turning into the cross street or taking the opposing approach lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "The dark sedan faces right on the cross street, initially near the left junction corner behind the burgundy pickup. It advances slowly rightward through the early/middle clip and holds in the late queue from approximately 5.0 s through 7.958333 s. Match its progression relative to the fixed booth, rail and corner, allowing camera parallax; do not substitute the stationary corner SUV or far-curb blue car for this actor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "The burgundy pickup faces right on the cross street ahead of the dark sedan. It advances from its initial central-junction position, including visible progress during 0.0–1.5 s, creeps toward the far lamp and arch during the early/middle clip, and holds in the late queue by approximately 5.5 s through 7.958333 s. Track the pickup against fixed frontage and road features rather than treating ego-induced image drift as continued motion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "The right-branch gray crossover faces and progresses rightward, farther right than the pickup. At 0.0–0.5 s the pickup nose is visible between the lead SUV and crossover; around 1.5–3.0 s the crossover overlaps the pickup front on the camera-near side. Preserve modest early progress, little change around 2.0–2.5 s, then clear advancement relative to the pickup and arch during 3.0–5.5 s, exposing the pickup nose as it pulls ahead. In the late views it remains on the right branch near the curb. Match that late placement while allowing ego-induced parallax; the images do not establish an exact late stopping instant or require uninterrupted world-space motion through the final frame. No completed lane change or cut-in into the ego approach is visible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Vehicle Brake and Tail Lighting",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "D2",
+          "criterion": "Throughout their exposed intervals during 0.0–7.958333 s, both left and right rear side brake/tail-lamp sections of the lead SUV must be visibly illuminated red, not merely red-colored unlit housings. Preserve the high-mounted center lamp's changing state: it is bright in the initial, intervening holding, and late snapshots, but dark or substantially dimmer at 2.0 s, 2.5 s, 5.0 s, and 5.5 s rather than continuously bright through those samples.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D2",
+          "criterion": "On the right-branch gray crossover, preserve the observed changes in rear lighting when exposed: the high center brake strip and rear side sections are bright red in the initial 0.0–1.5 s views; the center strip is dark or much dimmer by 2.0 s, and the exposed rear lamps are substantially dimmer in the 3.0–4.5 s views; the center strip and side sections are bright again at 4.75 s and in the subsequent views through 7.958333 s. Red-colored housings in the dim interval must not be treated as continuously bright lamps. Exact switching frames between these observations are unspecified.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Pedestrian and Cyclist Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S1",
+          "criterion": "During their crossing intervals within 0.0–4.5 s, exactly two distinct pedestrians occupy the approach crosswalk: the white-long-sleeved-shirt man with dark trousers and the blue-top pedestrian with a dark backpack.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D3",
+          "criterion": "Preserve the paired opposing crossing event. The backpack pedestrian emerges at the lead SUV's left edge around 1.25–1.5 s before the white-shirted man's right-side reappearance around 1.75–2.0 s. This is their lateral emergence order, not their first visibility: the man's head is visible above the SUV earlier. The white-shirted man walks left-to-right, raises his right hand/phone to his cheek around 2.75–4.0 s without directing traffic, reaches the right ramp around 3.3–4.0 s, and continues smoothly behind the right building corner by about 4.75 s without a backward zigzag. The backpack pedestrian walks right-to-left across the left half of the crosswalk during 1.25–4.5 s, reaches the left ramp around 4.0–4.5 s, then continues past the street-name post and parked corner SUV. During this departure beginning around 4.5 s, the pedestrian remains partly visible at the left edge at 6.5 s and is out of view by 7.0 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D3",
+          "criterion": "Preserve one left-to-right two-cyclist procession on the cross-street roadway, camera-near to the queued dark sedan. The first rider wears dark sleeveless clothing and a helmet and carries a rear pannier: partly visible by about 4.9–5.0 s beside the parked corner SUV and departing backpack pedestrian, progressively exposed with the bicycle around 5.17–5.33 s, and clearly riding in the roadway by 5.5 s. The trailing rider wears a light top, dark shorts and pale helmet, emerges partly beside the corner SUV by 7.0 s and more clearly around 7.17–7.35 s, and follows through the final frame. The first cyclist reaches the intersection side of the lead SUV around 7.25–7.42 s, is largely occluded around 7.58–7.83 s with head/helmet exposed above the roof in the later views, and reappears at the SUV’s right by 7.958333 s with upper body, arms, handlebars and front wheel visible. At the end, the trailing bicycle spans the sedan rear-bumper/rear-quarter region in projection, with the rider farther left. Preserve this order, roadway route and continuous progression through occlusion; neither cyclist rides on the raised sidewalk.",
+          "time_scope": {
+            "start_s": 4.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S1",
+          "criterion": "Throughout their reference exposure during 0.0–7.958333 s, preserve the stationary entrance group on the raised walk inside the opposite stone arch, including the light-clad person, the blue/pink-clad person and the small dark stroller. Retain the additional dark upright form with a pale round upper element deeper to their left as it appears in the late views, without requiring it to be classified as a third pedestrian or imposing an exact total person count. Keep the group off the roadway and allow the reference foreground-vehicle and frontage occlusion.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "From the partial upper-body exposure by about 5.5 s through 7.958333 s, the light-shirted far-sidewalk walker progresses left-to-right toward the arch. Initially the pickup hides the lower body to the left of the far lamp; in the late views the walker passes to the lamp’s right and becomes more fully exposed while remaining on the far sidewalk. Match progression relative to the fixed lamp and entrance, keeping this moving person distinct from the stationary arch group.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

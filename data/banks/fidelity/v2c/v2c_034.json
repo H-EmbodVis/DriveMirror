@@ -1,0 +1,484 @@
+{
+  "case_id": "v2c_034",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Nighttime Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the environment depicts nighttime with a dark sky, localized artificial illumination from vehicle headlights and emergency beacons, and clear atmospheric visibility without falling rain, snow, or dense fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the active render camera implements the supplied f-theta fisheye projection, matching the supplied forward/backward polynomial coefficients, off-center principal point cx=640.0471 and cy=504.7942 on the 1280×720 grid, uniform scaling, and 16:9 framing. It is rigidly mounted to the ego rear-axle road-projection origin using the supplied 4×4 camera_to_ego matrix.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Road-Relative Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the ego rig maintains a consistent ground-supported elevation on the local road without levitating, sinking, or vertical jumps, and stable pitch and roll aligned with that road surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, constructed solid vehicles, open doors, pedestrians, and roadside barriers maintain physical separation without clearly visible unintended interpenetration in the unoccluded render-camera view. Exclude invisible camera/lighting rigs, normal tire-to-road and foot-to-ground support contact, legitimately attached props such as the signaling paddle, and fully occluded body regions, including the nearest officer's lower legs behind the police car during 0.0–1.5 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, all present non-ego vehicles with constructed bodies and wheels remain supported on their local road surfaces, with tires neither visibly floating above nor sinking beneath the pavement. This includes the moving lead dark blue hatchback, stopped incident vehicles, recovery vehicle, downstream truck, and other constructed traffic. Distant lamp-only proxies without constructed bodies or wheels are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Vehicle Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "Throughout 0.0–7.958333 s, constructed wheels and rims of moving vehicles rotate forward about their local lateral axles relative to the chassis consistently with forward rolling travel, rather than remaining rotationally locked or changing orientation only through whole-vehicle translation and yaw.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, moving participants maintain smooth, continuous world-space trajectories and headings/attitudes, while all vehicle and pedestrian participants retain consistent identities, constant physical dimensions, and stable anatomical limb proportions. There must be no artificial teleportation, orientation snaps, scale jumps, limb elongation/compression, or mesh-identity swapping. Source-observed body turns and standing-to-walking transitions are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, reconstructed pavement, markings, guardrails, signs, woodland, and other static structures remain fixed in world coordinates without camera-following drift, unexplained pop-in/pop-out, or flickering. Allow normal occlusion, camera-frustum exit, and headlight/beacon illumination-range changes. Permanently omitted road geometry and markings, traffic signs and warning displays, guardrails and delineator posts, and roadside woodland are excluded from this temporal-persistence check.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Divided Highway and Emergency Lay-By Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the highway has two same-direction forward through lanes and a separated parallel opposing carriageway beyond the left median guardrail. The forward carriageway curves gently left downstream beyond the red hatchback and white panel van. Along the visible incident segment, the painted road edges have narrow margins beside the guardrails; no raised pedestrian sidewalk or intersecting side street is visible. The downstream right-side widening is a roadside lay-by, not an additional through lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "During 6.75–7.958333 s, alongside and beyond the green SOS sign, the paved roadway widens rightward into an emergency lay-by between the right through lane and the right guardrail.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Longitudinal Road Marking Pattern",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout visible unoccluded portions of 0.0–7.958333 s, a dashed white divider separates the two forward through lanes and a continuous solid white line borders the left road edge. On the upstream approach observed during 0.0–6.5 s, up to the red hatchback and emergency lay-by entrance, the right through-lane boundary is solid white. Alongside and beyond the SOS sign during 6.75–7.958333 s, that right through-lane boundary is dashed white rather than solid.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Fixed Traffic Control Facilities",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the observed highway corridor contains no fixed traffic-signal poles or overhead/roadside traffic-signal heads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs and Warning Displays",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S4",
+          "criterion": "Two distinct post-mounted rectangular signs along the left median guardrail present plain rear faces toward the approaching ego: the nearer upstream sign during 0.0–2.0 s, and a second downstream sign near the stopped white van during 6.5–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S4",
+          "criterion": "Two post-mounted right-roadside curve-alignment signs face approaching traffic and display white left-pointing chevrons on dark boards: the nearer sign between the police car and red hatchback during 0.5–5.0 s, and the downstream sign ahead of the red hatchback near the green SOS sign during 5.5–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a post-mounted rectangular green emergency lay-by sign stands on the right roadside downstream of the red hatchback, facing approaching traffic. During 6.666667–7.958333 s, its face displays a white schematic road-and-turnout-bay diagram and a central red inset containing white 'SOS' lettering.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S4",
+          "criterion": "During 0.0–1.75 s, the stopped police car has a roof-mounted illuminated warning board facing rearward toward approaching traffic and displaying readable orange/amber 'RALLENTARE' text.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Barriers and Landscape",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a continuous low metal W-beam guardrail on posts borders the left median. Along the section upstream of the stopped white van during 0.0–6.0 s, white-and-black upright delineator posts behind the guardrail are sparsely placed, with isolated posts separated by long plain-guardrail intervals, rather than omitted or arranged in a dense row.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a continuous low metal W-beam guardrail on posts borders the right roadside. During 6.5–7.958333 s, it flares or steps outward to the right alongside and beyond the SOS sign and nearby left-chevron sign, rather than maintaining a constant narrow lateral offset from the right through lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, tall tree trunks and woodland vegetation massing line the right roadside behind the right guardrail.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Incident Vehicles and Recovery Arrangement",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S1",
+          "criterion": "During 0.0–2.25 s, a recognizable blue-and-white police passenger car remains stopped facing the forward travel direction inside the right through lane, between the dashed lane divider and the solid right edge line, upstream of the red hatchback. Its rear faces the approaching ego and 'POLIZIA' side lettering becomes visible as the ego draws alongside. Its apparent backward/rightward image motion is caused by the ego passing it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S1",
+          "criterion": "During 0.0–6.75 s, a red/orange passenger hatchback remains stopped facing forward in the right through lane, downstream of the police car and upstream of the white van, with its rear toward the ego. When exposed around 4.5–5.8 s, its right-side passenger door stands open toward the right guardrail. As the ego draws alongside around 5.0–6.5 s, debris lies beside its left rear/flank near the dashed lane divider, and the illuminated left-side bodywork shows dents/scraping and displaced trim. Judge the open door and damage only where exposed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S1",
+          "criterion": "During 3.5–7.958333 s, a white panel van remains stopped downstream of the red hatchback, facing the forward road direction with its rear toward the ego. It straddles the solid left road-edge line close to the median guardrail and extends into the left through lane, leaving the passing route on its right. Small fragments are visible on the pavement beside its right rear/flank around 7.0–7.958333 s; its illuminated right-side panels show substantial deformation and scraping most clearly around 7.5–7.958333 s.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S1",
+          "criterion": "During approximately 6.5–7.958333 s, the downstream recovery group beyond the white van comprises a yellow recovery/service vehicle, recognizable by its taller cab most clearly from 6.75 s onward, and a distinct dark/grey passenger car immediately nearer the ego, with that car's rear facing the ego. Both remain stopped beside the right guardrail on the roadside/lay-by side of the right through-lane boundary. In the late 7.333333–7.958333 s view, this group leaves the right through-lane route to its left open. The grey car remains separate from the blue lead hatchback continuing ahead in the through lane; no precise recovery-truck body subtype or heading is required from the distant view.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Vehicle Lamp and Beacon States",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "D2",
+          "criterion": "The police car's roof beacons actively flash blue between bright emission and dim/off states during 0.0–2.25 s. Its red rear taillights remain continuously illuminated during 0.0–1.5 s while the rear face is observable.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.25
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "D2",
+          "criterion": "Observable rear lamps remain dark/non-emissive, showing only passive external-light reflection, for the red hatchback during 3.0–6.25 s and the white van during 4.0–7.958333 s, including the van's tail, brake, and hazard lamps. During 6.5–7.958333 s, no stationary vehicle present on the right side of the roadway immediately upstream of the yellow recovery vehicle emits active red rear tail or brake light where its rear lamps are observable.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "D2",
+          "criterion": "During 1.0–7.958333 s, an amber/yellow warning beacon in the downstream right-side recovery zone flashes intermittently between bright emission and dim/off states.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, the lead dark blue hatchback maintains continuously illuminated, self-luminous red rear taillights.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Highway Traffic and Bottleneck Traversal",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S1",
+          "criterion": "During 5.0–7.958333 s, a box-bodied truck is present downstream of the white van and ahead of the blue lead hatchback, oriented in the forward travel direction with its rectangular rear cargo body facing the ego. During 6.5–7.958333 s, at least one additional smaller vehicle is visible farther along the forward carriageway's leftward bend, distinguishable by rear lights from both the truck and the foreground lead car. Do not require a distant make, model or exact traffic count.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S1",
+          "criterion": "During 0.0–3.5 s, the left through-lane corridor between the ego and lead dark blue hatchback remains free of any extra obstructing vehicle, pedestrian, or barrier.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D1",
+          "criterion": "The ego progresses through the incident corridor in order: at approximately 1.5–2.5 s, it travels forward in the left through travel lane alongside and past the left flank of the stationary police car, keeping the police car on its right until it exits the right side of view; at approximately 5.5–7.25 s, it travels forward in the left through travel lane alongside and past the left side of the stopped red hatchback, keeping the red hatchback on its right. During the overlapping interval 6.0–7.958333 s, as it approaches the stopped white van's right rear corner without stopping, the ego shifts laterally rightward relative to the curving road toward the dashed center lane line.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, a lead dark blue passenger hatchback remains continuously present ahead of the ego in the forward highway corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "The dark blue lead hatchback stays ahead of the ego while passing left of the red hatchback in the left through lane around 2.0–4.25 s. Across approximately 3.5–6.25 s it shifts right relative to the painted lane divider, moves across the dashed divider toward the right through lane, and passes to the right of the white van around 4.5–6.25 s. By about 6.25 s and through the final view it continues on the right-lane side close to the dashed divider, ahead of the ego and left of the stopped yellow recovery vehicle and adjacent dark/grey passenger car beside the right guardrail. This is the existing lead car changing its path, not a parked car pulling out or an oncoming vehicle entering the ego carriageway; an exact crossing frame is not required.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "In the observable separated opposing carriageway beyond the left median guardrail, no illuminated oncoming headlights are clearly visible during 0.0–3.125 s. From around 4.0 s, an approaching oncoming vehicle is visible by white headlights on that opposing carriageway; it remains separated from the ego lanes. Allow its headlights to become hidden by the foreground white van during the late approach. In the final 7.958333 s view they reappear through the narrow sightline beside the van's front-right flank, to the image-left of the reflective-vested attendant. Do not require that gap to remain open throughout 7.666667–7.958333 s, and do not treat image-right-of-van placement as entry into the ego lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Incident Personnel and Pedestrian Clearance",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S1",
+          "criterion": "During 2.0–4.25 s, at least five distinct people are simultaneously present in the right-side incident zone between the police car and the red hatchback's right-side area, including three active high-visibility-vest officers and at least two guardrail-side bystanders. When the standing group is exposed during 5.333333–5.875 s, at least three distinct upright people are present beside the red hatchback along the right guardrail, including figures near the open door and a reflective-bib figure farther right. Additional dark or occluded standing figures in this guardrail-side group are allowed.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 5.875
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S6",
+          "criterion": "During 2.0–4.25 s, the three prominent high-visibility-vest officers maintain nearest-to-farthest longitudinal order: first the right-edge officer in front of the right-roadside left-chevron sign between the police car and red hatchback, then the intermediate officer in the right lane, then the paddle-holding officer near the rear of the red hatchback.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D3",
+          "criterion": "During 1.0–4.25 s, the nearest high-visibility-vest officer in front of the right-roadside left-chevron sign between the police car and red hatchback walks upstream toward the approaching ego near the right solid white edge line, progressively increasing upstream separation from that fixed sign.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D3",
+          "criterion": "During 1.5–5.0 s, the intermediate high-visibility-vest officer upstream of the red hatchback (initially between the right-edge officer and the paddle-holding officer near the car's rear) moves diagonally/rightward from the interior of the right lane toward the right solid white edge line. During 2.5–4.5 s, this officer visibly raises or bends an arm to shoulder/head height in the ego view, with the gesture exposed rather than hidden behind the red hatchback.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D3",
+          "criterion": "During 2.0–5.5 s, the high-visibility-vest officer initially near the red hatchback's rear walks slowly upstream toward the ego, increasing separation from the red car while staying in the right lane to the right of the dashed divider. During approximately 3.5–5.5 s when the carried object is exposed, a small circular traffic paddle with a pale rim hangs from the officer's right hand beside the right leg below waist height; it is not held aloft. The native view does not require a precise center color.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D3",
+          "criterion": "During 2.0–6.0 s, all standing bystanders beside the right guardrail remain stationary along the outer shoulder at or to the right of the solid white edge line, without stepping inward into the right through lane. Their feet may touch or overlap the painted edge line.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S1",
+          "criterion": "During 7.5–7.958333 s, a reflective-vested attendant is revealed beside/ahead of the white van, near the left road edge and median guardrail, forward of the van's rear body. Across the visible 7.0–7.958333 s passage, the usable route to the van's right stays clear of pedestrians; the attendant remains at the left margin rather than stepping into the ego/lead-car path. This is a separate person from the people seen earlier beside the red hatchback along the right guardrail.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

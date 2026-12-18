@@ -1,0 +1,400 @@
+{
+  "case_id": "nuscenes_it2c_045",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8-second travel, the ego rig's rear-axle road-surface origin and attitude remain supported by the local road, without unsupported floating, sinking or overturning. This does not require the road to lie at world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle on the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.5 seconds, the recording vehicle travels slowly around a pronounced left-hand bend beside a large white and light-gray building, following the left-hand lane of a two-way road without stopping.\n\nText: The recording vehicle continues the slow approach without stopping or changing lanes.\n\nText: From about 5.5 to 8 seconds, the recording vehicle enters the covered passage and continues slowly and nearly straight to the left of the central support, gradually easing down to a slower pace during the last couple of seconds as the striped hump draws close."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid structures, including the ego vehicle, remain free of unintended solid-body interpenetration. Ordinary occlusion, legitimate support or contact, and intended contact between parts of one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal road-travel phases, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces rather than floating or sinking, including on slopes. Mere visibility does not require a participant to move.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white cab-over truck advances toward the recording vehicle in the opposing lane, drawing close on the right during the last second.\n\nText: The gray car does not complete a pass during the recording, and the partial occlusion makes any small forward movement difficult to separate from the recording vehicle's approach.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across applicable moving phases, the ego and other moving participants maintain continuous world position, heading and physical scale, including coherent reappearance after occlusion where identity is trackable. Unsupported numerical jumps, teleportation and sudden rescaling are excluded; a genuine abrupt maneuver is not automatically a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery remains fixed in world coordinates. Image motion and visibility changes arise from camera motion and ordinary occlusion, not unexplained drift, camera-following or toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Two-Way Route Structure from the Bend to the Downstream Bend",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the two-way road makes a pronounced left-hand bend, with the ego-direction lane on the inside/left and the opposing lane toward the embankment.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower half: the inside foreground carriageway bends left, with the opposing carriageway between it and the embankment-side curb.\n\nText: From 0 to about 2.5 seconds, the recording vehicle travels slowly around a pronounced left-hand bend beside a large white and light-gray building, following the left-hand lane of a two-way road without stopping."
+        },
+        {
+          "id": "CP037",
+          "criterion": "At the bend during approximately 0-1 second, the left edge of the carriageway is a low curb island with a gray concrete top and alternating black-and-white curb faces, and a painted white wedge line runs around its nose.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1
+          },
+          "input_basis": "First frame: Lower-left: the near-left curb island shows a gray concrete top with black-and-white curb faces and a white wedge line around its nose.\n\nText: A solid white dividing line curves along the right side of the recording vehicle's lane, while a white edge line follows the close left curb."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During approximately 2.5–5.5 seconds, the road connects to a deep covered passage beneath the building's spanning upper floors: the ego lane uses the left opening and the opposing lane the adjacent right opening, separated by the central support.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From about 2.5 to about 5.5 seconds, the recording vehicle eases out of the left-hand bend and continues slowly toward the left-hand passage beneath the building, becoming nearly straight along the approach.\n\nText: The opposing lane passes through the adjacent opening on the other side of the support, with a yellow rectangular outline along the road beside the right sidewalk.\n\nText: The building's windowed upper floors span the road, creating a deep rectangular opening with an underside patterned in gray square panels."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During approximately 5.5–8 seconds, beyond the far zebra crossing the road continues into a gentle right-hand bend, carrying the drivable surface around to the right beyond the exit.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the crossing, the road continues into a gentle right-hand bend."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Lane and Approach Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, a solid white divider curves along the right side of the ego lane and a separate white edge line follows the close left curb. The large white arrow painted in the lane to the right of the divider carries a head at each end, forming a combined left-and-right turn arrow.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground curved white divider, separate lower-left curbside edge line, and opposing-lane arrow below the far black-and-white curb.\n\nText: A solid white dividing line curves along the right side of the recording vehicle's lane, while a white edge line follows the close left curb. A large white arrow in the opposing lane points back around the bend, opposite the recording vehicle's course.\n\nFirst frame: Centre of the opposing lane: the worn large white arrow shows a head at each end, i.e. a combined left-and-right turn arrow (head at each end)."
+        },
+        {
+          "id": "CP012",
+          "criterion": "The ego lane carries the readable hump warning in its described order: HUMP is encountered during the initial approximately 0–2.5-second bend, and AHEAD is revealed farther along that lane during the turn and occupies the subsequent approximately 2.5–5.5-second passage approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The painted word \"HUMP\" moves down and out of view as the leftward turn continues.\n\nText: The painted word \"AHEAD\" becomes visible farther along the recording vehicle's lane.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle eases out of the left-hand bend and continues slowly toward the left-hand passage beneath the building, becoming nearly straight along the approach. The word \"AHEAD\" grows large and passes down the foreground."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During approximately 1-5.5 seconds, the channelizing marking between the ego approach lane and the right-hand opening is a closed triangular hatched area with internal diagonal white slashes whose boundary lines converge to a point, bordering the right side of the ego approach lane and leading to the protected central building support.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The approach is bounded by the black-and-white curb and a brick sidewalk on the left, and by a long white-hatched strip leading to the protected central support on the right."
+        },
+        {
+          "id": "CP038",
+          "criterion": "The painted road words HUMP in the initial approximately 0-2.5-second bend and AHEAD on the approximately 2.5-5.5-second passage approach show an obviously worn overall state, with faded letters and patchy paint loss.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Lower-centre: the HUMP road word shows strong patchy wear and paint loss.\n\nText: The painted word \"HUMP\" moves down and out of view as the leftward turn continues.\n\nText: The painted word \"AHEAD\" becomes visible farther along the recording vehicle's lane."
+        },
+        {
+          "id": "CP_9b116d2e44cbc71601520798",
+          "criterion": "During approximately 2.5–5.5 seconds, a yellow outline marking runs along the opposing lane beside the right sidewalk where that lane passes through the adjacent right-hand opening; the near long side of the outline is visible along the sidewalk edge.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From about 2.5 to about 5.5 seconds, the recording vehicle eases out of the left-hand bend and continues slowly toward the left-hand passage beneath the building, becoming nearly straight along the approach.\n\nText: The opposing lane passes through the adjacent opening on the other side of the support, with a yellow rectangular outline along the road beside the right sidewalk."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Passage Building Structure and Left Sheltered-Sidewalk Entrance",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "During approximately 2.5–5.5 seconds, the left brick sidewalk lies behind a black-and-white road curb. At the grassy bank's end, a white retaining wall topped by green railing bounds the transition to the sidewalk continuing beside the pale wall beneath the building.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The approach is bounded by the black-and-white curb and a brick sidewalk on the left\n\nText: On the left, the grassy bank ends at a white retaining wall topped with green metal railing, and the sidewalk continues between the road and a pale wall beneath the building."
+        },
+        {
+          "id": "CP_035cd4ae770585f328a4c899",
+          "criterion": "During approximately 2.5–5.5 seconds, a small red rectangular cabinet stands at the transition from the left retaining wall to the sheltered sidewalk beneath the building. Its placement belongs to the sidewalk edge beside the wall.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A small red rectangular cabinet and a short railing stand at the transition to the sheltered sidewalk.\n\nText: On the left, the grassy bank ends at a white retaining wall topped with green metal railing, and the sidewalk continues between the road and a pale wall beneath the building."
+        },
+        {
+          "id": "CP_cf0d20c48d36e4b772abc233",
+          "criterion": "During the approximately 2.5–8-second passage approach and entry, the building's exposed underside is organized into gray square panels, forming the paneled ceiling above the roadway as the recording vehicle enters the covered area.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The building's windowed upper floors span the road, creating a deep rectangular opening with an underside patterned in gray square panels.\n\nText: The overhead paneled ceiling fills the upper view, and damp-looking streaks on the shaded road reflect the brighter daylight beyond the building."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Traffic-Sign Meaning",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "At time zero, two yellow-orange boards bearing bold black left-pointing chevrons stand beside the pedestrian railing on the outside of the bend.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Two yellow-orange left-chevron board faces above the outer pedestrian railing in the centre-right and right portions of I0."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During approximately 2.5–5.5 seconds, the central support has a black-and-yellow protective barrier at its base, with a blue circular keep-left arrow directing traffic to pass left of the barrier and a circular red-bordered height-clearance sign above it. The height sign communicates a restriction without requiring an unspecified numerical limit.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: White diagonal hatching leads toward a central building support, with a black-and-yellow protective barrier and a blue circular keep-left arrow at the support's base.\n\nText: The central support carries a circular red-bordered height-clearance sign above the black-and-yellow barrier, and the blue circular arrow directs traffic to pass to the left of the barrier."
+        },
+        {
+          "id": "CP021",
+          "criterion": "During approximately 5.5–8 seconds, blue square signs with white triangular centres stand beside the far crossing, including a left-side sign, and communicate pedestrian crossing rather than generic information or directional-arrow meaning.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Blue square pedestrian-crossing signs with white triangular centers stand beside the road, and a small amber globe tops a striped pole near the left sign."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Passage Roadway and Sidewalk Built Surfaces",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_ce49b4e035e1ce2751872055",
+          "criterion": "From around 6 seconds, a raised brick-paved strip accompanies the passage columns, with the white truck's opposing lane beyond this strip from the recording vehicle's viewpoint. The strip forms a physical raised boundary within the covered road.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: Meanwhile, from around 6 seconds, the white cab-over truck is visible facing the recording vehicle in the opposing lane beyond the raised brick-paved strip and columns."
+        },
+        {
+          "id": "CP_0c0321ecfa79126475c99ae4",
+          "criterion": "During approximately 2.5–5.5 seconds, the right sheltered sidewalk runs between the opposing lane and the pale wall beneath the building as a ground-supported walking surface; where its roadside edge is exposed it meets the carriageway in a continuous supported curb or side, with no open gap beneath a thin pavement sheet.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The opposing lane passes through the adjacent opening on the other side of the support, with a yellow rectangular outline along the road beside the right sidewalk.\n\nText: On the right sidewalk, the pedestrian in the yellow top and magenta trousers stays close to the wall near the outer end of the opening."
+        },
+        {
+          "id": "CP039",
+          "criterion": "Inside the shaded covered passage during approximately 2.5-8 seconds, the roadway surface carries damp-looking darker streaks in which the brighter daylight beyond the building reflects as pale streaks on the shaded road.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The diffuse daylight gives way to deeper shade toward the passage, where the road has damp-looking streaks and pale reflections.\n\nText: The overhead paneled ceiling fills the upper view, and damp-looking streaks on the shaded road reflect the brighter daylight beyond the building."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Downstream Crossing and Right Roadside Beyond the Passage Exit",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "During approximately 5.5-8 seconds, a broad pale zebra-striped crossing band lies beyond the passage exit behind a separate solid white transverse approach line on the ego side, and yellow transverse lines border the crossing on both sides of the pale stripes.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Broad pale zebra-crossing stripes lie beyond a solid white transverse approach line, with yellow transverse lines bordering the crossing."
+        },
+        {
+          "id": "CP_0f4864a72d5a861024dd3ba2",
+          "criterion": "During approximately 5.5–8 seconds, a dense vegetated boundary of rounded shrubs and trees borders the right side of the road beyond the crossing.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Small black-and-yellow right-pointing chevrons line the left walkway, while tall rounded bushes and trees border the right side.\n\nText: Beyond the crossing, the road continues into a gentle right-hand bend."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Ego Route and End-of-Clip Progress",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "The ego follows the left-hand lane around the pronounced bend during approximately 0–2.5 seconds, straightens along the left-passage approach during approximately 2.5–5.5 seconds without changing lanes, and enters the covered left opening around the transition to the 5.5–8-second phase, continuing nearly straight with the central support on its right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle travels slowly around a pronounced left-hand bend beside a large white and light-gray building, following the left-hand lane of a two-way road without stopping.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle eases out of the left-hand bend and continues slowly toward the left-hand passage beneath the building, becoming nearly straight along the approach.\n\nText: The recording vehicle continues the slow approach without stopping or changing lanes.\n\nText: From about 5.5 to 8 seconds, the recording vehicle enters the covered passage and continues slowly and nearly straight to the left of the central support, gradually easing down to a slower pace during the last couple of seconds as the striped hump draws close."
+        },
+        {
+          "id": "CP032",
+          "criterion": "By the end of the recording the vehicle has reached the yellow-and-black striped hump, which crosses the foreground and slides below the bottom of the view between about 7 and 7.5 seconds, while the solid white transverse approach line and the zebra crossing remain ahead of it; the vehicle is still short of both when the recording ends.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The yellow-and-black hump grows across the foreground and slides below the bottom of the view between about 7 and 7.5 seconds.\n\nText: The recording vehicle remains on the approach to the hump, still short of the white approach line and zebra crossing.\n\nText: The recording vehicle is still moving slowly forward and just reaching the striped hump when the recording ends, still short of the white approach line and zebra crossing, with the two backpacked pedestrians close on the left and the truck's cargo rack partly visible at the far right."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Sidewalk Pedestrians on Both Sides of the Route",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "criterion": "The left-side pair emerges from behind the retaining wall in order: the gray-long-sleeved, black-shorts pedestrian with a pale drawstring backpack around 4 seconds, followed around 4.8 seconds by the black-short-sleeved, dusty-pink-trouser pedestrian with a black backpack. Both step away along the left sidewalk in the ego vehicle's direction of travel, the black-shirted pedestrian slightly behind, and the black-shirted pedestrian reaches the left image edge near the end.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 4 seconds, a pedestrian in a gray long-sleeved top, black shorts, light flip-flops, and a pale drawstring backpack emerges from behind the left retaining wall and walks away along the left sidewalk. Around 4.8 seconds, a pedestrian in a black short-sleeved top, dusty pink trousers, dark athletic shoes with white soles, and a black backpack also emerges from behind the same wall, following slightly behind the gray-clad pedestrian. Both pedestrians continue along the sidewalk in the recording vehicle's direction of travel.\n\nText: The recording vehicle closes the gap and draws nearer to the two pedestrians while remaining within the roadway.\n\nText: The black-shirted pedestrian also glances toward the roadway while walking, with the black-shirted pedestrian reaching the left edge of the view near the end. Neither pedestrian leaves the sidewalk.\n\nTask instructions: stepping rather than rigid sliding when walking"
+        },
+        {
+          "id": "CP_db334d011b0f638d165123a0",
+          "criterion": "During approximately 5.5–8 seconds, the two left-sidewalk pedestrians direct their attention back toward the roadway while walking away: the leading gray-long-sleeved pedestrian turns the head and upper body back and briefly holds the right forearm raised near the chest and face before lowering the right hand, and the trailing black-shirted pedestrian glances toward the roadway; neither leaves the sidewalk.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The black-shirted pedestrian also glances toward the roadway while walking, with the black-shirted pedestrian reaching the left edge of the view near the end.\n\nText: The pedestrian in the black top and pink trousers continues walking away along the left sidewalk, carrying a small dark flat item low in the left hand and remaining slightly behind the pedestrian in the gray top and black shorts.\n\nText: The gray-clad pedestrian turns the head and upper body back toward the roadway and briefly holds the right forearm raised near the chest and face, then lowers the right hand while continuing to walk.\n\nText: The gray-clad pedestrian remains partly turned toward the roadway during the later steps."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During approximately 2.5–5.5 seconds, several pedestrians stand rather than walk on the right sheltered sidewalk beside the building wall: a pedestrian in a long pale yellow top and magenta trousers with a dark shoulder bag near the outer end of the opening, a taller pedestrian in a coral top looking down at a small object held in front of the body, a long-haired pedestrian with a blue backpack and a short-haired pedestrian in a light top and greenish shorts; all remain beside the wall outside the roadway.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The pedestrian in the light yellow outfit becomes more fully visible beside the wall on the right side of the newly revealed opening, wearing a long pale yellow top, magenta trousers, and a dark shoulder bag.\n\nText: Several pedestrians farther along the same sheltered sidewalk also become visible.\n\nText: The sheltered pedestrians remain outside the roadway while the recording vehicle continues the leftward turn.\n\nText: A taller pedestrian in a coral-colored top and dark trousers stands near a wall-mounted rectangular fixture, carrying a dark shoulder bag and looking down at a small object held in front of the body."
+        },
+        {
+          "id": "CP035",
+          "criterion": "During approximately 2.5–5.5 seconds, a dark-clothed pedestrian walks from beside the small glazed shelter toward the recording vehicle along the right sheltered sidewalk; during approximately 5.5–8 seconds the striped barrier and the columns increasingly conceal that pedestrian near the right edge before the pedestrian disappears from view.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther along the sidewalk, a dark-clothed pedestrian walks from beside a small glazed shelter toward the recording vehicle along the right sidewalk, and a pedestrian with a reddish upper garment stands near a recessed doorway.\n\nText: The dark-clothed pedestrian continues walking toward the recording vehicle along the right sheltered sidewalk, moving away from the glazed shelter toward the nearer wall-side pedestrians and drawing closer to the reddish-clothed pedestrian beside the recessed doorway.\n\nText: The striped barrier and a column increasingly conceal the dark-clothed pedestrian near the right edge before the dark-clothed pedestrian disappears from view."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Vehicles Met Beyond the Passage Exit",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_15d44181537488ca3b9d40b1",
+          "criterion": "During approximately 2.5–8 seconds, the gray car with headlights on is visible near the right side of the road beyond the passage exit, facing the recording vehicle and partly concealed by a far column and pale protective blocks; it remains at a distance and does not complete a pass of the recording vehicle during the recording, and its exposed footprint remains on the drivable road on the roadway side of the curb rather than on the raised tree-lined sidewalk. The text expressly leaves any small forward movement of the gray car unresolved, so slight creep toward the recording vehicle while the car remains distant is not a failure of this item.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The gray car with headlights on is still farther away near the right side beyond the passage exit, facing the recording vehicle and partly concealed by a far column and pale protective blocks.\n\nText: Through the passage, a gray car with headlights on appears in the distance near the right side of the road beyond the exit, facing the recording vehicle and partly hidden by a support.\n\nText: The gray car does not complete a pass during the recording, and the partial occlusion makes any small forward movement difficult to separate from the recording vehicle's approach."
+        },
+        {
+          "id": "CP036",
+          "criterion": "From around 4–5.5 seconds a white cab-over truck with a tall dark open cargo rack is intermittently visible in the opposing lane through the right-hand opening; from around 6 seconds it faces the recording vehicle beyond the raised brick-paved strip and grows rapidly, and near the end most of the white cab passes out of view at the right edge while part of the dark rack remains visible.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white cab-over truck with a dark cargo rack is intermittently visible farther ahead in the opposing lane through the right-hand opening, partly hidden by the columns.\n\nText: Meanwhile, from around 6 seconds, the white cab-over truck is visible facing the recording vehicle in the opposing lane beyond the raised brick-paved strip and columns.\n\nText: As the recording vehicle advances, most of the white cab passes out of view at the right edge near the end, with part of the dark cargo rack remaining visible."
+        }
+      ]
+    }
+  ]
+}

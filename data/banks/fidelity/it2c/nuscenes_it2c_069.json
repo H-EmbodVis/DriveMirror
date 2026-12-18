@@ -1,0 +1,400 @@
+{
+  "case_id": "nuscenes_it2c_069",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8-second ego travel, keep the calibrated rear-axle-centre rig origin on the corresponding local road surface with a road-consistent attitude, without unsupported levitation, sinking or overturning. Do not substitute a fixed world-coordinate Z requirement for this local-road relationship.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle on the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame, and parent the camera to it with exactly the given camera-to-ego transform, so the camera height, pitch and mounting come from the calibration."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid structures, including road and pavement surfaces, must be free of obvious unintended solid-body penetration or pass-through, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish a source-supported real collision from sustained pass-through caused by a modeling error, and do not infer penetration from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During any eligible normal-travel phase within the clip, every non-ego vehicle or two-wheeler must remain supported by its corresponding local road surface, including slopes, without evident floating or sinking. This conditional rule does not require a stopped or motion-uncertain vehicle to move and does not assess ego support.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The taxi does not pull away, and the rear door does not visibly close before becoming hidden at the left edge.\n\nText: Trees, signposts, and the corner structure still conceal much of the white car, and independent movement into the junction is not clear."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable motion, the ego rig and moving participants must maintain continuous world position, heading and physical scale across frames and temporary occlusion, without unsupported teleportation, numerical jumps or sudden resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: Realise every stated condition, including counts, relative positions and order. Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery must retain its world position, shape and relative placement rather than following the camera or appearing and disappearing without a geometric explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Approach and Access-Road Connectivity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero and through about the first two seconds, the straight main approach has two lanes leading toward the junction in the ego direction, and a separate paved access lane runs parallel on the right between the tree-covered grass strip and the right-hand building rather than forming extra main-carriageway lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "First frame: first_frame.png: two-lane approach, right grass strip with black-white kerb and a parallel paved lane beside the right building\n\nText: Two lanes lead toward the junction ahead... A tree-covered grass strip on the right separates the recording vehicle's carriageway from a parallel paved access lane beside the right-hand building.\n\nText: Beyond the strip, white markings cross the mouth of the separate paved access lane, where distant pedestrians remain partly hidden by trees."
+        },
+        {
+          "id": "CP_d6809355e1d2d966dea82068",
+          "criterion": "During about 4.8–6.5 seconds, the main approach opens onto a cross street extending left and right. The separate right-hand access lane reaches the same cross street beyond the planted strip.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The approach opens onto a cross street running left and right beyond the rounded kerbs, and the separate right-hand access lane reaches the cross street beyond the planted strip."
+        },
+        {
+          "id": "CP_5159620adef4f74be8efe43b",
+          "criterion": "During about 4.8-8 seconds, the approach lanes run up to the junction mouth that opens onto the left-right cross street, and no additional straight-through carriageway is added beyond the stop line and crossing marks; the far side of the junction remains closed by the cross street, its kerbs, planting and building frontages.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The approach opens onto a cross street running left and right beyond the rounded kerbs, and the separate right-hand access lane reaches the cross street beyond the planted strip.\n\nText: Worn white arrows indicate forward and leftward travel in the left-hand lane and forward and rightward travel in the right-hand lane."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Approach Arrows and Kerb-Side Edge Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "During about 4.8–8 seconds, the near-junction arrow pair indicates forward-and-left travel in the left approach lane and forward-and-right travel in the adjacent right lane.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: Worn white arrows indicate forward and leftward travel in the left-hand lane and forward and rightward travel in the right-hand lane.\n\nText: The worn forward-and-left arrow grows larger ahead, and the divider dashes slide down toward the lower-right side as the recording vehicle advances. The forward-and-right arrow remains in the adjacent lane."
+        },
+        {
+          "id": "CP_7c4b6303be8276cf0316b2dd",
+          "criterion": "During the visible approach and taxi pass, the white forward arrows lie along the local asphalt surface as road markings, with the arrowheads and shafts conforming to that surface.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: White forward arrows and the broken lane divider remain visible on the dry asphalt.\n\nText: A large white forward arrow approaches the bottom of the view, and the broken divider moves to the left of the recording vehicle."
+        },
+        {
+          "id": "CP029",
+          "criterion": "Double yellow lines follow the left kerb from time zero beside the stopped taxi and the entrance apron and continue along the left edge toward the rounded corner near the junction, and alternating black-and-white kerbstones edge both that left kerb and the kerb of the tree-covered grass strip on the right along the approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Double yellow lines follow the left kerb, and alternating black-and-white kerbstones border the planted verges.\n\nText: The orange directory, grey utility cabinet, tree trunks, and black-and-white kerb on the right grow larger through the continuing approach.\n\nText: The pale dry road, double yellow kerb lines, and low planted border continue toward the junction.\n\nFirst frame: first_frame.png left kerb beside the taxi and right planted-strip kerb"
+        },
+        {
+          "id": "CP035",
+          "criterion": "During about 4-8 seconds, the forward-and-left and forward-and-right junction arrows and the approach surface around them near the signal-controlled junction show worn, patchy, partly faded white paint on a paler worn asphalt patch.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Worn white arrows indicate forward and leftward travel in the left-hand lane and forward and rightward travel in the right-hand lane.\n\nText: The road ahead remains unobstructed and dry, with a paler, worn surface becoming visible near the signal-controlled junction.\n\nText: The worn forward-and-left arrow grows larger ahead, and the divider dashes slide down toward the lower-right side as the recording vehicle advances."
+        },
+        {
+          "id": "CP_i3_e6cf8fa7487cde160e0b",
+          "criterion": "During about 4.8-8 seconds, the tree-covered grass strip on the right ends at the junction mouth in a rounded nose, its black-and-white kerbstones continuing round the end that faces the cross street, rather than stopping abruptly near the stop line and leaving that grass end square and unkerbed.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The approach opens onto a cross street running left and right beyond the rounded kerbs, and the separate right-hand access lane reaches the cross street beyond the planted strip.\n\nText: Double yellow lines follow the left kerb, and alternating black-and-white kerbstones border the planted verges.\n\nText: A tree-covered grass strip on the right separates the recording vehicle's carriageway from a parallel paved access lane beside the right-hand building.\n\nFirst frame: right half, the alternating black-and-white kerb of the tree-covered grass strip runs from the lower-right edge (about y 535) up toward the junction, to the strip's far end near x 745, y 415."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Junction Signal Installation and Sustained Red Indication",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP_ad9364309594361b4652f663",
+          "criterion": "During the visible final approach, the upright signal supports stand on the kerbed junction corners or on the raised island across the junction, leaving the open junction carriageway free of upright signal poles.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The approach-facing signal on a curved overhead arm and the nearby upright signal heads remain red.\n\nText: The approach signals remain red, the lighting remains diffuse, and the recording vehicle is still moving several car lengths short of the stop line and crossing marks when the view ends."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The approach-facing junction signals begin red and continue showing red through the eight-second approach whenever their indications are visible. Do not introduce an amber, green or unlit phase; geometric occlusion is not an unlit phase.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Small red traffic lights are already visible at the cross street.\n\nText: The clear right-hand lane continues toward the red signals between the glass-fronted left building and the planted strip.\n\nText: The straight road continues toward the red signals, with the pale glass-fronted building on the left and the tree-covered grass strip beside the right-hand access lane.\n\nText: The red approach lights continue to show above the road ahead under the diffuse daylight.\n\nText: The approach-facing signal on a curved overhead arm and the nearby upright signal heads remain red.\n\nText: The approach signals remain red, the lighting remains diffuse, and the recording vehicle is still moving several car lengths short of the stop line and crossing marks when the view ends."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 4-8 seconds, the approach-facing overhead signal head hangs at the end of a single curved overhead arm that sweeps up and out from one kerbside pole above the approach.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The approach-facing signal on a curved overhead arm and the nearby upright signal heads remain red."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Roadside Prohibition and Guidance Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_3d0133dbb937f95a7fe7d2f6",
+          "criterion": "Preserve the red-bordered crossed-out-pedestrian prohibition signs beside the right-hand building beyond the planted strip during about 0.8–2 seconds and beside the left walkway during about 4.8–6.5 seconds.",
+          "time_scope": {
+            "start_s": 0.8,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: Beside the right-hand building, a red-bordered sign on a slender pole shows a crossed-out pedestrian, with a small yellow panel below.\n\nText: A red-bordered circular sign showing a crossed-out walking figure stands beside the left walkway, and a blue direction board farther along the walkway points left toward a parking and drop-off access."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 4.8–6.5 seconds, the blue direction board farther along the left walkway indicates a leftward route to parking and drop-off access. This does not prescribe an unseen entrance's geometry.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A red-bordered circular sign showing a crossed-out walking figure stands beside the left walkway, and a blue direction board farther along the walkway points left toward a parking and drop-off access."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Left Frontage Planted Verge and Pavement Furniture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "At time zero, a narrow planted grass verge lies immediately behind the black-and-white left kerbstones beside the taxi, including the open-door area; do not replace that verge with continuous entrance paving.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Narrow grass and tree verge immediately behind the left kerbstones beside and behind the taxi's open rear door."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During about 0.5-2.5 seconds, a grey pavement cabinet stands on the left pavement beside the slim bollards in front of the shaded entrance columns of the left building.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: Around 1.5 seconds, a dark-clothed pedestrian becomes distinguishable standing in the shade beside the left building's columns, behind the slim bollards and grey pavement cabinet.\n\nText: The open left rear door projects toward the double yellow lines and pavement cabinet."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Taxi Pass and Lane-Return Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_7cf314367d102d04841c0a95",
+          "criterion": "During about 0–3.5 seconds, ego moves from the left lane into the right lane to pass the stationary blue-and-white taxi at the left kerb. It eases right during about 0–2 seconds, then crosses the broken divider with a rightward heading, draws alongside on the taxi’s road-facing right side and clears it near 3.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: From 0 to about 0.8 seconds, the recording vehicle travels forward at a slow speed in the left-hand lane of a straight urban access road and begins easing right toward the broken white lane divider. A blue-and-white sedan taxi is stopped ahead against the left kerb, facing in the same direction, with illuminated rear lamps and a tall rectangular white roof sign.\n\nText: From about 0.8 to about 2 seconds, the recording vehicle continues forward at a slow driving pace while steering right toward the adjacent lane to pass the stopped blue-and-white taxi.\n\nText: From about 2 to about 3.5 seconds, the recording vehicle continues at a slow speed while completing the rightward lane change and passing the stopped blue-and-white taxi on the right. The recording vehicle crosses the broken white divider with a noticeably rightward heading relative to the road, so the straight lane lines extend toward the left of the forward view. The recording vehicle moves into the right-hand lane and draws alongside the taxi, then clears the taxi near the end of the interval.\n\nText: The taxi does not pull away, and the rear door does not visibly close before becoming hidden at the left edge."
+        },
+        {
+          "id": "CP_ad0de10af9ec64c40edd93a2",
+          "criterion": "After passing the taxi, ego advances in the right lane during about 3.5–4.8 seconds and begins steering left near that interval’s end. It moves diagonally toward the left lane during about 4.8–6.5 seconds, still straddling the divider with a leftward heading near 6.5 seconds and initially thereafter. During the final second it becomes fully established in the left lane and begins straightening, retaining some leftward angle.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 3.5 to about 4.8 seconds, the recording vehicle continues forward at a slow, roughly steady speed in the right-hand lane after clearing the taxi. A small rightward drift continues while the recording vehicle's heading becomes more nearly parallel with the straight road, before the recording vehicle begins steering back left near the end of the interval.\n\nText: From about 4.8 to about 6.5 seconds, the recording vehicle maintains a slow, roughly steady forward speed and steers left from the right-hand lane toward the left-hand approach lane. The recording vehicle remains well short of the junction. The broken white divider moves toward the middle of the view and passes beneath the recording vehicle around the end of the interval. The recording vehicle still straddles the lane boundary and has a clearly noticeable leftward heading relative to the straight road.\n\nText: From about 6.5 to 8 seconds, the recording vehicle keeps travelling forward at a slow, roughly steady speed while completing the move back into the left-hand lane. The recording vehicle initially still straddles the broken divider with a pronounced leftward heading, and the road and lane lines extend toward the right side of the view. The recording vehicle moves fully into the left-hand lane during the final second and begins straightening toward the road ahead. The leftward angle reduces by the end but remains visible."
+        },
+        {
+          "id": "CP_9df97e05e72af01a54f6c538",
+          "criterion": "Throughout the eight-second clip, ego continues slowly forward without stopping or reversing, with roughly steady progress in the later approach. The view ends while ego is still on the approach short of the stop line and crossing marks, before entering the junction or beginning a junction turn.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 0.8 seconds, the recording vehicle travels forward at a slow speed in the left-hand lane of a straight urban access road and begins easing right toward the broken white lane divider.\n\nText: The recording vehicle keeps rolling through the approach without stopping.\n\nText: From about 3.5 to about 4.8 seconds, the recording vehicle continues forward at a slow, roughly steady speed in the right-hand lane after clearing the taxi.\n\nText: The recording vehicle continues approaching the red signals without stopping or beginning a junction turn.\n\nText: The approach signals remain red, the lighting remains diffuse, and the recording vehicle is still moving several car lengths short of the stop line and crossing marks when the view ends."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Pedestrian Roles, Waiting and Crossing on Both Sides of the Approach",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "criterion": "At time zero the two foreground pedestrians just out from the right kerb, nearer the ego vehicle than the taxi, face across the main road rather than along the approach, and through about 0.8 seconds they keep waiting beside the right planted strip outside the ego path, leaving the right image edge before the interval ends rather than walking across the ego vehicle's path.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0.8
+          },
+          "input_basis": "Text: A pedestrian in a pale blue short-sleeved blouse and black trousers holds a dark handbag beside a taller pedestrian wearing a light cardigan, a grey knee-length skirt, and white shoes.\n\nText: The two waiting pedestrians face across the road and remain close to the planted strip rather than stepping across the recording vehicle's path. The recording vehicle passes to the left of the two waiting pedestrians, and the two waiting pedestrians leave the right edge before the end of the interval."
+        },
+        {
+          "id": "CP_267147ac9405098cf9f5abea",
+          "criterion": "By about 2.5 seconds, the dark-clothed and pale or pink-clothed leaders walk leftward across the separate right-hand access opening from the building side, followed by the white-topped pedestrian in dark trousers. Through about 6.5 seconds, their crossing remains beyond the planted strip, outside the main carriageway.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: By about 2.5 seconds, a dark-clothed pedestrian and a pedestrian in pale or pink clothing can be distinguished walking leftward across the paved opening from the right-building side. A pale outline beside the pale or pink-clothed pedestrian stays merged with the moving figure, leaving the exact number in the closely grouped section unclear. A pedestrian in a white top and dark trousers follows behind the leading group.\n\nText: The crossing pedestrians remain beyond the planted strip, outside the recording vehicle's carriageway.\n\nText: The leading dark-clothed pedestrian and the pale or pink-clothed portion of the group continue leftward across the separate paved opening on the right, followed by the pedestrian in a white top and dark trousers.\n\nText: The orange directory and grey utility cabinet enlarge and pass toward the right edge, revealing more of the cross street beyond the planted strip. The dark-clothed pedestrian and a pink-clothed member of the leading group briefly become clearer between the directory and cabinet before the roadside objects obscure the group again. The following pedestrian in a white top and dark trousers continues across the access opening, and the orange- or pink-topped person remains farther back beside the right-hand building. As the recording vehicle passes the strip and steers left, the right-side pedestrians disappear behind the directory or beyond the right edge."
+        },
+        {
+          "id": "CP_7f9a328c712461e43821a0d5",
+          "criterion": "At time zero on the left entrance apron, the pedestrian in the burgundy top, the pedestrian in the pink-and-black patterned tunic, and the pedestrian in the peach dress face away from the roadway toward the recessed entrance frontage, presenting their backs rather than their front faces to the camera.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left paved entrance apron in front of the dark glass wall and near the 'Neuros & Immunos' column, showing the burgundy-topped, patterned-tunic, and peach-dressed pedestrians from behind.\n\nText: On the opposite pavement, a pedestrian in a burgundy top and dark trousers carrying a light plastic bag walks leftward along the entrance frontage. A pedestrian in a pink-and-black patterned tunic with black trousers and a dark head covering walks near a pedestrian in a peach dress and dark shoes."
+        },
+        {
+          "id": "CP_939be137776c9f74dc1acc96",
+          "criterion": "During about 4.8-8 seconds, the text-identified walkers on the sheltered left pavement, namely the dark-graphic-top pedestrian during 4.8-6.5 seconds and the dark-topped pedestrians beside the last left columns during 6.5-8 seconds, advance with physically plausible weight-bearing steps, with visible leg and foot movement coordinated with body progression instead of sustained sliding.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A pedestrian in a dark graphic top, dark trousers, and light shoes walks along the sheltered pavement, near a partly obscured pedestrian in a dark outer layer over a lighter shirt.\n\nText: Near the last columns, a pedestrian in a dark top and light blue-grey trousers walks beside a pedestrian in a dark top and dark trousers... the dark-topped pedestrians continue walking along the covered pavement behind the low planted bed."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Stopped Taxi Body, Stopped Cues and Door Event",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_c368ba8e2a9c3ec92c0442f0",
+          "criterion": "During about 0-2 seconds, the stopped taxi keeps its recognizable sedan upper structure and stopped-state cues: an enclosed passenger cabin with dark rear and side windows, illuminated rear lamps and a tall rectangular white roof sign, while it remains stationary at the left kerb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "Text: A blue-and-white sedan taxi is stopped ahead against the left kerb, facing in the same direction, with illuminated rear lamps and a tall rectangular white roof sign.\n\nText: The taxi has white advertising panels with red and dark lettering across the boot and sides, a blue roof and lower body, dark windows, and bright rear lamps."
+        },
+        {
+          "id": "CP_e3e0c3783784b3dd50924d4c",
+          "criterion": "During about 2–3.5 seconds, the stopped blue-and-white sedan taxi’s right-side wheels remain integrated within its fendered body profile as the ego vehicle passes on the right. Bodywork encloses the upper portions of the wheels as part of the sedan structure.",
+          "time_scope": {
+            "start_s": 2,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: A blue-and-white sedan taxi is stopped ahead against the left kerb, facing in the same direction, with illuminated rear lamps and a tall rectangular white roof sign.\n\nText: From about 2 to about 3.5 seconds, the recording vehicle continues at a slow speed while completing the rightward lane change and passing the stopped blue-and-white taxi on the right.\n\nFirst frame: The blue-and-white sedan taxi stopped beside the left kerb; rear body and wheels are visible in native I0."
+        },
+        {
+          "id": "CP026",
+          "criterion": "The taxi's kerbside left rear door is initially wide open toward the pavement. Toward the end of about 0.8–2 seconds, a dark-haired person in a white shirt becomes visible leaning forward at that doorway. During about 2–3.5 seconds, the head and bent upper body are more exposed while the lower body remains concealed, and no completed entry or exit is visibly shown. The door does not visibly close before becoming hidden at the left edge during that later interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: The taxi's left rear door stands wide open toward the pavement.\n\nText: Toward the end of the interval, a dark-haired person in a white shirt becomes visible leaning forward at the open rear doorway. The taxi and the door conceal the white-shirted person's lower body.\n\nText: The dark-haired person in a white shirt bends forward at the taxi's open rear doorway, with the head and upper body more exposed beside the door. The lower body remains concealed, and a completed entry or exit is not visible. The taxi does not pull away, and the rear door does not visibly close before becoming hidden at the left edge."
+        }
+      ]
+    },
+    {
+      "id": "RB021",
+      "title": "Junction Mouth and Cross-Street Far Side",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "During about 4.8–6.5 seconds, a transverse stop line and a separate row of short white crossing marks span the main approach, with yellow junction markings farther ahead beyond the white-marked area.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A transverse stop line and a row of short white crossing marks extend across the approach, with yellow junction markings beyond."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 4.8-6.5 seconds, a small raised island with black-and-white edging carrying a signal pole stands across the junction toward the right, separate from both approach lanes and from the right-hand planted strip.",
+          "time_scope": {
+            "start_s": 4.8,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: A small raised island with black-and-white edging and a signal pole becomes clearer across the junction toward the right."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 6.5-8 seconds, part of a white car with its front facing right is visible behind the left corner on the cross street, still largely concealed by trees, signposts and the corner structure, and it does not clearly move into the junction on its own.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the end, part of a white car with the front facing right becomes visible behind the left corner on the cross street. Trees, signposts, and the corner structure still conceal much of the white car, and independent movement into the junction is not clear."
+        }
+      ]
+    }
+  ]
+}

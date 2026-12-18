@@ -1,0 +1,411 @@
+{
+  "case_id": "it2c_012",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8-second drive, the ego rig remains supported and oriented relative to the local road without unsupported floating, sinking or overturning, using the supplied rear-axle road-projection origin convention rather than a fixed world-Z requirement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame, and parent the camera to it with exactly the given camera-to-ego transform, so the camera height, pitch and mounting come from the calibration.\n\nText: The recording vehicle, silver-beige SUV and bus all remain in forward motion around the visible leftward bend at the end, and the recording vehicle has not completed the pass of the bus."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and environmental structures avoid unintended solid-body interpenetration. Legitimate support contact, connections within one entity and depth occlusion are not violations.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During their normal travelling phases, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces, including slopes, without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: Both dark vehicles continue forward along parallel paths as the recording vehicle gains from the left.\n\nText: The recording vehicle, silver-beige SUV and bus all remain in forward motion around the visible leftward bend at the end, and the recording vehicle has not completed the pass of the bus."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable motion intervals, the ego rig and other moving participants avoid unsupported teleportation, orientation snaps and sudden rescaling, including across temporary occlusion. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery remains fixed in world coordinates instead of following the camera or toggling visibility without explanation. Normal occlusion and leaving the camera view are permitted.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Left-side Separated Channel: Separation, Near-left Structure, Opposing Traffic and the Cone-to-barrier Transition",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "At time zero, the opposing-traffic channel lies beyond the curving orange-cone row on the left of the open through roadway. A low concrete island with a yellow-ended nose cushion lies beside this separation; the opposing channel remains distinct from ego's through lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left-side cone row, adjacent low island and nose protection, with opposing vehicles beyond the separation.\n\nText: On the left, a curving row of orange cones with pale reflective bands separates the open through lanes from a channel of opposing traffic.\n\nText: A low concrete island develops beside the cone line, with a yellow-ended crash cushion at the island's nose."
+        },
+        {
+          "id": "CP_919fce1c918b20ba0dfe94e8",
+          "criterion": "At time zero, a substantial squat pale roadside structure closely frames the left side of the roadway, with overhead equipment arms projecting from the structure toward the approach corridor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Large pale building immediately left of the road with several projecting overhead equipment arms; road barrier runs along its base.\n\nText: A squat pale roadside structure with projecting overhead equipment arms passes close on the left as the recording vehicle advances."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During 0–about 3.3 seconds, the opposing group beyond the left cones includes a white tractor with a long pale box trailer, a separate white SUV and several dark and silver passenger cars. The approaching cars show headlights and pass toward the far left outside ego's through lanes, rather than joining ego's forward flow.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.3
+          },
+          "input_basis": "First frame: Traffic beyond the left cone separation, including the long pale tractor-trailer and separate passenger vehicles.\n\nText: On the left, a curving row of orange cones with pale reflective bands separates the open through lanes from a channel of opposing traffic. A white tractor with a long pale box trailer, a white SUV and several dark and silver cars are distinguishable beyond the cones. The approaching cars show bright headlights and pass toward the far left, remaining outside the recording vehicle's lanes."
+        },
+        {
+          "id": "CP040",
+          "criterion": "During the opening approach from 0 to about 3.3 seconds, the curving row of orange cones with pale reflective bands continues ahead on the left, separating the open through lanes from the opposing-traffic channel alongside the developing low concrete island; the continuous concrete left barrier replaces the coned separation only later, during about 3.3-5.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Cone row curving ahead-left beside the low island nose, opposing channel beyond.\n\nText: On the left, a curving row of orange cones with pale reflective bands separates the open through lanes from a channel of opposing traffic.\n\nText: A low concrete island develops beside the cone line, with a yellow-ended crash cushion at the island's nose.\n\nText: The coned approach has given way to a continuous concrete barrier on the left."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Approach and Through-lane Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, broken white longitudinal lines divide the through lanes, while short pale transverse bars form separate longitudinal rows within the approach lanes rather than continuous bands spanning the whole roadway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Visible approach pavement above the hood across the left and central lanes, showing longitudinal dividers and separated rows of short transverse bars."
+        },
+        {
+          "id": "CP013",
+          "criterion": "As the right split becomes exposed during the opening approach, diagonal white hatching separates the open through roadway from the narrower covered branch; during about 3.3–5.5 seconds, the hatching continues into the split.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: As the recording vehicle draws past the dark blue sedan and black SUV, the right-hand split becomes clearer: diagonal white hatching separates the open roadway from a narrower branch leading under the pale roof of the covered opening.\n\nText: The diagonal hatch markings continue into the split, while the bus stays on the open side of the separation."
+        },
+        {
+          "id": "CP_f002d4b9a9516f0dad3d5bfc",
+          "criterion": "During about 3.3–5.5 seconds, a clear continuous white line develops along the left side of the bus’s through lane. The line continues to delineate that lane during the following 5.5–8-second bend.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Broken and worn longitudinal lines lead through the approach, while a clear continuous white line develops along the left side of the bus's lane.\n\nText: The solid white line beside the bus sweeps left with the roadway."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 3.3-5.5 seconds a broad field of closely spaced pale transverse stripes extends across the open roadway beneath and just beyond the main gantry; the silver-beige SUV and the bus cross this striped area first and the recording vehicle follows over it. The field is distinct from the separate longitudinal rows of short transverse bars on the opening approach.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A broad field of closely spaced pale transverse stripes extends across the open roadway beneath and just beyond the gantry. The silver-beige SUV and bus cross the stripes first, and the recording vehicle follows over the striped area."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Directional and Warning Signage along the Corridor",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_b86e92a037e193967032941d",
+          "criterion": "During the approximately 3.3–5.5-second gantry approach and passage, the green Sports Complex direction sign on the gantry’s right side presents a white route arrow pointing diagonally left toward the indicated route.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A green direction sign to the right carries route symbols, an arrow pointing diagonally left and the wording \"Sports Complex\"."
+        },
+        {
+          "id": "CP019",
+          "criterion": "During about 3.3–5.5 seconds, the covered right-hand exit is labeled \"Weehawken\" and \"Hoboken\" and has a separate green \"EXIT\" panel pointing diagonally right; these destination names and the EXIT wording are readable before the entrance passes out of view.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The covered right-hand exit is marked for \"Weehawken\" and \"Hoboken\", with a separate green \"EXIT\" panel pointing diagonally right.\n\nText: By the end of the interval, the gantry, covered exit and transverse bands have passed behind the recording vehicle.\n\nTask instructions: Text, shape and colour each carry meaning, so reproduce all three, and keep decisive text legible from the camera."
+        },
+        {
+          "id": "CP_865c3aae1ade631bbdbe122f",
+          "criterion": "During 0 to about 3.3 seconds a small green exit sign stands near the left concrete island and the curving cone line, pointing diagonally left; it is a separate, smaller sign distinct from the large overhead no-entry / red-X assembly above the left channels. No paved left entrance from the open through roadway is required by this checkpoint.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.3
+          },
+          "input_basis": "Text: A smaller green exit sign near the island points diagonally left.\n\nText: On the left, a curving row of orange cones with pale reflective bands separates the open through lanes from a channel of opposing traffic.\n\nFirst frame: Left approach channels: cone row, low island with yellow-ended nose and the small green diagonal-left exit sign beside them."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During about 3.3-5.5 seconds yellow warning diamonds showing a pronounced left bend stand beside both edges of the open road, each above a smaller yellow advisory panel; during about 5.5-8 seconds a black-on-yellow left-pointing chevron stands above the right-hand wall as the road bends left.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Yellow warning diamonds showing a pronounced left bend stand beside both edges of the open road, each above a smaller yellow advisory panel.\n\nText: Yellow left-bend warning signs and a black-on-yellow left-pointing chevron stand above the right-hand wall, while a tall pale rectangular sign passes beside the left barrier."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Right-side Corridor: Retaining Wall and Covered Exit",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_e524fdd4264f38b1d14835f5",
+          "criterion": "During the opening approach, from 0 to about 3.3 seconds, the tall stone retaining wall closely bounds the right side of the roadway up to the covered opening set against it. Wall uplighting and vegetation along its upper edge characterize this roadside enclosure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.3
+          },
+          "input_basis": "Text: A tall, rough-faced stone retaining wall runs close to the right side, with regularly spaced pools of uplighting and vegetation along the upper edge.\n\nText: A brightly lit covered opening is visible against the right retaining wall, beyond the two dark vehicles.\n\nFirst frame: Tall right retaining wall and uplighting above the near black SUV, extending toward the entrance area ahead."
+        },
+        {
+          "id": "CP_abb864472d66a0a82b38e538",
+          "criterion": "During the opening approach and passage of the covered exit, the narrower right-hand branch provides a continuous drivable connection from the open roadway into the covered opening. The branch remains distinct from the bus's continuing open through lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: As the recording vehicle draws past the dark blue sedan and black SUV, the right-hand split becomes clearer: diagonal white hatching separates the open roadway from a narrower branch leading under the pale roof of the covered opening.\n\nText: From about 3.3 to about 5.5 seconds, the recording vehicle continues at a moderate city speed on the open through roadway, passes to the left of the covered exit and travels beneath the main gantry without stopping.\n\nText: The diagonal hatch markings continue into the split, while the bus stays on the open side of the separation."
+        },
+        {
+          "id": "CP_c732c83edc52844166cfe80f",
+          "criterion": "During about 3.3–5.5 seconds, the right-hand covered exit forms a roofed passage: a shallow curved roof spans the opening, with closely spaced white lamp rows receding along pale interior walls toward a darker far end.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A shallow curved roof spans the opening, and rows of closely spaced white lamps recede along pale interior walls toward a darker far end."
+        },
+        {
+          "id": "CP_42bf66a5fd19fe3c236999ea",
+          "criterion": "During about 3.3–5.5 seconds, a short metal guardrail and a yellow-ended crash barrier protect the narrow separator between the covered right-hand exit and the open through lanes, marking the protected edge of the split.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A short metal guardrail and a yellow-ended crash barrier protect the narrow separation between the covered exit and the through lanes."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Ego Through-route and Opening-phase Encounters at the Split",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "The ego vehicle travels at a moderate city speed along a central open through lane during 0-about 3.3 seconds rather than taking a side branch. During about 3.3-5.5 seconds, it passes left of the covered exit and beneath the main gantry without stopping. During about 5.5-8 seconds, it continues into the developing left bend.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.3 seconds, the recording vehicle travels forward at a moderate city speed along one of the central open lanes of a broad, mainly straight, illuminated roadway, gaining on two vehicles to the right.\n\nText: The recording vehicle keeps a steady forward course on the open roadway rather than taking either side branch.\n\nText: From about 3.3 to about 5.5 seconds, the recording vehicle continues at a moderate city speed on the open through roadway, passes to the left of the covered exit and travels beneath the main gantry without stopping.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues at a moderate city speed into the developing leftward bend, remaining left of the bus and behind the silver-beige SUV."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The initially ahead-right dark blue sedan and the taller black SUV farther right beside the wall continue forward on parallel paths while ego overtakes both from their left. Their views progress from rear to left side and front corner before both leave the right edge near the end of 0–about 3.3 seconds; during about 3.3–5.5 seconds, both are behind the forward view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Near blue sedan ahead-right and separate taller black SUV farther right beside the retaining wall, both initially viewed from behind.\n\nText: Both dark vehicles continue forward along parallel paths as the recording vehicle gains from the left. The view changes from the rears of the dark vehicles to the left sides and then the front corners, before both dark vehicles slip outside the right edge near the end of the interval.\n\nText: The dark blue sedan and black SUV are now behind the forward view."
+        },
+        {
+          "id": "CP035",
+          "criterion": "By about 1.5 seconds a small pale car with red rear lamps is distinguishable on the open roadway just beyond the bus's right side; during about 2.5-3.3 seconds it travels away inside the covered right-hand branch, partly obscured by the nearer traffic and the entrance structure; during about 3.3-5.5 seconds it becomes hidden by the near entrance structure as the ego vehicle passes on the open roadway, and no such vehicle appears on the open through lanes in its place.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: By about 1.5 seconds, a small light-coloured vehicle with red rear lamps is distinguishable farther ahead just beyond the bus's right side, continuing forward on the open roadway. The bus increasingly screens the small light-coloured open-road vehicle by about 3 seconds.\n\nText: A small pale car with red tail lamps becomes visible already travelling away inside the covered branch, partly obscured by the nearer traffic and entrance structure.\n\nText: The small pale car deeper inside the covered branch becomes hidden by the near entrance structure as the recording vehicle passes on the open road."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Following the SUV and Drawing Alongside the Bus",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "Across the drive, the silver-beige SUV continues forward ahead-left near the left separation and then the concrete divider. Ego gradually reduces the gap but remains behind the SUV through the end rather than passing it or stopping.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Small silver-beige SUV farther ahead-left near the left separation, distinct from the near dark vehicles and the bus.\n\nText: Farther ahead from the outset, a light-coloured full-size bus travels in the wall-side through lane, while a silver-beige SUV with a tall dark rear window and roof rails proceeds ahead-left, nearer the left-hand divider. The bus and silver-beige SUV continue away along the main road as the recording vehicle gradually closes the separation.\n\nText: The silver-beige SUV remains ahead-left near the concrete divider, and the light-coloured bus continues ahead-right beside the wall.\n\nText: The recording vehicle draws alongside the bus from the left while gradually reducing the gap to the SUV ahead-left.\n\nText: The silver-beige SUV continues near the left divider.\n\nText: The recording vehicle remains behind the SUV rather than passing or stopping."
+        },
+        {
+          "id": "CP028",
+          "criterion": "The initially ahead-right light-coloured full-size bus continues in the wall-side through lane, staying on the open-road side of the covered-exit split as ego gains from its left. During about 5.5–8 seconds, ego passes the bus's rear section and draws along its long left flank; the rear leaves the right edge, but the front remains ahead and the pass is unfinished at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Light-coloured full-size bus beyond the near dark pair, occupying the right-hand open through lane.\n\nText: Farther ahead from the outset, a light-coloured full-size bus travels in the wall-side through lane, while a silver-beige SUV with a tall dark rear window and roof rails proceeds ahead-left, nearer the left-hand divider.\n\nText: The recording vehicle steadily gains on the bus while remaining to the left of the bus's lane.\n\nText: The diagonal hatch markings continue into the split, while the bus stays on the open side of the separation.\n\nText: The bus maintains forward travel in the right-hand lane as the recording vehicle passes the bus's rear section and draws along the long left flank.\n\nText: The bus's rear disappears beyond the right edge before the bus's front has been cleared. At the end, much of the bus's side fills the right-hand view and the bus's front remains ahead of the recording vehicle."
+        },
+        {
+          "id": "CP037",
+          "criterion": "Around 6.5 seconds the silver-beige SUV's rear brake lamps brighten, including the high central lamp in its rear window, while the SUV keeps rolling into the leftward bend; by about 7.2 seconds the high central lamp is dark again and the lower lamps return to a dimmer appearance, with the SUV still moving and the recording vehicle still behind it.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.5
+          },
+          "input_basis": "Text: Around 6.5 seconds, the SUV's rear brake lamps brighten, including the high central lamp in the rear window, while the SUV keeps rolling into the bend. By about 7.2 seconds, the high central lamp goes dark again and the lower lamps return to a dimmer appearance."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Overhead Lane-control Assemblies and the Main Gantry: Indications, Registration and Right-end Structure",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "criterion": "During 0–about 3.3 seconds, the left-channel overhead assembly displays a red illuminated X below the no-entry sign and a separate green downward arrow below the adjacent green panel; these visible indications remain unchanged during the opening approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.3
+          },
+          "input_basis": "Text: Above the left-side channels, a large rectangular assembly carries a red-and-white no-entry sign and a red illuminated X, beside a green panel and a green downward arrow.\n\nFirst frame: Initial left-channel assembly, with separate indications below the no-entry and green sign panels; used only to anchor their arrangement.\n\nText: The visible red X and green lane arrows do not change."
+        },
+        {
+          "id": "CP_7fb5d77f286bcc31224fdcfe",
+          "criterion": "During the approximately 3.3-5.5-second gantry passage, the main gantry stays registered to the usable open through roadway: its support posts stand outside the usable travel corridors, and its downward lane indications sit over usable open lanes rather than over the protected covered-exit separator, leaving the through lanes unobstructed beneath the overhead controls.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From about 3.3 to about 5.5 seconds, the recording vehicle continues at a moderate city speed on the open through roadway, passes to the left of the covered exit and travels beneath the main gantry without stopping.\n\nText: A tall stone pier stands at the right end of the gantry, with exposed dark metal framing across and beside the roadway.\n\nText: Ahead, the main gantry shows green downward lane arrows over the open road.\n\nText: Four green downward arrows hang across the main gantry and remain illuminated as the recording vehicle approaches and passes underneath.\n\nText: A short metal guardrail and a yellow-ended crash barrier protect the narrow separation between the covered exit and the through lanes."
+        },
+        {
+          "id": "CP034",
+          "criterion": "The main gantry's visible downward lane arrows are illuminated green during the opening approach and remain green and illuminated through the about 3.3–5.5-second approach and passage underneath, until the gantry passes out of the forward view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Ahead, the main gantry shows green downward lane arrows over the open road.\n\nText: The visible red X and green lane arrows do not change.\n\nText: Four green downward arrows hang across the main gantry and remain illuminated as the recording vehicle approaches and passes underneath.\n\nText: By the end of the interval, the gantry, covered exit and transverse bands have passed behind the recording vehicle."
+        },
+        {
+          "id": "CP041",
+          "criterion": "During the gantry approach and passage, about 3.3-5.5 seconds, the tall stone pier at the right end of the main gantry is accompanied by exposed dark metal framing running across and beside the roadway at the gantry's right end, separate from the solid gantry beam and from the covered-exit canopy behind it.",
+          "time_scope": {
+            "start_s": 3.3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A tall stone pier stands at the right end of the gantry, with exposed dark metal framing across and beside the roadway."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "The Leftward Bend: Boundaries, Lane Allocation and Traffic Direction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_i3_061b00952aa60c36dc84",
+          "criterion": "During about 5.5–8 seconds, a continuous concrete barrier bounds the roadway's left edge, while a lower stone wall and overhanging trees bound its outside right edge. That right-hand wall shows a stone masonry face, with visible stone blocks or rough stone texture, rather than the plain smooth surface of the left concrete barrier.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The tall floodlit wall on the right gives way to a lower stone roadside wall with trees and dense vegetation rising behind.\n\nText: The concrete barrier curves along the left edge, and the lower stone wall and overhanging trees follow the outside of the road on the right."
+        },
+        {
+          "id": "CP_bc819f1773f856962ca86cbf",
+          "criterion": "During the about 5.5–8-second leftward bend, the bus's through lane forms the right-hand lane along the outside of the roadway directly beside the lower stone wall, without an extra travel lane between the bus's lane and the right-hand wall.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: The concrete barrier curves along the left edge, and the lower stone wall and overhanging trees follow the outside of the road on the right. The solid white line beside the bus sweeps left with the roadway.\n\nText: The bus maintains forward travel in the right-hand lane as the recording vehicle passes the bus's rear section and draws along the long left flank."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During about 5.5-8 seconds, farther same-direction through-road traffic includes several light-coloured and dark passenger cars continuing forward around the bend in the corridor between the nearer silver-beige SUV and the bus.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther around the bend, a pale SUV near the right wall and several smaller light-coloured and dark cars continue forward, with red rear lights visible between the SUV and bus."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During about 5.5-8 seconds the opposing traffic (a white van and several cars showing headlights) is visible only across the continuous left concrete barrier, while every vehicle visible around the bend on the right-hand side between the bus and the right wall travels in the same direction as the recording vehicle and shows red rear lights; no headlight-on vehicle approaches the recording vehicle on the right.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther around the bend, a pale SUV near the right wall and several smaller light-coloured and dark cars continue forward, with red rear lights visible between the SUV and bus.\n\nText: Across the left barrier, a white van and several cars with headlights are visible in the opposing traffic beneath large illuminated advertising boards."
+        }
+      ]
+    }
+  ]
+}

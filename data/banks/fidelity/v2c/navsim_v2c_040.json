@@ -1,0 +1,558 @@
+{
+  "case_id": "navsim_v2c_040",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather, Sky, and Road Surface",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, bright daylight illuminates a partly cloudy sky with visible blue sky and clouds. There is no falling rain, snow, or fog, and the asphalt is dry, without standing water, wet sheen, ice, or snow cover.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Intrinsics and Extrinsic Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the active evaluated camera uses a perspective pinhole projection with 1280×720 calibration fx=1030.0, fy=1030.0, cx=640.0, cy=373.3333333333333, or uniform scaling to the output resolution with matching principal-point shifts. It applies the supplied 4×4 camera_to_ego matrix, including translation [1.6240250126, -0.0055507165, 1.5331206139] m and the supplied rotation in the +X-forward, +Y-left, +Z-up ego frame; the Blender camera looks along local -Z with local +Y up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle and camera rig maintain source-consistent support above the local road: the rear-axle rig origin is approximately 0.3 m above it, giving a nominal camera height of approximately 1.83 m. The rig remains upright and aligned with the local road, without levitation, sinking, overturning, or unnatural roll or pitch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, modeled vehicles, pedestrians, and wheeled devices have no unintended visible 3D solid-body interpenetration with one another or with static structures, including raised curbs and sidewalks, poles, trees, barriers, and building facades.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Vehicle and Stroller Wheel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0–7.958333 s, all four non-ego vehicles on the near approach road—the queued black sedan, curbside parked black sedan, white postal step van, and corner white SUV—and all modeled vehicles on the opposing continuation leg beyond the far crosswalk remain vertically supported with their tires resting on the local road surface, without floating or sinking. The continuation-leg coverage includes the opposing white pickup, the dark passenger car to its image-left, any queued car behind the pickup, and vehicles parked along the far-right curb. From 4.5–7.958333 s, the four-wheeled stroller on the far-right cafe sidewalk likewise remains supported with its wheels resting on the local raised sidewalk, without floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rotation Consistent with Travel",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B06",
+          "criterion": "Across 0.0–7.958333 s, translating wheeled actors with modeled wheels, including the stroller and any forward-translating non-ego vehicle, rotate their wheels forward about their axles relative to their frames while rolling. Stationary parked and queued vehicles keep their wheels stationary, without false axle rotation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Pose and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, the active camera and all modeled vehicles maintain continuous world positions and orientations without teleportation or sudden frame-to-frame pose jumps. All modeled pedestrians, the stroller, and the dog maintain continuous world trajectories and constant 3D object scales, without position or scale discontinuities.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Anchoring",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, static roads, curbs, sidewalks, multi-story buildings, signal poles and mast arms, traffic signs, lampposts, and the orange cone near the left curb remain anchored in world coordinates. They do not drift, slide, rotate, or unexpectedly pop into or out of existence or visibility while in view as the ego vehicle approaches.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Connectivity and Corner Geometry",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the signalized junction is a four-way at-grade intersection connecting the ego approach to an open straight continuation beyond the far crosswalk and open cross-street branches to both left and right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S5",
+          "criterion": "From 3.0–7.958333 s, raised sidewalks and curbs form continuous curved corner returns with flush sloped pedestrian curb ramps and yellow tactile pads, rather than detached step blocks protruding into the roadway.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane, Crosswalk, and Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "From 2.5–7.958333 s, the far-leg crosswalk in front of the opposing white pickup is a bounded ladder-style marking: two parallel white transverse boundary lines enclose longitudinal white bars. A setback white transverse stop line lies ahead of the pickup.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "From 2.375–7.958333 s, curved rows of white dashed turning guides arc from the left cross-street opening across the intersection interior ahead of the ego vehicle.",
+          "time_scope": {
+            "start_s": 2.375,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "From 3.0–7.958333 s, the left cross-street mouth in front of the stationary grey estate car and green bicycle lane has white pedestrian crosswalk lines and solid white bicycle-lane boundary and stop lines framing the green pavement.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "From 3.0–6.666667 s, white transverse pedestrian crosswalk lines extend from the near-right curb ramp across the right cross-street opening beside the stationary white SUV.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.666667
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "The approach lane-boundary layout has a double-yellow centerline to the left of the ego corridor during 0.0–6.0 s, separating same-direction travel space from opposing traffic, with both yellow stripes distinguishable during 2.0–5.25 s. During 0.0–5.5 s, a continuous solid white inner line, not a broken dashed line, separates the central forward lane from the right sharrow/arrow lane. During 0.0–4.5 s, a distinct outer solid white line bounds that right lane between its stencils and the curbside parked sedan, postal van, and SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "From 3.5–7.958333 s, a solid white transverse stop line occupies the right-hand lane to the right of the black sedan queued on the approach near the junction and terminates without extending onto the exposed central through-lane pavement to the sedan's left.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "From 3.0–7.958333 s, the green bicycle lane on the far continuation road beside the opposing pickup has white longitudinal borders on both its left curb-side and right traffic-side edges, with dashed white transitions at the far crosswalk entry.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S2",
+          "criterion": "From 0.0–3.75 s, a white bicycle-and-chevron shared-lane symbol is painted in the central forward approach lane, to the left of the inner longitudinal white line.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S2",
+          "criterion": "The right-hand approach lane, to the right of the inner white line, contains a white bicycle-and-chevron sharrow behind the postal van during 0.0–3.75 s. During 1.5–5.5 s, a white combined straight/right-turn arrow lies ahead of that sharrow and behind or beside the black sedan queued on the approach near the junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic-Control Assemblies and Roadside Signs",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the far-right mast-arm assembly carries three signal heads facing the ego approach with their front faces and visors: a left overhead five-section doghouse head, a center-right overhead three-section vertical head, and a lower three-section vertical head on the pole shaft.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a horizontal green street-name sign reading 'NORTHERN AVE' is mounted on the far-right signal mast arm between its center-right overhead head and vertical pole shaft.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, all three ego-facing heads on the far-right mast assembly—the two overhead heads and the lower pole-shaft head—continuously show steady red in their upper lamps. From 4.0–7.958333 s, the upper three-section head on the far-left corner likewise continuously shows an ego-facing steady red upper lamp.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S3",
+          "criterion": "From 3.0–7.958333 s, the near-right cross-street mast assembly has two spaced overhead heads facing obliquely toward the cross street rather than directly toward the ego approach. The five-section doghouse head is nearer the pole shaft, on image-right; the three-section vertical head is farther along the arm, on image-left. The upper shaft carries, from top to bottom, blue 'TO', Interstate '93' shield, and right-pointing arrow plates, with their message faces visible obliquely from the approaching view. White vertical rectangular regulatory plates are mounted below; the exposed message face carries stacked dark lettering, but the complete wording and the movement regulated by each plate are not established by the supplied native views. A lower vertical signal/pedestrian housing is visible on the shaft during 4.0–7.958333 s after the postal van ceases to occlude it.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S3",
+          "criterion": "From 0.0–6.0 s, a vertical traffic-signal post with an upper three-section vehicle head stands on the raised near-left sidewalk at the curb return beside the left cross-street opening, distinct from the far-left post across the street and decorative globe lamps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, a freestanding signal post at the far-left sidewalk corner in front of the glass building supports an upper three-section vertical vehicle head and a secondary dark rectangular signal housing directly beneath it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S4",
+          "criterion": "From 3.0–7.958333 s, a horizontal green street-name blade with white lettering is mounted on the dark globe-lamp support at the far-left glass-building corner, below the decorative lamps and image-left of the separate vehicle-signal post. Its message face is visible obliquely from the ego approach. It is not detached onto the building facade. The full street-name lettering on this blade is not reliably resolved in the supplied native views and is not inferred from the separate far-right mast-arm sign.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S4",
+          "criterion": "From 3.0–7.958333 s, a freestanding blue parking sandwich board stands on the far-right sidewalk near the base of the far-right signal pole. Its message face is oriented toward the approaching view and displays stacked white lettering, a price line, and an upward-pointing white arrow. The full wording and exact monetary amount are not reliably resolved in the supplied native views and are not specified verbatim.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S4",
+          "criterion": "From 3.0–7.958333 s, a small post-mounted sign with a red face and pale central marking stands along the right edge of the continuation street beyond the intersection, with its face visible from the ego approach. The native views do not reliably establish its exact outline, lettering, sign category or controlled movement. Its location is downstream of the junction, separate from ego's stopping position.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Buildings, Vegetation, and Cafe Setting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, multi-story commercial buildings border both sides of the road and intersection, including glass office facades at the left and far-right corners and a light stone-faced building on the near-right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, sidewalk vegetation includes bare trees and low shrubs on the near-right approach and leafy green trees at the left and far intersection corners.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S5",
+          "criterion": "From 3.0–7.958333 s, the far-right cafe sidewalk includes a tall brown freestanding pedestrian directory, outdoor tables and chairs, and metal bicycle racks.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Non-Ego Vehicles: Bodies, Placement, and Stationary State",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP050",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, the queued black sedan and all other modeled passenger sedans and SUVs, including the curbside black sedan and corner white SUV, have visibly opaque enclosed cabin roofs and structural pillars rather than open tops.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, the queued black sedan remains stopped on the approach near the junction, facing the junction with its rear toward the camera. It is distinct from the black sedan parked at the near-right curb and lies ahead of the postal van while both are visible. During 3.5–7.958333 s, the worn inner white divider runs beneath its rear footprint, with the visible left-rear tire-contact region on the divider's image-left. Its road-relative stopping position does not show an appreciable pull-out, lane change, reversal or forward creep as ego approaches.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "D2",
+          "criterion": "From 2.0–5.25 s, the queued black sedan's center high-mounted stop lamp at the lower edge of its rear window is visibly illuminated red.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "S1",
+          "criterion": "During their visible portions of 0.0–7.958333 s, three distinct vehicles form a stationary, curb-aligned group on the right side of the approach, beside the outer white lane boundary. In order toward the junction they are the near black sedan, the white postal step van, and the white SUV at the corner; all face the junction with their rears toward the camera. The near sedan is visible initially, the van through about 4.0 s, and the SUV is already partly exposed in the early approach views and becomes increasingly visible as ego advances past the van. The SUV is forward of the rear bumper of the black sedan queued on the approach near the junction, and a rear-quarter/wheel fragment remains at the extreme right through the end. Their changing overlap and frame-edge visibility result from ego passing the group; none is observed pulling into a travel lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP060",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, dark passenger vehicles form a curb-aligned parked row along the right side of the continuation street beyond the far crosswalk. The nearer vehicles present their rears toward ego and face away along the continuation road. Their positions remain fixed relative to the right sidewalk and roadside furniture during the approach. This group occupies the curbside edge of the continuation, outside its open travel corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, a white pickup waits in the opposing travel lane beyond the far crosswalk, facing the junction and ego with its front bumper, grille and windshield. It remains at the same stopping location relative to the crossing. From 1.75–7.958333 s, a second passenger vehicle is visible close behind it, with a slight image-right offset exposing part of its silhouette. The queue stays on the opposing approach and does not enter the junction during the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0–7.958333 s, a separate dark passenger car remains parked beside the left curb of the continuation street, next to the green bicycle-lane area and on the opposing pickup's image-left. In the clearer 3.0–7.958333 s views, its silhouette is adjacent to and partly occluded by the pickup's left flank. It remains fixed relative to the curb as ego approaches; it is distinct from the second vehicle behind the pickup and from the cars on the left cross street. The occluded car's complete heading and exact spacing are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "D1",
+          "criterion": "From 1.5–7.958333 s, a grey estate/SUV and a partly occluded dark car occupy the curbside of the left cross street beside the far-left glass-building frontage and remain stationary relative to that curb. The grey vehicle faces image-left, away from the junction. The dark car is partly visible farther image-left, with foreground street furniture and later the image edge limiting its visibility; its precise longitudinal order and complete heading are not required. These are a separate parked group from the vehicles on the continuation street.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Ego Approach Corridor and Stopping Event",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP066",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, the roadway corridor directly ahead of ego, bounded by the yellow centerline on the left and the queued black sedan on the right and extending to the intersection mouth, contains no other vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D1",
+          "criterion": "Ego travels straight forward while progressively decelerating from 0.0 s until approximately 6.5–7.0 s, then remains effectively stopped before the intersection through 7.958333 s, with no appreciable further forward motion relative to the fixed road and building anchors during 7.0–7.958333 s. During 7.25–7.958333 s, its final pose is behind and to the left of the black sedan queued on the approach near the junction: the sedan is image-right of the forward optical axis, and its rear bumper and trunk remain ahead of the stopped camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Left-Side Pedestrians and Dog",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP070",
+          "quota_group": "D3",
+          "criterion": "Across 0.0–7.958333 s, exactly one pedestrian uses the near-left sidewalk approach and left cross-street asphalt crossing area, excluding the far-left corner and continuation sidewalk: a white-capped person in a dark vest over light sleeves. Facing away from the camera, this person starts on the near-left sidewalk/ramp during 0.0–1.625 s, not mid-road, then steps off the ramp and walks across the left cross street toward the far-left corner. No pedestrian enters or crosses the main roadway corridor ahead of ego and the black sedan queued on the approach near the junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "S1",
+          "criterion": "From 3.0–7.958333 s, a separate pedestrian in light or cream-colored upper clothing and dark lower clothing is present on the far-left glass-building frontage sidewalk, image-right of the white-capped crossing pedestrian. The frontage pedestrian is partly occluded by the corner posts at times. This sidewalk occupant is distinct from the sole white-capped person crossing the left cross street and is not an additional pedestrian in that asphalt crossing area.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D3",
+          "criterion": "From 3.0–7.958333 s, a pedestrian group accompanied by a small dark dog walks away from the camera along the far-left continuation sidewalk beyond the intersection, beside the street trees and parked dark car.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Right Crossing and Cafe-Sidewalk Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP074",
+          "quota_group": "D3",
+          "criterion": "From 2.5–7.958333 s, an adjacent pedestrian pair—one in a light top and dark trousers, the other in a dark jacket and blue jeans—walks toward the foreground across the right cross-street crossing beside the stationary white SUV, steps onto the near-right sidewalk, and exits the right frame edge by 7.958333 s without entering ego's lane.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "D3",
+          "criterion": "From 4.5–7.958333 s, a pedestrian on the far-right cafe sidewalk continuously pushes a covered grey stroller in front of them, moving rightward/forward along the sidewalk toward the right cross-street corner and right frame edge.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D3",
+          "criterion": "From 5.0–7.958333 s, the bright-white short-sleeved pedestrian walks along the far-right cafe sidewalk on the image-right side of the black lamppost. During 7.0–7.958333 s, this pedestrian moves image-left relative to the fixed lamppost while remaining on its image-right side.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "D3",
+          "criterion": "From 5.0–7.958333 s, a pedestrian in a dark/purple upper garment and light lower clothing walks leftward along the far-right cafe sidewalk toward the brown directory. This person initially approaches the black lamppost from its image-right side, passes its position later in the interval, and is on its image-left side by 7.958333 s.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "D3",
+          "criterion": "From 4.0–7.958333 s, patrons are seated at the far-right cafe's outdoor tables and remain associated with those seats. Additional upright people occupy the entrance/frontage area; local walking and posture changes are visible, so the whole standing group is not required to remain motionless. This frontage population is separate from the pair crossing the right cross street, the stroller pusher and the white/purple-top sidewalk walkers.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

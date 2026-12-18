@@ -1,0 +1,572 @@
+{
+  "case_id": "v2c_010",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Daylight, Weather, and Road Dryness",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene has bright, partly cloudy daytime illumination and dry, matte asphalt across the approach and junction, without night darkness, active rain or snow, fog, wet specular sheen, or standing puddles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Calibrated Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, implement the calibrated 1280×720 f-theta fisheye projection, or uniform aspect-preserving scaling, using the supplied polynomial coefficients. Apply the principal point (cx = 639.6925352182952, cy = 357.23663435424356) as an active optical-center shift in rays or the final image, and use the exact supplied 4×4 camera_to_ego matrix under Blender camera axes (-Z forward, +Y up).",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the ego rig remains supported on the local pavement at the source-consistent elevation: rear-axle road-contact origin on the road and camera approximately 1.312 m above it. Roll and pitch remain upright and aligned with the local road plane, without levitation, sinking, or abnormal tilt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, all present traffic participants—including motor vehicles, cyclists, the attached two-wheel bicycle trailer, seated moped, standing kick scooter, and pedestrians—avoid clearly visible unintended solid-body interpenetration with each other and static structures such as buildings, walls/piers, signal poles, signposts, and bollards. Normal riding, holding, ground-support, and trailer-hitch contacts are exempt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Wheeled Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, all present four-wheeled motor vehicles, including the coach, leading dark car, and any oncoming van or queued cars, remain supported on local asphalt. All present moving bicycles, the attached two-wheel trailer, seated moped, and standing kick scooter remain supported on their local road, crosswalk, sidewalk, or plaza surfaces, including curb transitions. None visibly floats or sinks.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rotation During Waiting and Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During active forward rolling, all present moving non-bicycle wheeled participants—including the coach, leading car, attached trailer from 1.5s onward, standing kick scooter, seated moped, and moving oncoming van/cars—show genuine forward wheel rotation about their axles relative to their bodies or frames. The foreground right-side bicycle's two wheels remain stationary during 0.0–1.0s and rotate forward in synchronization with travel during 1.5–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Participant Continuity and Identity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all moving traffic participants maintain continuous world positions and headings, constant participant-level 3D physical scale, intact connected body/vehicle rigging, and continuous visibility whenever unoccluded and in frame. They do not teleport, jump discontinuously in pose, develop detached or floating parts, or appear/disappear without explanation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Stability and Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, all reconstructed static elements—including road surfaces and markings, curbs, sidewalks, buildings, signal poles, signs, streetlamps, railings, and bollards—remain fixed in world coordinates and persist throughout their unoccluded in-frame intervals. They do not drift, slide, follow the camera or vehicles, flicker, or pop in/out without explanation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Junction Connectivity and Two-Way Road Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, an at-grade junction connects the near ego approach straight ahead to the continuation street beyond the far zebra crossing, with a road branch opening on the right and a lateral road opening beside the recessed stone-building entrance on the left. The main corridor carries opposing motor traffic on the left and ego-direction traffic on the right, with open passage for the vehicles to meet. Raised curb-edged sidewalks border the approach, and the right pedestrian area opens into a paved plaza; these boundaries remain outside the motor-vehicle passage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Crosswalks, Stop Lines, and Lane/Cycle Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "On the near approach, a broad white zebra crossing spans the carriageway directly ahead of ego. Immediately before it, a transverse white stop line covers only the right, ego-direction half of the road, extending from the division between travel directions toward the right curb; the exposed opposing half has no corresponding stop line. Preserve this crossing/stop-line relationship over its visible approach interval as ego moves across it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, a white zebra crossing spans the far main-road exit boundary of the central junction. During 5.0–7.958333s, a transverse white stop/holding line lies immediately beyond this crossing across the left opposing motor-vehicle lane, ahead of the oncoming dark van.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "During 0.0–6.5s, a white zebra crossing spans the left lateral road opening beside the monumental stone building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "Inside the junction between the near and far zebra crossings, flat white bicycle symbols with directional chevrons occupy the middle region. They pass beneath the foreground before 7.958333s, leaving the asphalt immediately in front of the far zebra crossing clear at the final time.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S2",
+          "criterion": "During 5.0–7.958333s, the right-hand cycle corridor beyond the far zebra crossing contains white bicycle symbols painted on the asphalt. Its boundary with the forward motor-vehicle lane consists of paired longitudinal white markings, with the continuous solid line on the motor-lane side and the broken line closer to the cycle corridor.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "During 5.0–7.958333s, a longitudinal white centerline on the continuation road beyond the far zebra crossing separates the left opposing motor-vehicle lane from the right forward motor-vehicle lane.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "S2",
+          "criterion": "A white zebra crossing spans the right-hand branch opening between the near-right sidewalk corner and the far-right plaza. Its bars cross that lateral road opening, separate from the near and far zebra crossings across the main ego corridor. Preserve this crossing layout over visible, unoccluded intervals; late in the clip, assess only the portion remaining at the right frame edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Traffic-Signal Installations and Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S3",
+          "criterion": "During 0.0–3.75s, a red-and-white striped pole beside the near-right zebra-crossing corner carries a primary white-rimmed vertical three-aspect head facing the ego approach. Its smaller auxiliary three-aspect head is mounted on the left/inner side beside the primary head in the upper signal cluster, above the upper triangular warning sign. The auxiliary head is angled obliquely, with its illuminated red aspect visible during 3.75–4.0s while its front face remains in view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "D2",
+          "criterion": "The ego-facing primary heads at both near corners start red at 0.0s and change to green by 0.25s, with green also visible at 0.333333s. The near-right primary remains green through at least 3.5s; the near-left primary remains green while visible through 3.25s. Apply these phase requirements separately to each present primary head, reading only its visible front face. Complete omission of a head is outside this phase assessment and does not exempt the other present head.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S3",
+          "criterion": "During 0.0–3.25s, a red-and-white striped pole stands on the near-left sidewalk before the near zebra crossing. It carries an ego-facing vertical three-aspect primary head and a smaller secondary housing projecting rightward, toward the road, angled across the crossing without exposing an active red face toward ego.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, the far-right corner beside the bollard-lined plaza has two red-and-white striped signal poles. The outer/right pole carries a head whose front is visible from the near approach in the earlier views and a second side-mounted housing. Immediately to its left in the initial view, the separate inner pole beside the far crossing carries a dark housing directed across the crossing and seen in side/back profile from ego, rather than presenting an illuminated pedestrian figure toward ego. As ego advances, the view of the outer head becomes increasingly oblique; at 7.958333s it lies at the right frame edge, distinct from the inner installation farther left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D2",
+          "criterion": "The head on the outer/right far-right striped pole shows an illuminated red indication at 0.0s and has changed to green by 0.25s. Green is also visible at 1.0s, 3.958333s, 6.5s, and 7.0s. These observations concern the same outer-pole head, identified by its adjacent side-mounted housing and its position to the right of the separate inner pole, not either neighboring housing. Read its indication only while its front is distinguishable.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "During 0.0–3.5s, the near-right signal mast carries a vertical triangular-sign stack below its primary head: an upright red-bordered white warning triangle with a black crossroads symbol above an inverted red-bordered white yield triangle on the lower mast. Both sign fronts face toward the near ego approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, a post-mounted blue rectangular traffic sign stands on the continuation street's right sidewalk beyond the far zebra crossing, near the dark bollard row.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R022",
+      "title": "Built Streetscape and Pedestrian-Space Boundaries",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "S5",
+          "criterion": "A large multi-story stone building borders the near-left junction and has a wide ground-level arched opening. During 0.0–6.0s, that entrance forms a genuine 3D recess behind the outer stone facade beside the left sidewalk and crossing, not a flush sealing wall or protruding box. Portions of the stone frontage and arch remain visible at 6.5s; assess the building over its unoccluded in-frame intervals rather than requiring a fixed exit through the left frame edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.5s, the near-left sidewalk and entrance edge have a row of short dark bollards across the arched entrance and a dark cylindrical litter bin beside the near-left signal pole. The bin is visible until that pole passes the left frame edge around 3.25s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, short dark bollards line the far-right plaza curb and continue along the right curb of the continuation road, with a dark cylindrical litter bin near the far-right corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a prominent tall metallic post stands directly at the far-right curb edge, immediately beyond the two striped signal poles and aligned with the bollard row, not deep inside the plaza. Its placement is clearly resolved during 6.5–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, multi-story urban buildings enclose both sides of the visible continuation street beyond the far zebra crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, the right-side pedestrian plaza is bounded on its outer right side by a low wall/railing and deciduous trees in front of historic facades.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R026",
+      "title": "Ego Wait and Straight-Through Departure",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP050",
+          "quota_group": "D1",
+          "criterion": "Ego initially waits before the near zebra crossing, remaining effectively stationary through about 2.0s, then starts advancing during 2.0–3.0s and is clearly moving by 3.0s. It continues straight in the right-hand motor corridor across the near crossing and central junction toward the far crossing through 7.958333s, without turning into a lateral branch or swerving into the opposing lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R027",
+      "title": "Motor Traffic in the Main Corridor",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP052",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, a dark hatchback/estate passenger car is present ahead of ego in the far intersection and outbound road corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "D1",
+          "criterion": "At 0.0s the leading dark car is already oblique near the far zebra crossing, with its side and rear visible as it turns from the right side of the junction toward the continuation street. By approximately 1.5s it is aligned away in that street's right forward motor lane and then recedes along the lane through 7.958333s. Assess this route when the leading car is present; complete car omission is outside this trajectory assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, a large white-and-teal touring coach bus is present in the scene.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "D1",
+          "criterion": "The oncoming coach approaches along the continuation street's left opposing motor lane and crosses the far zebra crossing into the central junction during the middle of the clip, as seen during 4.0–6.5s. It continues straight and passes close alongside ego's left side during approximately 6.75–7.958333s. Keep it in the opposing motor corridor rather than in a side branch or the ego-direction lane. When the left cycle-corridor markings are distinguishable, the coach remains on their road-center side. Assess these trajectory and alignment requirements when the coach is present; complete coach omission is outside this assessment.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP058",
+          "quota_group": "S6",
+          "criterion": "During 6.5–7.958333s, as the coach passes on the left, a dark panel van followed longitudinally by a multi-car passenger-car queue occupies the left opposing lane, facing ego. The coach's left-side pass is timing context only; assess the van and following queue during this interval even if the coach is absent.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R031",
+      "title": "Foreground Cyclist and Attached Trailer",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP060",
+          "quota_group": "S1",
+          "criterion": "During 0.0–6.25s, an adult male cyclist in dark short-sleeved clothing rides a city bicycle towing an attached blue/teal enclosed two-wheel bicycle trailer with an orange-red triangular safety flag.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "S6",
+          "criterion": "During 0.0–1.0s, the foreground cyclist and attached trailer stand at the right edge of the near approach immediately before the right end of the near zebra crossing, oriented forward toward the junction. Apply the stated initial spatial requirements to each present component of the cyclist/bicycle/trailer unit. Omission of the whole unit or a component is outside this assessment and does not exempt the remaining present components.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "D3",
+          "criterion": "Within 0.0–3.0s, the foreground right-side cyclist initially waits with a supporting foot on the ground, then lifts that foot and begins pedalling between 1.0–2.0s, before ego departs forward. Assess the rider's actions when present; omission of the rider or bicycle, and wheel rotation, are outside this action assessment. Omission of the cyclist's bicycle trailer does not exempt the present rider's actions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "D1",
+          "criterion": "During 1.5–6.5s, the foreground right-side cyclist and attached trailer travel straight along the main junction corridor's right side, without turning into the right branch or swerving into ego's path. During 5.5–7.958333s, the faster ego closes the gap and draws alongside their left side as they pass the camera view's right edge. Apply these motion requirements to each present component of the cyclist/bicycle/trailer unit. Omission of the whole unit or a component is outside this trajectory assessment and does not exempt the remaining present components.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R028",
+      "title": "Far-Right Cyclist, Seated Moped, and Two-Adult Standing Scooter",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP054",
+          "quota_group": "D1",
+          "criterion": "During 0.0–7.958333s, a cyclist in an orange upper garment and pale helmet is present at the far-right corner, completes a right-to-straight turn by approximately 2.0s, and rides away along the continuation road's right-hand cycle corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "S1",
+          "criterion": "During 2.75–6.625s, a seated, helmeted adult rider on a light-colored moped/motor scooter is present on the junction's left side.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 6.625
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "D1",
+          "criterion": "During the visible portions of 2.75–6.5s, the seated moped approaches on the image-left of the oncoming coach and turns toward the left side of the view along the street-side crossing corridor, on the roadward side of the bollards at the near-left stone building's arched entrance. It does not turn behind the crossing edge and bollards into the recessed archway. Assess the route of the moped when present; omission of the moped/rider, coach, entrance or bollards is outside this trajectory assessment. Apply relational clauses when their referents are available, while still assessing every independently observable part of the route.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "S1",
+          "criterion": "During 2.75–7.958333s, one standing electric kick scooter carries two dark-clothed adults in tandem in the central junction and far outbound corridor: the front rider steers at the handlebar and the rear passenger stands immediately behind on the same deck.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D1",
+          "criterion": "During 2.75–5.0s, the two-adult standing scooter crosses diagonally from the junction's left side toward the right, in front of the oncoming coach, clearing its path before the coach advances through that zone. During 4.5–7.958333s, it curves smoothly into ego's direction, crosses the far zebra crossing's right side, and recedes within the right cycle corridor between its boundary and the bollards, without stopping or remaining in the motor lane. Assess the route of a present scooter; complete scooter/tandem-unit omission and missing rider/passenger configuration are outside this trajectory assessment. Evaluate coach-relative clearance when the coach is present; its omission does not exempt the scooter's independently observable route.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R036",
+      "title": "Pedestrian Movement and Spatial Distribution",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP072",
+          "quota_group": "D3",
+          "criterion": "During the beginning of 0.0–3.25s, the foreground pair near the near zebra crossing's left end—a woman in a light pink/blush top and blue trousers beside a man in a dark top and tan trousers—takes short steps toward the sidewalk corner beside the signal pole. By about 2.5s the pair pauses together there and remains on the sidewalk. A separate pedestrian behind them in a pale top and light knee-length shorts moves away toward the arcade.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D3",
+          "criterion": "During 0.0–3.0s, the burgundy/maroon-top pedestrian and grey-clothed backpack pedestrian initially on the left-branch zebra crossing walk leftward across it onto the near-left sidewalk, outside the main-road travel lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D3",
+          "criterion": "During 0.0–4.0s, the woman in a dark top and white trousers and the man in a grey hoodie initially wait beside the near-right signal pole, then walk rightward along the sidewalk/plaza past the pole. Their visible route stays off the near zebra crossing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "D3",
+          "criterion": "During 2.5–7.0s, two adults with loaded city bicycles move slowly on foot beside their bicycles within the right-branch crossing/plaza area, without riding or entering ego's forward travel corridor.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "D3",
+          "criterion": "During 5.75–7.958333s, several pedestrians occupy the far-right plaza behind its curb and bollards, with a small gathering near the outer striped signal pole and others spaced farther left along the boundary. Their behavior is mixed: a light-shirted backpacked person waits beside the outer pole, while nearby pedestrians, including a grey-top person in dark shorts, walk along the plaza edge with visible steps and progress relative to the fixed poles and bollards. Preserve this dispersed arrangement and the difference between waiting and walking over visible, unoccluded intervals. This pedestrian group excludes the foreground cyclist/bicycle/trailer unit and the two adults walking beside loaded city bicycles in the right-branch crossing/plaza area.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

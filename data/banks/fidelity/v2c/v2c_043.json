@@ -1,0 +1,581 @@
+{
+  "case_id": "v2c_043",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Frame-Zero Nighttime Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene has a dark nighttime sky and active artificial urban illumination from streetlights, lit storefronts, and traffic signals, without falling rain.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use the supplied f-theta polynomial fisheye projection, principal point (cx=636.459, cy=507.918) on the 1280×720 reference grid with uniform scaling accounted for, and the supplied 4×4 camera_to_ego transform with translation [2.1567, -0.0124, 1.5838] m and calibrated orientation relative to the ego frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle and camera rig maintain a stable, source-consistent support height of approximately 1.58 m and upright roll/pitch aligned with the local road surface, without unnatural floating, sinking, or tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, the parked dark green sedan, cyclist and ridden bicycle, crossing dark crossover, articulated bus, silver MPV, left-approach white SUV and trailing vehicle, and parked or fallen rental bicycles and kick scooters maintain non-interpenetrating solid-body volumes with each other and with curbs, the raised bicycle-lane median, poles, signs, and buildings. Normal rider–bicycle contact and tire–ground support are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Moving-Participant Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During their visible intervals within 0.0–7.958333 s, moving cross-street motor vehicles, including the dark crossover, articulated bus, silver compact MPV, and white SUV, remain supported on the local roadway without floating or sinking. Throughout the clip, both wheels of the ridden bicycle remain properly supported on the right-hand bicycle-lane pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel-Rolling Kinematics",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "From 1.65–7.85 s, all three axles of the articulated bus have wheels rotating forward relative to the bus body as it travels left to right. During their respective forward-moving intervals within 0.0–7.958333 s, the dark crossover, silver compact MPV, white SUV where moving, and ridden bicycle likewise have wheels rotating forward about their axles relative to their frames.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Active-Participant Temporal Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout their visible intervals within 0.0–7.958333 s, the ego vehicle, cyclist, articulated bus, silver compact vehicle, early dark crossover, and late white SUV maintain smooth continuous world-space positions and orientations, constant 3D geometric scale, and continuous visibility. There are no teleports, abrupt pose jumps, unexplained rescaling, popping, or flickering; natural bus occlusion and camera-frustum entry or exit are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, roadway surfaces, sidewalks, curbs, the raised bicycle-lane median, signal poles, streetlamps, traffic signs, street trees, and multi-story corner buildings remain fixed in world coordinates as the ego advances and stops, without drifting, sliding, or oscillating. Static vertical roadside structures also retain persistent visibility without unexplained popping in or out.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Intersection and Approach Road Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the junction is a four-way at-grade intersection: the ego approach continues straight into an open street between the far-left and far-right corner buildings, and a perpendicular cross street has open branches to both left and right. The forward continuation is visible before and after the bus occludes the junction center.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "From 0.0–3.75 s, two same-direction forward vehicular lanes, with no opposing vehicular lane, occupy the approach between the left curbside parking strip and the raised right-side bicycle-lane separator. Throughout 0.0–7.958333 s, the raised concrete curb island separates the right vehicular lane on its left from the protected bicycle lane on its right; the outer right sidewalk lies beyond the bicycle lane. The sedan parked in the left curbside parking strip is outside this checkpoint's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane, Stop, Bicycle, and Pedestrian Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "From 0.0–3.75 s, a continuous solid white longitudinal line separates the two forward approach lanes. From 2.0–7.958333 s, a continuous solid white stop bar spans both lanes immediately before the intersection up to the raised right median, and the longitudinal divider ends cleanly at its rear edge as a T-junction, without extending across it into the crosswalk or intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "From 0.0–3.75 s, before the vehicular stop bar, the left approach lane carries a white straight-ahead arrow, while the right approach lane carries a white curved right-turn arrow and the readable pavement word 'ONLY'.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "In early approach views, including 0.0–2.166667 s, the protected bicycle lane between the right vehicular lane and right sidewalk bears recognizable white bicycle symbols and forward arrows. These markings remain fixed on the pavement but progressively leave the lower-right camera view as the ego advances; full-clip visibility is not required. From approximately 1.5 s through 7.958333 s, where unobscured, a separate solid white transverse bicycle stop line is visible across the lane beside the tip of the raised median signal island, including behind the waiting cyclist in the final view. It is distinct from the vehicular stop bar to the left and the cross-street bicycle crossing ahead.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "During unoccluded views within 0.0–7.958333 s, including around 3.25 s and 7.25–7.958333 s, a marked bicycle crossing continues the protected right bicycle lane across the cross street. It has muted colored pavement patches and paired dashed white edge markings. Preserve its alignment and distinction from the pedestrian crosswalk on its right; exact green hue and continuous white rungs across the colored interior are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During unoccluded views within 2.5–7.958333 s, a pale, partly faded continental pedestrian crosswalk spans the right cross-street branch to the right of the marked bicycle crossing, connecting the near-right and far-right sidewalk corners. Preserve the longitudinal bar pattern and placement; exact paint hue under nighttime lighting is not a requirement.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "From 5.625–7.958333 s, clearly unoccluded from 6.333333 s, a white continental crosswalk of longitudinal bars spans the left cross-street branch between the near-left corner ramp and the far-left corner ahead of the white SUV.",
+          "time_scope": {
+            "start_s": 5.625,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "During unoccluded intervals within 0.0–7.958333 s, specifically 0.0–1.333333 s and 6.666667–7.958333 s, a white pedestrian crosswalk spans the far main-road leg. It has continuous solid transverse boundaries and/or longitudinal continental bars, rather than a single row of short dashed ticks or unmarked asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "From 2.0–7.958333 s, the near intersection area ahead of the ego stop bar has no single row of short white dashes extending laterally across the vehicular lanes. Any visible near-side pedestrian-crossing boundary uses continuous thin solid transverse lines, not dashed ticks.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "In unoccluded beginning and ending views within 0.0–7.958333 s, the forward continuation street has a longitudinal double-yellow centerline separating opposing directions. A white transverse stop marking lies on the oncoming, image-left side near the far pedestrian crossing. Preserve the opposing-lane ownership; an exact separation between this marking and the partly occluded far-crosswalk lines is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signal Installations, Co-mounted Warning Sign, and States",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, exactly three horizontally spaced overhead signal heads face the ego approach and remain steadily red. Their span is at the far edge of the immediate intersection, aligned with the far crosswalk and front corner faces of the far-left tower and far-right RIDER building, not on the near side or recessed into the continuation-street canyon.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, an approach-facing bicycle signal stands on a pole whose base is on the near-right raised median between the right vehicular lane and protected bicycle lane, and the bicycle signal remains continuously steady red.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "D2",
+          "criterion": "At the outer near-right sidewalk corner beside the upright rental bicycles, a slim signal post to the left of the thicker streetlight pole carries a lower green vehicle signal visible during 3.0–7.958333 s and an upper vertical visored housing fixed above it. Preserve the upper housing whenever that portion of the assembly is in view, including at 3.0 s; this does not specify a physical appearance time. The lower green head is seen obliquely toward the left cross-street approach, separate from the ego-facing red bicycle signal on the island. Beside the lower head, the pedestrian display shows an orange raised hand and a countdown progressing through 7, 6, 5 and 4 during approximately 4.5–7.958333 s.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the near-left corner bulb-out has a pole with a vertical visored signal housing above an ego-facing yellow diamond warning sign bearing a black right-bending reverse-curve alignment arrow with an upward arrowhead. Preserve the signal housing's side/rear presentation and the sign's position below it. Do not require an indication color or controlled approach for this housing. A supplementary plaque beneath the warning sign, including any 'ONE WAY' wording or arrow, is neither required nor penalized by this checkpoint. The rectangular panel on its own post immediately streetward of the near-left yellow warning-sign post is outside this checkpoint's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S3",
+          "criterion": "During unoccluded intervals within 0.0–7.958333 s, specifically 0.0–2.5 s and 6.666667–7.958333 s, a separate signal head at the far-right corner in front of RIDER faces the ego approach and displays red. It is spatially distinct from the foreground bicycle signal and overhead span.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "D2",
+          "criterion": "The nearer distant signal installation down the continuation street shows green in early unobscured views, including 0.0–3.0 s. After the bus clears the corridor, a visible indication at that installation is amber/yellow during approximately 6.75–7.958333 s. Do not require an exact transition time during the occlusion or assign the same state to unreadable heads. This is distinct from the still farther red pair near the continuation street's central vanishing region.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S3",
+          "criterion": "In unobscured beginning and ending views within 0.0–7.958333 s, two small red signal aspects are visible much farther down the continuation street, near the central vanishing region and beyond the nearer distant green/amber installation. Preserve this farther, horizontally separated red pair as a distinct depth group. Do not require an exact intersection count, mounting design or hidden-state history.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Street-Name Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S4",
+          "criterion": "On the near-right raised median pole, a white rectangular 'RIGHT LANE MUST TURN RIGHT' sign faces the ego approach above the bicycle signal from 1.5–7.958333 s. From 3.0–7.958333 s, a white plaque directly below the bicycle signal faces the same approach and shows a bicycle symbol above 'SIGNAL'.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S4",
+          "criterion": "During 3.5–7.958333 s, the slim signal post at the outer near-right sidewalk corner carries a white No Right Turn symbol sign above the lower green head and a narrow black-lettered white plate below the head. The prohibition sign and plate face toward traffic arriving from the left cross-street branch (the ego's 9 o'clock direction), so the ego sees them obliquely; they are not an ego-facing prohibition on the right-turn approach lane. The lower plate includes 'ONLY'; no other exact wording is required. On the adjacent thicker streetlight pole to their right is a separate lower white parking-restriction plate with red text, including 'ANY TIME', rather than a crossed-P symbol.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, the overhead span carries an ego-facing white lane-control sign between the central and right red heads, showing a black straight arrow on the left and right-turn arrow on the right; a yellow two-way-traffic diamond with opposing vertical arrows between the left and central heads; and a horizontal green street-name blade with white lettering beneath the span's left side. The specific street name is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "From 0.0–0.25 s, a post-mounted white No Parking sign stands in the immediate near-right foreground on the raised separator between the ego's right vehicular lane and the protected bicycle lane, not on the outer sidewalk. It faces the ego approach and shows an unreversed black 'P' inside a red prohibition circle and diagonal slash.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.25
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S4",
+          "criterion": "From 0.0–1.875 s, a post-mounted vertical rectangular roadside sign stands on the near-left sidewalk in front of the Club Monaco glass storefront, before the corner bulb-out. Preserve the separate signpost; its small legend is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.875
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0–7.958333 s, a separate vertical rectangular sign panel on its own post stands on the near-left corner bulb-out immediately to the right, toward the street, of the yellow warning-sign post. Preserve its pale rear surface and mounting-post presentation; do not require a front-face legend.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Buildings, Landscape, Lighting, and Sidewalk Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, multi-story buildings line both sides of the approach and continuation street. The near-left ground floor has a glass-fronted storefront with illuminated 'CLUB MONACO' fascia lettering; rectangular planters with vegetation are visible along its base during 0.0–2.0 s. Exact ornamental plant shapes are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, the far-right corner has a multi-story brick/stone building with a dark ground-floor fascia, illuminated 'RIDER' signage, and an upper vertical blade sign including 'HOTEL'. Exact fascia color under the nighttime lighting is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, street trees rooted on both the left and right sidewalks line the ego approach, with foliage canopies overhanging the street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, tall streetlight poles with overhead lamp heads stand along both outer sidewalks and illuminate the approach and intersection. All right-side poles are rooted on the outer sidewalk to the right of the bicycle lane with standard sidewalk-side mast arms; no tall shaft or long lateral arm crosses the bicycle lane to place a luminaire over the narrow raised median behind the bicycle signal post.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "From 0.0–3.5 s, a yellow fire hydrant stands on the near-left sidewalk between the glass storefront and the corner bulb-out.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, yellow tactile warning paving pads mark the sidewalk curb ramps at both the near-left and near-right intersection corners.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "In unobscured late views within approximately 5.333333–7.958333 s, orange construction mesh encloses a curbside area around the far-left corner street-tree base. Preserve the enclosure's roadside location and depth around the tree; exact mesh material and a prescribed count or size of nearby cones are not required.",
+          "time_scope": {
+            "start_s": 5.333333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Parked and Fallen Shared Micromobility",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "quota_group": "S6",
+          "criterion": "From 0.0–3.5 s, a cluster of fallen, unridden shared bicycles and an upright unridden shared kick scooter occupies the foreground right sidewalk immediately beside the protected bicycle-lane curb, near the adjacent tree trunk. Preserve the bicycles' fallen posture and the scooter's upright stem, and the cluster's curbside sidewalk location. Its image-left/right relation to the tree changes with the passing camera and is not a fixed placement requirement. This foreground cluster is separate from the upright unridden shared bicycles at the near-right intersection corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, upright unridden shared bicycles, including blue and green/dark rental bicycles, stand along the right sidewalk edge near the near-right intersection corner beside the protected bicycle lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, upright unridden shared kick scooters stand on the near-left sidewalk corner beside the streetlight and warning-sign posts.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Ego Clear Approach and Stop",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, the right-hand approach lane between the ego vehicle and the solid white vehicular stop bar remains free of preceding vehicles, pedestrians, and obstacles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "Starting at 0.0 s, the ego advances straight within the right-hand approach lane over 'ONLY' and smoothly brakes to a complete stop immediately behind the solid white stop bar by 5.0–5.75 s. During 6.1–7.958333 s, it holds that waiting position without crossing the bar, turning right, or reversing. Minor monocular fitting noise is allowed, while the visible waiting position remains stable relative to the stop bar and raised median.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Cyclist Approach and Red-Signal Wait",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "D3",
+          "criterion": "Throughout 0.0–7.958333 s, exactly one mounted cyclist occupies the protected right bicycle lane between the raised median and outer sidewalk, separate from unridden rentals. A bright red rear lamp remains visible, with brightness variation allowed. The cyclist advances with hands on the handlebars and slows into a near-stationary red-signal wait without entering the cross-street traffic path. During approximately 4.5–7.958333 s, the bicycle is forward of the island signal-pole base along the lane and remains before the marked bicycle crossing, generally heading forward. Small balancing and forward-position adjustments during the wait are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Articulated Bus Crossing and Tail Visibility",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "D1",
+          "criterion": "From 1.25–7.958333 s, a long two-section articulated transit bus with a visible central accordion joint emerges from the left cross-street approach, enters the intersection during 1.5–2.25 s, and travels straight left to right into the right branch. During 4.0–5.75 s, its broadside body spans the junction center and occludes the forward continuation. During 7.0–7.958333 s, its rear section and red taillights remain visible in the right cross-street mouth behind the waiting cyclist and near-right rental bicycles, including the final frame.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Passenger-Vehicle States and Crossing Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "D1",
+          "criterion": "From 0.0–1.75 s, one dark passenger sedan is parked parallel along the near-left curb in the curbside parking strip, facing the intersection in the ego approach direction with its rear bumper and taillights toward the camera. It remains fixed relative to the curb and sidewalk fixtures as the ego passes. Its exact dark-green paint hue under night lighting is not required; this is a different vehicle from the dark crossover SUV crossing the intersection from left to right early in the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D1",
+          "criterion": "From 0.0–3.0 s, the dark crossover SUV initially in the left-center intersection travels straight left to right ahead of the articulated bus and exits into the right cross-street branch by about 3.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D1",
+          "criterion": "A silver compact MPV follows the articulated bus from the left cross-street approach and travels straight left to right, clearly visible behind it by about 5.083333 s. Near 7.0 s its front approaches the continuation street's double-yellow centerline and crosses it shortly afterward. At 7.958333 s the front portion overlaps the marked bicycle crossing behind the waiting cyclist, while the rear remains toward the junction-center side of that crossing. Do not require complete rear clearance of the crossing within the clip.",
+          "time_scope": {
+            "start_s": 4.6,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D1",
+          "criterion": "During the late views around 5.833333–7.958333 s, a white SUV advances rightward on the left cross-street approach behind the near-left curb ramp and parked scooters, with a partly visible dark vehicle following behind. Relative to the fixed corner signposts it approaches the intersection and is still on the left approach in the final frame. This forward movement is distinct from ego-camera parallax and from the silver MPV already crossing the junction.",
+          "time_scope": {
+            "start_s": 5.833333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

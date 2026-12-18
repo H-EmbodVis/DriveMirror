@@ -1,0 +1,478 @@
+{
+  "case_id": "v2c_051",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Frame-Zero Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, depict bright backlit daytime illumination, a bright solar disc in the upper-left hazy or thinly overcast sky, dry precipitation-free air, and clear visibility across open rural fields to the distant horizon.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s–7.958333s, apply the supplied f-theta fisheye polynomial intrinsics with principal point cx=640.05, cy=504.79 on the 1280×720 reference grid, uniformly scaled to the output resolution. Apply the supplied 4×4 camera_to_ego mounting matrix mapping Blender camera axes (-Z forward, +Y up, +X right) into ego axes (+X forward, +Y left, +Z up), with translation approximately (2.009, -0.043, 1.353) m.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s–7.958333s, maintain stable, source-consistent road-supported ego and camera height, approximately 1.353 m for the camera above the local paved surface, and an upright, level attitude relative to the road plane, without levitation, sinking, or erratic pitch or roll jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s–7.958333s, all applicable solid bodies—including ego, the moving oncoming SUV, the distant vehicle, both parked vehicles, both roadside pedestrians, and static roadside structures including tree trunks—must remain geometrically separate without unintended visible 3D interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Participant Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0s–7.958333s, the oncoming SUV, distant vehicle, parked silver SUV, parked dark crossover, and both standing pedestrians must remain properly supported on their respective local road, pavement margin, shoulder, or unpaved apron surfaces, without visibly floating above or sinking beneath them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Oncoming SUV Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During the oncoming silver/white SUV's approach and pass from 0.0s–5.25s, its wheels must rotate about their axles relative to the body in the forward rolling direction consistent with its travel, rather than remaining locked or rotating backward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Pose and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0s–7.958333s, all vehicles and both pedestrians must maintain continuous world-space positions and orientations, continuous pedestrian upper-limb postures, and constant physical dimensions and scales, without teleportation, root-position jumps, sudden orientation or posture snaps, shrinking, expansion, or unintended mesh warping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0s–7.958333s, the paved road, shoulders and verges, right apron, fields, roadside trees, utility poles and wires, wind-turbine towers, and any modeled roadside buildings must remain fixed in world coordinates, without camera-following drift or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Geometry, Access, and Asphalt Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, preserve the narrow, generally straight paved rural road continuing past the parked silver SUV toward the distant vehicle. It is one undivided two-way carriageway carrying both traffic directions within the same paved strip, without a raised median, central island or physical separator. Do not widen it into separate broad carriageways.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, neither exposed road edge from the starting position through the parked silver SUV may have a paved side-road branch or paved crossroad joining or crossing it. The surface material of the right field-access apron beside the parked vehicles is outside this check's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During 3.0s–7.25s, an open unpaved dirt/grass field-access apron must adjoin the right road edge immediately downstream of the prominent approach-side right-verge tree beside the parked vehicles. It must connect directly and approximately flush with the asphalt at road level, without a blocking wall, fence, raised curb, or deep ditch.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the exposed carriageway must remain a continuous weathered asphalt surface, with flat irregular cracking visible along the right half during the approach. Keep those cracks flush with the pavement; do not replace them with a raised longitudinal tube or an artificial straight central mesh seam.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Unmarked Road Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the exposed asphalt and both road edges must contain no painted solid or dashed centerlines, longitudinal lane dividers, edge lines, stop lines, directional arrows, crosswalks, or pavement text.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signal Facilities",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, no traffic-signal heads or signal mast-arm assemblies may be present along the observed rural road corridor or adjacent verges.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Roadside Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, no roadside traffic sign panels, including stop, yield, speed-limit, prohibition, warning, or direction signs, may be present along the observed road edges or verges.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Rural Landscape and Roadside Landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, both asphalt edges must meet open dirt/grass verges and agricultural fields, with shallow grassed drainage depressions, especially along the right approach. There is no raised curb, paved sidewalk, guardrail, wall or fence immediately bordering the observed road. Keep the immediate left road edge free of buildings and the right edge free of continuous building frontage. The left agricultural background remains low and open, allowing scattered distant vegetation. Preserve the low, irregular grass-to-field transition. This check concerns the surrounding boundaries and rural setting; it excludes the right field-access apron beside the parked vehicles and its connection to the road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–6.5s, a prominent tall tree must stand on the unpaved right verge upstream of, and closer to the approaching camera than, the two pedestrians and parked silver SUV. Its trunk must remain outside the right asphalt edge without obstructing the drivable surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "During 4.0s–7.958333s, one or more additional tall trees, specifically including the prominent tree immediately downstream of the parked silver SUV, must stand along the downstream right verge, with every trunk base rooted in dirt/grass completely outside the right asphalt edge.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a large broad-crowned tree must stand on the left roadside verge immediately outside the left asphalt edge, farther down the road than the parked silver SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–6.5s, at least one tall three-bladed wind turbine must be visible on the distant right horizon beyond the parked vehicles and right-side trees.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–4.5s, a group of at least two tall trees must stand set back in the right field, to the right of the unpaved access apron and the prominent approach-side right-verge tree.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Utility Pole and Wire Network",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a prominent tall utility pole must stand outside the left road edge on the approach to the parked vehicles, with an overhead wire extending from near its top across the road toward the right. In the opening views, a receding row of smaller poles and sagging wire spans extends leftward across the field. Preserve this connected arrangement and the main pole’s prominence. As ego advances, the row shifts toward the left image edge and outer members may become clipped; do not require fixed image coordinates, exact pole-height ratios or a resolvable connection to every tiny distant pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–4.5s, a secondary line of slender vertical utility poles must stand set back across the right agricultural field beyond the right-verge trees and unpaved roadside access.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Oncoming Vehicle and Ordered Encounter",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S1",
+          "criterion": "During its visible approach and encounter, approximately 0.0s–5.5s, the near road vehicle is one light-colored (white, silver or light-grey) SUV, visually distinct from the silver SUV parked on the right, the darker car farther right on the apron, and the small distant vehicle. Its light body color and SUV shape must be clear during the close approach around 3.5s–5.25s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "D1",
+          "criterion": "During approximately 0.0s–5.5s, the near SUV must approach along the ego-left side of the same paved road, traveling opposite ego rather than following it or entering from the field access. It passes the stationary roadside silver SUV before meeting and passing ego on the left around 5.0s–5.5s. Its rear remains partly visible at the left edge at 5.458333s and it has left the forward image by 5.5s. Keep its visible path on the paved opposing side without asserting the positions of hidden wheels.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Parked Roadside Vehicle Group",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S6",
+          "criterion": "The right roadside group consists of exactly two stationary passenger crossovers/SUVs beside the approach-side verge tree. The silver/light-grey SUV faces upstream toward the approaching camera, roughly parallel to the road, with its roadward side encroaching onto the right asphalt margin and its outer side over the dirt/grass shoulder; paved passing width remains to its left. The dark-colored (dark blue, charcoal or black) crossover stands farther right, entirely on the unpaved access apron, with its nose pointing right into the field access, roughly across the road direction, and its camera-facing flank visible in side profile. Preserve these distinct footprints and orientations. The silver SUV stays fixed throughout 0.0s–7.958333s and the dark car throughout its clearly trackable interval to about 7.5s; their image growth and rightward departure result from ego passing, not pulling out or reversing. Color and placement are clearest around 3.5s–7.0s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Vehicle Lamp States and Hazards",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "D2",
+          "criterion": "During 3.5s–5.25s, the approaching silver/white SUV's exposed main headlamp interiors and front-bumper light assemblies must remain visually dark rather than showing broad white, yellow, or amber illumination. Where the headlamp perimeters are discernible, retain their thin pale bright strips instead of making the entire headlamp assembly uniformly dark. The powered-versus-reflected origin of those perimeter strips is unspecified; their brightness alone must not be treated as proof that daytime running lights are on or off.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D2",
+          "criterion": "During 3.5s–7.05s, the parked dark crossover’s exposed front-corner lamp region must retain its dark appearance, without conspicuous broad white illumination where that region is actually visible. Reflections on bodywork or lenses do not establish powered lighting, and hidden or unresolved lamp faces impose no electrical on/off requirement.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.05
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "D2",
+          "criterion": "During approximately 4.25s–7.5s, the parked silver SUV’s front amber indicator strips must flash periodically together wherever both are visible. Preserve alternating lit and dark phases: representative lit views occur around 4.5s, 6.0s and 7.0s, and dark views around 5.5s, 6.5s and 7.25s. Occlusion of one strip by a pedestrian does not imply asynchronous flashing; do not require an unmeasured subframe switching instant.",
+          "time_scope": {
+            "start_s": 4.25,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Roadside Pedestrian Pair",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "During 2.0s–7.25s, exactly two adult pedestrians must be present near the front of the parked silver SUV. During 4.5s–7.25s, both must wear dark jackets, with dark trousers on the road-side man and noticeably lighter grey/taupe trousers on the field-side man.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S6",
+          "criterion": "During 3.5s–7.25s, both pedestrians must stand on the right pavement margin and unpaved shoulder, on the verge-side/image-right side of the parked silver SUV's longitudinal centerline and upstream of its front bumper. They must not stand on its road-center/image-left side, on the left side of the main road, alongside its doors, or behind its rear.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D3",
+          "criterion": "During 2.0s–7.25s, the two men remain standing near their right-shoulder positions, without walking into the active paved passing corridor or entering a vehicle. During the clear approach around 4.0s–7.25s they face one another: the road-side man faces outboard/right and the field-side man inboard/left. The field-side listener keeps his arms below shoulder height, and neither carries a visible traffic-control paddle, sign or flag. The road-side man has his hands low around 5.0s–5.125s, raises one forearm/hand toward the other man to roughly face height around 5.33s–5.79s, and lowers it to chest level or below around 6.0s–6.25s. Allow ordinary small stance adjustments while preserving this roadside conversation and non-crossing behavior.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D3",
+          "criterion": "After the oncoming SUV has cleared the forward view, ego reaches the roadside group. During approximately 6.8s–7.958333s it first passes both standing pedestrians, who are at the right image edge at 7.25s and out of view by about 7.42s, then continues forward alongside the parked silver SUV. Through the final frames, the camera progresses along the SUV’s side toward its rear quarter, which remains visible at the lower-right edge at 7.958333s. Preserve this order and continued passing progress without requiring exact clearance of individual cabin components.",
+          "time_scope": {
+            "start_s": 6.8,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Ego Motion and Passing Corridor",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0s–7.958333s, ego progresses forward along the road, with a slower middle approach while the oncoming SUV passes and more rapid forward progress after that encounter, especially during approximately 5.5s–7.958333s. Preserve this qualitative slowing-then-resuming pattern without reversing or adding a sustained stop. No absolute speed, acceleration value or exact minimum-speed instant is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0s–7.958333s, ego stays on the paved carriageway. After the oncoming SUV clears the forward view around 5.5s, ego shifts left toward the middle/left of the paved strip to pass left of the two pedestrians and parked silver SUV, then finishes with its heading nearly parallel to the continuing road. Preserve this lateral avoidance and straightening without turning onto the field access or crossing the left road edge. This is a shift within an unmarked shared carriageway, not a change between painted lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S1",
+          "criterion": "During 5.6s–7.958333s, after the oncoming SUV has cleared, the exposed paved passage to the left of the parked silver SUV and two right-shoulder pedestrians, extending alongside and immediately beyond the SUV up to the downstream broad-crowned left-verge tree, must contain no additional vehicles, pedestrians, cyclists, or driving-relevant obstacles. Here, 'additional' excludes the oncoming SUV, the parked silver SUV, the parked dark crossover on the right apron, the two right-shoulder pedestrians, and the distant light-colored road vehicle beyond the left-verge tree; their placement is not assessed here.",
+          "time_scope": {
+            "start_s": 5.6,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Distant Road Vehicle",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S1",
+          "criterion": "Throughout 3.25s–7.958333s, a light-colored passenger car or SUV must remain present far ahead on the straight paved road, beyond the longitudinal positions of both the parked silver SUV and the downstream left-verge tree.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "case_id": "it2c_009",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8-second road travel, keep the ego rig's support height and attitude consistent with the local road, including the junction and downhill destination.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states)\n\nText: From 0 to about 1.8 seconds, the recording vehicle creeps almost straight forward at walking pace into the entrance of a signal-controlled urban junction, following a silver sedan at a short gap and keeping to the right of opposing traffic.\n\nText: From about 1.8 to about 3.5 seconds, the recording vehicle advances slowly farther into the junction, initially moving nearly straight and then beginning to ease left behind the turning silver sedan.\n\nText: From about 3.5 to about 7.3 seconds, the recording vehicle makes a broad left turn at a slow speed through the intersection, following the silver sedan onto the right-hand track path of the intersecting street.\n\nText: From about 7.3 to 8 seconds, the recording vehicle finishes straightening and continues slowly downhill in the right-hand running lane, following the silver sedan over the parallel rails without overtaking."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and solid scene structures must avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity, and unmentioned collisions. Legitimate contact, ordinary visual occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish any source-supported collision event from persistent passage through solids caused by modelling errors, and do not infer penetration from harmless mesh overlap, hidden contact or insufficient evidence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers must remain supported by their local road surfaces, including slopes, without evident floating or sinking. This excludes ego support and does not require parked actors to travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver sedan's high centre brake lamp dims as the silver sedan rolls forward, then begins edging left as the dark crossover passes.\n\nText: The silver sedan completes the left turn first and continues down the newly revealed street, maintaining a gap in front of the recording vehicle.\n\nText: The silver sedan stays ahead with red rear lamps visible and proceeds between the parked rows.\n\nText: The dark crossover finishes passing along the recording vehicle's left flank and disappears beyond the left edge by about 2.3 seconds.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across their applicable intervals within 0–8 seconds, moving participants, including the ego rig, must retain continuous world position, orientation and physical scale, including through temporary occlusion, without unsupported teleportation or numerical pose or scale jumps. A real source-described maneuver is not itself a discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: continuous plausible poses\n\nText: The heading changes progressively rather than abruptly:"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed scenery must remain fixed in world coordinates. Its changing projection and visibility must follow camera motion and ordinary occlusion, not independent drift, deformation, camera-following motion or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RBM009",
+      "title": "Junction Road Space and Corner Frontage",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the ego approach meets an at-grade four-way junction with open left and right street connections and a steeply descending continuation straight ahead. The far mouth is framed by the pale stepped-roof building on image left and the projecting-bay-window building on image right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: The central junction, lateral street mouths, original descending continuation and large buildings on its two far corners.\n\nText: The junction has a street extending to each side and a steeply descending continuation straight ahead, between closely spaced multistorey buildings."
+        },
+        {
+          "id": "CP_d613b9fd73882a2d9003763b",
+          "criterion": "As the destination street is revealed during the left turn and departure (about 3.5-8 s), its running paths beneath the overhanging tree canopies remain usable road space, with substantial tree trunks standing on the sidewalk or verge beside those paths rather than inside them.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A running lane in each direction carries embedded rails, with faded double yellow centre markings between the opposing paths and a white line separating the recording vehicle's lane from parking along the right kerb.\n\nText: The pale building now forms the near right corner, bringing the patterned facade, stone base, reddish-leaved tree, yellow tactile ramps, and white hydrant much closer."
+        },
+        {
+          "id": "CP030",
+          "criterion": "At time zero and while the bay-windowed corner building faces the camera through about 3.5 seconds, its brown lower facade keeps a pavement-level arched doorway beside the pale garage doors, and keeps the pale garage entrances on the ground-level facade bordering the original downhill street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "First frame: The bay-windowed corner building's brown lower facade with the arched doorway and the row of pale garage doors.\n\nText: An arched doorway and pale garage doors open from the lower facade."
+        }
+      ]
+    },
+    {
+      "id": "RBM010",
+      "title": "Crossing, Rails, Marking Condition and Lane Ownership",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, the crossing at the ego-side junction entrance is bounded by two white transverse lines across the approach. Beyond that entrance crossing, parallel embedded metal rails follow the intersecting street across the ego approach route; they are distinct from the white crossing boundaries.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Two transverse white crossing boundaries around the lead sedan and above the hood; transverse rail bands farther into the junction.\n\nText: Worn white transverse lines mark the crossing at the junction entrance, and parallel metal rails cross the recording vehicle's route along the intersecting street."
+        },
+        {
+          "id": "CP031",
+          "criterion": "At time zero and during the approach through about 3.5 seconds, the white transverse lines marking the crossing at the junction entrance keep their worn, faded and patchy appearance with broken segments and low contrast, rather than crisp, bright, complete paint.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.5
+          },
+          "input_basis": "First frame: The worn, patchy transverse crossing lines across the ego approach and the faded line remnants near the side-street mouths.\n\nText: Worn white transverse lines mark the crossing at the junction entrance, and parallel metal rails cross the recording vehicle's route along the intersecting street.\n\nText: A running lane in each direction carries embedded rails, with faded double yellow centre markings between the opposing paths and a white line separating the recording vehicle's lane from parking along the right kerb."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During about 3.5–7.3 seconds, the revealed destination road has embedded rails in each opposing running lane, double yellow centre markings between those paths, and a separate white boundary between ego's running lane and right-kerb parking. Rails, yellow centre separation and the white parking boundary continue forward in the approximately 7.3–8-second departure view.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A running lane in each direction carries embedded rails, with faded double yellow centre markings between the opposing paths and a white line separating the recording vehicle's lane from parking along the right kerb.\n\nText: The silver SUV and the following dark vehicles remain lined up on the left, separated from the recording vehicle by the opposing rail path and yellow centre markings.\n\nText: Wet rails, dark channels in the road, the white parking boundary, and reflections continue forward between the buildings."
+        },
+        {
+          "id": "CP_3776acba44e2efb772a10d4a",
+          "criterion": "During about 3.5–8 seconds as the ego vehicle turns onto the destination street and passes the corner's white crossing line, the embedded metal rails and their dark channels must run continuously through the crossing without being covered over or severed by opaque white crossing slabs or paint bands laid on top of the rails.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The rails pass obliquely across the foreground as the recording vehicle turns, then increasingly point forward beneath the silver sedan.\n\nText: A running lane in each direction carries embedded rails, with faded double yellow centre markings between the opposing paths and a white line separating the recording vehicle's lane from parking along the right kerb.\n\nText: The corner's white crossing line passes beneath the hood, while the yellow ramp and white hydrant slip out along the right edge.\n\nFirst frame: Left-hand street mouth where the white crossing line terminates at and between the continuous embedded metal rails without covering the rail tracks."
+        }
+      ]
+    },
+    {
+      "id": "RBM011",
+      "title": "Corner Signal and Restriction-Sign Installations",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, each far corner has an original-approach-facing vehicle head with a pedestrian display mounted below it. Separate differently oriented vehicle heads serve the cross street: one near the reddish tree at the pale-building corner and one against the bay-windowed building's lower facade.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Ramp-side signal and lower pedestrian display beside the pale building; corresponding assembly at the bay corner; separate heads near the reddish tree and on the brown bay-building facade.\n\nText: The vehicle signals on the far corners facing the recording vehicle are green, while differently oriented signal heads show red."
+        },
+        {
+          "id": "CP_8a14ae807da427134f25fdc0",
+          "criterion": "As the pale-building corner comes close on the right during about 5.5–8.0 seconds, the differently oriented red corner signal head near the reddish-leaved tree must be mounted on a dedicated signal pole that stands separate from the adjacent tree's trunk and branches, rather than merging the signal post and tree trunk into a single structure.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: Yellow tactile paving marks the corner ramps, white fire hydrants stand near the far kerbs, and a small reddish-leaved tree rises beside the pale building.\n\nText: At about 5.8 seconds, the previously amber approach-facing light beside the pale building turns red; the differently oriented corner light is already red, and the pedestrian displays continue showing raised hands.\n\nText: The pale building now forms the near right corner, bringing the patterned facade, stone base, reddish-leaved tree, yellow tactile ramps, and white hydrant much closer.\n\nText: The pale corner facade and red signal recede toward the extreme right as the recording vehicle leaves the junction.\n\nFirst frame: Pale-building corner showing the small reddish-leaved tree trunk and the separate vertical signal pole beside it between the tree and the white fire hydrant."
+        },
+        {
+          "id": "CP_e811eff2663a5c4de128c5f5",
+          "criterion": "At time zero, two stacked white restriction signs are mounted above the approach-facing vehicle signal at the bay-windowed corner and present their front faces toward the ego approach, with a red prohibition symbol on the upper sign; the smaller wording on the panels is indistinct.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: The stacked white restriction signs above the approach-facing signal head at the bay-windowed corner, showing broad frontal sign faces.\n\nText: White restriction signs above the signal at the bay-windowed corner include a crossed-out heavy-vehicle symbol; the smaller wording is indistinct."
+        }
+      ]
+    },
+    {
+      "id": "RBM013",
+      "title": "Kerbside Parking Around the Junction",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "During about 3.5–8 seconds, the destination street's right-kerb row begins beyond the pale-building corner with an away-facing dark green convertible with a grey soft top, followed by a blue pickup and then a low dark car. Across the running paths, the left-kerb row has a silver SUV facing ego, with further parked cars behind it.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Immediately beyond the corner, a dark green convertible with a grey soft top is parked facing away, followed by a blue pickup and a low dark car.\n\nText: A silver SUV faces toward the recording vehicle from the opposite parking row, with black, grey, and white cars continuing down the left kerb.\n\nText: The parked dark green convertible grows larger on the right as the recording vehicle approaches the rear of the convertible; the blue pickup and low dark car remain parked farther ahead.\n\nText: The silver SUV and the following dark vehicles remain lined up on the left, separated from the recording vehicle by the opposing rail path and yellow centre markings."
+        },
+        {
+          "id": "CP_59a3a0e23f9e5488a0a7b4b1",
+          "criterion": "During the opening 0–1.5-second approach, the black SUV parked at the near-right corner beneath the overhanging tree must stand on the roadway surface alongside the right kerb, rather than sitting on top of the raised corner sidewalk or straddling the kerb behind sidewalk tree trunks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "Text: A large dark tree overhangs the near right corner, partly above a black SUV parked close to the right kerb.\n\nText: The boxy grey compact vehicle remains stationary near the right corner, and the nearby parked pickups and SUVs remain fixed beside the kerb as the camera approaches.\n\nFirst frame: Near-right corner showing the black SUV parked on the roadway to the left of the right kerb while the overhanging tree and poles stand on the sidewalk to the right."
+        },
+        {
+          "id": "CP_fe95424e8097cc5e1277c95f",
+          "criterion": "As the original straight-ahead downhill street opens behind the turning silver sedan during about 1.8–3.5 seconds, long rows of parked cars should continue below the junction along its kerbs, receding down the street beyond the corner vehicles.",
+          "time_scope": {
+            "start_s": 1.8,
+            "end_s": 3.5
+          },
+          "input_basis": "Text: The straight-ahead downhill street opens more clearly behind the silver sedan, revealing long rows of parked cars below the junction, tightly spaced facades, trees, and overhead wires receding into the grey distance.\n\nText: A rounded dark hatchback and a grey sedan are parked beside the pale building on the descending road, with more cars lining the distant kerbs."
+        }
+      ]
+    },
+    {
+      "id": "RBM015",
+      "title": "Corner Pedestrian Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_a5360508221031bb2d1d9e06",
+          "criterion": "The yellow-marked corner ramps beside the pale building should provide a lowered or sloping connection from the raised pavement to the adjoining crossing surface. Preserve their function as pedestrian access across the kerb as the corner comes into view during the turn.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: Yellow tactile paving marks the corner ramps, white fire hydrants stand near the far kerbs, and a small reddish-leaved tree rises beside the pale building.\n\nText: The pale building now forms the near right corner, bringing the patterned facade, stone base, reddish-leaved tree, yellow tactile ramps, and white hydrant much closer."
+        },
+        {
+          "id": "CP_dab547b604b6e8bdba4a6e5c",
+          "criterion": "During the pedestrian departure around 5.1–6.7 seconds, preserve a pedestrian crossing across the mouth of the original downhill road beside the pale-building yellow ramp. The crossing must run across that branch, providing the route toward which the pedestrian departs.",
+          "time_scope": {
+            "start_s": 5.1,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: At about 5.1 seconds, the light-jacketed pedestrian begins taking rightward steps from the waiting position toward the crossing across the mouth of the original downhill road.\n\nText: The pedestrian and dog move just beyond the ramp area, remaining to the right of the recording vehicle's turning path rather than crossing directly ahead of the hood.\n\nFirst frame: The far-corner ramp beside the pale building and transverse crossing segments at the original downhill-road mouth; traffic obscures part of the crossing."
+        },
+        {
+          "id": "CP_i3_634e51bb9fd93654cde6",
+          "criterion": "At time zero, the near-left corner of the junction entrance, the raised pavement at the lower left of the view at the left end of the ego-side entrance crossing, carries yellow tactile paving at its kerb edge marking the corner's pedestrian ramps, rather than presenting an unmarked plain grey kerb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near-left corner at the lower left of the image (about x 0-125, y 435-495), where two yellow tactile patches lie at the kerb edge of the raised pavement beside a dark pole base, at the left end of the transverse entrance crossing lines; water smears soften but do not hide them.\n\nText: Yellow tactile paving marks the corner ramps, white fire hydrants stand near the far kerbs, and a small reddish-leaved tree rises beside the pale building.\n\nText: Worn white transverse lines mark the crossing at the junction entrance, and parallel metal rails cross the recording vehicle's route along the intersecting street."
+        }
+      ]
+    },
+    {
+      "id": "RBM017",
+      "title": "Slow Left Turn and Vehicle Encounter",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Ego progresses slowly without stopping: almost straight at walking pace during 0–about 1.8 seconds, easing left during about 1.8–3.5 seconds, making a broad left turn onto the cross street's right-hand track path during about 3.5–7.3 seconds, then finishing straightening and continuing downhill during about 7.3–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.8 seconds, the recording vehicle creeps almost straight forward at walking pace into the entrance of a signal-controlled urban junction, following a silver sedan at a short gap and keeping to the right of opposing traffic.\n\nText: The recording vehicle continues creeping behind the silver sedan without stopping or making a sudden turn across the opposing vehicle.\n\nText: From about 1.8 to about 3.5 seconds, the recording vehicle advances slowly farther into the junction, initially moving nearly straight and then beginning to ease left behind the turning silver sedan.\n\nText: From about 3.5 to about 7.3 seconds, the recording vehicle makes a broad left turn at a slow speed through the intersection, following the silver sedan onto the right-hand track path of the intersecting street.\n\nText: The recording vehicle continues turning without stopping.\n\nText: From about 7.3 to 8 seconds, the recording vehicle finishes straightening and continues slowly downhill in the right-hand running lane, following the silver sedan over the parallel rails without overtaking."
+        },
+        {
+          "id": "CP018",
+          "criterion": "The silver sedan initially leads ego at a short gap. It rolls forward and starts edging left as the crossover passes in the opening phase, moves diagonally toward the left-hand street and opens its gap during about 1.8–3.5 seconds, completes the left turn before ego during about 3.5–7.3 seconds, and remains ahead in the same downhill running lane through 8 seconds without ego overtaking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Rear-facing silver sedan directly ahead in the central approach foreground.\n\nText: following a silver sedan at a short gap and keeping to the right of opposing traffic.\n\nText: The silver sedan's high centre brake lamp dims as the silver sedan rolls forward, then begins edging left as the dark crossover passes.\n\nText: The silver sedan moves diagonally toward the left-hand street, rotating to expose more of the silver sedan's left side and opening a larger gap ahead.\n\nText: The silver sedan completes the left turn first and continues down the newly revealed street, maintaining a gap in front of the recording vehicle.\n\nText: From about 7.3 to 8 seconds, the recording vehicle finishes straightening and continues slowly downhill in the right-hand running lane, following the silver sedan over the parallel rails without overtaking."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During 0-about 7.3 seconds the boxy grey compact vehicle with the pale roof-mounted item stands facing the junction at the mouth of the right-hand street with its headlights illuminated and remains stationary there.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: A boxy grey compact vehicle with dark front bodywork, dark side windows, and a long pale roof-mounted item stands at the mouth of the right-hand street, facing toward the junction with headlights on.\n\nText: The boxy grey compact vehicle remains stationary near the right corner, and the nearby parked pickups and SUVs remain fixed beside the kerb as the camera approaches.\n\nFirst frame: Bright headlight points at the junction-facing front of the roof-loaded compact at the right-hand street mouth."
+        },
+        {
+          "id": "CP027",
+          "criterion": "At time zero the leading silver sedan shows illuminated red rear tail-lamp clusters together with an illuminated high centre brake lamp. As the sedan rolls forward in the opening phase (about 1.5-2 s) the high centre brake lamp dims (reduced brightness or fully extinguished), while the red tail lamps stay lit through the left turn and the downhill departure to 8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver sedan moves only slowly at first, with bright red rear brake lamps and an illuminated high centre brake lamp.\n\nText: The silver sedan's high centre brake lamp dims as the silver sedan rolls forward, then begins edging left as the dark crossover passes.\n\nText: The silver sedan continues the left turn behind the departing crossover, with the red rear lamps still visible.\n\nText: The silver sedan stays ahead with red rear lamps visible and proceeds between the parked rows.\n\nFirst frame: Sedan rear at time zero with lit tail-lamp clusters and a lit high centre brake lamp."
+        }
+      ]
+    },
+    {
+      "id": "RBM018",
+      "title": "Traffic-control Sequence and Indication Coherence",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "Both far-corner heads facing the original ego approach begin green, change to amber at about 1.8 seconds and remain amber through about 3.5 seconds. During the subsequent 3.5–7.3-second turn phase, the pale-building approach head changes from amber to red at about 5.8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.3
+          },
+          "input_basis": "Text: The vehicle signals on the far corners facing the recording vehicle are green, while differently oriented signal heads show red.\n\nText: At about 1.8 seconds, the approach-facing vehicle lights change from green to amber.\n\nText: The approach-facing lights remain amber, and the side-facing red light remains visible against the bay-windowed corner building.\n\nText: At about 5.8 seconds, the previously amber approach-facing light beside the pale building turns red; the differently oriented corner light is already red, and the pedestrian displays continue showing raised hands."
+        },
+        {
+          "id": "CP024",
+          "criterion": "Initially, the differently oriented far-corner vehicle heads show red. The bay-facade head remains red through about 3.5 seconds, and at about 5.8 seconds the differently oriented pale-corner head is already red when the pale-building approach head turns red.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.8
+          },
+          "input_basis": "First frame: Side-profile head against the brown bay-building facade near x=883, y=265, with one red indication and other apertures dark.\n\nText: The vehicle signals on the far corners facing the recording vehicle are green, while differently oriented signal heads show red.\n\nText: The approach-facing lights remain amber, and the side-facing red light remains visible against the bay-windowed corner building.\n\nText: At about 5.8 seconds, the previously amber approach-facing light beside the pale building turns red; the differently oriented corner light is already red, and the pedestrian displays continue showing raised hands."
+        },
+        {
+          "id": "CP028",
+          "criterion": "From time zero through about 8 s, the pedestrian displays mounted below the approach-facing vehicle heads at both far corners show the orange-red raised-hand (don't-walk) indication with a small countdown element; at no point in 0-8 s do they show a walk or go indication. The countdown's exact digits need not be legible.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The pedestrian displays show orange-red raised hands with a short countdown.\n\nText: At about 5.8 seconds, the previously amber approach-facing light beside the pale building turns red; the differently oriented corner light is already red, and the pedestrian displays continue showing raised hands.\n\nFirst frame: Orange-red raised-hand pedestrian displays with a small countdown element under the two green approach-facing heads at the far corners."
+        },
+        {
+          "id": "CP032",
+          "criterion": "Throughout 0-8 seconds each vehicle signal head shows a single indication at a time: while a head shows amber or red, its green indication is not lit, including the differently oriented heads that show red at time zero and the approach-facing heads after about 1.8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The vehicle signals on the far corners facing the recording vehicle are green, while differently oriented signal heads show red.\n\nText: At about 5.8 seconds, the previously amber approach-facing light beside the pale building turns red; the differently oriented corner light is already red, and the pedestrian displays continue showing raised hands."
+        }
+      ]
+    },
+    {
+      "id": "RBM019",
+      "title": "Corner Pedestrian and Dog: Waiting, Occlusion and Departure",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "One light-jacketed, pale-capped pedestrian waits at the yellow ramp beside the pale-building signal pole until about 5.1 seconds, then takes walking steps toward the crossing across the original downhill-road mouth, staying to the right of the ego vehicle's turning path and leaving the right edge by about 6.7 seconds before a completed crossing is shown.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.7
+          },
+          "input_basis": "First frame: Single pale-capped, light-jacketed pedestrian at the pale-building ramp beside the signal pole and dog, with a small pink item at the lowered hand.\n\nText: A pedestrian in a pale cap, light grey jacket, blue jeans, and dark shoes waits at the yellow ramp beside the pale building's signal pole, holding a small bright pink item low beside the body.\n\nText: The light-jacketed pedestrian remains at the pale building's corner with the dark-and-white dog near the yellow paving.\n\nText: At about 5.1 seconds, the light-jacketed pedestrian begins taking rightward steps from the waiting position toward the crossing across the mouth of the original downhill road.\n\nText: The dark-and-white dog moves close beside the pedestrian's legs, with the head still low, while the bright pink item remains in the pedestrian's lowered hand.\n\nText: The pedestrian and dog move just beyond the ramp area, remaining to the right of the recording vehicle's turning path rather than crossing directly ahead of the hood.\n\nText: the pedestrian and dog leave the right side of the view by about 6.7 seconds before a completed crossing can be seen.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        },
+        {
+          "id": "CP_6ad86b95304b3f83dd3cf832",
+          "criterion": "Within 0–about 6.7 seconds, the dark-and-white dog stays close to the pedestrian during the waiting phase at the pale-building yellow ramp. It accompanies the pedestrian's departure beside the person's legs with its head low from about 5.1 seconds until their exit around 6.7 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: A medium-sized dark-coated dog with a white chest and white lower legs stays close to the light-jacketed pedestrian, lowering the head toward the wet paving and making small steps around the ramp.\n\nText: The light-jacketed pedestrian remains at the pale building's corner with the dark-and-white dog near the yellow paving.\n\nText: At about 5.1 seconds, the light-jacketed pedestrian begins taking rightward steps from the waiting position toward the crossing across the mouth of the original downhill road.\n\nText: The dark-and-white dog moves close beside the pedestrian's legs, with the head still low, while the bright pink item remains in the pedestrian's lowered hand.\n\nText: Water smears partly obscure the lower bodies near the right edge, and the pedestrian and dog leave the right side of the view by about 6.7 seconds before a completed crossing can be seen."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During about 1.0-2.3 seconds, while the dark crossover passes close along the ego vehicle's left flank, its body temporarily blocks the waiting light-jacketed pedestrian and the dark-and-white dog at the pale-building corner from view. The occlusion order must match the described depth relation: the crossover is the nearer object and hides the corner pair while crossing that line of sight, rather than the pair being drawn over the vehicle.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 2.3
+          },
+          "input_basis": "Text: The dark crossover crosses the junction on the opposing side, passes to the left of the silver sedan, and draws close alongside the recording vehicle's left side. The dark crossover briefly blocks the light-jacketed pedestrian and the dark-and-white dog from view.\n\nText: The dark crossover finishes passing along the recording vehicle's left flank and disappears beyond the left edge by about 2.3 seconds.\n\nFirst frame: Pedestrian and dog waiting at the far-left corner ramp, i.e. behind the line of sight the oncoming crossover crosses past the ego's left side."
+        }
+      ]
+    },
+    {
+      "id": "RBM020",
+      "title": "Oncoming Crossover Passage",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_428cb4f87fd598e835da3e06",
+          "criterion": "During 0–about 2.3 seconds, the oncoming dark vehicle approaches uphill from the original descending road and passes through the junction on the opposing side, to the left of the silver sedan and ego vehicle. It finishes passing the ego vehicle's left flank and leaves the left edge by about 2.3 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.3
+          },
+          "input_basis": "Text: A dark rounded crossover approaches uphill from the descending road, with bright headlights reflected on the wet surface.\n\nText: The dark crossover crosses the junction on the opposing side, passes to the left of the silver sedan, and draws close alongside the recording vehicle's left side.\n\nText: The dark crossover finishes passing along the recording vehicle's left flank and disappears beyond the left edge by about 2.3 seconds.\n\nFirst frame: Oncoming vehicle ahead-left of the silver sedan at the original downhill-road mouth."
+        },
+        {
+          "id": "CP_d3f6efd475ed68e171ec28c8",
+          "criterion": "The dark oncoming vehicle approaching uphill and passing on the ego vehicle's left should retain the described rounded crossover body category. Assess its overall body form during its visible approach and passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.3
+          },
+          "input_basis": "Text: A dark rounded crossover approaches uphill from the descending road, with bright headlights reflected on the wet surface.\n\nText: The dark crossover finishes passing along the recording vehicle's left flank and disappears beyond the left edge by about 2.3 seconds.\n\nFirst frame: Oncoming dark crossover left of the lead silver sedan, at the original downhill road mouth."
+        }
+      ]
+    }
+  ]
+}

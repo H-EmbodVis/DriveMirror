@@ -1,0 +1,411 @@
+{
+  "case_id": "it2c_056",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the source-described ego travel from 0–8 seconds, the road-projected rear-axle origin and ego attitude remain consistent with the local road surface, without unsupported floating, sinking or overturning. Sloped road support does not require constant world Z.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: From 0 to about 2.8 seconds, the recording vehicle travels slowly around a leftward bend on a smooth, dry access road through landscaped grounds, with the left turn becoming more pronounced after about 1.3 seconds.\n\nText: From about 2.8 to about 5.5 seconds, the recording vehicle continues the sustained, tighter part of the left turn around the end of the planted island, following the open lane to the left of the stationary white work van.\n\nText: From about 5.5 to about 6.3 seconds, the recording vehicle keeps creeping forward at walking pace along the white work van's left side and gradually straightens toward the paired white crossing lines.\n\nText: From about 6.3 to 8 seconds, the recording vehicle continues creeping straight ahead at walking pace toward the crossing, still alongside the stationary white work van and without starting a further turn."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid Intersections",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and solid environmental structures remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, normal support, holding or riding, ordinary visual occlusion, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within about 2.8–8 seconds, all applicable non-ego travelling vehicles and two-wheelers remain supported by their local road surfaces, including slopes, without evident floating or sinking. This does not require independent movement of the smaller light-coloured car.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white sporty sedan travels slowly leftward along the red kerb, away from the junction, with much of the front outside the view.\n\nText: Farther along the road ahead, a large, boxy white SUV with a roof rack approaches slowly on the left side of the yellow centreline.\n\nText: The white SUV continues approaching on the opposing side of the road\n\nText: The large, boxy white SUV advances slowly toward the junction to the left of the yellow centreline.\n\nText: The smaller light-coloured car's facing direction and independent movement are difficult to resolve at this distance.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, the ego rig and all applicable moving participants maintain continuous world position, orientation and physical scale, including across occlusion, without unsupported teleportation, pose jumps or resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates rather than following the camera or toggling unexplainedly. Camera motion, normal occlusion and frame exits may change image position or visibility; the described flag flutter is not static-world drift.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing.\n\nText: The flags flutter and change shape in the breeze."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Planted Island and Junction: Connectivity, Passage and Island Signboard",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the access road bends left around the planted island, whose pale raised kerb forms the inside road boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-left planted island and pale curved kerb, with the asphalt access road bending left around it."
+        },
+        {
+          "id": "CP010",
+          "criterion": "During the reveal at about 2.8–5.5 seconds, the bend approach connects to a road running left across the glass-building frontage and continuing away ahead between the building-side planting and the grassy, mature-tree-lined right side.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The junction opens onto a road running left across the front of the glass building and continuing away ahead between the building-side planting and a grassy area with mature, broad-canopied trees on the right."
+        },
+        {
+          "id": "CP_3c46827068059eeafb4690c6",
+          "criterion": "During the opening bend and junction approach, the access lane provides a continuous clear vehicle passage around the planted island and to the left of the stationary white work van. Fixed roadside objects remain outside this passage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From 0 to about 2.8 seconds, the recording vehicle travels slowly around a leftward bend on a smooth, dry access road through landscaped grounds, with the left turn becoming more pronounced after about 1.3 seconds.\n\nText: A continuous white line follows the bend, separating the recording vehicle's path from the strip of roadway beside the right-hand kerb.\n\nText: From about 2.8 to about 5.5 seconds, the recording vehicle continues the sustained, tighter part of the left turn around the end of the planted island, following the open lane to the left of the stationary white work van.\n\nFirst frame: Access asphalt between the island kerb and curved white separator, with concrete furniture on the raised outer frontage."
+        },
+        {
+          "id": "CP032",
+          "criterion": "The dark rectangular signboard on supports stands fully within the planted island near the junction during the about 2.8-5.5 s reveal, shifts toward the left edge during about 5.5-6.3 s as the recording vehicle advances, and passes out through the left edge at about 7 s; during the reveal it is not reduced to a sliver pinned to the frame edge.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 7.2
+          },
+          "input_basis": "Text: A dark rectangular signboard on supports stands in the planted island near the junction, with no readable lettering on the visible face.\n\nText: The dark island signboard shifts toward the left edge because of the recording vehicle's forward movement.\n\nText: The dark island signboard passes out through the left edge at about 7 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Approach Lane Instructions and Crossing",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, a continuous white line follows the bend and separates the ego path from the roadway strip beside the outer right-hand kerb; a yellow-painted road edge borders that strip beside the steps and paved frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Curved continuous white line across the lower roadway and yellow outer road edge beneath the steps and shelter frontage."
+        },
+        {
+          "id": "CP_9c424e2c2aba955050e456e5",
+          "criterion": "During the opening bend, a white forward-pointing arrow and large white STOP instruction emerge in the ego lane midway through the bend. During about 2.8–5.5 seconds, these markings enlarge and move down the forward view as the recording vehicle advances toward the junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From 0 to about 2.8 seconds, the recording vehicle travels slowly around a leftward bend on a smooth, dry access road through landscaped grounds, with the left turn becoming more pronounced after about 1.3 seconds.\n\nText: Midway through the overall bend, a white forward-pointing arrow and a large white \"STOP\" instruction begin to appear on the recording vehicle's lane.\n\nText: From about 2.8 to about 5.5 seconds, the recording vehicle continues the sustained, tighter part of the left turn around the end of the planted island, following the open lane to the left of the stationary white work van.\n\nText: The forward arrow and large \"STOP\" lettering enlarge and pass down out of sight behind the hood."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 2.8–5.5 seconds, paired white transverse lines and a broad pale strip mark the junction approach downstream of the STOP lettering. During about 5.5–6.3 seconds, the paired lines extend obliquely across the approach.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: Paired white transverse lines and a broad pale strip mark the junction approach beyond the lettering.\n\nText: The paired white lines extend obliquely across the approach and draw closer to the hood."
+        },
+        {
+          "id": "CP_5299be365a36c3b450b9ebb8",
+          "criterion": "During the final approach, the pale strip bounded by the paired white crossing lines forms a ground-supported crossing surface. Its exposed end beside the planted island remains supported rather than hanging over an open gap.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Paired white transverse lines and a broad pale strip mark the junction approach beyond the lettering.\n\nText: The paired white lines extend obliquely across the approach and draw closer to the hood.\n\nText: The pale strip and paired white crossing lines continue drawing closer to the front of the hood."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Onward Road Markings and Lane Guidance",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "During the reveal at about 2.8–5.5 seconds, a single yellow centreline curves from the left-hand building-front road into the onward road, separating opposing travel on that connected road.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A single yellow centreline curves from the left-hand roadway into the road ahead, separating the opposing directions of travel."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 2.8–5.5 seconds, yellow rectangular speed-hump markings form transverse groups across the lanes of the road beyond the junction.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Yellow rectangular speed-hump markings form transverse groups across the lanes farther ahead."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Outer-Bend Frontage: Steps, Shelter, Paving and Flags",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "At time zero and during the opening bend, a transparent shelter with a pale metal frame, a flat roof and an interior bench stands on the right-hand pedestrian frontage outside the road.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.8
+          },
+          "input_basis": "First frame: Transparent flat-roofed shelter with pale metal frame and interior bench on the right-hand paved frontage.\n\nText: From 0 to about 2.8 seconds, the recording vehicle travels slowly around a leftward bend on a smooth, dry access road through landscaped grounds, with the left turn becoming more pronounced after about 1.3 seconds.\n\nText: A transparent shelter with a pale metal frame, a flat roof, and an interior bench stands on the right, with low rectangular concrete seating blocks and a squat square block nearby."
+        },
+        {
+          "id": "CP027",
+          "criterion": "At time zero and during the opening bend, the paved pedestrian strip between the yellow-painted road edge and the steps/shelter frontage is patterned with alternating pale and dark radiating bands rather than a plain uniform pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.8
+          },
+          "input_basis": "First frame: Radiating pale/dark band pattern of the paved pedestrian strip inside the yellow-painted edge.\n\nText: From 0 to about 2.8 seconds, the recording vehicle travels slowly around a leftward bend on a smooth, dry access road through landscaped grounds, with the left turn becoming more pronounced after about 1.3 seconds.\n\nText: On the outside of the bend, a long flight of shallow grey steps and an adjoining railed ramp rise behind a paved strip patterned with alternating pale and dark bands."
+        },
+        {
+          "id": "CP028",
+          "criterion": "At time zero, two tall flagpoles stand on the right beyond the shelter, carrying a white flag with a bear emblem above a red lower band and a red-and-white striped flag with a dark blue corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          },
+          "input_basis": "First frame: Two tall flagpoles beyond the shelter with the bear-emblem white flag and the striped flag with dark blue corner.\n\nText: Two tall flagpoles carry a white flag with a bear emblem above a red lower band and a red-and-white striped flag with a dark blue corner."
+        },
+        {
+          "id": "CP029",
+          "criterion": "During about 0-2 s, until the turn carries them past the right edge, both flags flutter and visibly change their cloth shape between consecutive frames; they are not rigid flat panels that keep an identical silhouette.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          },
+          "input_basis": "Text: The flags flutter and change shape in the breeze.\n\nText: Two tall flagpoles carry a white flag with a bear emblem above a red lower band and a red-and-white striped flag with a dark blue corner."
+        },
+        {
+          "id": "CP035",
+          "criterion": "After the shelter and flagpoles pass the right edge at about 1.5-2 s, the long flight of shallow steps with metal handrails remains alongside the outer kerb through about 5.5 s and recedes toward the right edge by about 6.3 s as the ego vehicle completes its turn.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 6.3
+          },
+          "input_basis": "First frame: Long flight of shallow grey steps with diagonal metal handrails rising behind the banded paved strip on the right frontage.\n\nText: The recording vehicle's continuing turn carries the shelter and flagpoles beyond the right edge, while the long steps and metal handrails remain alongside the outer kerb.\n\nText: The broad steps on the right recede toward the edge as the recording vehicle turns."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Building Frontage, Grounded Landforms and Kerbside Boundary",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "During the reveal at about 2.8–5.5 seconds, the broad glass building on the left has a large projecting pale roof above a sloping green bank; its entrance steps climb between trimmed hedges to glazed doors.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The changing view reveals a broad modern building on the left with rows of dark blue-green glass panels and a large projecting pale roof with a shaded underside. A sloping green bank lies below the facade.\n\nText: A straight flight of pale steps with metal handrails climbs between closely trimmed hedges to glazed doors above."
+        },
+        {
+          "id": "CP_7326916d88dd267cf95e96a5",
+          "criterion": "During the visible building-frontage reveal, the sloping green bank beneath the glass facade forms a grounded landform. Its exposed edge joins the adjoining ground rather than hanging as an unsupported sheet above an open void.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A sloping green bank lies below the facade."
+        },
+        {
+          "id": "CP020",
+          "criterion": "During about 2.8–5.5 seconds, red-painted kerbs border the building side and grassy right corner, with the yellow hydrant beside the left pavement rather than in the carriageway. During about 5.5–6.3 seconds, the building-side kerb runs across the frontage and turns into the onward road beside that hydrant.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: Red-painted kerbs border the building side and the grassy right corner.\n\nText: A yellow fire hydrant stands beside the left pavement, and slender dark lamp posts continue along the road.\n\nText: The red fire-lane kerb runs across the building frontage and turns into the road ahead beside the yellow hydrant."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 4-8 s, white lettering marking the fire lane and prohibiting parking is present on the red-painted kerb along the building frontage and where that kerb turns into the onward road; the lettering content need not be readable, but the red kerb must carry white text rather than being plain red.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 8
+          },
+          "input_basis": "Text: Red-painted kerbs border the building side and the grassy right corner. White lettering on the red kerb marks a fire lane and prohibits parking.\n\nText: The red fire-lane kerb runs across the building frontage and turns into the road ahead beside the yellow hydrant."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 2-8 s, the ground behind the upper steps, beyond the right-hand retaining wall and beneath the right-side trees forms a continuous terrace and verge surface; the screened parked vehicles and the grass stand on that ground rather than against open sky.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 8.0
+          },
+          "input_basis": "Text: Through gaps beyond the upper steps, a smaller white windowed van and several blue or light-coloured car roofs become more exposed behind the railings and trees\n\nText: Beyond the right-hand retaining wall and handrail, a red car and several light and dark car roofs are visible through gaps under the trees\n\nText: Sunlit tawny grass and low green clumps lie beneath the trees to the right\n\nText: dry golden grass and low green planting remain visible beneath the darker tree canopies farther along the right side"
+        },
+        {
+          "id": "CP_i3_47d6da929543c3179919",
+          "criterion": "During about 5.5–8 seconds, the ground cover beneath the trees on the right side of the onward road, beyond its red kerb, is dry tawny or golden grass with low green clumps, rather than green grass.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The junction opens onto a road running left across the front of the glass building and continuing away ahead between the building-side planting and a grassy area with mature, broad-canopied trees on the right.\n\nText: Red-painted kerbs border the building side and the grassy right corner.\n\nText: Sunlit tawny grass and low green clumps lie beneath the trees to the right\n\nText: dry golden grass and low green planting remain visible beneath the darker tree canopies farther along the right side"
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Stationary Roadside Vehicle: Work Van Screening and Placement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "At time zero, the white work van is partly visible beyond the left island planting near the far end of the steps, with its lower body and wheels screened by substantial island grass.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: White van in the left middle distance near the end of the steps; the tawny island grass screens its lower body and wheels while the upper body remains visible."
+        },
+        {
+          "id": "CP_eb1889a26567c4f0db5b9853",
+          "criterion": "During about 2.8-5.5 seconds, where the white work van's tyres and the adjoining boundary are exposed, the van sits on the asphalt carriageway beside the outer yellow kerb rather than on the raised kerb or the paved pedestrian frontage.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The white work van remains stationary beside the outer yellow kerb, with the cab pointing along the continuation of the bend.\n\nText: A continuous white line follows the bend, separating the recording vehicle's path from the strip of roadway beside the right-hand kerb.\n\nText: A yellow-painted edge follows the road beside the steps.\n\nFirst frame: Outside-bend asphalt, yellow-painted road edge and adjoining raised paved frontage below the steps and shelter."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Ego Approach Past the Stationary Van",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "The ego's left turn becomes more pronounced after about 1.3 seconds and continues through the tighter about-2.8–5.5-second phase around the island. It straightens during about 5.5–6.3 seconds, completing nearly a right-angle left turn overall, then continues straight without another turn during about 6.3–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.8 seconds, the recording vehicle travels slowly around a leftward bend on a smooth, dry access road through landscaped grounds, with the left turn becoming more pronounced after about 1.3 seconds.\n\nText: From about 2.8 to about 5.5 seconds, the recording vehicle continues the sustained, tighter part of the left turn around the end of the planted island, following the open lane to the left of the stationary white work van. The recording vehicle's heading keeps swinging steadily left throughout the interval.\n\nText: From about 5.5 to about 6.3 seconds, the recording vehicle keeps creeping forward at walking pace along the white work van's left side and gradually straightens toward the paired white crossing lines. The leftward change in heading diminishes and is essentially finished by the end of the interval, without a stop.\n\nText: The bend has carried the recording vehicle through nearly a right-angle left turn, changing the forward view from the flagpoles and shelter to the road beside the glass building.\n\nText: From about 6.3 to 8 seconds, the recording vehicle continues creeping straight ahead at walking pace toward the crossing, still alongside the stationary white work van and without starting a further turn."
+        },
+        {
+          "id": "CP022",
+          "criterion": "The ego proceeds slowly at first, slows further after about 4 seconds, and reaches walking pace by about 5.5 seconds. It continues creeping forward at that pace through the end, still approaching the crossing rather than stopping or reaching the road beyond it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.8 seconds, the recording vehicle travels slowly around a leftward bend on a smooth, dry access road through landscaped grounds, with the left turn becoming more pronounced after about 1.3 seconds.\n\nText: The recording vehicle proceeds slowly at first, then slows further after about 4 seconds and is moving at walking pace by about 5.5 seconds.\n\nText: From about 5.5 to about 6.3 seconds, the recording vehicle keeps creeping forward at walking pace along the white work van's left side and gradually straightens toward the paired white crossing lines.\n\nText: From about 6.3 to 8 seconds, the recording vehicle continues creeping straight ahead at walking pace toward the crossing, still alongside the stationary white work van and without starting a further turn.\n\nText: The recording vehicle does not stop or reach the road beyond the crossing before the recording ends."
+        },
+        {
+          "id": "CP_a4d5842e403fd5396b950251",
+          "criterion": "Throughout 0–8 seconds, the white high-roof work van remains stationary beside the outer yellow kerb, with its cab pointing along the continuation of the bend. Its changing view as the recording vehicle passes along its left side reflects ego movement rather than independent van movement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white high-roof work van is initially partly visible beyond the left-hand planting, near the far end of the steps. The white work van has dark lower trim, closed rear doors, a vertical rear ladder, and a roof rack carrying long ladders or rails.\n\nText: The white work van remains stationary beside the outer yellow kerb, with the cab pointing along the continuation of the bend.\n\nText: From about 2.8 to about 5.5 seconds, the recording vehicle continues the sustained, tighter part of the left turn around the end of the planted island, following the open lane to the left of the stationary white work van.\n\nText: The white work van remains stationary at the yellow kerb. As the recording vehicle advances, the white work van's rear doors and ladder leave the right edge, while the broad cargo side, dark cab window, mirror, and front wheel remain close on the right.\n\nText: From about 6.3 to 8 seconds, the recording vehicle continues creeping straight ahead at walking pace toward the crossing, still alongside the stationary white work van and without starting a further turn.\n\nText: The white work van's cab slides farther toward the right edge as the recording vehicle moves forward, leaving less of the cargo body visible."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Traffic and Pedestrian Presence at the Revealed Junction",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_9d6508eb7f38993fe4ef0e89",
+          "criterion": "During about 2.8–8 seconds, the slowly approaching white SUV and separate smaller light-coloured car maintain the described arrangement beyond the nearest yellow speed-hump markings. The SUV approaches left of the yellow centreline; by about 4.5 seconds the smaller car is visible beside and behind it, remaining farther back and offset to its right in the final forward view.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther along the road ahead, a large, boxy white SUV with a roof rack approaches slowly on the left side of the yellow centreline. A smaller light-coloured car is clearly visible beside and behind the white SUV by about 4.5 seconds.\n\nText: The white SUV continues approaching on the opposing side of the road, while the smaller light-coloured car remains visible farther back and offset to the right of the white SUV. Both vehicles remain beyond the yellow bars.\n\nText: The large, boxy white SUV advances slowly toward the junction to the left of the yellow centreline.\n\nText: The smaller light-coloured car remains visible farther back and offset to the right of the white SUV, taking on a bluish appearance around 7 seconds in tree shade, although the body colour is difficult to distinguish under the changing light.\n\nText: Both distant vehicles remain beyond the nearest yellow speed-hump markings and do not cross in front of the recording vehicle."
+        },
+        {
+          "id": "CP025",
+          "criterion": "The white sporty sedan, identified by its dark rear window and raised rear spoiler, becomes partly visible at the far left during about 2.8–5.5 seconds, travels slowly leftward along the building-front red kerb away from the junction, and disappears beyond the left edge at about 6 seconds.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 6
+          },
+          "input_basis": "Text: A white sporty sedan with a dark rear window, a raised rear spoiler, silver wheels, and a dark roof fitting becomes partly visible at the far left along the road in front of the glass building.\n\nText: The white sporty sedan travels slowly leftward along the red kerb, away from the junction, with much of the front outside the view.\n\nText: The white sporty sedan continues driving leftward and disappears beyond the left edge at about 6 seconds."
+        },
+        {
+          "id": "CP033",
+          "criterion": "The scene stays unoccupied by people throughout 0-8 s: no pedestrian stands in the shelter, on the steps or on the carriageway, and no pedestrian enters the white-marked crossing during the final approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The visible shelter, steps, and carriageway are unoccupied by pedestrians.\n\nText: No pedestrian enters the white-marked crossing."
+        },
+        {
+          "id": "CP_i3_58b2b0d6e60b6d28494f",
+          "criterion": "During about 5.5–8 seconds, parked cars are intermittently glimpsed through gaps between the tree trunks on the right side of the onward road, beyond its red kerb, rather than that tree-lined roadside showing only trunks, planting and open background.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Sunlit tawny grass and low green clumps lie beneath the trees to the right, with screened glimpses of parked cars behind the trunks.\n\nText: Distant red, light, and dark car roofs appear intermittently through gaps between the trunks\n\nText: Beyond the right-hand retaining wall and handrail, a red car and several light and dark car roofs are visible through gaps under the trees, partly screened by the close white work van and landscaping.\n\nText: Red-painted kerbs border the building side and the grassy right corner."
+        }
+      ]
+    }
+  ]
+}

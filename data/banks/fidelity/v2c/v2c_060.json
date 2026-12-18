@@ -1,0 +1,523 @@
+{
+  "case_id": "v2c_060",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Nighttime Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the retail parking lot is beneath a dark night sky, illuminated by artificial lot, storefront, or vehicle lighting, with no falling rain, snow, or other active precipitation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, use the supplied ftheta fisheye projection, radial polynomial coefficients, principal point (638.61, 504.46) on the 1280×720 grid with uniform resolution scaling permitted, and supplied 4×4 camera-to-ego mounting matrix.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Recording Vehicle Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle and its parented camera maintain consistent support above the local pavement, approximately 1.62 m camera height per calibration, and stable surface-aligned roll and pitch without levitating, sinking, or unrealistic tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Level Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, all moving and parked vehicles, the two shoppers, the island-nose wire cart, the green trunk-side cart, raised landscaped/planter islands, and cart-return railings remain free of unintended solid-body interpenetration with one another. Normal tire, castor, and foot support contact and legitimate hand-to-trunk contact are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Scene Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Visible tires remain supported on the local parking-lot asphalt without floating or sinking: the departing pickup during 0.0–1.25 s, the crossing white SUV during 0.0–5.5 s, and the parked silver sedan during unobscured portions of 0.0–2.0 s and 3.8–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving Vehicle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During forward travel, visible wheels rotate forward about their axles relative to the vehicle body in correspondence with translation: the departing pickup during 0.0–1.25 s and the crossing white SUV during 0.5–5.5 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Actor Motion and Scale Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle, departing pickup, crossing SUV, present background moving vehicles, and two shoppers maintain continuous world positions and orientations and stable scales without teleportation, frame-to-frame jumps, or abrupt rescaling. The shoppers' articulated limb poses also remain continuous without single-frame snaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Scene Stability and Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, curbed islands, buildings, signs, poles, stationary carts, and parked vehicles remain fixed in world coordinates and persist without unexplained popping, flicker, or visibility toggles while inside the unoccluded camera view. They do not drift or move rigidly with the camera. In particular, the parked vehicles left of the right-hand aisle remain in their stalls without shifting or pulling out during 6.25–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Vehicle Identities, Spatial Relations, and Maneuvers",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S1",
+          "criterion": "During 0.0–1.0 s, a white pickup with a distinct cab and rear cargo bed occupies the left foreground aisle. In the initial 0.0–0.5 s view it faces left, with the cab to the left and the cargo bed trailing to the right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "D1",
+          "criterion": "From 0.0 s, the pickup drives forward leftward and fully exits the left image edge during 1.9–2.25 s. It clears before the white SUV crosses the central foreground directly ahead of the recording vehicle around 3.0–4.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S1",
+          "criterion": "The foreground crossing vehicle is a white crossover SUV, visible from the opening view through 5.5 s. During 0.0–0.75 s it approaches at the mouth of the right-hand parking aisle, on the driving-passage side to the right of the parked silver sedan and its shoppers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "D1",
+          "criterion": "During approximately 0.5–4.5 s, the white SUV drives out of the right-hand aisle and crosses right-to-left ahead of ego. Around 4.0–6.0 s it curves right away from the camera into the island-side lane of the left-ahead aisle, with the yellow divider on its left and the central island on its right. By approximately 6.0–6.5 s it is near the STOP-sign area with its rear beyond the painted STOP legend, which is exposed behind it. This is one junction-turn maneuver; the video does not establish a completed stop.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S6",
+          "criterion": "During 1.75–3.17 s, the crossing SUV passes closer to the ego camera than the silver sedan and two shoppers, temporarily occluding the shoppers and the sedan's rear trunk area.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 3.17
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "D1",
+          "criterion": "The recording vehicle waits stationary until approximately 3.17 s and creeps only negligibly through 4.5 s while the pickup and SUV pass. After the SUV clears into the left-ahead approach, the recording vehicle advances and turns right during 4.75–7.958333 s into the same right-hand aisle that the SUV exited in the opposite direction during 0.0–2.5 s. During 6.0–7.958333 s, its path stays in the central driving passage to the right of the silver sedan and both shoppers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "D1",
+          "criterion": "During visible portions of approximately 1.5–6.0 s, a dark vehicle with illuminated white front lights travels left-to-right along the background nursery forecourt behind the left landscaped planting.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Foreground Vehicle Lighting States",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "D2",
+          "criterion": "During visible portions of 0.0–1.2 s, the departing pickup displays an illuminated red rear lamp at the visible trailing corner of its cargo bed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.2
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "D2",
+          "criterion": "The white SUV has illuminated white headlights when its front is visible during 0.0–3.5 s. As its rear becomes visible during approximately 3.75–5.8 s, red running lamps are lit. Around 5.8–6.0 s the rear brake lamps brighten and the high-mounted center brake lamp illuminates; these remain bright through 6.5 s as the SUV slows near the STOP-sign area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "D2",
+          "criterion": "During unobscured portions of 0.0–2.0 s and 4.0–7.958333 s, the parked silver sedan's rear tail and brake lamps remain off.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Parked Vehicles and Stall Occupancy",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S1",
+          "criterion": "During unobscured portions of 0.0–2.0 s and 4.0–7.958333 s, a silver passenger sedan occupies a stall along the right side of the central landscaped island, nose toward the island and rear toward the aisle, with its trunk lid raised beside the shoppers. In the clearer 5.5–7.958333 s views, the car lies within one stall, with the white boundary outside its camera-facing wheels.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S1",
+          "criterion": "During unobscured portions of 0.0–1.75 s and 4.5–7.958333 s, the angled marked gap between the island-nose wire cart and the silver sedan is free of parked vehicles. In the later views, two principal white boundary lines define this single open bay or buffer beside the island; its precise parking-versus-buffer designation is unresolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S6",
+          "criterion": "During 5.5–7.958333 s, farther along the island-side parking area to the left of the right-hand aisle, beyond the silver sedan and its shoppers, dark and light vehicles occupy separate side-by-side bays with visible noses toward the island hedge and rears toward the passage. Preserve the bay-separated arrangement and intervening gaps without requiring an exact minimum spacing.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S1",
+          "criterion": "During 7.0–7.958333 s, parked vehicles on the right side of the right-hand aisle include light-colored pickup/SUV-type vehicles and a red passenger car, in bays beyond the red-curbed planter areas and cart-return railings. During 7.25–7.958333 s, the nearer white vehicle beside the closest planter is only partly visible at the right edge, and the adjoining driving passage remains clear of vehicle protrusion.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Shoppers Beside the Open Trunk",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S1",
+          "criterion": "During unobscured portions of 0.0–1.67 s and 3.33–7.958333 s, two adult shoppers are beside the silver sedan. In the visible portions of 0.0–4.5 s, they flank its raised trunk: the dark-jacketed shopper is at the camera-facing rear corner and the brown-jacketed shopper is on the opposite rear side.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "D3",
+          "criterion": "During approximately 5.5–7.5 s, the dark-jacketed shopper turns from the sedan's camera-facing rear corner and walks forward beside its camera-facing side, passing the rear wheel toward the side doors. By the final view at 7.958333 s, the shopper stands beside the door area facing the car. Throughout this episode the shopper stays beside the vehicle rather than entering the central driving passage.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "D3",
+          "criterion": "During visible portions of 3.25–7.958333 s, the brown-jacketed shopper stays beside the silver sedan's rear/trunk area on the side away from the camera. The shopper leans toward or into the open trunk through roughly 6.5 s, then straightens around 6.75–7.25 s and is upright beside the rear by 7.25–7.958333 s, remaining out of the central driving passage.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Shopping Carts at the Island Nose and Sedan Trunk",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S6",
+          "criterion": "When sufficiently visible during 0.0–2.0 s and 4.5–7.25 s, an unattended wire shopping cart stands beside the right curb near the central island's rounded nose, closer to the foreground junction than the silver sedan.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP084",
+          "quota_group": "S6",
+          "criterion": "During sufficiently visible portions of 0.0–7.958333 s, a shopping cart with a bright green basket panel and a thin supporting frame is beside the silver sedan's open trunk on the brown-jacketed shopper's side. It stays close to the trunk-side stall edge, outside the central driving passage, and is separate from the unattended wire cart at the central island nose. No readable logo or exact wheel count is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Road, Stall, and Painted Edge Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP034",
+          "quota_group": "S2",
+          "criterion": "During 0.0–6.0 s, a continuous solid yellow longitudinal centerline divides the left-ahead aisle between the left and central landscaped islands into two opposing lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S2",
+          "criterion": "During unoccluded portions of 0.0–5.5 s, a worn painted STOP legend lies in the island-side lane between the yellow divider and central island. In the 0.0–3.0 s view, the lettering reads from left to right toward the island, with its tops pointing away from the foreground camera. A transverse pale stop bar lies beyond the letters and meets the far end of the visible yellow divider. The lettering is faded over a darker pavement patch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S2",
+          "criterion": "During 6.75–7.958333 s, the central driving passage alongside the right-side red-curbed planters and cart-return railings is asphalt without white parking-stall divider lines projecting into the travel corridor.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Parking-Aisle Connectivity and Surface Grade",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S2",
+          "criterion": "During 0.0–5.25 s, the left-ahead aisle beyond the STOP sign opens continuously into the transverse passage across the nursery frontage and front of the left landscaped island. During 0.0–5.5 s, this aisle and the adjoining nursery forecourt left of the yellow divider form a continuous, approximately flat surface at the foreground junction's grade, not an elevated sloped mound or ramp.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, an open continuous parking aisle to the right of the central island connects the foreground junction to the corridor between the left-side angled stalls and right-side planter areas.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "STOP Sign and Nursery Signage",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "S4",
+          "criterion": "During 0.0–7.25 s, a post-mounted red octagonal STOP sign with readable white STOP lettering stands near the central island's left edge beside the island-side lane of the left-ahead aisle. Its broad front face points toward traffic entering from the foreground junction, not sideways toward the right-hand aisle or backward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S4",
+          "criterion": "During 0.0–5.5 s, readable illuminated white NURSERY lettering is mounted along the left-background commercial building's upper roofline or fascia facing the parking lot.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Foreground and Distant Traffic Signals",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, no traffic signal heads are present at the immediate foreground parking-lot junction or on the central island nose.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S3",
+          "criterion": "During visible portions of 4.5–7.958333 s, green illuminated traffic-signal lights are visible at the distant street intersection beyond the right-hand parking aisle. The clearer 5.5–7.958333 s views show lower roadside and higher overhead light positions. Require the green state only for distinguishable illuminated faces visible along this viewing direction; the video does not resolve every head's facing, exact lane assignment, backplate or shared support/suspension arrangement.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Landscaped and Protective Boundaries",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a raised curbed central island with low hedge/shrub vegetation and a staked bare tree separates the left-ahead and right-hand aisles. Additional bare-branched trees rise above the hedge farther along the island-side parking area behind the sedan and neighboring bays.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S5",
+          "criterion": "During visible portions of 0.75–6.0 s, a raised curbed border planted with bushes and small trees lines the left side of the left-ahead aisle. After the pickup clears the view, multiple red protective posts are visible along the nursery frontage, and the near-left tip of the planted border has a red-painted curb edge.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "During 6.75–7.958333 s, two separate raised red-curbed planter islands containing trees border the right side of the right-hand parking aisle.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Parking-Lot Lighting and Cart-Return Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "S5",
+          "criterion": "During 0.0–7.5 s, a tall light pole with a concrete pedestal base and twin illuminated luminaires stands on the central landscaped island.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S5",
+          "criterion": "During 6.75–7.958333 s, pale metal cart-corral railings on the right side of the aisle occupy parking-bay space beside the red-curbed tree island, rather than crossing the raised planter slab or enclosing its tree.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Nursery Storefront Structure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP050",
+          "quota_group": "S5",
+          "criterion": "During 0.0–6.25 s, an illuminated commercial building or garden-center storefront is present in the left background beyond the left landscaped island.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.25
+          }
+        }
+      ]
+    }
+  ]
+}

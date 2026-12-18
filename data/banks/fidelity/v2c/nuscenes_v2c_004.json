@@ -1,0 +1,507 @@
+{
+  "case_id": "nuscenes_v2c_004",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-frame weather, illumination, and road condition",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "Comparing only the first frames at 0.00 s, the scene must show overcast daytime illumination, clear atmospheric visibility, no active rain or snow, and dry asphalt without standing water or puddles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera projection and mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.00–7.96 s, the active render camera must use pinhole perspective projection, a 16:9 aspect ratio matching the 1280×720 base grid, intrinsics equivalent to fx=1013.1338, fy=1013.1338, cx=653.0136, cy=393.2057 up to uniform resolution scaling, and the supplied 4×4 camera_to_ego mounting transform relative to the ego rear-axle road-surface origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego ground support and attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.00–7.96 s, the ego rear-axle origin must remain supported on the local road surface, with the camera approximately 1.51 m above local pavement and stable upright roll and pitch aligned with that surface, without floating, sinking, overturning, or anomalous tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-wide solid-body clearance",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.00–7.96 s, reconstructed vehicles, the excavator, pedestrians, workers, jersey barriers, cones, signal/sign poles, and raised curbs must remain free of unintended persistent visible solid-body interpenetration with one another.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-ego vehicle ground support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.00–7.96 s, every reconstructed non-ego vehicle on either carriageway must have its tires supported by the local surface directly beneath it, without floating, sinking, or unsupported overhang at a slab drop. This includes the green dump truck, smaller flatbed truck, open-left-lane passenger cars, dark hatchback/SUV, blue and red taxis, white minivan, and any dark minivan behind the crew.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel rotation matched to vehicle motion",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "Throughout 0.00–7.96 s, moving passenger vehicles on either carriageway must have child wheel meshes actively rotating about their axles relative to the body during forward travel, including the moving red sedan/taxi and open-left-lane passenger car. Wheels of stationary vehicles, including the parked dump truck, flatbed truck, and stopped blue taxi, must remain non-rotating while those vehicles are stationary.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant motion and scale continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.00–7.96 s, all reconstructed road vehicles, island pedestrians and flag worker, enclosed construction workers, and the excavator must maintain continuous world-space positions, orientations, poses, and 3D scales, without teleportation, sudden position jumps, abrupt heading or pose snaps, or abrupt rescaling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-world stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.00–7.96 s, source-static carriageways, curbs, traffic islands, the central median, buildings, signs, signal/streetlight poles, water-filled barriers, and traffic cones must remain fixed in world coordinates without sliding, camera-relative drift, or unexplained appearance/disappearance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road topology, curbs, median, and side access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "From 0.00–2.00 s, the foreground slip lane must curve left between the raised roadside curb and grass verge on the left and the raised traffic island on the right, connecting directly through an open merge mouth to the main carriageway. In the downstream views from 3.50–7.96 s, the main carriageway must provide one continuous open travel lane to the left of the work zone, bounded by the left roadside curb/verge and the work-side cone line, with usable passage space beside the work trucks.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S5",
+          "criterion": "In the opening views around 0.00–0.75 s, the near left curb segment beside the foreground zebra crossing must have a plain light-grey, weathered-concrete appearance. Along the left slip-lane bend visible during 0.00–2.00 s, the raised curb must transition farther downstream to alternating black-and-white segments before the double yellow edge lines begin. Dark recessed metal drain grates must lie alongside this curb.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "From 6.50–7.96 s, the raised black-and-white curb on the left of the main carriageway must break downstream of the foreground roadside poles, beside the downstream sign and corner barriers. Inward-turning curb returns must form a paved, road-level side-access/driveway mouth connected directly to the open left travel lane.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S2",
+          "criterion": "From 3.25–6.00 s, continuous asphalt on the far side of the raised central median must form at least two parallel opposing lanes, carrying traffic toward image-right. The road surface must meet the base of the raised median curb without a lateral gap or an unsupported slab edge. A separate raised far-side curb and roadside verge/footway must bound the opposing carriageway.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, a narrow raised paved central median with alternating black-and-white curb segments must physically separate the main carriageway's right-hand work-truck lane from the opposing carriageway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road markings and resurfaced pavement traces",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "From 0.00–0.75 s, four broad longitudinal white zebra-crossing stripes must span the foreground slip-lane approach between the left curb and the right-hand traffic island.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "From 0.00–2.00 s, a curved paired broken, or double-dashed, white give-way line must cross the slip-lane merge mouth where it joins the main carriageway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "From 0.00–2.00 s, a white triangular/chevron gore marking, with white border lines enclosing diagonal white hatch stripes, must lie immediately left of the raised right-hand traffic-island nose.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "In the early and middle views, the solid white edge line following the left slip-lane curve must give way to double yellow lines along the main-road curb near the short transverse white marking. The yellow lines must run on the road side of the curb drains. At the downstream side access visible from 6.50–7.96 s, the double yellow edge must be interrupted across the access mouth and resume beyond it. The reference does not resolve the exact white dash pattern across that mouth.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S2",
+          "criterion": "From 1.25–7.96 s, a longitudinal broken white lane divider must separate the main carriageway's open left travel lane from the closed right-hand lane occupied by work trucks.",
+          "time_scope": {
+            "start_s": 1.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "From 0.50–7.96 s, a dark longitudinal asphalt repair strip must run along the right portion of the open left lane near the broken divider and cones. In the late views from 6.67–7.96 s, a transverse dark repair must extend from the left edge across that lane to meet the longitudinal strip near the dump truck's rear station. The appearance is required without assigning an unverified underground utility function.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic signs and regulatory plates",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S4",
+          "criterion": "From 0.00–1.25 s, a post-mounted Give Way sign must stand near the left tip of the raised right-hand island beside the merge mouth, facing approaching slip-lane traffic. Its white square backing must display a downward-pointing red-bordered triangle with readable 'GIVE WAY' text. From 0.00–1.50 s, a small horizontal white rectangular panel must also be present farther back behind the work-zone crew, below the main sign in image height. It must remain a separate background panel rather than an auxiliary plate mounted immediately below GIVE WAY on the same post; no exact text or arrow is specified for this small panel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S4",
+          "criterion": "From 5.50–7.96 s, a circular speed-limit disc displaying '60' must be mounted on the lower-left side of the parked green dump truck's rear tailgate.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "S4",
+          "criterion": "From 6.50–7.96 s, the left-side access must have a roadside group of multiple pale rectangular sign panels on closely spaced posts beside the corner barriers. Preserve the upper horizontal panel and the lower/adjacent pale panel surfaces visible through foliage; the installation must not collapse into a single isolated panel. Exact lettering, front/back identities, traffic applicability and the partly obscured panel-to-post attachments are not specified.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Island signal assemblies and visible red state",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S3",
+          "criterion": "From 0.00–1.08 s, a vertical three-aspect vehicular signal housing with stacked visors must be present on a grey support immediately behind and to image-right of the Give Way sign, beside the taller grey island pole. It must appear obliquely in side/rear profile, with its visors projecting toward image-right rather than its lens faces aiming at the approaching slip-lane camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.08
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S3",
+          "criterion": "From 0.00–0.75 s, the rightmost foreground island signal pole beside the yellow-helmeted flag worker must carry a tall dark upper signal housing showing its rear casing to the approaching camera. From 0.00–0.50 s, a smaller signal unit must also be present lower in the image beyond the foreground pole/worker, with its face and discernible dark surround partly visible through gaps when unobscured. Allow the foreground pole and worker to occlude this smaller unit.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "D2",
+          "criterion": "From 0.00–0.79 s, the small red signal aspect visible in the right-island signal region beside the flag worker must remain within the camera frustum and be steadily illuminated red whenever unobscured. Allow the brief foreground-pole/worker occlusion between the early and later red-visible views. During the observable portions of this window, the aspect must be directly visible without turning green or amber or switching off. This state requirement refers to the observed illuminated face, not a rear-facing signal casing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.79
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Central work enclosure, excavator, and crew",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S5",
+          "criterion": "From 0.00–6.50 s, the excavator work area must have a contiguous frontage of orange-and-white plastic road barriers separating the enclosure from the open travel lane. Early views from 0.00–2.20 s must also show a second barrier run behind the worker area. Preserve the enclosure's truck-facing end as it comes into view; do not require an unseen complete return or label that end as upstream of ego travel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "While visible from 0.00–4.50 s, one orange excavator with a cab, rear counterweight and articulated boom/arm must occupy the central enclosure behind the orange-and-white barriers. Its boom/arm extends toward the Give Way island end, to image-right in the early views; the counterweight lies toward the work-truck end. Relative to the enclosure it must retain its base location and overall boom/cab pose, with no visible travel, slewing or digging cycle. The lower running gear is largely hidden by the barriers.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S1",
+          "criterion": "In the early views around 0.00–0.75 s, four helmeted construction workers must occupy the protected side of the enclosure to the island side of the excavator, in the observed left-to-right order: yellow, orange/red, white and pale/yellow helmets. While each remains visible through approximately 2.00 s, the group must stay at its work positions behind the barrier; the orange/red-helmeted worker is bent forward beside mostly upright coworkers. Allow small working movements, ordinary image overlap, occlusion and workers leaving the right image edge as ego passes. No worker enters the open travel lane or climbs the barrier.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Closed work-truck lane and cone delineation",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S5",
+          "criterion": "From 0.50–7.96 s, a longitudinal row of orange cones with white reflective bands must follow the dashed divider between the open left lane and closed right work-truck lane. From 2.00–7.50 s, a second orange-and-white cone row must run immediately alongside the black-and-white median, between the work-truck lane and opposing passenger vehicles, on the near/median side of the dark hatchback and blue taxi.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S6",
+          "criterion": "The work-truck group must consist of a large green dump truck, visible from the start, and a smaller pale/grey flatbed or cage-sided truck ahead of it, clearly visible from about 1.25 s. Through 7.96 s, both must remain parked in the same right-hand work lane, in line and facing downstream in ego travel, leaving the open travel lane to their left. Their positions must remain fixed relative to the surrounding cones and median while ego approaches. In the closer late views, the dump truck must show its three-axle layout, tall longitudinal extension along the near/left bed side, and diagonal yellow/dark tailgate hazard bands.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP054",
+          "quota_group": "D2",
+          "criterion": "In the closer rear views from 5.50–7.96 s, the green dump truck must show no conspicuous illuminated brake/tail lamps or flashing turn/hazard lamps. Assess only the rear lamp regions that are actually visible; occluded or unresolved lamps have no prescribed hidden state.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Downstream access-corner barriers",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP055",
+          "quota_group": "S5",
+          "criterion": "From 6.67–7.96 s, a group of alternating orange-and-white roadside barriers must stand at the downstream/far corner of the left-hand side-access opening, rather than being absent or uniformly orange.",
+          "time_scope": {
+            "start_s": 6.67,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Opposing traffic formation and movement",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP062",
+          "quota_group": "D1",
+          "criterion": "The median-side opposing lane must contain a blue taxi ahead of a dark compact hatchback/SUV, both facing the opposing travel direction, toward image-right. During the shared visible sequence, approximately 0.25–6.75 s, retain their order and separation. The blue taxi must remain stopped relative to the road from 1.50–6.75 s. The dark car remains close to the same adjacent cone references in the inspected views; no specific forward gap-closing maneuver or amount of gap reduction is required. The red car and white MPV in the opposing lane farther from the median are outside this queue requirement; ordinary occlusion and frame exits are allowed.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP064",
+          "quota_group": "S1",
+          "criterion": "From 0.00–1.50 s, a dark minivan/MPV must be partially visible immediately behind the four enclosed workers and the Give Way sign, oriented in the opposing-carriageway direction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D1",
+          "criterion": "From 3.25–6.00 s, the red sedan/taxi must advance toward image-right in the farther opposing lane, beyond the median-side blue taxi and dark car. It is partly masked by or alongside the blue taxi around 3.25–3.50 s, then progresses visibly ahead of the taxi's front in the later 4.00–6.00 s views. Preserve this relative advance without imposing a fixed bumper offset or a cut-in into the median-side lane.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D1",
+          "criterion": "In the visible sequence from approximately 3.25–5.80 s, a white minivan/MPV must travel toward image-right in the farther opposing lane, ahead of the red car and separated from it. It becomes more exposed as the excavator occlusion clears, remains partly visible at 5.50 s, and has left the right edge by approximately 5.80 s. Preserve its forward progress relative to the roadside, not just the image shift caused by ego turning; do not identify it with the early dark MPV behind the workers.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 5.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Island waiting group and clear crossing",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP071",
+          "quota_group": "S1",
+          "criterion": "At 0.00 s, the raised right-hand island/footway beside the zebra crossing must contain a yellow-helmeted high-visibility worker and four civilian adults, including partly clipped/overlapping people at the right edge. While visible in the first approximately 0.50 s, they must wait on the island rather than enter the crossing or roadway; the visible zebra crossing remains unoccupied. The worker faces away with a small yellow flag/cloth lowered, the foreground blue-shirted civilian has hands behind the back, and the adjacent grey-shirted civilian leans forward. Allow ordinary small pose changes and people leaving the right image edge as ego advances.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Ego merge and open-left-lane progression",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "The ego vehicle must advance continuously without stopping throughout 0.00–7.96 s. From 0.00–3.50 s it must cross the foreground zebra crossing, curve left across the paired broken give-way line, and merge from the slip lane into the open left lane. From 3.50–7.96 s it must continue between the left roadside curb and right cone line toward the parked dump truck's rear-left, without entering the closed lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "D1",
+          "criterion": "The grey passenger car initially clipped at the far-left edge in the same-direction open lane must continue downstream and leave the view at about 0.50 s. A thin remnant is still visible at 0.458333 s; do not require an earlier complete exit. After its departure, the visible merge foreground stays clear. From 1.00–5.50 s, the near-field open lane between the left curb and work barriers/cones, extending to the longitudinal station of the dump truck's rear, must remain free of vehicles, pedestrians or barriers obstructing ego passage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "D1",
+          "criterion": "From 5.75–7.96 s, a distant passenger car must be visible ahead of ego in the open left lane beyond the work trucks, proceeding in the same downstream travel direction. Its identity relative to the early left-edge departing car and the sign of any change in ego-to-car distance are unspecified.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Background building ensemble",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP061",
+          "quota_group": "S5",
+          "criterion": "Throughout the visible sequence, a long multi-story light-grey building with dark horizontal ribbon windows must form the far-side background behind the roadside trees. As the view turns downstream, a taller building volume with blue-grey glazing appears to its left. No specific institutional or office use is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

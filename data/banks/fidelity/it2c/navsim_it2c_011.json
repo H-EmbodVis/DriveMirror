@@ -1,0 +1,400 @@
+{
+  "case_id": "navsim_it2c_011",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the ego's described 0–8-second travel, its rear-axle-centred rig origin remains about 0.3 m above the corresponding local road surface, with a road-supported attitude rather than floating, sinking or overturning; this is not a fixed world-Z requirement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame, and parent the camera to it with exactly the given camera-to-ego transform, so the camera height, pitch and mounting come from the calibration."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, applicable participant bodies and environmental structures remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity, and of collisions not implied by the inputs. Ordinary image occlusion, legitimate contact, normal support, sitting, holding, riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Distinguish any source-supported collision event from a modeling error in which bodies persistently pass through solids.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers maintain wheel support on their corresponding local road or access surface, including any slope, without evident floating or sinking. Ego support is excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: A dark gray compact crossover with a dark rear window travels several car lengths ahead in the recording vehicle's lane.\n\nText: The white hatchback turns right into a farther frontage access, with the beginning of the turn partly hidden by a row of dark rectangular metal cabinets with sloping tops.\n\nText: A bright orange compact hatchback with a black roof, dark windows, silver door handles, and dark wheels enters from the lower left and overtakes in the adjacent lane."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, applicable moving participants maintain continuous world position, orientation and physical scale through motion, occlusion and frame-edge passage, without unsupported teleportation, pose jumps or sudden resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed roads, buildings, boundaries and fixtures remain fixed in world coordinates; their rendered movement comes from camera travel rather than scenery following the camera, drifting or toggling visibility without explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB101",
+      "title": "Opening Boulevard Cross-Section, Crossing Connections and Lane Delineation",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, four same-direction lanes lie between the palm-planted divider on the left and the raised sidewalk curb on the right. The opposing carriageway is across the divider, and the ego occupies the rightmost through lane directly beside the right curb.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Main carriageway from the cropped white vehicle at the left edge to the raised right foreground curb; palm divider and opposing vehicle fronts at the far left.\n\nText: Four visible lanes carry traffic in the same direction, separated by worn white markings and rows of small white raised reflectors.\n\nText: A palm-planted divider separates the opposing carriageway on the left, where gray and pale vehicles face the recording vehicle beside low greenery and decorative pale stone railings.\n\nText: From 0 to about 2.5 seconds, the recording vehicle travels straight at a moderate city speed in the rightmost through lane of a broad urban boulevard, crosses a wide striped pedestrian crossing, and passes beneath an overhead signal arm showing green lights."
+        },
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the broad striped pedestrian crossing immediately ahead spans all four same-direction lanes and terminates at a yellow tactile-paved landing on the right sidewalk, behind the curb rather than on the boulevard asphalt.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Broad crossing bars across the carriageway and yellow sidewalk paving behind the right curb and bollards at its endpoint.\n\nText: Broad faded white crossing bars span the lanes immediately ahead.\n\nText: Yellow tactile paving marks the sidewalk end of the crosswalk."
+        },
+        {
+          "id": "CP_83b97550ba01c2def0558a6e",
+          "criterion": "During the opening 0-about 2.5-second passage, worn white longitudinal road markings and rows of small white raised reflectors delineate the same-direction lanes, including the left boundary of the ego vehicle's own rightmost through lane as it crosses the pedestrian crossing and continues straight.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle travels straight at a moderate city speed in the rightmost through lane of a broad urban boulevard, crosses a wide striped pedestrian crossing, and passes beneath an overhead signal arm showing green lights.\n\nText: Four visible lanes carry traffic in the same direction, separated by worn white markings and rows of small white raised reflectors.\n\nFirst frame: Native opening carriageway shows raised white reflector rows delineating the adjacent through lanes."
+        },
+        {
+          "id": "CP041",
+          "criterion": "At time zero, the palm-planted divider on the left ends in a rounded tip that leaves an open paved junction mouth connecting the boulevard to the opposing carriageway, and the broad striped crossing continues leftward across this opening toward the opposing side instead of ending against the divider.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left third: open asphalt junction mouth left of the planted median tip, pale stone balustrade and a gray facing sedan beyond it, faded crossing bars extending left of the median tip.\n\nText: A palm-planted divider separates the opposing carriageway on the left, where gray and pale vehicles face the recording vehicle beside low greenery and decorative pale stone railings."
+        }
+      ]
+    },
+    {
+      "id": "RB102",
+      "title": "Divided-Boulevard Vehicle Configuration at Time Zero and in the Late Interval",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "At time zero, the nearby same-direction vehicles are arranged from right to left as the dark gray crossover, reddish-brown pickup, large black SUV and cropped white passenger van. The first three lie beyond the broad crossing; the van is nearer, on the crossing's approach side, with only its front portion entering at the left image edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Crossover, pickup and black SUV across the middle roadway beyond the crossing; white van nose and front wheel cropped at the far-left edge on the nearer side."
+        },
+        {
+          "id": "CP035",
+          "criterion": "At time zero, on the opposing carriageway beyond the palm-planted divider, at least one gray or pale passenger car faces the ego vehicle near the left image edge, and a decorative pale stone balustrade railing runs along the far side of that opposing carriageway beside the low greenery.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left third of the first frame: gray sedan facing the camera at the left edge and the pale stone balustrade behind the opposing vehicles.\n\nText: A palm-planted divider separates the opposing carriageway on the left, where gray and pale vehicles face the recording vehicle beside low greenery and decorative pale stone railings."
+        },
+        {
+          "id": "CP036",
+          "criterion": "During about 5.5-8 seconds, across the palm divider, a group of opposing vehicles (white and dark cars, a silver sedan, a small yellow car and a white pickup among them) stands stopped side by side facing the ego vehicle near the approaching signal, rather than moving with the same-direction traffic.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the palms, white and dark cars, a silver sedan, a small yellow car, and a white pickup are stopped side by side facing the recording vehicle near the approaching signal."
+        }
+      ]
+    },
+    {
+      "id": "RB103",
+      "title": "Boulevard Connections: Frontage Accesses, Access Crossing and the Divider Opening",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "During about 2.5-5.5 seconds, the first right-hand frontage access is a broad paved branch connecting the boulevard to the building frontage through a break between protected sidewalk sections; rounded curb corners, yellow tactile paving and short loop-topped metal railings define its sidewalk edges, while the main carriageway continues straight.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The advertisement support and hedge move out toward the right edge as the recording vehicle approaches a broad paved access opening between protected sidewalk sections. The main carriageway continues straight while the access branches into the right-hand building frontage. Rounded curb corners, yellow tactile paving, black bollards, and short loop-topped metal railings define the sidewalk edges.\n\nText: Rounded curb corners, yellow tactile paving, black bollards, and short loop-topped metal railings define the sidewalk edges."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 5.5–8 seconds, the next right-hand access beyond the cabinet row is a separate opening connecting the boulevard to the frontage rather than a continuous raised sidewalk, and a short striped pedestrian crossing spans that opening from its farther sidewalk to the nearer corner instead of crossing the boulevard through lanes.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the cabinets, a short striped pedestrian crossing becomes exposed across the next right-hand access opening.\n\nText: An adult in a gray T-shirt and pale knee-length shorts and a woman in a white sleeveless top and coral-colored skirt walk from the farther sidewalk toward the nearer corner."
+        },
+        {
+          "id": "CP042",
+          "criterion": "During about 5.5-8 seconds, the palm-planted divider on the left is not one continuous barrier: a break in the planted divider opens onto the opposing carriageway at road level, and the opposing side remains visible through that opening as the ego vehicle approaches the signal.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the palms, white and dark cars, a silver sedan, a small yellow car, and a white pickup are stopped side by side facing the recording vehicle near the approaching signal.\n\nFirst frame: Left third: the planted median is already interrupted by an open junction mouth at the near crossing, showing the divider is not one continuous strip along the boulevard."
+        }
+      ]
+    },
+    {
+      "id": "RB104",
+      "title": "Overhead Signal Installations, Accompanying Signs and the Green Indication",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "At time zero, the near mast arm supported from the right sidewalk carries three vertical signal heads above the initial crossing, facing the ego approach, and a separate arm beside the palm divider carries three smaller heads with green indications together with three small white signs bearing black left-turn arrows above the divider-side lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Three large heads on the near arm extending from the right pole, and the separate smaller assembly among the left-side palm trunks.\n\nText: A mast arm beside the palm divider carries three smaller signal heads and three small white signs with black left-turn arrows above the lanes beside the divider. Green lamps are visible on the smaller signal heads.\n\nText: A mast arm beside the palm divider carries three smaller signal heads and three small white signs with black left-turn arrows above the lanes beside the divider."
+        },
+        {
+          "id": "CP017",
+          "criterion": "During about 5.5–8 seconds, the approaching overhead signal arm ahead on the straight boulevard is accompanied by a green sign with recognizable 'Paris' text and a small circular turn-restriction sign near the arm's left end.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The next overhead signal arm grows larger above the straight boulevard, accompanied by a green sign reading \"Paris\" and a small circular turn-restriction sign near the left end of the arm."
+        },
+        {
+          "id": "CP021",
+          "criterion": "During the opening 0–about 2.5-second passage, the first overhead signals are green and remain green as the ego approaches and passes beneath them.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle travels straight at a moderate city speed in the rightmost through lane of a broad urban boulevard, crosses a wide striped pedestrian crossing, and passes beneath an overhead signal arm showing green lights.\n\nText: The crossing bars disappear beneath the camera, and the nearest waiting pedestrians and bollards grow larger and leave the right edge as the recording vehicle continues beneath the still-green signals."
+        }
+      ]
+    },
+    {
+      "id": "RB105",
+      "title": "Right Frontage Curb Protection and the Stepped Exterior Stairway",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "criterion": "At time zero, the broad pale sidewalk on the right is protected along its curb by a row of closely spaced black cylindrical bollards with slanted tops and paired pale reflective bands, continuing from the near foreground toward the waiting pedestrian group.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right half of the first frame: bollard row along the right curb from the near foreground to the waiting group.\n\nText: On the right, a broad pale sidewalk is protected by closely spaced black cylindrical bollards with slanted tops and paired pale reflective bands."
+        },
+        {
+          "id": "CP_be3c44824e501985cbc89f03",
+          "criterion": "During about 2.5–8 seconds, the exterior stairway along the cream-colored right frontage forms a usable stepped pedestrian connection between its lower and upper levels. Its exposed walking surface has the basic structure of stairs.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: An ornate cream-colored facade with tall columns, sculptural decoration, balconies, domed details, and an exterior stairway grows prominent above the sidewalk.\n\nText: Dark blue panels with the words \"BEER PARK\" are visible beside the exterior stairway, and red lettering over a dark storefront reads \"DAIQUIRIS\"."
+        }
+      ]
+    },
+    {
+      "id": "RB201",
+      "title": "Ego Through-Lane Travel, Longitudinal Response and Lead-Vehicle Indications",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Throughout 0–8 seconds, the ego follows the dark gray crossover straight in the rightmost through lane. During 0–about 2.5 seconds it crosses the initial pedestrian crossing and passes beneath the first signal arm; subsequently both vehicles continue on the boulevard past the first frontage access rather than following the white rooftop-sign hatchback into the building frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle travels straight at a moderate city speed in the rightmost through lane of a broad urban boulevard, crosses a wide striped pedestrian crossing, and passes beneath an overhead signal arm showing green lights.\n\nText: A dark gray compact crossover with a dark rear window travels several car lengths ahead in the recording vehicle's lane.\n\nText: The recording vehicle continues straight past the first access opening rather than following the white hatchback toward the building, and the dark gray crossover also maintains the through lane.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues straight behind the dark gray compact crossover in the rightmost through lane, gradually slowing from moderate city speed to a slow speed while passing the first access opening and drawing alongside the curbside cabinet row.\n\nText: The dark gray crossover's left rear amber indicator flashes during the interval, but the crossover continues in the same lane."
+        },
+        {
+          "id": "CP020",
+          "criterion": "The ego initially travels at a moderate city speed, eases off slightly from about 4.6 seconds, and slows more noticeably from about 7 seconds as traffic ahead brakes. It maintains a clear gap behind the crossover and finishes still moving slowly, without stopping.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.5 seconds, the recording vehicle travels straight at a moderate city speed in the rightmost through lane of a broad urban boulevard, crosses a wide striped pedestrian crossing, and passes beneath an overhead signal arm showing green lights.\n\nText: A dark gray compact crossover with a dark rear window travels several car lengths ahead in the recording vehicle's lane.\n\nText: From about 2.5 to about 5.5 seconds, the recording vehicle continues straight in the rightmost through lane beyond the overhead signal arm, initially at a moderate city speed and easing off slightly from about 4.6 seconds. The recording vehicle keeps a clear gap behind the dark gray compact crossover and remains moving throughout.\n\nText: The slowing becomes more noticeable from about 7 seconds as the traffic ahead brakes. The recording vehicle maintains a clear following gap without stopping or changing lanes.\n\nText: The recording vehicle finishes the clip moving slowly behind the dark gray crossover, with the orange hatchback ahead-left and the tall dark van partly alongside on the left."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During about 5.5–8 seconds, the lead dark gray crossover flashes its left rear amber indicator; around 7.2 seconds, its high central brake light and rear brake lamps brighten.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark gray crossover's left rear amber indicator flashes during the interval, but the crossover continues in the same lane. Around 7.2 seconds, the crossover's high central brake light and rear brake lamps brighten."
+        }
+      ]
+    },
+    {
+      "id": "RB203",
+      "title": "Hatchback Frontage Turn and Its Right Indicator",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "During about 2.5–5.5 seconds, the white hatchback with a pale rectangular rooftop sign proceeds slowly near the right curb ahead-right of the crossover, then turns right through the farther frontage access behind the sloping-top cabinet row. Around 5 seconds it is clearly side-on, with its nose toward the building, rather than taking a route over the raised sidewalk.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The white hatchback with the pale rectangular rooftop sign moves slowly close to the right curb ahead of the dark gray crossover, with the right rear amber indicator flashing. The white hatchback turns right into a farther frontage access, with the beginning of the turn partly hidden by a row of dark rectangular metal cabinets with sloping tops. The white hatchback changes from a rear view to an oblique side view, with the nose pointing toward the building, and is clearly side-on behind the cabinets around 5 seconds."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During its slow curbside approach to the right turn in about 2.5–5.5 seconds, the white rooftop-sign hatchback flashes its right rear amber indicator.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The white hatchback with the pale rectangular rooftop sign moves slowly close to the right curb ahead of the dark gray crossover, with the right rear amber indicator flashing."
+        }
+      ]
+    },
+    {
+      "id": "RB204",
+      "title": "Same-Direction Overtakes and a Left-Lane Vehicle Entry",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "Around 0.8 seconds, a glossy black sedan enters from the lower left and overtakes in the lane immediately left of the ego, progressing from a close side view to a rear three-quarter view. During about 2.5–5.5 seconds it completes the overtake and pulls farther ahead while remaining left of the white reflector boundary.",
+          "time_scope": {
+            "start_s": 0.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Around 0.8 seconds, the front of a glossy black sedan enters from the lower left. The black sedan overtakes in the adjacent lane, progressing from a close side view to a rear three-quarter view while remaining left of the white lane reflectors.\n\nText: The glossy black sedan completes the overtake and pulls farther ahead in the adjacent lane without merging across the reflector line."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During about 5.5–8 seconds, a bright orange compact hatchback with a black roof enters from the lower left and overtakes in the adjacent lane, reaching a full rear view by about 6.7 seconds and continuing ahead-left behind the glossy black sedan while staying left of the raised lane markers.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A bright orange compact hatchback with a black roof, dark windows, silver door handles, and dark wheels enters from the lower left and overtakes in the adjacent lane. The orange hatchback progresses from a close side view to a full rear view by about 6.7 seconds, then continues ahead behind the glossy black sedan. The orange hatchback remains left of the raised lane markers."
+        },
+        {
+          "id": "CP038",
+          "criterion": "Near the end of about 2.5-5.5 seconds, a boxy white sport utility vehicle with dark rear windows enters from the left image edge and advances in a farther-left lane, clearly separate from the long white passenger van already travelling in the left-hand lanes.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Near the end of the interval, a boxy white sport utility vehicle with dark rear windows enters from the left and advances in a farther-left lane."
+        }
+      ]
+    },
+    {
+      "id": "RB205",
+      "title": "Protected Right-Frontage Pedestrian Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "criterion": "During 0–about 2.5 seconds, the roughly dozen-person group initially clustered at the right end of the main crossing waits on the sidewalk behind the curbside black bollard row. The gray-T-shirt adult in tan shorts, pink-top child and pale-sleeveless-top adult with a white shoulder bag identify the curbside front of this group. Minor posture shifts are allowed; the nearest members leave the right image edge as the ego passes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          },
+          "input_basis": "First frame: Pedestrian cluster behind the right curbside bollards, below the advertisement pedestal and left of the escalators.\n\nText: A group of roughly a dozen pedestrians waits close to the crosswalk behind the bollards. At the curb are an adult in a gray T-shirt and tan shorts, a small child in a pink top and light shorts, and a light-haired adult in a pale sleeveless top carrying a white shoulder bag.\n\nText: The waiting group shifts posture slightly but remains on the sidewalk.\n\nText: The crossing bars disappear beneath the camera, and the nearest waiting pedestrians and bollards grow larger and leave the right edge as the recording vehicle continues beneath the still-green signals."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 2.5–5.5 seconds, the tall gray-shirted pedestrian in navy shorts and a dark cap and the light-haired woman in a black sleeveless top with a reddish shoulder bag walk together across the first access toward the farther sidewalk, passing pedestrians walking toward the nearer sidewalk. These movements follow the sidewalk connection across the access, well to the right of the ego path.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A tall pedestrian in a gray short-sleeved shirt, navy shorts, and a dark cap walks across the first access opening toward the farther sidewalk. A light-haired woman in a black sleeveless top and dark shorts walks close beside the gray-shirted pedestrian, carrying a reddish patterned shoulder bag. Pedestrians moving toward the nearer sidewalk pass in the opposite direction, including an adult in a blue shirt and pale shorts, an adult in a black shirt and white shorts, and an adult in dark blue clothing.\n\nText: The walking pedestrians remain within the sidewalk connection across the access, well to the right of the recording vehicle's path."
+        },
+        {
+          "id": "CP034",
+          "criterion": "During about 5.5–8 seconds, the adult in a gray T-shirt and pale knee-length shorts and the woman in a white sleeveless top and coral-colored skirt cross the next access beyond the cabinets from the farther sidewalk toward the nearer corner; both remain on the crossing at the end. Cabinet and bollard occlusion of their lower bodies is allowed.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the cabinets, a short striped pedestrian crossing becomes exposed across the next right-hand access opening. An adult in a gray T-shirt and pale knee-length shorts and a woman in a white sleeveless top and coral-colored skirt walk from the farther sidewalk toward the nearer corner.\n\nText: The cabinets and bollards repeatedly hide the pedestrians' lower bodies, leaving the direction of travel unclear. The adult in the gray T-shirt and the woman in the coral-colored skirt remain on the crossing at the end."
+        },
+        {
+          "id": "CP040",
+          "criterion": "Around 7.2-8 seconds, a man in a dark T-shirt and gray cap sits low on the sidewalk at the curb beside the dark cabinet row; he stays seated beside the bollards with bent legs and a slight forward lean, and does not enter the roadway.",
+          "time_scope": {
+            "start_s": 7.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 7.2 seconds, a man in a dark T-shirt, gray cap, and dark lower clothing becomes visible sitting low on the sidewalk at the curb beside the cabinet row, initially partly hidden by a cabinet.\n\nText: The man in the gray cap remains seated on the sidewalk and does not enter the roadway."
+        },
+        {
+          "id": "CP043",
+          "criterion": "During about 2.5-5.5 seconds, a woman in a short bright pink outfit walks toward the camera along the protected right sidewalk beyond the first access, carrying a light-colored cup with a small yellow item at her hip.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A woman in a short bright pink outfit walks toward the camera carrying a light-colored cup, with a small yellow item at the hip."
+        }
+      ]
+    }
+  ]
+}

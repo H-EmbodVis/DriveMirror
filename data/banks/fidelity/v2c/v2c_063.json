@@ -1,0 +1,561 @@
+{
+  "case_id": "v2c_063",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Winter Illumination, Snow and Visibility",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00 s, depict dim natural winter twilight or diffuse overcast daylight, settled snow on roadside banks, the splitter island and the roundabout central island, and clear visibility to background buildings and signs without falling precipitation or dense fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied f-theta fisheye model, radial polynomial coefficients, principal point (640.23, 500.29) on a 1280×720 grid or its exact uniform scaling, and full camera_to_ego 4×4 transform. Relative to the ego rear-axle road origin, mounting is approximately 1.82 m forward, −0.01 m lateral and 1.30 m up, looking along ego +X.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, keep the ego rear-axle road origin on the local road plane, the camera approximately 1.30 m above it, and the vehicle/rig at a consistent support height with stable road-relative pitch and roll, without floating, sinking or unsupported tipping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Clearance",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, moving and stationary vehicles and pedestrians must not interpenetrate one another or roadside snowbanks, islands, curbs, poles or signs. Normal tire/road and foot/ground support contact and properly attached pedestrian props are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, non-ego vehicles traveling on the left roundabout curve, opposing exit lane, circulatory roadway or right-hand branch must remain supported by the active local roadway mesh, with tires neither floating above lower off-road/snow meshes nor sinking below the roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP006",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, each planted stance foot of the bag-carrying adult and backpack-wearing shorter companion must be supported at its actual world position: first by the cleared right footpath and then by the asphalt crosswalk, without hovering or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Moving Vehicle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "The leading light-colored car in the left opposing exit lane must rotate its wheels forward about their axles relative to its body during 0.00–3.75 s. Other moving vehicles on the roundabout circulatory roadway and right-hand branch must do likewise throughout 0.00–7.96 s, with angular rotation proportional to traveled distance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion and Identity Persistence",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, moving vehicles and pedestrians must have continuous world-space position and heading trajectories, without teleportation, sudden positional jumps or abrupt angular snaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, vehicles and pedestrians must preserve physical body/limb scale and object existence, without unexplained shrinking, stretching or visibility popping in unoccluded view. Ordinary occlusion and camera-frustum entry or exit are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, roads, raised islands, footpaths, snowbanks, signs, utility/traction poles, overhead wires and buildings must remain fixed in world coordinates rather than drifting with the camera. Signs, poles, wires and buildings must also avoid unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Roundabout Road Network and Splitter Geometry",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, retain the asphalt roundabout network around the raised snow-covered central island, connecting the right inbound approach, the opposing exit on its left, and the open right-hand branch. Preserve the visible drivable routes around the near/left side of the island and along the commercial frontage toward the bus-stop area; snowbanks must not block these connections. The inbound corridor is one lane between the splitter and the right roadside snowbank.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, a raised snow-covered splitter must separate the right inbound lane from the left opposing exit lane. In the later approach and stopped views, its refuge borders the inbound crosswalk on the left and tapers toward the roundabout without extending rightward across the pedestrian crossing or blocking the circulatory roadway. Overlapping snow outlines in the image must not be interpreted as a required physical connection to the central island.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Crosswalk and Longitudinal Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, white zebra crossings must span both near-leg lanes: the right inbound lane before roundabout entry, and the left opposing exit lane between the splitter and far-left curb. During 2.00–7.96 s, the inbound crossing must have 4–5 longitudinal white stripes confined between the right curb opening and the splitter's right edge, with no extra stripes inside the island footprint.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "During 0.00–3.50 s, retain a central packed-snow ribbon between the inbound wheel tracks and paired roughly parallel longitudinal surface lines/traces along the left opposing lane. Their visible appearance is required; the images do not establish that they are railway rails.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Approach Snowbanks and Pedestrian Access",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a raised snowbank must border the approach lane on the right, with a narrow cleared pedestrian path running outside it. In the later approach and crossing views, an opening through the snowbank connects that path to the right end of the zebra crossing. Keep the path separate from the vehicle lane except at this crossing access; do not require a continuously exposed curb beneath the snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a raised snow-covered verge must border the far-left edge of the opposing exit lane from the foreground to the left junction. Toward the beige apartment building and across the left branch mouth, retain an open snowbank/tree verge without an invented continuous exposed metal post-and-rail fence.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs and Unsignalized Control",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S4",
+          "criterion": "Before the right-hand approach crosswalk, retain one approach-facing sign stack on a slender support: a red-bordered white inverted-triangle Yield sign above a blue circular Roundabout sign with white circulating arrows, above a blue square pedestrian-crossing sign with a white triangle and black walker. The upper signs remain visible through about 3.00 s and the lower sign through about 3.25 s. During 1.50–3.00 s the stack projects to the right/outer side of the near-right lattice traction pole, with a visible gap between the pole and each sign face; background branches may occupy that gap. The sign support is separate from the lattice pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, no vehicle or pedestrian signal heads or illuminated signal-lamp assemblies may be present on the ego approach leg, splitter island or near crosswalks.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S4",
+          "criterion": "During 0.00–3.25 s, the splitter nose between the inbound and opposing exit lanes must carry an approach-facing blue circular keep-right sign with a white downward-right arrow, directly above a vertical rectangular hazard board with red-and-white diagonal stripes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S4",
+          "criterion": "During 3.00–7.96 s, the splitter refuge behind the keep-right assembly must show a separate signpost with the exposed grey back of a circular plate above the exposed grey back of a vertical rectangular plate.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S4",
+          "criterion": "During 0.50–3.00 s, the far-left roadside beside the opposing exit crosswalk must have a post-mounted blue square pedestrian-crossing sign with a white internal triangle, with its blue-and-white front face visible obliquely from the ego approach.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S4",
+          "criterion": "During 2.00–7.96 s, the post-mounted blue sign directly in front of the beige apartment building's left end must be a square pedestrian-crossing sign with a white internal triangle. It must stand right of the left-corner lattice lamppost and remain unoccluded by foreground left tree trunks.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S4",
+          "criterion": "During 3.96–7.96 s, two distinct blue square pedestrian-crossing signs must be visible at the right corner beyond the adult and child at the right inbound crosswalk: one near the minibus and advertising column, and a nearer one in the open gap immediately right of the large bare tree trunk and clearly left of, and unoccluded by, the secondary right-corner lattice pole.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S4",
+          "criterion": "During 3.96–7.96 s, the far approach left of the central-island lattice streetlight must show a red/pink circular regulatory sign above a blue square crossing sign. A separate low blue square crossing sign right of that pole, near the commercial building's left corner, must stand alone without a circular no-stopping disc above it.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Lattice Supports and Overhead Traction Network",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, retain a tall open-truss metal traction/utility pole on the right roadside near the crosswalk entrance, and tall metal lattice poles with curved streetlight arms on the approach's left roadside and central snow island. Paired trolleybus/traction contact wires and cross-street suspension spans must hang above the approach lanes and roundabout.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Junction Buildings and Transit Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a broad two-story glazed commercial building ahead-right across the roundabout, beyond the central snow island, must enclose the background with warm interior lighting on both levels and a blue horizontal fascia.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, and clearly in the later views from 3.96 s, the left background beyond the opposing exit curve must contain three distinct pitched-roof buildings in left-to-right order: a lower two-story beige/tan house at the far-left margin with a snowy gable roof; a three-story beige apartment block with a snowy pitched roof and chimneys; and a lower red building with a visible snowy roof slope and chimneys.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a roadside bus shelter and a cylindrical red-and-pale advertising column must stand beside the right-side roadway, beyond the right snowbank and right of the commercial building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Stationary Roadside Vehicles",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "S1",
+          "criterion": "At the start, two stationary, heavily snow-covered vehicles stand side by side in the right roadside snow-covered area outside the paved approach: a lower rounded car-like vehicle on the inner/left side and a taller boxy van-like vehicle immediately to its right. Snow largely hides their precise body details and front/rear orientation. Ego advance carries the pair rightward out of view around 1.0 s; part of the lower vehicle is still visible near 0.9 s. This is a parked arrangement and parallax event, not a departure into traffic.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S1",
+          "criterion": "Retain the stationary white minibus visible in the right background beside the bus shelter/advertising column and the commercial building right end. Its elongated side lies approximately along the background roadway and it stays fixed relative to those fixtures, especially clearly during 4.67–7.96 s. Do not substitute the pale car moving left across the commercial frontage for this vehicle. The obscured background does not require an additional adjacent parked passenger car or a marked parking bay.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Foreground Pedestrian Pair and Crossing",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "S1",
+          "criterion": "Retain the two foreground pedestrians in the right-footpath/approach-crosswalk area: a taller adult in a dark winter coat and a shorter child. When exposed in the later crossing views, the child has a dark backpack with two pale horizontal bands, and the adult carries a bright orange-red rectangular shopping bag together with a smaller dark handbag in the left, camera-facing hand. Keep these identifying props with their respective people through ordinary occlusion; precise bag-overlap pixels are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S6",
+          "criterion": "During 0.00–0.50 s, the child on the right footpath must walk on the accompanying adult's left, inner/road-nearer side, with sufficient angular separation to show two clearly distinct side-by-side silhouettes: child left, adult right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.5
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "S6",
+          "criterion": "During the crossing, approximately 5.00–7.96 s, the adult and child on the right inbound zebra crossing face and walk left toward the splitter, with the adult on the camera-nearer side and the child on the roundabout-nearer side. The adult largely occludes the child in the middle of the crossing; the child begins re-emerging to the adult image-right around 6.6–6.8 s and is clearly distinguishable in the final views around 7.5–7.96 s.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S6",
+          "criterion": "During the 2.00–3.00 s approach, the near-right lattice pole must sweep across the view of the adult and child on the right footpath, partially occluding them during 2.25–2.75 s; they must re-emerge clearly left of the pole by 3.00 s.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "D3",
+          "criterion": "The adult and child walk along the cleared right footpath toward the crossing during 0.00–3.25 s while remaining outside the asphalt vehicle lane. Around 4.50–6.00 s both turn left through the snowbank opening onto the zebra crossing, then continue right-to-left. By 7.96 s they reach the inbound lane left half near the splitter while still on the crossing. Preserve a natural walking gait; the obscured hands do not establish a specific wrist contact or constraint.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Approach, Halt and Pedestrian Yielding",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP060",
+          "quota_group": "S1",
+          "criterion": "During 1.00–7.96 s, the right inbound lane between the camera and roundabout circulation, including the zebra crossing, must remain free of preceding, queued, parked or otherwise obstructing vehicles.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "D1",
+          "criterion": "Ego advances along the right inbound lane and slows on the final approach, stopping immediately short of the zebra crossing around 4.7 s, with the stripes visible directly ahead at the image bottom. This stop yields to the two pedestrians entering from the right: ego is stopped before they reach the lane center and remains behind the crossing as they traverse its central and left portions through the end, without discernible creep, rollback or restart.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Opposing Exit Traffic and Circulating Van",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP065",
+          "quota_group": "S1",
+          "criterion": "During 2.75–3.33 s, three distinct light-colored cars must be simultaneously present along the left opposing exit lane and adjacent roundabout curve, in front-to-back order from the left foreground toward the roundabout: a leading silver estate, a second compact MPV and a third hatchback.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 3.333333
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D1",
+          "criterion": "From 0.00 s, the leading light-colored car must travel continuously outbound along the left opposing exit lane and leave the left image edge completely during 3.33–3.75 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D2",
+          "criterion": "During 0.00–7.96 s, opposing light-colored cars traveling outward along the left exit lane must show active front illumination whenever their fronts are visible. This includes the leading silver estate during 0.00–3.00 s; the second compact MPV during its visible turn from the roundabout curve and outbound passage within 0.25–5.33 s, ending when it leaves the left image edge; and the third hatchback during its turn and outbound progression in 2.75–7.96 s. For these three tracked cars, retain illumination at both front-lamp positions when exposed, without prescribing equal apparent brightness or a fixed bright-splitter-side/dark-curb-side pattern.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP069",
+          "quota_group": "D1",
+          "criterion": "The second light-colored compact MPV must follow the leader from the roundabout curve into the left opposing exit lane. It must still be wholly inside the image at 4.00 s, be partially clipped by the far-left image boundary by 4.50 s, have a small rear portion still visible at that edge at 5.00 s, and leave it completely after 5.00 s and by 5.33 s.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 5.333333
+          }
+        },
+        {
+          "id": "CP071",
+          "quota_group": "D1",
+          "criterion": "During 2.75–7.96 s, the third light-colored hatchback must turn from the roundabout curve into the left opposing exit lane behind the MPV and pass outbound beyond the rear-facing refuge sign's longitudinal level into the near opposing crosswalk area. During 7.75–7.96 s it must approach the left image boundary in that area; by the end, part of its outer/curb-side front must be clipped by the left edge in the lower-left portion of the image, while its splitter-side, image-right front lamp remains inside the frame.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "D1",
+          "criterion": "During approximately 1.00–7.96 s, track a dark box-shaped van along the roundabout roadway behind the third light-colored hatchback. It moves toward the rear-facing refuge-sign sightline around 4–5 s, is partly occluded there, then emerges to the sign left and follows the hatchback around the near-left curve toward the opposing exit during the final seconds. It remains on that opposing/circulating route, without cutting across the splitter into the ego lane; no exact following distance is required.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D2",
+          "criterion": "During 6.25–7.96 s, the dark box-shaped van following the third light-colored hatchback along the near-left roundabout curve toward the opposing exit shows small pale bright regions at its exposed front-lamp positions, without conspicuous projected headlight beams. Match this visible appearance without inferring whether the small bright regions are emission or reflection.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Right-Branch and Far-Side Moving Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP073",
+          "quota_group": "S1",
+          "criterion": "During 0.00–0.50 s, a second, leading dark passenger car, distinct from the car crossing the approach mouth, must already be farther right along the right-hand branch and receding away to the right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D1",
+          "criterion": "At 0.00 s, a dark passenger car must show a right-facing side profile on the circulatory roadway ahead of the approach. During 0.00–2.75 s it must cross left-to-right and recede down the right branch, with illuminated red rear taillights visible during 1.00–2.75 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "D1",
+          "criterion": "During 5.625–7.96 s, a light-colored passenger car distinct from the stationary white minibus must travel leftward on the far-side roadway directly in front of the illuminated two-story commercial facade.",
+          "time_scope": {
+            "start_s": 5.625,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

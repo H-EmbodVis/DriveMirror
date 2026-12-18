@@ -1,0 +1,595 @@
+{
+  "case_id": "v2c_003",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Frame-Zero Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, the scene has clear daytime illumination under an unobstructed blue sky, dry pavement, clear atmospheric visibility down the avenue, and distinct direct-sun cast shadows on the roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the camera matches the supplied f-theta fisheye lens model and polynomial distortion coefficients, principal point cx=641.5734 and cy=363.2824 on the 1280×720 reference grid, and principal-point shift direction and normalization: negative shift_x and positive shift_y reproducing the calibrated principal point within 2 reference-grid pixels. It also matches the 16:9 aspect ratio or uniform scaling and the complete supplied 4×4 camera_to_ego mounting transform, whose translation is approximately [2.0103, 0.0010, 1.3072] m relative to the road-projected rear-axle ego origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Recording Rig Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle and camera rig maintain physically supported height relative to the local road, with camera height approximately 1.307 m above the road-projected rear-axle origin and stable road-parallel pitch and roll, without levitating, sinking or unsupported tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, modeled moving and stationary motor vehicles, bicycles and cyclists, horses and riders, and pedestrians remain free of unintended solid-body interpenetration with one another and with curbs, planters, poles, street furniture and buildings. Normal ground/curb contact, riders seated on horses, cyclists on bicycles and held props are exempt. Ordinary image-plane occlusion is not mesh penetration; road-support floating or sinking is excluded from this solid-body interpenetration check.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Moving Participant Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout travel within 0.0–7.958333 s, all modeled moving motor vehicles and visibly unoccluded moving bicycles remain supported by their tires or wheels on the local road without floating or sinking; both walking mounted horses maintain planted hoof support during stance phases. Required participants include at least the lead charcoal crossover, initial left-lane dark SUV, center-passing bicycle, visible approach phase of the left-side bicycle, and both horses.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rolling Kinematics",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During forward travel within 0.0–7.958333 s, all modeled moving motor-vehicle and bicycle wheels rotate forward about their axles consistently with translation rather than sliding with locked wheels or spinning backward. This includes at least the lead charcoal crossover, initial left-lane dark SUV, center-passing bicycle and left-side bicycle; bicycle spoke rotation is visible where the wheels are observable.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, modeled vehicles, cyclists, horses, riders and pedestrians maintain continuous world-space positions and orientations and constant physical scale and rigid body/limb-segment lengths, without teleportation, sudden heading snaps, resizing or non-physical limb stretching.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, source-static road surfaces, markings, curbs, traffic poles, signs and buildings remain fixed in world coordinates and persist without camera-following drift, flicker or unexplained popping while unoccluded inside the camera frustum. Legitimate occlusion and frustum exit are allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Avenue and Side-Street Connectivity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0–7.958333 s, the main avenue continues straight as a broad one-way corridor with travel directed away from the approaching camera and no visible opposing lane. Raised curbs and sidewalks bound the two sides, leaving an open motor-vehicle passage between the curbside occupants; this is not a single narrow shared passage. During 1.0–7.958333 s, W 8 St opens rightward between the near-right and far-right buildings as an outbound one-way branch. During 1.5–7.958333 s, Greenwich Ave opens forward-left between the dining-enclosure corner and tree-lined corner, left of the clock-tower landmark, as a drivable connection rather than a continuous sidewalk or barrier. These requirements describe the visible connections, not an unseen downstream lane layout.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane, Crossing and Road-Edge Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, avenue longitudinal markings are white with no yellow centerline. During 0.0–1.625 s, the divider immediately left of ego's approach lane, separating it from the initial dark SUV lane upstream of the oblique stop line, is continuous solid white. A further white longitudinal boundary on the left approach separates the curbside bicycle/van corridor from that SUV lane before the crossing. During 2.0–7.958333 s, three dashed white lane-extension alignments cross the intersection box between the two avenue zebra crossings, including the rightmost alignment beside the right curb/delineator buffer. The broad oblique bars at the near-left corner are part of the near zebra crossing and are excluded from this checkpoint's marking requirements; they are not a separate required bicycle-buffer crosshatch pattern.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Two angled zebra crossings frame the main-avenue intersection box: during 0.0–3.5 s, the near crossing spans the approach ahead of ego's initial position immediately adjacent to an oblique white stop line; during 2.0–7.958333 s, the farther long diagonal crossing spans the avenue ahead of the W 8 St mouth, extending from the right W 8 St signal corner toward the far-left tree-lined corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 1.5–7.958333 s, a white zebra crossing spans the W 8 St mouth between the near-right and far-right corners. During 3.0–7.958333 s, the adjoining far-right corner curb beneath and beside the waiting dark-clothed pedestrian is painted red.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Intersection Traffic Controls",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "D2",
+          "criterion": "Throughout 0.0–7.958333 s, the right W 8 St corner pole supports a mast extending leftward over the avenue and two adjacent vertical three-lamp signal heads above the W 8 St sign. The image-left head presents its rear/side housing to the approaching camera; the image-right primary head presents its lamp face toward the approaching avenue. A pedestrian signal housing is mounted lower on the same pole below the ONE WAY sign. The primary head's green bottom lamp is visible at 3.5 s and 7.958333 s; the lower pedestrian display shows an orange indication at 6.5 s. No uninterrupted phase between these samples, detailed pedestrian symbol, or indication for the rear/side-facing head is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the far-left tree-lined Greenwich Ave corner has a tall signal pole, projecting mast and suspended vehicle head with its lamp face visible from the approaching avenue. That head shows a green indication in the sampled views at 0.0 s, 3.5 s and 7.958333 s. During 3.0–7.958333 s, a lower pedestrian signal housing near the farther crossing is physically mounted on a vertical corner pole. Its small, oblique display is not resolved well enough in the native reference to specify an illuminated color or symbol. No uninterrupted signal phase between samples is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0–7.958333 s, the left-side overhead control arrangement includes a separate intermediate signal mast between the near-left dining enclosure and the far-left Greenwich Av pole, with suspended vertical vehicular heads over the left roadway. During 2.0–6.0 s, the yellow vertical heads toward the tree-lined corner and beside the dining enclosure are carried aloft by their curved projecting arms. In the same interval, a separate lower rectangular signal box is bracket-mounted on the black decorative pole beside the dining enclosure, below that pole's ONE WAY sign. This dining-corner box is distinct from the lower pedestrian housing at the Greenwich Av corner. No indication or exact controlled approach is specified for these obliquely viewed heads or the dining-corner box.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Street-Name and Regulatory Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S4",
+          "criterion": "During 2.0–7.958333 s, the right W 8 St signal mast arm carries a horizontal green plaque bearing the legend W 8 St, with its text face toward the approaching avenue. During 4.0–7.958333 s, the vertical pole shaft carries a rectangular black-and-white ONE WAY sign whose visible front bears ONE WAY lettering and a white arrow pointing image-right; the lettering is legible in the clearer late views.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "During 3.0–7.958333 s, a horizontal green plaque bearing the legend Greenwich Av is mounted on the far-left signal mast beside the tree-lined corner, with its text face toward the approaching avenue.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "During 0.0–1.625 s, the near-right curved decorative lamppost above the parked tractor cab carries a rectangular black-and-white ONE WAY sign pointing image-left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.625
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "During 0.0–1.125 s, the post above the near-left white utility vans in front of Medrite carries vertical red-and-white parking-regulation signage and no horizontal black-and-white ONE WAY sign.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.125
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "During 3.25–7.958333 s, the curved decorative lamppost beside the olive-green dining kiosk at the left intersection corner carries a rectangular black-and-white ONE WAY sign pointing image-right.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Streetscape Landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, multi-story urban building massing with ground-floor storefronts and a yellow corner awning borders the far-right corner immediately beyond the W 8 St opening, behind the right signal mast.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, dense green tree canopy occupies the far-left corner behind the Greenwich Ave signal pole and mast, with a tall red-brick landmark featuring a pointed clock tower and adjacent green spire rising beyond the canopy in the center-left background.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.0 s, the near-left frontage has a low one-story commercial building with CHIPOTLE and MEDRITE fascia signage, backed by a tall tan multi-story apartment building rising at the upper left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "During 1.5–7.958333 s, an olive-green outdoor dining enclosure or kiosk occupies the near-left corner sidewalk/curb ahead of the parked white commercial vans.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Roadside Delineation and Street Furniture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "During 1.5–7.958333 s, white flexible delineators occupy the right roadway edge at the W 8 St mouth/buffer and farther along the avenue beyond the far-right corner. Across the ordered visible portions of this interval, at least two distinct mouth/buffer posts are identifiable: one beside the near-right planter and another beside the side-street SUV at the far end of the W 8 St crossing. A separate pair of two posts stands beyond the far-right corner along the avenue edge. Individual posts may be partly occluded or leave the image as ego passes; simultaneous visibility of the whole arrangement is not required.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, black curved-neck decorative streetlamps with overhanging luminaire tops stand along both sidewalks approaching and framing the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "During 1.5–7.958333 s, a tall red fire-service standpipe or hydrant stands on the near-left corner sidewalk ahead of the parked white vans.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "During 1.5–7.958333 s, large sidewalk planters and a waste bin stand on the right corner sidewalks.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Curbside and Peripheral Vehicles",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S6",
+          "criterion": "On the initial approach, two low-roof white utility vans with roof ladder racks form one close, single-file parked row along the near-left curb in front of CHIPOTLE/MEDRITE. They are parallel to the curb with their fronts pointing forward along the avenue, away from ego. Their visible bodies remain upstream of the near angled stop-line/crossing area, stationary relative to the storefront and curb as ego passes during approximately 0.0–2.0 s; the nearer van leaves view first. The separate moving high-roof white van farther ahead is excluded from this parked-row requirement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S6",
+          "criterion": "During 0.0–1.5 s, a large white/teal tractor with an attached box trailer is parked parallel to the near-right curb, with its cab toward the intersection and trailer extending back along the approach. At 0.0 s, the cab partially occludes the near-right corner pedestrian group, with some pedestrians already visible beside it. More of the group is revealed during 1.0–2.0 s as ego passes and the cab exits the right image edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S1",
+          "criterion": "During 2.0–4.25 s, a dark SUV on W 8 St is immediately beyond the side-street zebra crossing, behind the crossing pedestrians and in front of the yellow-awning building. Its side is visible, aligned along W 8 St with the front toward image-right. At 3.958333 s, its side body and wheels appear at the right edge with partial pedestrian occlusion. Its location and orientation are required; these views do not establish a complete motion history.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S6",
+          "criterion": "During 4.5–7.958333 s, a stationary dark SUV or car stands parallel to the main avenue's right curb just beyond W 8 St, facing forward away from ego with its rear visible. It is ahead and to the right of the horses, beside the curbside delivery-truck area, and remains anchored to that curb rather than joining either moving SUV on the left.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S1",
+          "criterion": "During the late part of the clip, especially the clear gap at 7.958333 s, additional vehicles are visible in the forward-left Greenwich Ave branch beyond the olive-green dining enclosure and farther away than the dark SUV initially left of ego. The nearer SUVs intermittently occlude them. Require visible branch occupancy, without an exact vehicle count, color or motion history for these small distant vehicles.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, a white box/delivery truck is present in the forward right-center corridor beyond the two mounted horses.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "D1",
+          "criterion": "During approximately 2.0–5.5 s, a yellow taxi is intermittently visible ahead of the horses near the left side of the right-curb delivery truck. Across the clearer 3.0–5.5 s views it advances and angles forward-left into the space beside the truck; by about 5.0–5.5 s its rear is visible just to the right of the charcoal crossover before further occlusion. It must not be fixed as a stationary corner vehicle. Occlusion prevents a reliable exact starting lane, a completed merge into the crossover's lane, or a final lane assignment.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Avenue Vehicle Progression",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, the lead charcoal crossover travels straight through the center-left avenue corridor and passes beyond the farther zebra crossing by the end, without turning into either side street. During 2.0–7.958333 s, it remains longitudinally ahead of both mounted horses.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0–7.958333 s, ego advances straight along the main avenue across the near angled crossing and through the intersection toward the farther crossing, decelerates as it closes on the mounted horses, and remains longitudinally behind both without overtaking either horse or turning into either side street.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "The dark SUV initially left of ego advances across the near angled crossing and through the left side of the junction. Late in the clip it heads toward the forward-left road opening/corridor rather than the right-hand side street. During 7.0–7.958333 s, it remains ahead of the distinct late overtaking SUV, although that nearer SUV partly occludes it. The clip establishes this progression and ordering, not a completed downstream turn or a precise final lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "A distinct later dark SUV enters the lower-left image edge around 6.0–6.5 s, moves alongside ego by roughly 6.75–7.25 s, and pulls ahead on ego's left by 7.958333 s. Across the visible event it stays to the left of the ego/horse corridor; the video does not show it cutting into that corridor. It is separate from the dark SUV initially left of ego and already farther ahead, which it temporarily occludes. No extra vehicle trajectory is required from the tiny extreme-left edge fragment.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "D1",
+          "criterion": "Across 0.0–7.958333 s, the white high-roof cargo van initially ahead of the parked utility vans advances through the near crossing toward the forward-left road opening. Its rear remains ahead of, and is intermittently hidden by, the dark SUV initially left of ego; late views show the van farther ahead near the left corridor. It is a moving vehicle, distinct from the two curb-parked low-roof vans. Exact lane numbering and a completed downstream turn are not established by the visible sequence.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Cyclist Routes and Relative Placement",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "During 0.0–6.5 s, the central-roadway cyclist is distinct from the blue share-bike cyclist near the left curb. Initially behind the horses and to image-right of the charcoal crossover, this cyclist moves diagonally left behind the crossover during roughly the first 3 s, then advances past the horses on their left by about 4.5 s. By approximately 4.0–6.5 s the cyclist reaches the farther crossing well to the left of the crossover and continues generally forward. Do not require the cyclist to remain immediately beside the crossover in one center-left lane or prescribe an unverified longitudinal order between them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "During 0.0–1.75 s, the left-side cyclist on a blue share-bike is laterally between the parked white utility vans on the left and the initial black SUV on the right. Across 0.0–7.25 s, the cyclist first rides forward past the vans along the avenue's left edge, is temporarily occluded by the adjacent SUV around 3.25–5.5 s, and reappears during 6.0–7.25 s ahead of the original SUV's front, projected to image-right of that front as the cyclist approaches the far-left crossing beside the tree-lined corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Mounted Police Progression and Gesture",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "D3",
+          "criterion": "Throughout 0.0–7.958333 s, two riders are continuously mounted on a brown horse with white lower-leg markings on the left and a dark horse on the right. Both horses walk straight along the avenue across the near angled crossing and step onto the farther diagonal crossing by the end without turning into either side street. During 2.0–7.958333 s, they face forward away from the camera and remain abreast, allowing normal walking-stride offset.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D3",
+          "criterion": "During 5.5–7.5 s, the rider on the left brown horse raises and extends the left arm approximately horizontally toward the left side of the roadway, briefly holds it out, then lowers it. The arm is visibly extended at 6.0 s, 7.0 s and about 7.08 s, and is lowered by 7.5 s, while the right rider keeps hands near the reins.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Pedestrian Presence and Activity",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S1",
+          "criterion": "During 1.625–3.5 s, a stationary pedestrian stands on the near-left sidewalk immediately beside the tall red standpipe/hydrant, ahead of the parked white vans and in front of the olive-green dining kiosk.",
+          "time_scope": {
+            "start_s": 1.625,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D3",
+          "criterion": "During 1.625–5.5 s, pedestrians actively walk across the W 8 St side-street zebra crossing, including from the far-right yellow-awning corner toward the near-right corner, rather than walking only away into the side street off the crossing.",
+          "time_scope": {
+            "start_s": 1.625,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "During 3.25–7.958333 s, the dark-clothed pedestrian with white shoes waits at the right curb end of the farther main-avenue crossing, looking at a phone without entering the active travel lanes.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D3",
+          "criterion": "In the late views around 6.5–7.958333 s, the light-clothed observer on the right sidewalk, beside a dark-blue-clothed companion, raises and holds a hand toward the roadway, with the extended pose clear around 6.75 s and at the end. A small phone-like item may be held, but its exact device type and grip are not sufficiently resolved to require them.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During the visible portions of 2.5–7.958333 s, a small foreground group remains gathered beside the bicycles at the Greenwich Ave corner/crosswalk mouth. Several people wait near the curb while other pedestrians move along the surrounding sidewalk; the passing blue share-bike cyclist is a separate participant. Preserve this local mixture of waiting and passing activity without requiring the whole bicycle-side group to walk continuously or enter the avenue crossing. Normal occlusion by the moving SUVs is allowed.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Lead Vehicle Brake-Light Timing",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP050",
+          "quota_group": "D2",
+          "criterion": "Within 1.5–5.5 s, the lead charcoal crossover's rear and high-mounted center brake lamps change from off/dim to bright around 1.96 s, remain illuminated while the vehicle rolls forward through approximately 4.42 s, and turn off around 4.46 s before the left-arm signal by the rider on the left brown horse.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5.5
+          }
+        }
+      ]
+    }
+  ]
+}

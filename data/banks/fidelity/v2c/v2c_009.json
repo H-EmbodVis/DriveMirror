@@ -1,0 +1,556 @@
+{
+  "case_id": "v2c_009",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Opening Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP101",
+          "quota_group": "B01",
+          "criterion": "At 0.00 s, daytime illumination occurs under a cloudy or overcast sky, with clear atmospheric visibility and no falling rain, snow, or dense fog.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP102",
+          "quota_group": "B02",
+          "criterion": "Across 0.00–7.958333 s, the camera uses the supplied f-theta fisheye model and polynomial coefficients, principal point cx=642.1062826666666 and cy=503.647054 on 1280×720, uniform resolution scaling, and the exact supplied 4×4 camera_to_ego mounting matrix and coordinate conventions.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP103",
+          "quota_group": "B03",
+          "criterion": "Across 0.00–7.958333 s, the recording vehicle and camera rig maintain consistent road-supported height and stable upright pitch and roll aligned with the local road through the approach, intersection, and descending tunnel ramp.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Clearance",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP104",
+          "quota_group": "B04",
+          "criterion": "Across 0.00–7.958333 s, moving and parked vehicles have no unintended visible solid-body interpenetration with other vehicles, barriers, curbed islands, poles, canopy pillars, or tunnel portal walls, excluding normal tire-to-road contact.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP105",
+          "quota_group": "B05",
+          "criterion": "Both foreground white cars remain supported on their local road without floating or tire sinking across 0.00–7.958333 s. The same requirement covers the farther dark left-lane car during 0.00–6.666667 s, the farther light-colored middle-lane car when present in that interval, and the left-crossroad white MPV/hatchback when present within 0.00–4.333333 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Non-Ego Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP106",
+          "quota_group": "B06",
+          "criterion": "During forward travel, wheels rotate forward about their axles relative to the vehicle bodies: both foreground white cars during 0.00–7.958333 s, the farther dark left-lane car during 0.00–6.666667 s, any instantiated light-colored middle-lane lead car during 0.00–6.666667 s, and any instantiated left-crossroad white MPV/hatchback during 2.333333–4.333333 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Entity Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP107",
+          "quota_group": "B07",
+          "criterion": "Across 0.00–7.958333 s, ego and all instantiated moving vehicles follow smooth, continuous world trajectories and headings without teleportation or abrupt pose jumps. Moving vehicles retain constant physical 3D dimensions and continuous visibility while in view and unoccluded, without abrupt scale changes or unexplained pop-in/pop-out.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP108",
+          "quota_group": "B08",
+          "criterion": "Across 0.00–7.958333 s, road surfaces, curbs, islands, the left parapet and railing, gantry, tunnel portal, signal poles, signs, streetlights, orange barrier assembly, and left/right buildings remain stationary in world coordinates without drifting or unoccluded visibility flicker.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Connectivity and Island Channelization",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP109",
+          "quota_group": "S2",
+          "criterion": "During 0.00–5.00 s, the rightmost slip lane diverges to the right of a raised curbed triangular splitter island and connects to the right-hand crossroad branch. During 3.333333–4.666667 s, an open at-grade paved passage separates the compact right-side signal-pole islands and connects the main-road crossing to the first right-side zebra-crosswalk location.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          }
+        },
+        {
+          "id": "CP110",
+          "quota_group": "S2",
+          "criterion": "During 3.333333–6.333333 s, an at-grade crossroad connects to the main corridor through open paved branches on both sides, including the second right-side roadway leg beyond the mid-intersection refuge island and before the tunnel worksite.",
+          "time_scope": {
+            "start_s": 3.333333,
+            "end_s": 6.333333
+          }
+        },
+        {
+          "id": "CP111",
+          "quota_group": "S2",
+          "criterion": "During 3.333333–4.666667 s, a raised curbed tapered island beyond the main entry crossing separates the left crossroad branch from the leftmost through lane and encloses the bases of the tall streetlight and second left-side green-signal pole.",
+          "time_scope": {
+            "start_s": 3.333333,
+            "end_s": 4.666667
+          }
+        },
+        {
+          "id": "CP112",
+          "quota_group": "S2",
+          "criterion": "During 5.00–7.958333 s, the two same-direction through lanes continue beyond the at-grade crossroad down the ramp into an open rectangular concrete tunnel portal. The left through lane feeds the left tunnel lane; the right through lane, initially the middle lane beside the right-turn slip lane, feeds the right tunnel lane.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road-Surface Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP113",
+          "quota_group": "S2",
+          "criterion": "A broken white divider separates the two through lanes on the approach during 0.00–2.333333 s and inside the intersection during 3.333333–4.666667 s. During 6.666667–7.958333 s, the illuminated portal-threshold pavement between the foreground white cars has no crisp painted broken white divider dashes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP114",
+          "quota_group": "S2",
+          "criterion": "White pavement arrows indicate straight-ahead travel in both through lanes during 1.333333–2.333333 s and right-turn travel in the diverging rightmost slip lane during 0.00–2.333333 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.333333
+          }
+        },
+        {
+          "id": "CP115",
+          "quota_group": "S2",
+          "criterion": "During 0.00–2.666667 s, a solid white line bounds the middle through lane's right edge, while a separate dashed white line diverges obliquely rightward across the right-turn throat toward the splitter-island nose.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.666667
+          }
+        },
+        {
+          "id": "CP116",
+          "quota_group": "S2",
+          "criterion": "Around 2.50–3.00 s, exposed sections of a transverse white stopping line lie before the near-side approach signals. Beyond it, around 3.00–4.00 s, rows of separated white crossing blocks extend across the two through lanes between the left curb and the near-right island. Vehicle occlusion and the lower-center image mosaic limit the complete paint pattern visible at any one moment.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4
+          }
+        },
+        {
+          "id": "CP117",
+          "quota_group": "S2",
+          "criterion": "During 3.00–5.00 s, white zebra stripes cross the first right-hand branch beyond the near-right triangular island nose and primary green-signal pole, on roadway pavement without overlapping the raised island concrete. During 3.333333–4.666667 s, a parallel row of white square cycle-crossing blocks runs alongside.",
+          "time_scope": {
+            "start_s": 3,
+            "end_s": 5
+          }
+        },
+        {
+          "id": "CP118",
+          "quota_group": "S2",
+          "criterion": "During 5.333333–6.333333 s, a white zebra crosswalk spans the second right-side paved branch beyond the mid-intersection refuge island and before the tunnel worksite.",
+          "time_scope": {
+            "start_s": 5.333333,
+            "end_s": 6.333333
+          }
+        },
+        {
+          "id": "CP119",
+          "quota_group": "S2",
+          "criterion": "During 6.00–7.958333 s, white road-edge and diagonal/transverse hatched shoulder markings border the right through-lane curb beside the orange barrier housing before the right portal pier.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic and Landmark Sign Assemblies",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP120",
+          "quota_group": "S4",
+          "criterion": "During 0.00–0.666667 s, the overhead gantry has stacked red/orange HISINGEN and NORDSTAN panels at upper left, each with a black left arrow. Directly beneath, its left blue section shows E45, a white ferry pictogram, and an upward-and-left branching arrow. The main blue through section shows E6, E20, 27, 40, an airplane pictogram, and E45 KARLSTAD with a white straight-up arrow. The white right-arm panel above the right-turn lane shows a black vertical-stem arrow bending 90 degrees right beside a framed front-view rail/public-transport pictogram.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0.666667
+          }
+        },
+        {
+          "id": "CP121",
+          "quota_group": "S4",
+          "criterion": "During 4.833333–6.041667 s, a circular red no-entry sign with a horizontal yellow bar stands beyond the mid-intersection right island beside the second right-side branch. The disc is seen nearly edge-on around 4.83 s and strongly foreshortened around 5.50 s, without a clearly discernible yellow bar in those views. Around 5.83–5.96 s, its red front face and horizontal yellow bar are clearly visible obliquely as ego passes to its left. By approximately 6.00 s, the disc is clipped by the right image edge.",
+          "time_scope": {
+            "start_s": 4.833333,
+            "end_s": 6.041667
+          }
+        },
+        {
+          "id": "CP122",
+          "quota_group": "S4",
+          "criterion": "During 6.00–7.958333 s, each portal-side control pole carries a red-bordered yellow circular speed-limit sign facing the tunnel approach, with 70 readable on its unobscured front. Both signs remain entirely within the image boundaries through approximately 7.83 s. During the final passage, the left sign is clipped by the left image edge at approximately 7.92 s and has left the image by 7.958333 s; the right sign remains completely within the camera field of view through the end.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP123",
+          "quota_group": "S4",
+          "criterion": "During 2.666667–4.666667 s, the far-left refuge pole beside the ramp beyond the left crossroad carries an approach-facing circular blue keep-right sign with a white downward-right arrow, with two traffic-signal heads mounted at the top of the same pole directly above the sign.",
+          "time_scope": {
+            "start_s": 2.666667,
+            "end_s": 4.666667
+          }
+        },
+        {
+          "id": "CP124",
+          "quota_group": "S4",
+          "criterion": "During 2.333333–3.666667 s, the near-right triangular island carries a vertical stack consisting of a yellow-and-red circular prohibition disc, an upward-arrow plaque, and a white supplementary plaque beside the primary green-signal pole. Around 2.75 s, the disc's marked front is partly visible but strongly foreshortened. By approximately 3.50 s, the passing camera sees mainly the edge/rear of the assembly rather than a continuously frontal presentation.",
+          "time_scope": {
+            "start_s": 2.333333,
+            "end_s": 3.666667
+          }
+        },
+        {
+          "id": "CP125",
+          "quota_group": "S4",
+          "criterion": "During 0.00–3.958333 s, on the right-side commercial frontage, the left of the two red-brick gabled wings beside the long canopy carries three wall signs ordered left to right: a green rectangular panel with light-colored lettering, a white/yellow Hertz sign, and a red AVIS sign. The image-right gabled wing carries one green rectangular wall sign.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signal Configurations and States",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP126",
+          "quota_group": "S3",
+          "criterion": "During the opening approach to about 3.33 s, the near-left roadside pole carries an approach-facing vertical primary head whose lower green lamp is visible in the frontal views. A smaller side-facing companion is mounted on the same pole, visible in profile around 2.67–3.33 s. This installation stands at the approach corner before the main crossing and left crossroad opening, passes to image-left of the tall streetlight and leaves the image before about 3.96 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.958333
+          }
+        },
+        {
+          "id": "CP127",
+          "quota_group": "S3",
+          "criterion": "On the second left-side pole beside the tall streetlight, the approach-facing vertical three-lamp head shows a steady solid circular green bottom lamp during 2.666667–4.00 s, not an arrow or non-green aspect. During 3.333333–4.458333 s, the pole carries only that single vertical through head, without an extra red-lit side companion or second stacked head. During 3.333333–4.333333 s, a circular traffic-sign disc/backplate is mounted on the pole shaft directly below the vertical three-lamp head.",
+          "time_scope": {
+            "start_s": 2.666667,
+            "end_s": 4.458333
+          }
+        },
+        {
+          "id": "CP128",
+          "quota_group": "S3",
+          "criterion": "During 0.00–4.00 s, the primary approach-facing vertical head on the near-right triangular-island pole shows a green lower lamp in the readable views. A smaller companion is mounted on the same pole; around 3.33–4.17 s, it is visible to image-left of the primary, with two visor hoods projecting left toward the crossing and its backplate beside the shaft. At about 4.00 s the companion’s upper red is visible while the primary remains green.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.166667
+          }
+        },
+        {
+          "id": "CP129",
+          "quota_group": "S3",
+          "criterion": "Around 4.00–5.58 s, the second right-side refuge pole carries two distinct heads. The lower-left companion has three visors projecting image-left in side profile; around 5.50 s its own upper red is visible obliquely. The taller partner on the same pole shows a brighter upper red in the close views around 5.33–5.50 s. The two heads face different directions.",
+          "time_scope": {
+            "start_s": 3.958333,
+            "end_s": 5.583333
+          }
+        },
+        {
+          "id": "CP130",
+          "quota_group": "S3",
+          "criterion": "A control pole stands at the left side of the tunnel entrance during 5.666667–7.958333 s. Above its 70 sign, an upper light-bordered horizontal two-lamp capsule head is present during 6.67–7.958333 s. Its lower vertical two-lamp head has two visors, faces the approaching tunnel lanes with its lamp face and visors during 7.00–7.92 s, and shows a visibly illuminated top red lamp during 7.67–7.92 s.",
+          "time_scope": {
+            "start_s": 5.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP131",
+          "quota_group": "S3",
+          "criterion": "During 5.666667–7.958333 s, a control pole stands beside the orange barrier housing at the right tunnel entrance. In the close approach around 7.33 s onward, two separate visor-equipped heads are mounted one above the other over the 70 sign. The lower vertical head has two lamp positions and two visors, with its rear casing on image-right and its lamp face directed obliquely image-left toward the approach. Its top red is clearly visible by about 7.83 s and remains visible through 7.958333 s.",
+          "time_scope": {
+            "start_s": 5.666667,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Boundaries and Tunnel Access Structures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP133",
+          "quota_group": "S5",
+          "criterion": "During 0.00–3.333333 s, a continuous low concrete parapet topped by metal railing/fence bounds the left approach and ends just before the left crossroad. Its terminal has a tall solid grey rectangular enclosure panel with an attached vertical red-and-yellow striped hazard marker, visible around 2.50–3.50 s. As ego passes, the terminal is partly clipped at the left image edge around 3.50–3.625 s and is no longer visible by about 3.71 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.708333
+          }
+        },
+        {
+          "id": "CP134",
+          "quota_group": "S5",
+          "criterion": "During 5.00–7.958333 s, an orange barrier-gate housing stands on the right curb immediately before the tunnel entrance, with its red-and-white striped boom raised vertically in the open position.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP135",
+          "quota_group": "S5",
+          "criterion": "During 6.333333–7.958333 s, a continuous stepped concrete retaining wall and raised curbed walkway with a metal handrail connect the left descending road edge directly to the portal service building's front wall, without an open earth gap beneath its service door.",
+          "time_scope": {
+            "start_s": 6.333333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP136",
+          "quota_group": "S5",
+          "criterion": "During 5.00–7.958333 s, temporary fencing on weighted supports and low worksite barriers bound the right side of the tunnel approach between the second right-branch crossing and the orange gate area, separating the paved passage from the exposed construction ground.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Background Building Masses",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP137",
+          "quota_group": "S5",
+          "criterion": "During 0.00–4.333333 s, a large multi-story building mass stands in the far-left background beyond the approach parapet and left crossroad.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.333333
+          }
+        },
+        {
+          "id": "CP138",
+          "quota_group": "S5",
+          "criterion": "During 0.00–7.958333 s, an elongated low-rise commercial complex with twin gabled wings and a long canopy wing bounds the right background along the intersection and tunnel approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Vehicle Presence and Spatial Occupancy",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP139",
+          "quota_group": "S1",
+          "criterion": "Across the visible approach views during 0.00–7.00 s, a group of parked cars occupies recessed ground-level bays beneath the long right-side commercial canopy, set back behind the low roadside rail and distributed along the frontage between canopy supports. At least three distinct cars are discernible across the early and middle views. Light-colored cars remain visible in the shaded row beside the small grey booth in the later views. These canopy bays are separate from the dark car beside the brick frontage.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7
+          }
+        },
+        {
+          "id": "CP140",
+          "quota_group": "S1",
+          "criterion": "In the opening approach and intersection views during 0.00–4.666667 s, the lead group consists of a foreground white fastback with a farther dark car ahead in the left through lane, and a foreground white sedan/hatchback with a farther light-colored car carrying a dark roof load ahead in the ego through lane. The farther light car is partly hidden behind the foreground white car in some views and reappears toward the portal around 5.33–6.33 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.333333
+          }
+        },
+        {
+          "id": "CP142",
+          "quota_group": "S1",
+          "criterion": "Across 0.00–7.958333 s, the directly visible headway in both through lanes between ego and the two foreground white cars is free of intervening vehicles and passage-obstructing obstacles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP143",
+          "quota_group": "S1",
+          "criterion": "Around 2.33–4.25 s, a separate white compact MPV/hatchback/wagon is visible on the near part of the left crossroad outside the main through lanes. It is seen in left-facing side profile, with hood left and tailgate right, immediately beyond the left temporary fence and in front of the far-left refuge/ramp background. Fence panels and nearby poles partially occlude it in the earlier views.",
+          "time_scope": {
+            "start_s": 2.333333,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP151",
+          "quota_group": "S1",
+          "criterion": "During the opening and middle approach views around 0.00–4.00 s, a separate dark car is parked beside the red-brick frontage just beyond the long canopy, outside the shaded canopy bays. It is seen mostly side-on, with its body roughly along the frontage, and stays in the same position relative to the facade as ego advances.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Vehicle Routes and Tunnel-Entry Events",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP145",
+          "quota_group": "D1",
+          "criterion": "Across 0.00–7.958333 s, ego advances continuously along the right-hand of the two through lanes, initially the middle of the three approach lanes, from beneath the gantry across the intersection and down the ramp toward the right tunnel lane. It stays in this lane without stopping, reversing or taking a side-road branch.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP146",
+          "quota_group": "D1",
+          "criterion": "Across 0.00–7.958333 s, the foreground white fastback and white sedan/hatchback move continuously through the intersection without stopping or changing their respective left and ego through lanes. They form a staggered pair with the ego-lane white car slightly ahead, becoming more clearly ahead at the tunnel. Around 7.33–7.96 s that car enters the right tunnel lane; around 7.67–7.96 s the fastback reaches and enters the left side of the portal. In the final view the right white car is deeper inside than the fastback.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP147",
+          "quota_group": "D1",
+          "criterion": "The farther dark left-lane leader and farther light-colored ego-lane leader travel forward across the intersection into their respective tunnel lanes. During approximately 5.33–6.67 s they reach and enter the portal ahead of the foreground white pair; by about 6.67 s both farther leaders are in the tunnel shadow while the foreground pair is still outside.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP148",
+          "quota_group": "D1",
+          "criterion": "During approximately 2.33–4.71 s, the left-crossroad white MPV travels leftward away from the main corridor without entering either through lane. Its changing position relative to the fixed ramp background supports actual travel in addition to ego-camera parallax. It is partially clipped at the left image edge around 4.50–4.67 s and is out of frame by 4.708333 s.",
+          "time_scope": {
+            "start_s": 2.333333,
+            "end_s": 4.708333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Foreground Vehicle Rear Lighting",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP149",
+          "quota_group": "D2",
+          "criterion": "Across 0.00–7.958333 s, the left-lane foreground white fastback displays continuously illuminated red rear tail-lamp strips, with no illuminated amber rear turn-signal or hazard lamps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP150",
+          "quota_group": "D2",
+          "criterion": "During 0.00–6.333333 s, the ego-lane foreground white sedan/hatchback’s rear lamp housings appear dark in the visible views, without clearly illuminated red brake lamps or amber turn-signal/hazard lamps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.333333
+          }
+        }
+      ]
+    }
+  ]
+}

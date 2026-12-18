@@ -1,0 +1,359 @@
+{
+  "case_id": "it2c_055",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Floor",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8 s garage maneuver, the ego rig remains upright and supported relative to the local garage floor, using the supplied rear-axle projection origin without unsupported floating or sinking. This is a local-surface relationship, not a requirement for arbitrary world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 2.6 seconds, the recording vehicle moves at a very slow crawl and gradually reorients slightly to the right inside a covered parking garage, facing obliquely across the backs of nearby parked cars toward a driving aisle extending away on the right.\n\nText: From about 2.6 to about 5.5 seconds, the recording vehicle moves forward at walking pace and turns gradually right to face more directly along the aisle, then slows almost to rest at the end of the maneuver.\n\nText: From about 5.5 to about 6 seconds, the recording vehicle is almost motionless facing along the parking aisle after the rightward maneuver, with the dark gray SUV and bright blue crossover close on the left.\n\nText: From about 6 to 8 seconds, the recording vehicle reverses slowly at a crawl, backing away from the black hatchback while remaining approximately aligned with the parking aisle."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, applicable participants and structures do not unintentionally penetrate one another. Legitimate floor support, hand-to-bag contact, ordinary occlusion and connections within a single entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every applicable normal-travel phase within 0–8 s, all non-ego vehicles and two-wheelers remain supported by their eligible local floor surfaces rather than floating or sinking. Ego support is excluded and belongs to B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A silver crossover is already visible side-on in the background gap immediately to the right of the yellow-padded column and moves from left to right behind the parked row.\n\nText: The black hatchback initially creeps closer and slightly toward the left, then settles into a pause by about 1.5 seconds at a shallow angle with the front still directed toward the recording vehicle.\n\nText: The black hatchback begins reversing slowly away while the recording vehicle is still almost motionless.\n\nText: The black hatchback continues reversing down the aisle with the front and white headlights facing the recording vehicle, opening more visible wet floor between the vehicles.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 s, applicable moving participants, including the ego rig, maintain continuous world position, heading and physical scale through movement, pauses and occlusion, without unsupported teleportation, heading snaps or sudden rescaling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, source-fixed garage structures, markings, parked vehicles and stationary equipment stay fixed in world coordinates. Their image changes follow camera motion, cropping or occlusion rather than independent drift or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: 4. Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing.\n\nText: A stationary metal trolley with a yellowish platform and a tall upright frame stands behind the pedestrian beside the white parked cars and small pale signboards."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Garage Enclosure Structure and Surfaces",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "At t=0, low pale concrete beams and repeated square columns form the garage enclosure, while openings between the left-perimeter columns expose horizontal railings and the exterior behind the parked row.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Concrete beam-and-square-column system across the upper frame and left parked row; horizontal perimeter openings behind the vehicles show railings and the outside."
+        },
+        {
+          "id": "CP025",
+          "criterion": "At t=0 and throughout 0-8 s, dark (black) pipe runs cross and follow the low pale concrete ceiling beams, suspended slightly below the ceiling surface with small hanger stubs as in the first frame; the ceiling is not a bare smooth vault without these pipe runs.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Low pale concrete beams span the ceiling, black pipes run across and along the beams, and bright rectangular lamps illuminate regularly spaced square columns.\n\nFirst frame: Ceiling band across the full frame width at t=0: dark pipe lines with small clamp/hanger stubs crossing the pale beams."
+        },
+        {
+          "id": "CP026",
+          "criterion": "Behind the opposite (right-hand) parking row a tall mottled grey backdrop wall extends between the concrete supports; it is partly visible at the far right edge at t=0 and clearly revealed during the 2.6-5.5 s turn, and it shows a speckled mottled surface rather than a plain flat pale wall.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A tall mottled gray backdrop extends behind the opposite parking row between concrete supports.\n\nFirst frame: Far right edge behind the distant vehicles at t=0: speckled blue-grey mottled wall band."
+        },
+        {
+          "id": "CP028",
+          "criterion": "Throughout 0-8 s the garage floor is wet, unevenly darkened and glossy, carrying elongated white reflections of the ceiling lamps and of the black hatchback's headlights together with narrow red reflections of the distant rear lamps; it is not a dry matte floor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The concrete floor is wet, unevenly darkened, and glossy, with elongated white reflections from ceiling lights and headlights.\n\nFirst frame: Floor band across the frame at t=0: dark glossy wet concrete with stretched light reflections."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Driving-Aisle Layout, Floor Markings and Overhead Clearance",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_79d6639232241c669d69c35f",
+          "criterion": "The nearby parking-bay mouths open directly onto a shared driving aisle extending alongside the occupied rows. During the approximately 2.6–5.5 s rightward maneuver, the revealed passage continues along this same unmarked aisle rather than opening into a new junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From 0 to about 2.6 seconds, the recording vehicle moves at a very slow crawl and gradually reorients slightly to the right inside a covered parking garage, facing obliquely across the backs of nearby parked cars toward a driving aisle extending away on the right.\n\nText: The same unmarked aisle continues between densely parked vehicles rather than opening into a new junction.\n\nFirst frame: Native initial view of the occupied bay mouths opening toward the continuous driving floor on their right."
+        },
+        {
+          "id": "CP011",
+          "criterion": "At t=0, white bay-dividing floor lines separate the occupied spaces along the near parked row, running between the parked vehicles, and the near-central parked silver crossover sits inside its visibly marked bay with the white dividers beside its ground footprint separating it from the neighbouring parked vehicles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: White separator segments exposed between the gray, silver, dark gray, blue and white parked vehicles across the lower-left and middle frame.\n\nText: The rear of a parked silver crossover faces the recording vehicle from the near central bay.\n\nText: White lines separate the closely occupied parking bays, while the shared driving aisle has no painted centerline.\n\nFirst frame: Initial near-central silver crossover and neighboring dark gray SUV, with the white parking-bay dividers visible on the floor beside their footprints."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During about 2.6–5.5 s, the revealed right-hand bays have recognizable blue accessible-parking symbols and a white diagonally hatched floor access area separating the nearest parking spaces. The hatching belongs between the bays, not across the driving aisle, and is a floor marking rather than a raised barrier.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: Blue accessible-parking symbols and a white diagonally hatched access area are visible beside the right-hand bays, with the hatching separating the nearest parking spaces rather than forming a crossing across the aisle."
+        },
+        {
+          "id": "CP013",
+          "criterion": "From the reveal at about 2.6 s through the end of the clip, the suspended yellow clearance bar hangs above the straight driving aisle between the occupied parking rows, and during the reveal window it displays the readable word \"CLEARANCE\".",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 8
+          },
+          "input_basis": "Text: The overhead yellow bar reads \"CLEARANCE\", and the distant stationary vehicles with red rear lamps remain beyond the foreground interaction.\n\nTask instructions: Text, shape and colour each carry meaning, so reproduce all three, and keep decisive text legible from the camera.\n\nText: The yellow clearance bar stays suspended above the straight aisle, and bright ceiling-light reflections continue between the parked rows."
+        },
+        {
+          "id": "CP_i3_88a2ef5c1185a437833b",
+          "criterion": "At t=0, the open floor directly to the right of the approaching black hatchback, out to the right image edge, carries no blue accessible-parking symbols or other blue floor markings.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-right floor immediately right of the approaching black hatchback, out to the right image edge and above the ego hood: dark concrete with white headlight glare and reflections; no blue floor markings are visible there.\n\nText: A black compact hatchback with a red grille stripe and a round central badge faces the recording vehicle from the right-hand aisle.\n\nText: Blue accessible-parking symbols and a white diagonally hatched access area are visible beside the right-hand bays, with the hatching separating the nearest parking spaces rather than forming a crossing across the aisle."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Parked Rows Flanking the Driving Aisle",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At t=0, the near central silver crossover is parked rear-out toward ego, with a front-facing gray crossover immediately to its left. Along the same row to its right are four distinct rear-out vehicles in order: a dark gray SUV, a bright blue crossover, a white crossover and a lower white sedan.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central silver crossover rear and adjacent front-facing gray crossover; immediately right, the rear-out dark gray SUV, blue crossover, white crossover and lower white sedan form the row toward the pedestrian."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 2.6–5.5 s, the revealed opposite right-hand parking row has a dark blue minivan in a near bay, with the rear corner of a low black parked car exposed at the far right image edge nearer ego than the minivan.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The opposite parking row also becomes clearer: a dark blue minivan occupies a near bay, with dark SUVs, a white crossover, and silver, red, and dark cars farther along.\n\nText: The turn exposes the rear corner of a parked low black car with upright red tail-lamp segments at the far right edge, closer than the dark blue minivan."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Far down the driving aisle a dark car and a larger dark vehicle stand with red rear lamps illuminated beside a boxy white van-like vehicle; this distant group stays stationary in place for the whole 0-8 s while the recording vehicle turns and reverses, with narrow red reflections on the wet floor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Far down the aisle, a dark car and a larger dark vehicle stand with red rear lamps illuminated beside a boxy white van-like vehicle. The distant vehicles appear stationary, with narrow red reflections extending across the wet floor.\n\nFirst frame: Aisle end right of the approaching hatchback at t=0: dark vehicles with lit red rear lamps beside a white boxy van."
+        }
+      ]
+    },
+    {
+      "id": "RB021",
+      "title": "Near-Left Row Edge at t=0",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_0c31d5002d907c705c88090f",
+          "criterion": "At t=0, the closest dark parked vehicle cropped by the left image edge faces toward the recording vehicle. Its exposed end is the front, preserving the initial orientation of this near-left parked boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A small turquoise car is partly hidden behind the yellow-padded column, with a red compact car farther behind and a dark vehicle cropped by the near left edge.\n\nFirst frame: Nearest left-edge dark parked vehicle, with windshield and exposed front corner above the foreground occlusion."
+        },
+        {
+          "id": "CP_f7e5034f76dd0c1b5101d915",
+          "criterion": "At t=0, the small turquoise car occupies the bay behind the nearest yellow-padded left column, so the column partly occludes it from ego. Preserve that column–car depth order at the edge of the occupied parking row.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A small turquoise car is partly hidden behind the yellow-padded column, with a red compact car farther behind and a dark vehicle cropped by the near left edge.\n\nFirst frame: Near-left padded concrete column overlaps the turquoise car; the red compact car is farther behind."
+        },
+        {
+          "id": "CP033",
+          "criterion": "At t=0 a red compact car is parked in the left row farther behind the small turquoise car (which itself sits behind the nearest yellow-padded column), with its red rear end toward the driving aisle, and it remains parked there throughout 0-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small turquoise car is partly hidden behind the yellow-padded column, with a red compact car farther behind and a dark vehicle cropped by the near left edge.\n\nFirst frame: Left row behind the turquoise car at t=0: red compact with its rear toward the aisle."
+        }
+      ]
+    },
+    {
+      "id": "RB022",
+      "title": "Black Hatchback Encounter: Approach, Identity, Occupant and Lamps",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Starting from the right-hand aisle ahead of the ego vehicle, the black compact hatchback with a horizontal red grille stripe and a round central badge creeps closer and slightly toward the left parked-row side, pauses by about 1.5 s, and holds its close front-facing position through about 5.5 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Close black hatchback with its front toward the camera in the lower-right driving aisle.\n\nText: A black compact hatchback with a red grille stripe and a round central badge faces the recording vehicle from the right-hand aisle. The black hatchback initially creeps closer and slightly toward the left, then settles into a pause by about 1.5 seconds at a shallow angle with the front still directed toward the recording vehicle.\n\nText: The black hatchback holds the close front-facing position without completing a turn or passing."
+        },
+        {
+          "id": "CP_32851c4fe160c3d485378269",
+          "criterion": "During the approximately 2.6–5.5 s close encounter, a seated driver is faintly visible through the black hatchback's dark windshield. Glare may obscure the driver's clothing and facial detail.",
+          "time_scope": {
+            "start_s": 2.6,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A seated driver is faintly visible through the dark windshield, but glare obscures clothing and facial detail.\n\nText: From about 2.6 to about 5.5 seconds, the recording vehicle moves forward at walking pace and turns gradually right to face more directly along the aisle, then slows almost to rest at the end of the maneuver."
+        },
+        {
+          "id": "CP019",
+          "criterion": "Throughout 0–8 s, the black hatchback's white headlights remain illuminated through its creep, pause and reverse retreat.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Bright white headlights remain on, while the amber lamp at the hatchback's right-front corner, on the left side of the approaching front, flashes intermittently.\n\nText: The white headlights and flashing amber right-front lamp remain visible, and the grille becomes clearer between patches of glare.\n\nText: The opening gap reveals more of the front bumper above the recording vehicle's hood, and the white headlights continue shining toward the recording vehicle and reflecting across the wet floor.\n\nText: The amber right-front lamp flashes during the earlier part of the retreat, while only the white headlights remain visibly illuminated near the end."
+        },
+        {
+          "id": "CP020",
+          "criterion": "The amber lamp at the hatchback's own right-front corner, on the viewer's left of its approaching front, flashes intermittently from the opening through the earlier part of the retreat, but is not visibly illuminated near the end of the 8 s clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Bright white headlights remain on, while the amber lamp at the hatchback's right-front corner, on the left side of the approaching front, flashes intermittently.\n\nText: The white headlights and flashing amber right-front lamp remain visible, and the grille becomes clearer between patches of glare.\n\nText: The amber right-front lamp continues flashing.\n\nText: The amber right-front lamp flashes during the earlier part of the retreat, while only the white headlights remain visibly illuminated near the end."
+        }
+      ]
+    },
+    {
+      "id": "RB023",
+      "title": "Vehicle Maneuvers Along the Aisle Around the Ego Path",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "During 0–about 2.6 s, ego crawls very slowly and reorients slightly right from its oblique view across the parked row, without requiring a distinguishable initial forward or backward direction. During about 2.6–5.5 s, ego moves forward at walking pace while turning gradually right to face along the same aisle, then slows almost to rest.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: From 0 to about 2.6 seconds, the recording vehicle moves at a very slow crawl and gradually reorients slightly to the right inside a covered parking garage, facing obliquely across the backs of nearby parked cars toward a driving aisle extending away on the right. The recording vehicle's initial travel is too slight to distinguish a clear forward or backward direction, and the rightward maneuver becomes more pronounced toward the end of the interval.\n\nText: From about 2.6 to about 5.5 seconds, the recording vehicle moves forward at walking pace and turns gradually right to face more directly along the aisle, then slows almost to rest at the end of the maneuver.\n\nText: The same unmarked aisle continues between densely parked vehicles rather than opening into a new junction."
+        },
+        {
+          "id": "CP_6c007494b9740f55872d4583",
+          "criterion": "During the opening garage crawl, the background silver crossover passes from left to right behind the parked row, starting in the gap just right of the yellow-padded column and becoming occluded by the front-facing gray crossover.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.6
+          },
+          "input_basis": "Text: A silver crossover is already visible side-on in the background gap immediately to the right of the yellow-padded column and moves from left to right behind the parked row. A red rear lamp becomes visible before the front-facing gray crossover obscures the passing silver crossover by about 0.8 seconds.\n\nText: From 0 to about 2.6 seconds, the recording vehicle moves at a very slow crawl and gradually reorients slightly to the right inside a covered parking garage, facing obliquely across the backs of nearby parked cars toward a driving aisle extending away on the right.\n\nFirst frame: Native initial gap just right of the yellow-padded column: the background silver crossover lies behind the turquoise car and left of the front-facing gray crossover."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During about 5.5-6 s, the hatchback starts reversing away while the ego vehicle is still almost motionless; a fully completed ego stop is not required. From about 6-8 s, the ego vehicle also backs slowly along the aisle and the hatchback continues reversing ahead, still facing the ego vehicle and shifting gently toward the aisle's right side with its travel direction compatible with its longitudinal body heading, so the two vehicles back apart along the aisle.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.5 to about 6 seconds, the recording vehicle is almost motionless facing along the parking aisle after the rightward maneuver, with the dark gray SUV and bright blue crossover close on the left. A complete stop is not clearly visible during the brief transition into reverse. The black hatchback begins reversing slowly away while the recording vehicle is still almost motionless.\n\nText: The front of the black hatchback stays directed toward the recording vehicle as the hatchback retreats slightly toward the right side of the aisle.\n\nText: From about 6 to 8 seconds, the recording vehicle reverses slowly at a crawl, backing away from the black hatchback while remaining approximately aligned with the parking aisle.\n\nText: The black hatchback continues reversing down the aisle with the front and white headlights facing the recording vehicle, opening more visible wet floor between the vehicles. The separation increases because both vehicles are now backing apart, with the black hatchback having begun the retreat first. The black hatchback remains ahead and slightly right of center, becoming smaller while shifting gently toward the right side of the aisle."
+        }
+      ]
+    },
+    {
+      "id": "RB024",
+      "title": "Pedestrian Approach, Carried Bags and Gesture",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "The pale-clothed, long-haired pedestrian starts partly occluded by the hatchback beside the white parked cars and approaches ego through the space between the left row and the hatchback throughout 0–8 s. The pedestrian nears the blue crossover's rear during about 5.5–6 s and progresses to its rear corner during about 6–8 s, remaining on the parked-row side of the reversing hatchback and still ahead of ego at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Pale-clothed pedestrian beside the white parked cars, partly hidden behind the left outline of the foreground black hatchback.\n\nText: A long-haired pedestrian in a light beige open coat, pale top and trousers, and light shoes is already partly visible behind the black hatchback beside the white parked cars. The pedestrian walks toward the recording vehicle through the space between the left parking row and the black hatchback, becoming less obscured as the pedestrian advances.\n\nText: The pale-clothed pedestrian continues walking toward the recording vehicle beside the white parked cars, still to the left of the black hatchback.\n\nText: The pale-clothed pedestrian keeps walking toward the recording vehicle along the left parking row, approaching the rear of the bright blue crossover with the shopping bags low in the right hand.\n\nText: Meanwhile, the pale-clothed pedestrian continues approaching beside the left parking row, progressing to the rear corner of the bright blue crossover while the shopping bags swing low beside the pedestrian's right leg.\n\nText: The pedestrian remains to the left of the reversing black hatchback, walking in the opposite direction to the hatchback without contact.\n\nText: The recording vehicle is still backing slowly at the end and has not passed the pedestrian or the black hatchback."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During the 0–8 s approach, the shopping bags remain carried low in the pedestrian's right hand. During about 2.6–5.5 s they swing slightly beside the right leg, and during about 6–8 s they swing low beside that leg while the hand-to-bag relationship is maintained.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Shopping bags with yellow and pale patterned surfaces hang from the pedestrian's right hand.\n\nText: The pale trousers and light shoes become fully visible as the pedestrian clears more of the hatchback's outline, and the shopping bags swing slightly beside the pedestrian's right leg.\n\nText: The pale-clothed pedestrian keeps walking toward the recording vehicle along the left parking row, approaching the rear of the bright blue crossover with the shopping bags low in the right hand.\n\nText: Meanwhile, the pale-clothed pedestrian continues approaching beside the left parking row, progressing to the rear corner of the bright blue crossover while the shopping bags swing low beside the pedestrian's right leg.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Near the end of the 5.5-6 s interval the walking pedestrian raises the left hand toward the forehead and hairline and keeps it near the head briefly while continuing to walk, then lowers the left arm again before the clip ends (stated at about 7.2 s; a lowering a fraction of a second later still satisfies this), with no small object distinguishable in the raised hand.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the end of the interval, the pedestrian raises the left hand toward the forehead and hairline.\n\nText: The pedestrian keeps the left hand near the forehead briefly, then lowers the left arm at about 7.2 seconds while continuing forward. No small object in the raised hand is clearly distinguishable."
+        }
+      ]
+    }
+  ]
+}

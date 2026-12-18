@@ -1,0 +1,532 @@
+{
+  "case_id": "v2c_017",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Daylight",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, show overcast daytime conditions: a gray overcast sky, diffuse shadowless illumination across the road and objects, and no visibly falling rain or snow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Calibrated Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied 1280×720 f-theta fisheye model, forward/backward polynomial distortion coefficients, principal point (639.63, 501.21), uniform resolution scaling, and camera-to-ego extrinsics with translation approximately [1.832, -0.026, 1.283] m and the calibrated forward-looking orientation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, maintain source-consistent ego support and attitude: the rear-axle origin lies on the local road surface, the camera is approximately 1.283 m above it without floating or sinking, and upright pitch and roll follow the local road surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, distinct solid vehicles, workers, cones, signs, poles, curbs, trees, and buildings must not interpenetrate unintentionally. Normal ground contact, tool handling, and close excavator–spoil placement are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, whenever present, the silver/white minibus during its junction turn and approach, both orange utility vans, and the yellow wheeled backhoe remain properly supported on their local surfaces, without floating above or sinking into pavement, curb, or sidewalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Minibus Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "If the silver/white minibus is present, its wheels remain stationary during 0.0–1.5 s, then rotate about their axles relative to the body in the forward rolling direction, proportional to travel distance, during 1.5–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Spatiotemporal Consistency",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all present participants—including the ego rig, minibus, crossing pickup, orange vans, backhoe, workers, and handled tool—retain consistent identities and physical dimensions while their world positions, headings, and articulated poses evolve continuously. Do not introduce teleportation, pose jumps, shrinking, stretching, changes in rigid limb-segment lengths, or identity swaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Fixity and Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, all present static anchors—road surfaces, curbs, markings, snow mounds, excavation spoil, cones, signs, streetlights, trees, and buildings—remain fixed in world coordinates and continuously visible whenever inside the viewing frustum and unoccluded. They must not drift with the retreating camera or pop in, pop out, or toggle visibility without an occlusion or frustum explanation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Approach Road and Junction Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the approach is a continuous undivided two-way asphalt road meeting a transverse cross street at grade. The left arm runs past the left corner snow mound; the right arm continues behind the excavation and yield sign. Beside the right-side obstruction, the usable passage lies to its left, on the opposing-traffic side relative to the ego forward heading; this is the passage used by the approaching minibus and the reversing ego vehicle, without a separate clear lane through the work area. There is no raised central median, island or barrier.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road Markings and Crosswalk Footprint",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During 0.0–3.0 s, the exposed white longitudinal marking between the foreground crossing and right work area is solid. It runs close to and partly beneath the cone row toward the excavation. Preserve the visible segment and its alignment; continuation beneath workers, cones or excavation material is not sufficiently exposed to require an uninterrupted line beyond them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "In unoccluded views during approximately 2.0–7.958333 s, a white zebra crossing spans the approach on the camera side of the cone taper. It emerges at the bottom of the view as the ego reverses. Its exposed pattern consists of broad bars across the cleared central/right carriageway, with five bars visible left of the nearer van at the end. The left road margin is wet and slushy without exposed stripes; allow vehicle occlusion and snow cover to limit the visible extent.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S1",
+          "criterion": "During 2.0–7.958333 s, the visible roadway footprint of the foreground zebra crossing remains empty of pedestrians and cyclists.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs and Unsignalized Control",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, no traffic-light poles, signal heads, or illuminated red/yellow/green control signals are present within the inspected visible scope of the zebra crossing and junction approaches.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "The foreground zebra crossing has camera-approach-facing pedestrian signs at its left and right roadside ends. The left sign is visible when unoccluded during 0.75–7.958333 s: a text-free blue square with a white triangle, black walking pedestrian over zebra stripes, and fluorescent yellow-green border. The right sign has the corresponding blue/white pedestrian-crossing design and yellow-green border and stands at the crossing ahead of the closer orange van. It must not enter the right frame edge prematurely during 0.5–4.5 s. It is still not visible in the view at about 5.7 s, becomes partly visible to the right of the van's upper body by about 6.25 s, and remains partly visible through 7.958333 s, with the van obscuring part of its face. Neither sign faces away or edge-on to the camera-side approach.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, when not occluded by vehicles, distant blue-and-white pedestrian crossing signs with fluorescent yellow-green borders stand on the far side of the junction, including one left of the waiting minibus near the central tree trunk and one behind the work-zone orange van during 0.0–3.0 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S4",
+          "criterion": "When unoccluded during 0.0–3.75 s, a red-bordered white inverted-triangle yield sign stands on its own post on the right roadside beside the work-zone van, facing the camera-side approach. Its post is separate from the curved streetlight and the farther circular regulatory sign.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S4",
+          "criterion": "When unoccluded during 0.0–3.5 s, a small circular blue regulatory sign with a red border stands on a post at the far-right roadside corner beyond the work-zone van. Its internal diagonal markings are too small to require a specific no-stopping versus no-parking symbol.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S4",
+          "criterion": "During 0.0–4.0 s, a slender sign-bearing post stands immediately behind the left ploughed snowbank, projected against the low house roof. Its small plates are viewed at an oblique angle; preserve this installation without requiring a readable symbol, exact plate count or a confirmed front-face border design.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Winter Roadside Setting and Built Backdrop",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Preserve the snowy roadside boundaries and wet exposed asphalt. A large ploughed snow mound occupies the left corner between the foreground crossing and cross street, outside the usable passage. The left road edge has irregular slush and snow, with a pedestrian path visible farther back through the trees. On the right, snow covers the verge around tree trunks and low shrubs, with a darker path among/behind the trees. A curb edge is exposed beside the nearer orange van in late views; snow and slush hide portions of both road edges, so do not require a uniformly clean curb or a precise sidewalk setback.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "A tall streetlight with a curved overhanging upper arm stands on the right verge beyond the crossing, on a pole separate from the traffic signs. Its head is visibly unlit in exposed early and middle views, including 0.0 s, 2.0 s and 4.0 s. Allow the nearer orange van and branches to hide the pole, arm or head later; do not require the head to remain exposed above the vans through the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, tall bare winter deciduous trees line the left verge between the corner snowbank and houses and the right park verge, including a prominent foreground right tree whose bare branches overhang the upper-right sky.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a five-story apartment block stands beyond the far side of the cross street behind the excavation, with a pale-green left end wall and red-and-cream windowed facade.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S5",
+          "criterion": "During 2.0–7.958333 s, a two-story yellow/cream pitched-roof house stands beyond the left snowbank and behind the left cross-street corridor. Its facade has open street/curbside frontage, without a solid green board wall protruding leftward from the house.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Coned Excavation and Backhoe",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, six orange-and-white traffic cones form a longitudinal taper along the roadward edge of the right-hand excavation area, extending from beside the workers toward the foreground crossing. Allow late occlusion of the nearer/right cones by the foreground orange van.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S1",
+          "criterion": "Whenever unoccluded throughout the clip, a brown excavation-spoil mound lies inside the coned right-hand work zone beneath the backhoe boom, with a small blue work bucket beside the trench.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, a yellow wheeled backhoe/excavator with an articulated digging arm is present in the right-side work zone, allowing normal partial occlusion by the spoil mound and orange vans.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "If the backhoe is present, its visible chassis and raised articulated arm remain stationary over the excavation spoil throughout the clip, without driving or performing an active digging cycle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Work-Zone Orange Utility Van",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S6",
+          "criterion": "An orange high-roof utility van is parked beside the right-hand excavation on the intersection side of the foreground crossing. In its early and middle visible interval (0.0–about 5.5 s), its cab, windshield and grille face the crossing/camera, and its vehicle-right sliding cargo door is open toward the trench. It remains fixed relative to the adjacent cones and spoil. The backhoe is farther toward the intersection, with its upper cab largely hidden by the van and its raised yellow arm visible to the van left. Camera retreat changes the view; the van does not drive away. Allow progressive occlusion by the distinct nearer van.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D2",
+          "criterion": "When the far work-zone van is visible during approximately 0.0–4.75 s, two distinct amber roof beacons flash: one beside the rear/boom-adjacent roof area and another above the front cab. Each alternates between bright and dim states. The rear beacon is bright and the front dim at 0.0 s; the front is bright and the rear dim at 0.166667 s and 1.208333 s; both are bright at 0.625 s. Preserve these emitter-specific changes without imposing a fixed flash period, shared phase or permanent opposite phase. Occluded emitters are not dark-state observations.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Road Workers and Tool-Handling Behavior",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, exactly three road workers are present in the right-side excavation work zone between the orange work van, cones, and yellow excavator, allowing normal late partial occlusion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S6",
+          "criterion": "If the three workers are present, during 0.0–3.5 s the orange-vest worker and blue-jacketed worker stand close together near the excavation's open-lane cone edge, while the orange reflective-jacket worker is farther right beside the work-zone van.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D3",
+          "criterion": "Whenever visible, the workers stay at the right-side excavation and cone boundary. Small stance changes beside the cones are allowed, but they do not walk across the open passage used by the approaching minibus and reversing ego vehicle.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "D3",
+          "criterion": "The orange-vest and blue-jacketed workers remain upright, with small stance and head/upper-body adjustments. Their arms are generally lowered, with no traffic-flagging gestures. Around 1.0–2.0 s the blue-jacketed worker turns toward the orange-vest colleague. Neither bends deeply over the compact roadwork equipment beside the right-hand excavation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "D3",
+          "criterion": "The orange-jacketed worker beside the orange work van at the right-hand excavation bends toward compact roadwork equipment during approximately 1.0–2.5 s, reaches toward its handle area, then becomes more upright around 3.0–3.5 s while keeping his hands near it. He continues attending the equipment beside the excavation in later visible views, behind the van front and nearest cones. The images do not establish that the whole device is lifted clear of the ground, so do not require that action or a specific tool type.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Closer Orange Utility Van",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP056",
+          "quota_group": "S6",
+          "criterion": "An orange high-roof utility van is parked on the right road edge on the camera side of the foreground crossing. It becomes visible around 2.75–3.0 s as the ego reverses. Its cab points toward the crossing/intersection; its rear doors face the camera after the ego backs past its left flank. It stays fixed relative to the right curb and trees. During roughly 4.0–6.0 s it increasingly overlaps the farther orange work van beside the right-hand excavation, and by about 6.25 s its body hides that van cab, windshield and grille through the end. This changing view is produced by ego motion, not a pull-out or lane change by the parked van.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "D2",
+          "criterion": "When exposed, the orange van at the right road edge on the camera side of the foreground crossing has a flashing left-mirror amber repeater, a roof beacon and synchronized lower left/right rear hazard lamps. The mirror repeater is bright at 3.125 s and 3.875 s and dim at 4.208333 s. In the rear views from about 5.25 s onward, the roof beacon repeatedly brightens and dims: it is bright at 5.25 s, 6.833333 s and 7.958333 s, but dim at 5.583333 s and 7.208333 s. Both lower rear lamps are bright at 5.583333 s, 7.208333 s and 7.958333 s and dim at 6.833333 s and 7.625 s. Preserve each visible sequence; do not require roof/rear synchronization, a precise flash period or an observable paired rear-lamp state before both lamps are exposed.",
+          "time_scope": {
+            "start_s": 2.95,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Reverse Maneuver and Final Stop",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP062",
+          "quota_group": "D1",
+          "criterion": "During 0.0–6.5 s, the ego rig continuously reverses away from the work zone and intersection through the open left corridor. During 2.0–6.5 s, while backing across the zebra crossing and past the closer van's left flank, it yaws leftward, peaking around 4.0–5.0 s, then unwinds as it clears the rear doors by 6.0–6.5 s. During 6.5–7.0 s, it decelerates to a complete stop behind the closer van on the camera side of the crossing and remains stationary during 7.0–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Silver Minibus and Turn-to-Approach Maneuver",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP066",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, a silver/white high-roof passenger minibus is present in the scene.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D2",
+          "criterion": "If the silver/white minibus is present, its front headlights remain continuously illuminated throughout the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D1",
+          "criterion": "The silver/white high-roof minibus initially waits obliquely at the junction while the silver pickup crosses behind it. It then makes a gradual left turn from the transverse street into the open opposing passage to the left of the roadworks and advances toward the camera. At 4.5–5.5 s its right-side glazing and red lower stripe remain exposed; by around 6.0 s it is nearly aligned with the approach. It continues making net forward progress during 6.5–7.958333 s as the ego settles to a stop. By the end its front is near the closest exposed cones, beyond the standing workers, but its bumper and tires remain on the intersection side of the zebra stripes. The initial departure instant is approximate, not an exact 1.8 s threshold; this is a junction turn, not a cut-in from an adjacent approach lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Cross-Street and Background Vehicles",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP073",
+          "quota_group": "S1",
+          "criterion": "A small dark background car is intermittently visible beyond the junction through the narrow gap between the minibus and the worksite, most usefully in the middle and late views. It is a separate background vehicle from the silver pickup crossing right-to-left. Preserve its approximate background presence when exposed; do not require continuous visibility, a parked state or a precise trajectory through occluded intervals.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "D1",
+          "criterion": "During 0.0–about 5.5 s, a silver double-cab pickup travels straight right-to-left along the transverse cross street, with its cab leading on the left and bed trailing on the right. In the early passage it travels behind the work zone and initially waiting minibus, emerges past the minibus around 1.0–1.5 s, and becomes temporarily hidden by the left snowbank/trees around 2.5–2.7 s, before the minibus rotates into the open approach corridor. As camera retreat opens the left frontage, the same pickup becomes visible again around 3.0–3.5 s in front of the two-story yellow/cream house. It continues leftward, allowing temporary tree occlusion, reaches the far-left edge around 5.25 s and is out of the visible frontage by about 5.5 s rather than remaining there through the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Right Park-Path Pedestrian",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP074",
+          "quota_group": "S6",
+          "criterion": "In late views around 5.5–7.958333 s, a small dark-clothed pedestrian is visible on the snowy right park path/verge among or beside the tree trunks, well outside the carriageway. Allow normal tree and frame-edge occlusion; exact clothing details, pose and gait are not required.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

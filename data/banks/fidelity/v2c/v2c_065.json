@@ -1,0 +1,552 @@
+{
+  "case_id": "v2c_065",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Daylight and Dry Pavement",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00 s, the scene is daytime with a clearly illuminated partly cloudy sky and dry, matte asphalt across the near crosswalk and intersection, without standing water, wet reflections, snow, or falling precipitation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.00–7.96 s, use the supplied f-theta projection model and polynomial coefficients, principal point (640.52, 498.36) on the 1280×720 reference grid with uniform resolution scaling, and the supplied 4×4 camera_to_ego matrix and axis convention. The mounting is approximately 2.12 m forward of the rear-axle road-projected origin and 1.57 m above the road, pitched slightly downward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.00–7.96 s, the recording vehicle and camera rig maintain grounded, source-consistent support height and stable, level pitch and roll relative to the local road, without levitating, sinking, abnormal tilting, or rocking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.00–7.96 s, pedestrians, strollers, dogs, the cyclist, moving and parked motor vehicles, and static roadside structures avoid persistent unintended 3D solid-body mesh interpenetration with one another.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Local-Surface Support of Moving Participants",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.00–7.96 s, moving cross-street motor vehicles remain supported on the local road, and both strollers and their accompanying pedestrians remain continuously supported on the local road or raised sidewalk, including curb transitions. They must not float or sink; in particular, the stroller parties must not float above lower asphalt outside the sidewalk boundary. The bicycle has the same road-support requirement during 0.00–3.00 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rotation During Travel",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B06",
+          "criterion": "During normal rolling phases in 0.00–7.96 s, moving cross-street motor-vehicle wheels and pushed-stroller wheels rotate about their axles relative to their frames in the direction matching forward displacement. During 0.00–3.00 s, the rolling bicycle's spoked front and rear wheels satisfy the same requirement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Dynamic Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.00–7.96 s, all present dynamic participants—including pedestrians, strollers, the cyclist, any moving dog, and moving cross-street motor vehicles—change 3D world position, orientation, and scale continuously, without teleportation, sudden position jumps, instantaneous heading flips, or scale discontinuities.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Fixity",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.00–7.96 s, static road surfaces, sidewalks, curbs, crosswalk markings, buildings, streetlamp poles, traffic signpoles, and mounted signs remain fixed in 3D world coordinates, without drifting, sliding, tilting, or unexplained visibility popping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Intersection Topology and Corner Geometry",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.96 s, an at-grade four-way urban intersection connects the near approach, a straight continuation between the far corner buildings, and left and right cross-street branches. The junction box and visible right branch are open, undivided carriageway without a raised median, barrier, or wall. Beyond the far crosswalk, the continuation likewise has an open, undivided central passage between the two curbside parked-vehicle rows.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, the near-left and near-right corners have raised sidewalks bounded by rounded curbs, with lowered crossing landings/ramps and red or pink pavement panels at the ends of the near zebra crosswalk. At the far corners, the visible sidewalk curb edges turn from the cross street into the straight continuation. Preserve the sidewalk/road boundaries without requiring an unbroken raised lip across crossing access points or a particular fine panel texture.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Road Markings and Surface Features",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.96 s, the exposed asphalt of the straight continuation beyond the far zebra crosswalk has no visible longitudinal white parking-edge lines, lane-dividing lines, or centerlines in the passage between the two curbside parked-vehicle rows. No marking condition is required for pavement hidden by parked vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.96 s, a white longitudinal-bar zebra crosswalk spans the near approach directly ahead of the recording vehicle, connecting the near-left and near-right sidewalk corners.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.96 s, a white longitudinal-bar zebra crosswalk spans the entrance mouth of the straight continuation across the intersection, connecting the far-left and far-right sidewalk corners.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00–7.96 s, a circular utility/manhole cover is embedded near the front-center of the near-crosswalk road surface, interrupting its central zebra bar.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Intersection Control and Sign-Bearing Streetlights",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00–7.96 s, no traffic signal heads are visible above the intersection or on the corner poles and intersection-facing building frontages within the recorded view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.96 s, the near-left corner before the near crosswalk has a red octagonal STOP sign, partially clipped by the left frame edge, whose red face, white border, and white STOP lettering face the recording vehicle's approach. A black-and-white rectangular ONE WAY plaque with an image-right-pointing arrow is mounted above it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.96 s, a red octagonal STOP sign stands at the near-right corner before the near crosswalk, partially clipped by the right frame edge. Its visible red front, white border, and white STOP lettering face the recording vehicle's approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.96 s, a tall streetlamp with a curved overhanging luminaire arm stands on the near-right sidewalk corner beside the near crosswalk. The same pole carries green street-name blades, including a blade with readable white 'Jackson' text facing the recorded approach, and a black-and-white rectangular ONE WAY plate below the blades. Preserve their shared mounting and vertical arrangement; smaller lettering and the lower plate's arrow direction are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.00–7.96 s, a tall streetlight with a curved upper luminaire arm stands at the far-left corner in front of the pale multi-story corner building. Green street-identification blades are mounted on that same pole. Preserve the common support and location without requiring the small blade lettering.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Static Streetscape Landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, multiple overhead utility wires cross the upper-right sky diagonally between the near-right corner area and the far buildings across the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, waste or recycling receptacles stand along the far-left sidewalk curb beside the entrance to the straight continuation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, a multi-story light-colored corner building stands across the intersection at the far-left corner, flanking the left side of the straight-continuation entrance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, a multi-story brick corner building with a white or light-colored ground-floor storefront stands at the far-right corner, flanking the right side of the straight-continuation entrance.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00–7.96 s, a large leafy canopy on the near-left side occupies the upper-left foreground and partially screens the upper-left facade of the far-left corner building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Stationary Ego Placement",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.00–7.96 s, the recording vehicle and camera rig remain completely stationary on the near approach before the near zebra crosswalk, with the stripes ahead of the camera and no forward translation, reversing, or turning. Placement is judged using the calibrated camera-to-vehicle pose and rendered viewpoint.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Curbside Parked-Vehicle Layout",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.00–7.96 s, a stationary passenger car occupies the near-left curb in the lower-left foreground immediately beside the left landing of the near crosswalk, parallel-parked along the near-approach curb with its front facing the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.00–7.96 s, a stationary passenger car occupies the near-right curb in the lower-right foreground beside the right end of the near crosswalk, aligned longitudinally with the near-approach curb and facing the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.00–7.96 s, at least two stationary parked vehicles form a row along the left curb of the straight continuation beyond the far crosswalk. The nearest distinguishable vehicle faces away from the camera and presents its rear.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.00–7.96 s, at least two stationary parked vehicles form a row along the right curb of the straight continuation beyond the far crosswalk. The nearest distinguishable vehicle faces away from the camera and presents its rear.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00–7.96 s, at least three stationary parked cars form a row parallel to the far curb of the right-hand cross-street branch, in front of the corner buildings. The two clearly distinguishable row members nearest the junction present side profiles with their fronts toward image-left along the cross street; no orientation is required for members whose ends are obscured.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Cross-Street Motor Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP052",
+          "quota_group": "D1",
+          "criterion": "During 0.00–2.00 s, the leading dark SUV, initially at the right-center of the intersection, travels straight from left to right into the right-hand cross-street branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "D1",
+          "criterion": "During 0.00–5.17 s, the second dark compact crossover travels left to right across the intersection into the right-hand cross-street branch while visible. It starts to the left of the straight-continuation mouth in front of the pale corner building and remains behind/to the left of the leading dark SUV without overtaking during 0.00–2.00 s. Around 2.00 s it is crossing the continuation-mouth region in front of the far zebra crosswalk; around 3.00–3.50 s it passes in front of the far-right brick building, and by 4.50 s it has cleared the continuation mouth to the right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.17
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "D1",
+          "criterion": "During 0.25–3.00 s, a large dark SUV travels right to left across the intersection into the left cross-street branch. During 0.25–2.50 s, it uses the farther half of the cross street, behind and farther from the camera than the opposing left-to-right SUVs.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP060",
+          "quota_group": "D1",
+          "criterion": "During 6.25–7.96 s, a silver/grey SUV travels right to left along the cross street in front of the far-right brick building toward the intersection. During 7.50–7.96 s it continues leftward along that storefront; by the end of the clip its front bumper is near the right edge of the straight-continuation mouth at the far zebra crosswalk, while most of its body remains in front of the brick building. It has not reached the mouth's left half.",
+          "time_scope": {
+            "start_s": 6.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Non-Motorized Cross-Street Traversals",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP062",
+          "quota_group": "D3",
+          "criterion": "During 0.00–2.00 s, a cyclist rides a bicycle left to right across the intersection along the cross street, behind the foreground-crosswalk pedestrians.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "D3",
+          "criterion": "During 3.00–6.75 s, the pedestrian identified by dark clothing, shorts, and a carried bag walks away from the left side of the near crosswalk across the left branch of the cross street toward the far-left sidewalk corner.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Near-Right Bystanders and Leashed Dog",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP065",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00–7.96 s, at least three standing pedestrians occupy the near-right sidewalk corner beside the right end of the near crosswalk. The adult identified by the tan/ochre cape waits at the curb edge on that sidewalk throughout, without stepping into the roadway or crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00–7.96 s, a small dog identified as dark, wearing a pink/red accessory and attached to a lead remains on the near-right sidewalk corner beside the stationary bystander group.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Left-to-Right Crosswalk Traversals",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP068",
+          "quota_group": "D3",
+          "criterion": "During 0.00–7.96 s, the green-shirted adult initially left of center on the near crosswalk pushes the first stroller left to right. The adult approaches the near-right curb around 6.00 s and has reached the corner landing by 7.00 s, following the stroller onto the corner. In exposed views during 0.00–7.00 s, the small child identified by the green turtle costume rides upright at the stroller rear, between its body/canopy and the pushing adult. Preserve this relative rider configuration without requiring the construction of an obscured rear board or continuous visibility behind the corner crowd.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "D3",
+          "criterion": "The burgundy/plaid-top pedestrian starts at the near-left end and walks rightward across the near crosswalk. During 0.00–3.50 s, the pedestrian stays behind/to the left of the green-shirted first-stroller pusher. During 4.00–6.00 s, the pedestrian overtakes that group on the camera-near side and moves ahead/to its right. During 7.00–7.96 s, the pedestrian slows at the near-right corner and remains at least partly visible at the right frame edge beside the stationary group rather than exiting completely.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "D3",
+          "criterion": "During 4.50–7.96 s, the second stroller party steps off the near-left curb and advances left to right into the left-center of the near crosswalk. The party comprises the olive-clad adult pushing the second stroller, a child riding in it, and an accompanying adult in a white top and long dark skirt.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "D3",
+          "criterion": "During 5.50–7.96 s, a small four-legged dog, distinct from the stationary leashed dog at the near-right corner, walks left to right along the foreground edge of the near crosswalk's left side alongside the second stroller party, identified by its olive-clad pusher.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP082",
+          "quota_group": "D3",
+          "criterion": "During 0.00–7.96 s, a separate pedestrian identified by a dark jacket and light blue jeans walks left to right from the near-left landing along the farther edge of the near zebra crosswalk. The pedestrian is near the crossing center around 3.00 s, in its right half around 5.00 s, and reaches the near-right corner landing by the end of the clip. Keep this walker distinct from the burgundy/plaid pedestrian and the dark-clothed, shorts-wearing pedestrian who crosses toward the far-left corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Right-to-Left Crossing Families",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP072",
+          "quota_group": "D3",
+          "criterion": "During 0.00–4.75 s, the dark-clothed adult and small navy-clad child with a pink bucket start near the center of the near crosswalk, walk right to left across its left half, and reach the near-left corner area by 4.75 s. During 4.75–6.50 s, as the second stroller party enters, the pair passes behind the olive-clad pusher on the side farther from the camera. By 6.50 s, both the child and dark-capped adult are to the left of that pusher and the second stroller.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D3",
+          "criterion": "At 0.00 s, the leftward-moving white-tutu child and accompanying black-clothed adult are on the right half of the near crosswalk, to the right of the first stroller group, identified by its green-shirted pusher. They pass that rightward-moving group in opposite directions during 1.00–2.75 s and remain to its left through 3.00 s. During 6.50–7.96 s, the child approaches the near-left corner and reaches the curb/landing beside the parked car at the near-left curb by the end of the clip. An upward step onto the raised sidewalk or subsequent travel behind that car is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "D3",
+          "criterion": "During 1.50–7.96 s, the blonde adult and accompanying grey-skirted child, after the child rises from the near-right curb, walk right to left across the center of the near crosswalk. They remain behind/to the right of the leftward-moving white-tutu child without overtaking. From about 7.50 s to the end of the clip, they pass behind the second stroller party's white-top/navy-skirt adult, on the side farther from the camera. At the end of the clip they are to her left, partially occluded by the second stroller.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,577 @@
+{
+  "case_id": "v2c_045",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.00s, the scene has sunlit daytime illumination, a partly cloudy blue sky, dry road surfaces, and clear visibility without visible falling rain, snow, or fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.00s-7.958333s, the render camera is projection-equivalent to the supplied 1280×720 f-theta calibration, using its radial polynomials, correct sensor-unit conversion, and principal point cx=642.0468424116423, cy=364.4011796678967. It uses the supplied camera_to_ego mounting matrix relative to the rear-axle ground origin under the stated coordinate conventions. Software shift conventions may differ only when the resulting projection is equivalent.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.00s-7.958333s, ego and its camera rig maintain consistent ground-supported height and stable road-aligned pitch and roll, with z=0 at the rear-axle ground projection, without floating, sinking, or anomalous tipping.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Interpenetration Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.00s-7.958333s, moving and parked vehicles do not unintentionally interpenetrate other independent vehicles or static structures, including raised curbs, splitter islands, cones, signposts, utility poles, and commercial buildings. Ordinary projected occlusion and normal tire contact are not solid-body interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Moving-Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "The originally scoped moving vehicles remain supported by their tires on the local pavement without floating or sinking: the crossover on the connector during 0.00s-1.50s and on the main road thereafter through 7.958333s; the lead black SUV whenever visible throughout the clip; the overtaking sedan during 3.166667s-7.958333s; and downstream left-lane lead and right-lane queue vehicles during 0.00s-2.00s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Observable Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During the crossover's travel in 0.00s-7.958333s and the sedan's travel in 3.166667s-7.958333s, their wheels rotate forward about their axles relative to the bodies consistently with forward travel, including the crossover's curved merge path.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Moving-Participant Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout their presence in 0.00s-7.958333s, ego, the merging crossover, the lead black SUV, and the overtaking sedan maintain continuous world-space positions, headings, and scales without teleportation, heading snaps, or scale jumps, including continuity of the lead SUV across its temporary occlusion around 1.67s-2.67s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stationarity",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.00s-7.958333s, road surfaces, curbs, islands, cones, signposts, utility poles, left commercial buildings, and parked commercial-lot vehicles remain fixed in world coordinates without drifting, sliding, or unexplained popping. Ordinary occlusion and camera-induced frame exits are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Network and Access Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00s-7.958333s, two same-direction forward lanes continue straight past the right-hand connector toward the distant intersection. To their left is a continuous paved opposing-traffic corridor extending to the commercial-side curb and sidewalk, with driveway openings before the left brown commercial building. The forward corridor remains usable beside the right grass verge and splitter island and does not dead-end or bend sharply at the merge. The visible evidence does not establish an exact opposing-lane count.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "During 0.00s-5.333333s, a paved connector enters from the right at an acute angle and opens directly into the main road's right forward lane beyond the splitter island, without a curb or barrier sealing the connection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.333333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During 0.00s-4.00s, dropped-curb driveway openings before the left brown commercial building connect the parking lot to the outer edge of the opposing roadway, rather than a continuous raised curb and sidewalk sealing the frontage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.00s-7.958333s, a dashed white line separates the two forward lanes and a continuous double solid yellow centerline bounds the left forward lane on its left. The opening view has a broad foreground gap between forward-divider dashes, with a clear white dash farther ahead. No additional dashed divider within the opposing pavement is required, because one is not reliably resolved in the reference.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "In the late view during 5.666667s-7.958333s, the left forward lane carries a white forward-oriented ONLY legend and a straight-ahead arrow close ahead of it, between the double yellow centerline and dashed white divider. The complete layout is clearest at 7.958333s. Vehicle occlusion is allowed; this checkpoint specifies the paint content, lane and relative layout, without a separate first-exposure deadline.",
+          "time_scope": {
+            "start_s": 5.666667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "During 0.00s-5.00s, converging white V-shaped gore lines outline the pavement nose ahead of the raised triangular splitter island between the main road's right lane and the side-road entry.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During 3.50s-7.958333s, the curved concrete curb and gutter of the large right grass island beyond the merge throat are unpainted, without a white pavement edge stripe inside the throat near the cone just beyond the connector mouth and Yield/One-Way post.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signal Controls",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00s-7.958333s, the immediate right-hand merge has no traffic signal heads, mast arms, span wires, or dedicated signal poles. This does not exclude static signs, wooden utility poles, or signals at the distant intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.00s-7.958333s, the distant intersection has four laterally separated elevated signal heads: a leftmost head projecting above the opposing corridor near the left tree-canopy edge, a nearby central-left head immediately to its right above the forward corridor, and two heads farther right. The leftmost head presents a pale rear/oblique-side housing rather than a readable signal face. The other three heads have front-visible red indications that remain steadily illuminated without a phase change. These are distant-intersection signals, not controls at the immediate right-hand merge; their projected positions do not specify individual controlled lanes or turning movements.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic Signs and Sign Assemblies",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "Two distinct upright rectangular signs show their plain backs toward the approaching camera: one on the triangular splitter island during 0.00s-3.333333s, and another on the near-right grass verge near the frame edge and utility guy wire during 0.00s-0.75s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.333333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "The grass-corner post just beyond the right side-road mouth carries a red-and-white downward-pointing triangular yield sign throughout 0.00s-7.958333s, clearly visible from 3.50s onward. Its front is seen obliquely from the main-road camera; this side-road-entry assembly is not a yield instruction for ego's main-road through lane. During 6.00s-7.958333s, a front-visible horizontal black-and-white plaque reading ONE WAY, with a left-pointing white arrow, is mounted directly below it on the same post. The upper sign is identified by its yield-sign form and colors; its small central lettering is not sufficiently resolved for an exact textual requirement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "During 4.00s-7.958333s, a roadside sign cluster beyond the first tall post-merge utility pole on the right faces approaching main-road traffic. A white rectangular lane-use board sits above the right part of the lower cluster; a green route/junction diagram panel is offset to its lower left, with a blue circular symbol visible on an adjacent pale area to the right. During 6.00s-7.958333s, the white board shows two black arrows: straight ahead on the left and straight-plus-right on the right. The exact supporting-post arrangement and which lower panel carries the blue symbol are unresolved.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Channelization and Utility Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "During 0.00s-4.666667s, a raised concrete-curbed triangular splitter island with gravel/grass fill occupies the near corner between the main road's right lane and the side-road mouth without intruding into active lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.666667
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S1",
+          "criterion": "At 0.00s, exactly three orange-and-white cones form the near-side group along the right curb and grass border before the side-road opening. During 2.666667s-7.958333s, one additional orange-and-white cone stands on the far grass-island verge just beyond the connector mouth and before the tall wooden utility pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00s-7.958333s, a tall wooden utility pole with upper double crossarms stands beside the right curb just beyond the merge, directly visible in front of the background tree canopy rather than hidden behind an upstream foreground tree.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "During 0.00s-1.00s, a diagonal utility guy wire with a yellow lower protective sleeve is anchored in the right foreground grass verge near the cone nearest ego at the opening and slopes upward toward the rear right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.0
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "During 0.00s-3.50s, the tall lamppost in the left commercial forecourt stands inside a raised concrete-curbed island finger separating the driveway apron from adjacent parked vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Commercial Streetscape and Vegetation",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00s-7.958333s, the area beyond the right side road between the main-road curb and far transverse roadway is low, flat, open grass without buildings, walls, or dense tree masses obstructing the junction sightline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "During 0.00s-0.666667s, a commercial building with a dark green fascia or awning is visible at the far-left foreground edge behind the near-left pickup's forecourt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.666667
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00s-7.958333s, a low single-story brown brick commercial building stands set back on the left beyond the opposing roadway, with a white facade board and rooftop billboard panels. Exact facade numbers and billboard lettering are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00s-7.958333s, a row of large broad-canopy trees lines the left roadside beyond the brown building and continues toward the distant intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.00s-7.958333s, a low light-walled commercial building with a green roof is visible beyond the open right grass island.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Parked and Context Traffic",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S1",
+          "criterion": "During 0.50s-3.333333s, at least four parked vehicles are visible in the paved commercial forecourt in front of and beside the left brown building, beyond the opposing-road curb/sidewalk and driveway apron. They form a cluster nearer the building plus light and dark cars beside the driveway/lamppost-island area. Their headings are a mixture of oblique and side-on views, rather than a uniform parallel curbside row in the travel lane. Exact stall angles and every car's front direction are not resolved.",
+          "time_scope": {
+            "start_s": 0.5,
+            "end_s": 3.333333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S6",
+          "criterion": "During 0.00s-0.416667s, a dark pickup or utility vehicle is parked at the far-left foreground edge in the near-left commercial forecourt, beyond the opposing roadway edge and in front of the green-fascia market. It is seen approximately side-on with its front pointing toward image-right, separate from the deeper car group near the brown building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.416667
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S1",
+          "criterion": "During 0.00s-3.00s, no pedestrians or cyclists occupy the unoccluded foreground roadway ahead of ego or the adjacent right triangular island and grass corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "During 0.00s-2.00s, before source-consistent occlusion by the silver-gray merging crossover, a distant light-colored or white passenger car is visible ahead of the merge in the left forward lane between the dashed white divider and double yellow centerline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "D1",
+          "criterion": "During 0.00s-2.00s, distant lead traffic in the left forward lane progresses away from the camera, and no oncoming vehicle travels toward the camera in that lane or the adjacent opposing corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.00s-7.958333s, whenever unoccluded, at least two additional queued vehicles occupy the right forward lane longitudinally ahead of the lead black SUV toward the distant red signals.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D1",
+          "criterion": "During approximately 3.00s-6.00s, a light-colored passenger car travels toward image-right along the far transverse roadway behind the open right grass island, progressing relative to the distant building and trees. This is separate background cross traffic, not the crossover on the near connector or a parked forecourt car; no turn onto the near connector is required.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Merging Crossover",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "S1",
+          "criterion": "A silver-gray passenger SUV/crossover is present throughout 0.00s-7.958333s, allowing partial occlusion by the later following sedan. At 0.00s it is at the right connector mouth in oblique near-side profile, nose pointing left toward the main lanes, beyond the three near approach cones and nearer than the post-merge utility pole. During 0.00s-0.666667s it lies laterally right of the forward-aligned black SUV. This criterion covers its presence and opening arrangement; its subsequent cross-lane maneuver is outside this scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "The crossover exits the right connector and crosses leftward through the right forward lane during 0.00s-2.666667s. Early in this entry, around 0.67s-1.29s, the lead black SUV advances across the merge mouth ahead of the entering crossover. During 1.333333s-3.333333s, the crossover uses the gap behind that SUV and ahead of ego, temporarily occluding the black SUV around 2.00s-2.67s. It crosses the dashed divider during 2.00s-4.333333s and straightens within the left forward lane by 4.333333s without crossing the double yellow centerline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.333333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "During 4.50s-7.958333s, the aligned silver-gray crossover continues forward in the left forward lane toward downstream traffic. Its rear is clearing the ONLY area around 4.50s, and it is beyond the ONLY/arrow assembly by about 5.50s. It continues ahead of the slowing right-lane black SUV, with no fixed metric or car-length gap required. It moderates its progression toward traffic ahead and remains in the left lane without returning right, crossing the yellow centerline, reversing or leaving the main road.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Driving Trajectory",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.00s-7.958333s, ego remains centered in the right forward lane without entering the left lane or turning onto the right side road. It advances steadily past the three near-side cones and triangular merge island during 0.00s-5.333333s, then markedly decelerates during 5.333333s-7.958333s to a forward crawl or near-stop behind the queued lead black SUV, without reversing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Lead Black SUV",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "S1",
+          "criterion": "A black passenger SUV/crossover is present in the right forward lane throughout 0.00s-7.958333s, allowing the source-consistent temporary occlusion behind the crossing crossover around 1.67s-2.67s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "The lead black SUV advances a substantial distance during 0.00s-4.666667s, starting near the triangular merge nose, moving past the merge mouth during 0.00s-1.67s, and continuing toward the post-merge utility pole during 3.00s-4.666667s. It then slows to a near-stationary queue state during 5.333333s-7.958333s rather than remaining at its final queue position from the start.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Overtaking Dark Gray Sedan",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP045",
+          "quota_group": "S1",
+          "criterion": "A dark gray four-door passenger sedan enters view at the lower-left edge in the left forward lane around 3.166667s-3.333333s and remains present through 7.958333s.",
+          "time_scope": {
+            "start_s": 3.166667,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D1",
+          "criterion": "During 3.333333s-4.666667s, the dark gray sedan advances from alongside ego to ahead of ego in the left forward lane, staying behind the silver-gray crossover. It continues following the crossover in that lane through 7.958333s without changing lanes or overtaking it. During the post-pass approach to traffic, the sedan passes over the lane-use markings: ONLY progressively emerges behind its rear around 6.00s-6.50s, while the straight arrow emerges later, around 7.00s-7.958333s. A visible separation remains between the sedan and crossover when both can be distinguished; no numerical following-distance cutoff is required.",
+          "time_scope": {
+            "start_s": 3.333333,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Vehicle Rear-Lamp States",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "D2",
+          "criterion": "During approximately 2.80s-5.00s, the silver-gray crossover's exposed rear lamp housings appear dark, without a conspicuous bright brake-lamp glow. During 5.666667s-7.958333s, its visible rear corners show red lamp illumination as it approaches traffic. Apply these appearance requirements only to exposed lamp areas; no exact switching instant or state behind the following sedan is specified.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D2",
+          "criterion": "The lead black SUV shows red rear-lamp highlights in the opening visible interval 0.00s-1.67s and conspicuous red ring-shaped rear lamps plus a red high-mounted centre lamp in the later unoccluded views during 3.00s-7.958333s. No off-to-on onset at 0.96s is required. During 5.00s-7.00s, a bright warm pale/yellowish element is visible beside the left red rear ring; it is more prominent than the corresponding right-side area, whose red ring remains visible. Its exact hue, lamp function and blinking cadence are unresolved, and the right cluster is not required to be exclusively red.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D2",
+          "criterion": "During 4.166667s-4.666667s, the dark gray sedan's visible right-rear lamp cluster appears brightly red during the close pass. In the later views during 6.00s-7.333333s, the visible rear-lamp areas are smaller and less conspicuous as the sedan recedes. This later appearance does not establish a reduction in emitted intensity, a brake release, or a change between brake-lamp and tail-lamp operation. The high-mounted third lamp, any exact switching instant, and whether the later lamps are fully off remain unresolved; no such lamp-state transition is required.",
+          "time_scope": {
+            "start_s": 4.166667,
+            "end_s": 7.333333
+          }
+        }
+      ]
+    }
+  ]
+}

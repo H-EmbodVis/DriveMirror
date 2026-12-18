@@ -1,0 +1,543 @@
+{
+  "case_id": "v2c_070",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Nighttime Winter Environment",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, show a dark nighttime or dark-twilight sky above the buildings, artificial outdoor illumination on the foreground metal vehicle gate, reception pavilion and driveway apron, snow-covered driveway surfaces and roadside mounds, and no visibly falling snow or rain. Optical lens flare or glare halos are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Intrinsics and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied f-theta fisheye model with fw_polynomial_ascending = [0.0, 618.40462925113, 32.481735360735755, -62.41831281950286, 21.400169082994385] and bw_polynomial_ascending = [0.0, 0.0016192705358400931, -1.549981681212243e-07, 4.629296827498496e-10, -2.520957974325243e-13], or an optically equivalent ray mapping. Preserve the 1280x720 reference aspect ratio of 16:9 and principal point (635.0434163333333, 509.67976899999996), scaled uniformly with resolution. Use the supplied 4x4 camera_to_ego mounting transform, including translation [2.13990736, 0.00924111, 1.60663116] m and calibrated rotation in Blender camera axes (-Z viewing direction, +Y up).",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, keep the ego rear-axle origin on the local driveway surface at z = 0, with the mounted camera approximately 1.61 m above the local road. Maintain stable ground-relative pitch and roll without levitation, sinking, vertical bouncing or erratic tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Clearance",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, the foreground pedestrian, distant bicycle-side person, bicycles and recording vehicle must maintain physical clearance from one another and from snowbanks, stairs, handrails, enclosure fencing and turnstile rails, the closed vehicle gate and buildings. Exclude legitimate ground support, hand-to-handlebar contact and 2D silhouette occlusion from unintended solid-body interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Bicycle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "From 3.7s to the end, both wheels of every modeled non-ego bicycle must be supported at a source-consistent elevation on the local snow-covered ground, without floating or sinking below the ground plane. Evaluate whichever bicycles are constructed; bicycle omissions and horizontal parked-bicycle placement are outside this checkpoint's scope.",
+          "time_scope": {
+            "start_s": 3.7,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Bicycle Wheel Rotation",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "From 3.7s to the end, every modeled bicycle's front and rear wheels must remain rotationally still when the bicycle is stationary. During any ground-supported translation, wheel rotation about the axles must have the direction and proportion appropriate to distance traveled. Bicycle omission is outside this checkpoint's scope.",
+          "time_scope": {
+            "start_s": 3.7,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Temporal Coherence",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Maintain continuous world position and yaw/attitude for the ego rig throughout the clip, the foreground pedestrian from 1.0s, and the distant person and any moving enclosure bicycle from 3.7s, without teleportation or instantaneous orientation snaps. Across their actual visible windows from 1.0s onward, human and bicycle participants must also retain consistent physical stature, head/torso/bicycle proportions and visual identity, without macroscopic shrinking, expansion or identity swaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Temporal Coherence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, all modeled static structures and roadside objects—including buildings, vehicle gate, utility/lamp poles, flagpole, signposts, enclosure fencing and snowbanks—must remain rigidly anchored in world coordinates and persist whenever visible within the camera frustum. They must not drift, slide, follow the camera, or exhibit unexplained pop-in, disappearance or visibility flicker.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Ego Initial Arrangement and Reverse Departure",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S6",
+          "criterion": "At 0.0s, position the ego vehicle and camera on the foreground entrance apron, facing the vehicle-gate entrance. Frame the gate ahead from near image center toward the right and the reception pavilion on the left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        },
+        {
+          "id": "CP067",
+          "quota_group": "D1",
+          "criterion": "During 0.0–1.7s, the ego remains nearly stationary with nearly unchanged initial heading, allowing only minor position and heading settling. From 2.0s through 7.958333s, it continuously reverses away from the closed gate while yawing leftward, counter-clockwise in top view, without stopping prematurely. Camera-to-gate distance increases, the gate shifts rightward until only its left end remains at the far-right frame border, and the left island, roadway and far-left STOP/pedestrian-crossing signpost come into view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Access-Network Topology, Snow Surfaces and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "During 0.0–5.0s, the foreground apron meets the vehicle gate at grade and visibly continues behind its vertical bars as passage space toward the background office building's ground level. This describes the driveway behind the bars, not an open gate.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S2",
+          "criterion": "From 4.0s to the end, a ground-level snow-covered pedestrian corridor runs along the left side of the reception pavilion and connects the foreground apron to the bicycle enclosure's left access area. Preserve this continuous ground connection beside the raised pavilion ramp. This checkpoint concerns route geometry; snowbank form and parked-bicycle placement are outside its scope.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP053",
+          "quota_group": "S2",
+          "criterion": "From 5.5s to the end, the apron opens leftward at grade into a snow-covered transverse roadway passing around the left forecourt island. No wall, building, continuous barrier or grade separation blocks the junction mouth. The roadway continues left past the island and roadside snowbanks to the far-left sign corner visible during 7.5–7.958333s. Snowbanks define the visible island and roadway edges; underlying curb construction, a separate raised sidewalk and a fixed lane allocation are not resolved by the snow-covered view.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, apron tire tracks appear as broad, diffuse compacted-snow rut bands integrated into rough snow, not narrow, sharply bounded dark ribbons or a completely smooth, unrutted slab. From 3.5s to the end, the snow-covered drivable surface across the apron and left junction is continuously graded, without exposed straight vertical box-slab steps or artificial linear patch seams crossing the roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the visible snow-covered apron has no exposed painted solid or dashed lane lines, stop lines, zebra crossings, directional arrows or road-surface text. From 5.5s to the end, the visible left transverse roadway likewise has no exposed painted lane lines, stop lines or zebra crossings, despite its roadside STOP and pedestrian-crossing signs.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Vehicle Gate and Access-Control Signals",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a metal vehicle gate spans the driveway with four distinct rectangular vertical-bar panels. Its ends have heavier support pillars topped by motor/control housings, visible for the left end throughout and for the right end during 0.0–5.0s. This checkpoint owns omission of the complete gate or its structural end housings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, all visible gate panels remain closed and aligned across the driveway, without swinging, folding or sliding open. Horizontal warning strips are mounted only along the top edges of the two middle panels, not the outer panels. The left support pillar carries an upright yellow/amber-topped beacon beside a white cylindrical sensor/control unit above its housing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "D2",
+          "criterion": "Throughout the clip, the two middle-panel gate warning strips emit steady red light whenever their emitting surfaces are visible, without observed flashing, switching off or changing color. During the ego departure they leave the image at the right border, the right-center strip first; by the final frame neither emitting strip is visible. Frame exit is not a change of light state. Evaluate only strips that are present; strip omission and mounting are outside this checkpoint's scope.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S3",
+          "criterion": "During 0.0–5.25s, a compact single-aspect traffic signal head is mounted at mid-height on the tall utility/lamp mast behind the gate's right-center panel, with its lens face and top visor directed toward the foreground driveway approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "D2",
+          "criterion": "During 0.0–5.25s, the mast-mounted single-aspect signal behind the right-center gate panel stays continuously illuminated red, without switching off or displaying green or yellow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Traffic Signs, Gate Rules and Entrance Information",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "quota_group": "S4",
+          "criterion": "During 0.0–5.25s, the mast behind the right-center gate panel carries a yellow rectangular backing with a red-bordered circular speed-limit symbol and small dark numeral marks, directly below the red signal head and facing the foreground driveway approach. Its upper portion is just above the gate top rail, while the rail and bars partly mask the sign face. Preserve the sign type and this shared-mast arrangement; the partly occluded numeral is not prescribed as an exact transcription.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "During 0.0–5.0s, the lower facade band of the background office building behind the gate center carries a circular red-rimmed yellow speed-limit sign above a pale rectangular supplemental panel, with their fronts visible from the apron. Preserve the circle, dark numeral marking and supplemental-panel arrangement. The small numeral and supplemental wording are not reliably legible in the native reference views, so no exact numeral or wording is prescribed here.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S4",
+          "criterion": "During 0.0–5.0s, a white rectangular rules board on the rightmost gate panel faces the driveway and has the readable upper header 'Portti 1 / Gate 1'. Its left half contains a grid with red-bordered regulatory/prohibition circles, including a yellow-centered speed-limit circle, in the top row and blue circular mandatory-safety/PPE icons in lower rows. Preserve this icon-family layout; the tiny numeral inside the speed-limit circle and the other fine-print wording are not reliably legible in the native reference views, so no exact transcription of them is prescribed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "During 0.0–4.5s, a slender vertical post behind the rightmost gate panel, to the right of the red-signal/speed-sign mast, carries a visibly exposed yellow regulatory plate facing the driveway. Its front displays readable 'Pelastustie' above a red-bordered blue no-parking circle with a diagonal red slash, with a black tow-truck pictogram below. The post and plate must not be omitted, and the reference-visible plate must not be hidden inside or behind an opaque wall; graphics on invisible sign geometry do not substitute for the exposed sign face.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "S4",
+          "criterion": "During 7.5–7.958333s, the far-left junction sign assembly enters at the left image edge. Its fronts face the foreground side of the junction and are viewed obliquely from the apron. A square blue-and-white pedestrian-crossing sign is above a red octagonal STOP sign, with recognizable white STOP lettering once the face is fully in frame. A low blue-and-white striped roadside delineator is visible below and near the assembly. Preserve the signs' vertical order and the nearby delineator. Border-clipped signs need not show their complete faces. The view does not resolve whether the lower delineator shares the signs' post, so a shared-post connection is not required.",
+          "time_scope": {
+            "start_s": 7.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Reception and Office Architecture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a single-story reception pavilion on a raised plinth stands immediately left of the gate, with an overhanging canopy. Vertical-mullioned dark glazing above a lower sill band covers its front-angled and right stair-facing walls, transitioning to a pale opaque rear section of the left ramp wing. A framed dark-glass entry door extends to the upper stair landing on the right wall, with illuminated wall lights. The canopy has two illuminated white floodlights at its front-left roof edge and recessed white soffit downlights; optical glare halos are not required. A rectangular information board fixed to the front-left railing faces the apron and includes two vertically stacked dark display windows with illuminated digits. Preserve the board as part of the pavilion frontage; exact counter values are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, exterior stairs immediately left of the leftmost gate post rise from the apron to the pavilion entry landing, with metal handrails on both sides. From 4.0s to the end, a continuous raised deck/ramp with multi-bar horizontal metal railings extends along the pavilion's front-left and left facade beside the walkway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, an angled two-wing multi-story office building stands behind the gate and pavilion, with two upper horizontal window bands over a darker recessed ground floor. During 0.0–5.5s, regularly spaced pale vertical piers divide the visible ground floor and support the upper facade. An illuminated white 'Valmet' wordmark and green emblem are mounted above the roofline near the wing junction throughout the clip.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Snowbank Boundaries and Forecourt Island Landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "S5",
+          "criterion": "During 0.0–3.25s, a prominent plowed snowbank on the apron in front of the pavilion railing and stair approach, immediately left of the gate, has a crest and lateral placement that partly occlude the lower horizontal railing bars and bottom stair treads.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S5",
+          "criterion": "From 4.0s to the end, raised plowed snowbanks border both sides of the pedestrian approach to the bicycle enclosure: the pavilion-ramp side on the right and the forecourt-island side on the left.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S5",
+          "criterion": "From 5.5s to the end, a prominent piled snow heap stands on the left forecourt island between the apron and transverse roadway, to the left of the bare white flagpole.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S5",
+          "criterion": "From 6.0s to the end, a vertical yellow/orange winter boundary-marker post stands in the snow at the island's front-right tip, right of the white flagpole base and in front of the bicycle-enclosure approach.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S5",
+          "criterion": "From 5.0s to the end, a tall bare white flagpole stands on the left forecourt snow island and rises well above the reception pavilion roofline into the sky.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Bicycle Enclosure and Localized Occupants",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "From 4.0s to the end, a metal wire-fenced bicycle enclosure stands left of the pavilion at the end of the walkway, with a vertical-bar pedestrian turnstile cage at its left entrance.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S1",
+          "criterion": "From 4.0s to the end, one distant dark-clothed person and an adjacent bicycle are visible at the bicycle enclosure's left access area. This checkpoint alone owns omission of this person or the identifiable entrance bicycle. Further dark bicycle-like forms behind the mesh overlap enclosure framing; no minimum number of additional parked bicycles, exact model or detailed orientation is prescribed from those unresolved silhouettes.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S6",
+          "criterion": "From 4.5s to the end, any additional parked bicycles represented from the indistinct interior of the bicycle enclosure left of the reception pavilion remain within that enclosure's footprint. The exterior snowy passage in front of the right fence panel toward the pavilion ramp stays clear of freestanding parked bicycles. No exact interior count, spacing or bicycle heading is required. The bicycle beside the distant person at the enclosure's left access area is outside this checkpoint's scope; do not assess its localized position, behavior or omission here.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "D3",
+          "criterion": "From 4.0s to the end, the distant person and adjacent entrance bicycle remain localized beside the bicycle enclosure's left access structure. The person can be exposed just to its left; screening by bars, snow or the foreground yellow/orange boundary-marker post varies with the camera view and must not be imposed as a constant hidden-behind-bars placement. From 6.0s to the end they stay in this entrance vicinity, allowing small stance or handling changes, without a sustained walk or ride down the walkway into the apron or a traverse across the enclosure front. Judge motion against the entrance structure, not their rightward image drift during ego departure. Evaluate whichever of this person and adjacent bicycle are constructed; their omission and unintended solid-body penetration are outside this checkpoint's scope.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Foreground Pedestrian and Stair-Approach Event",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP059",
+          "quota_group": "S1",
+          "criterion": "From 1.0s to the end, exactly one pedestrian is present in the foreground apron and pavilion stair-approach area. From 1.25s onward, that pedestrian wears a light-colored winter jacket with the hood raised, dark trousers and a dark backpack.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP062",
+          "quota_group": "D3",
+          "criterion": "The foreground pedestrian is outside the image at 0.666667s and begins entering at the left border at about 0.9s. During 1.25–2.0s, the pedestrian is beside the pavilion snowbank on the left apron, with body and head directed toward the stair approach and backpack behind. The pedestrian walks along the camera-facing side of the snowbank toward the stairs while remaining on the exterior apron/stair-approach side of the closed gate. Walking starts while the ego is nearly stationary, before the pronounced reverse-and-left-yaw departure at about 2.0–2.5s. At 5.5s the pedestrian is still approaching on snowy ground. Through the final frame the pedestrian continues toward the bottom steps just left of the gate support and ends beside them facing toward the stairs, without a rightward detour across the gate front or return to the open driveway. A complete stair ascent or building entry is not established.",
+          "time_scope": {
+            "start_s": 0.666667,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Absence of Other Motor Vehicles",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, all observable portions of the foreground apron and later-revealed left roadway remain free of other motor vehicles, including cars, vans, trucks, buses and motorcycles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Left Roadside Lighting and Winter Sightlines",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP044",
+          "quota_group": "S5",
+          "criterion": "From 5.0s to the end, a streetlight with twin warm amber lamps stands in the midground behind the flagpole island, while cooler white lamp poles stand farther back behind the bicycle enclosure and reception pavilion.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S5",
+          "criterion": "From 6.0s to the end, trees behind the left island around the flagpole and twin-amber streetlight have open winter branching and spacing that leave the lower background road corridor and distant lights visible, rather than dense opaque foliage mounds blocking the left midground.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Right Entrance Boundary Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "During 0.0–3.5s, a tall structural pillar supporting an overhead canopy stands in the near-right foreground, to the right of the vehicle gate.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S1",
+          "criterion": "During 0.0–3.5s, a stationary green refuse bin stands on the right roadside, to the right of the rightmost gate pillar.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "S5",
+          "criterion": "During 0.0–4.5s, a compact white-light luminaire assembly is elevated above the yellow Pelastustie plate behind the rightmost gate panel, with a slender visible support and approximate vertical alignment between the assembly and the plate. This lighting/sign location is right of the taller warm-lit mast carrying the red signal and speed sign. Preserve the visible assembly and its alignment with the plate. Glare prevents a reliable determination of the assembly's head count, so no exact count is required. Hidden mounting details do not establish whether the assembly and plate use separate posts; separate lamp and sign posts are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    }
+  ]
+}

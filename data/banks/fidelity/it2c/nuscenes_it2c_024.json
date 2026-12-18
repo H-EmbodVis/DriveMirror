@@ -1,0 +1,416 @@
+{
+  "case_id": "nuscenes_it2c_024",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the ego's 0–8 second travel, the ego remains visibly supported by its local road surface, including the raised crossing: no gross unsupported floating above, sinking into, or overturning relative to the road. Sub-decimetre offsets between the supplied flat ego trajectory and a separately built raised crossing surface are an input conflict, not a modelling error, and are not judged here.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle on the road surface (z = 0 is the road)\"}\n\nText: From 0 to about 4.7 seconds, the recording vehicle travels forward at a steady, modest city speed along a narrow, unobstructed approach road toward a raised pedestrian crossing, keeping a nearly straight course between the white edge markings.\n\nText: From about 4.7 to about 6.5 seconds, the recording vehicle slows along the same nearly straight approach, reducing from the modest approach pace to a lower but still clearly rolling slow speed.\n\nText: From about 6.5 to 8 seconds, the recording vehicle rolls slowly onto and across the raised crossing, continuing nearly straight without stopping or making a turn."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid structures must avoid obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases, applicable non-ego vehicles and two-wheelers remain in visibly supported contact with their local road surfaces, without visibly floating above or sinking into the road; sub-centimetre source-measured contact offsets are not judged. Parked phases are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the grass, vehicles approach on a neighbouring roadway, initially showing chiefly as bright headlights partly hidden by the thick trunk.\n\nText: A car's approaching headlights remain visible through gaps in the trees on the separate roadway to the right, shifting toward the right edge without crossing the recording vehicle's route.\n\nText: The last approaching headlights on the separate right-hand roadway move out through the right edge near the beginning of the interval, leaving the near crossing and the visible connection clear."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable participant episodes, world position, orientation and physical scale remain continuous, including through occlusion, without unsupported teleportation, orientation snaps or scale jumps; genuinely supported abrupt manoeuvres are not numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed environmental geometry stays fixed in world coordinates and moves through the rendered view consistently with the camera, rather than drifting, following the camera or toggling visibility without a scene-based explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Approach Corridor, Raised Crossing and Opening Distance",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, a narrow open asphalt approach leads toward the crossing between black-and-white kerbs, with a broad grass-and-hedge strip separating it from the neighbouring roadway on the ego's right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground approach between black-and-white kerbs and the broad landscaped separator before the headlight-bearing neighbouring roadway on the right."
+        },
+        {
+          "id": "CP010",
+          "criterion": "Across 0–8 seconds, the pedestrian crossing ahead is a raised road surface spanning the approach, not merely paint on flat asphalt; where the early approach views do not resolve the raise, the raised profile must be observable during the 6.5–8 second passage as the ego climbs and the checker band slips below the view.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The raised crossing grows across the road ahead, with four broad white pedestrian stripes and contrasting yellow-and-black checker bands along the raised edges.\n\nText: From about 6.5 to 8 seconds, the recording vehicle rolls slowly onto and across the raised crossing, continuing nearly straight without stopping or making a turn."
+        },
+        {
+          "id": "CP034",
+          "criterion": "At time zero the raised crossing is still far ahead and small in view: its white stripes and yellow-and-black checker band form only a narrow band across the road well ahead of the ego vehicle, and the large white AHEAD lettering dominates the foreground.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Centre of frame: the crossing stripes and checker band form only a narrow far band well ahead of the ego vehicle, while the large AHEAD lettering occupies the foreground."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Approach and Crossing Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the approach's only longitudinal markings are short white zigzag edge lines running inside both black-and-white kerbs, with large white AHEAD lettering painted on the approach between them; no centre line divides the immediate approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-half road surface: white zigzag edge lines inside both kerbs and AHEAD lettering between them.\n\nText: Alternating black-and-white kerbstones border the asphalt, with no centre line dividing the immediate approach. The white markings form short zigzags inside both kerbs."
+        },
+        {
+          "id": "CP014",
+          "criterion": "During 0–about 4.7 seconds, the crossing marking assembly has four broad white pedestrian stripes between yellow-and-black checker bands at its raised edges, with a solid white transverse approach line before it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.7
+          },
+          "input_basis": "Text: The raised crossing grows across the road ahead, with four broad white pedestrian stripes and contrasting yellow-and-black checker bands along the raised edges. A solid white transverse approach line lies before the crossing."
+        },
+        {
+          "id": "CP037",
+          "criterion": "During about 4.7-6.5 seconds the solid white transverse approach line drops below the bottom of the view before the near yellow-and-black checker band does, while the ego vehicle is still short of the raised crossing surface.",
+          "time_scope": {
+            "start_s": 4.7,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The solid white transverse line drops below the bottom of the view before the near checker band.\n\nText: Around 5.8 seconds, the leading edge of the yellow-and-black checker-patterned ramp starts slipping below the view while the recording vehicle is still short of the raised surface."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Junction and Access Markings in the Final Section",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "criterion": "During about 6.5–8 seconds, two parallel rows of broken white markings cross the mouth of the right-hand asphalt connection between the near verge end and the far grass island.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The opening on the right is now clearly an asphalt connection beside the end of the near grass verge, with the black-and-white kerb resuming around the grass island on the far side. A double broken white line runs across the mouth of the connection, and a short solid white line marks the right side of the recording vehicle's lane immediately beyond the crossing."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During about 6.5–8 seconds, the continuing lane contains a white arrow with a forward head and right-hand branch; its road-edge context includes a short solid white right-edge line immediately beyond the crossing and a broken white left-side line beside the narrow kerbside strip.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A double broken white line runs across the mouth of the connection, and a short solid white line marks the right side of the recording vehicle's lane immediately beyond the crossing. A white directional arrow with a forward-pointing head and a right-hand branch lies farther along the lane.\n\nText: A broken white line extends along the left side of the continuing road beside a narrow kerbside strip."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 6.5–8 seconds, part of the small left side-access surface carries closely spaced diagonal white hatched markings across the access, revealed together with the red-and-white barrier sections and the reflective white posts as the ego passes the cabinet and no-entry sign.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white cabinet and no-entry sign move out to the left as the recording vehicle approaches, revealing more of the small access mouth, the red-and-white barriers and closely spaced diagonal markings across part of the access."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Side Connections, Access Boundaries and Access Control",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "From about 4.7 seconds through the end, the near right-hand grass verge ends at an open asphalt mouth between the verge and a separate grass island farther ahead; the black-and-white kerb breaks at this mouth and resumes around the grass island, around which the continuing road bends gently right.",
+          "time_scope": {
+            "start_s": 4.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The near right-hand grass verge ends at an asphalt opening between the near verge and a separate grass island farther ahead. White broken markings cross the mouth of the opening, with a break in the black-and-white kerb between the grassy areas.\n\nText: The opening on the right is now clearly an asphalt connection beside the end of the near grass verge, with the black-and-white kerb resuming around the grass island on the far side.\n\nText: The road beyond bends gently right around the far grass island, and a blue square sign with a white U-turn-shaped arrow stands ahead beside the building-side pavement."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During about 6.5–8 seconds, a distinct small side-access mouth lies on the left beyond the crossing, associated with reflective posts and red-and-white barrier sections; the posts run along the access pavement and do not form a transverse barrier across the through roadway. More of the mouth is exposed as the ego advances past the cabinet and no-entry sign.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the crossing on the left, a red circular no-entry sign with a horizontal white bar stands beside a small side access, and short white posts with reflective yellow-and-black sections border the pavement.\n\nText: Meanwhile, the pale bodywork of a white parked vehicle becomes distinguishable by about 6.8 seconds behind the hedge beyond the reflective posts at the left-side access.\n\nText: The white cabinet and no-entry sign move out to the left as the recording vehicle approaches, revealing more of the small access mouth, the red-and-white barriers and closely spaced diagonal markings across part of the access."
+        },
+        {
+          "id": "CP020",
+          "criterion": "The small left access beyond the crossing is marked by a red circular no-entry sign with a horizontal white bar during about 4.7–6.5 seconds; in the clearer 6.5–8 second view, its blue restriction board reads STRICTLY FOR LOADING AND UNLOADING ONLY in white capitals.",
+          "time_scope": {
+            "start_s": 4.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the crossing on the left, a red circular no-entry sign with a horizontal white bar stands beside a small side access, and short white posts with reflective yellow-and-black sections border the pavement.\n\nText: The small left-side access becomes clearer behind the pair, with the no-entry sign, a blue notice board, smaller red and yellow notices, reflective white posts and low red-and-white barrier sections.\n\nText: The blue board beside the access reads \"STRICTLY FOR LOADING AND UNLOADING ONLY\" in white capitals."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Crossing Signs, Warning Globes and Onward Directional Sign",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "During 0–about 4.7 seconds, blue-and-white signs with recognizable pedestrian-crossing symbols stand on opposite sides of the raised crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.7
+          },
+          "input_basis": "Text: Blue-and-white pedestrian-crossing signs stand on opposite sides, accompanied by round yellow globes on black-and-yellow striped posts."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During the opening approach from 0 to about 4.7 seconds, the crossing globes remain yellow with no clearly visible state change.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.7
+          },
+          "input_basis": "Text: The yellow globes remain yellow, with no clearly visible change."
+        },
+        {
+          "id": "CP019",
+          "criterion": "During about 6.5–8 seconds, a blue square sign with a white U-turn-shaped arrow stands ahead beside the building-side pavement along the continuing road.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The road beyond bends gently right around the far grass island, and a blue square sign with a white U-turn-shaped arrow stands ahead beside the building-side pavement."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Left Building Side: Footpath Ordering and Pale Building Facade",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP022",
+          "criterion": "At time zero, the left paved footpath runs on the building side of a grass verge separating it from the road kerb, with a white roadside cabinet beside the path near the crossing's left end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left foreground grass outside the black-and-white kerb, paved footpath farther toward the building, and white cabinet near the crossing's left end."
+        },
+        {
+          "id": "CP_b9d003b8957325e4e16ee670",
+          "criterion": "At time zero and during the opening approach, the pale multistorey building on the left shows an exposed external staircase on its facade and rows of windows on its upper storeys, above a brightly illuminated lower walkway supported by regularly spaced white columns; a footpath runs between the building and the grass verge. The exact switchback geometry of the staircase is not judged, and no continuous-passage or landscaping-usability requirement is imposed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.7
+          },
+          "input_basis": "Text: A pale multistorey building on the left has an exposed zigzag staircase, rows of windows and a brightly illuminated lower walkway supported by regularly spaced white columns.\n\nText: A footpath runs between the building and the grass verge, with small trees, shrubs and utility cabinets beside the path.\n\nFirst frame: Left third of the frame: pale multistorey block with external switchback staircase, window rows and the illuminated column-supported lower walkway."
+        },
+        {
+          "id": "CP_i3_85047289d734fe883dca",
+          "criterion": "During about 4.7–6.5 seconds, the left crossing sign with its yellow globe and the white cabinet become large immediately beside a brightly lit lower walkway with regularly spaced white columns, which stands on the building side of the left footpath at the crossing's left end, nearer than the side access and the darker building beyond it.",
+          "time_scope": {
+            "start_s": 4.7,
+            "end_s": 6.5
+          },
+          "input_basis": "Text: The left crossing sign, yellow globe and white cabinet become large beside the brightly lit building walkway.\n\nText: A pale multistorey building on the left has an exposed zigzag staircase, rows of windows and a brightly illuminated lower walkway supported by regularly spaced white columns. A footpath runs between the building and the grass verge, with small trees, shrubs and utility cabinets beside the path.\n\nText: Beyond the crossing on the left, a red circular no-entry sign with a horizontal white bar stands beside a small side access, and short white posts with reflective yellow-and-black sections border the pavement.\n\nFirst frame: Left-centre band around the far left end of the crossing: a brightly lit, white-columned low walkway behind trees on the building side of the footpath reaches almost to the white cabinet and short white posts, in front of the darker building with the glowing base lettering."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Forward Building Frontage, Entrance Arrangement and Base Lettering",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_1f5289c6e94e15256c3276e0",
+          "criterion": "At time zero, the darker multistorey building forms the far enclosure ahead of the crossing. Its broad facade spans the forward background behind the building-side pavement and small trees.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Darker building extending across the forward background behind the crossing, small trees, illuminated base and entrance pavement.\n\nText: The darker multistorey building ahead has horizontal bands of illuminated windows and a brightly lit lower frontage behind small trees."
+        },
+        {
+          "id": "CP_3bb5db5982fad142872a04d1",
+          "criterion": "At time zero, the sloping railed entrance access occupies the right-hand part of the darker building's frontage, image-right of the illuminated building-base lettering. The access lies behind the building-side pavement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Illuminated building-base lettering at left and the pale sloping entrance with railings rising along the frontage to its right.\n\nText: The darker multistorey building ahead has horizontal bands of illuminated windows and a brightly lit lower frontage behind small trees."
+        },
+        {
+          "id": "CP036",
+          "criterion": "The darker building ahead carries large illuminated white letters reading AS8 near its base, partly screened by the small trees in front of the lit lower frontage; the lettering remains at the building base through the clip.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The large illuminated lettering near the building's base reads \"AS8\", partly screened by small trees and softened by glare.\n\nFirst frame: Glowing white letters at the darker building's base, image-left of the sloping railed entrance."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Travel Profile and View Response over the Crossing",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "The ego approaches nearly straight between the road edges at a steady modest pace during 0–about 4.7 seconds, slows during about 4.7–6.5 seconds, then rolls onto and across the raised crossing during about 6.5–8 seconds at roughly half its earlier pace and still faster than walking. It does not stop or turn into the right-hand connection; the junction remains ahead at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 4.7 seconds, the recording vehicle travels forward at a steady, modest city speed along a narrow, unobstructed approach road toward a raised pedestrian crossing, keeping a nearly straight course between the white edge markings. The approach is roughly twice as fast as the later slow roll over the crossing.\n\nText: From about 4.7 to about 6.5 seconds, the recording vehicle slows along the same nearly straight approach, reducing from the modest approach pace to a lower but still clearly rolling slow speed. The recording vehicle stays between the edge markings and does not stop.\n\nText: From about 6.5 to 8 seconds, the recording vehicle rolls slowly onto and across the raised crossing, continuing nearly straight without stopping or making a turn. The recording vehicle maintains a slow speed, roughly half the earlier approach pace and clearly faster than walking pace.\n\nText: The recording vehicle continues toward the through route rather than turning into the right-hand opening, but has not yet reached the junction."
+        },
+        {
+          "id": "CP026",
+          "criterion": "The crossing encounter produces a slight downward view dip around 6 seconds, a slight upward climbing tilt around 6.5–6.9 seconds that shifts distant building and roadside features downward together, and a downward settling bob around 7.4–7.7 seconds.",
+          "time_scope": {
+            "start_s": 6,
+            "end_s": 7.7
+          },
+          "input_basis": "Text: A slight downward dip of the view occurs around 6 seconds during the continuing slowdown, after which the recording vehicle continues closing the gap at a slow speed.\n\nText: The view tilts upward slightly as the front of the recording vehicle appears to climb around 6.5 to 6.9 seconds, making the far building and roadside features shift downward together.\n\nText: As the recording vehicle appears to settle onto the raised surface, the view bobs back downward around 7.4 to 7.7 seconds."
+        },
+        {
+          "id": "CP035",
+          "criterion": "The large white AHEAD road lettering grows across the foreground and disappears below the bottom of the view only around 2 seconds; it remains clearly visible in the lower foreground at about 1.0–1.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "Text: Large white road lettering reading \"AHEAD\" grows across the foreground and disappears below the view by about 2 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Vehicle Episodes Beside the Approach",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP028",
+          "criterion": "Initially anchored by illuminated headlights partly hidden by the thick right-hand tree trunk, a low dark car and a taller boxy vehicle with a pale upper section approach along the neighbouring roadway beyond the landscaped strip. The low car leaves through the right image edge first, followed by the taller vehicle by about 3 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3
+          },
+          "input_basis": "First frame: Headlight-bearing roadway beyond the right grass strip, partly occluded by the thick foreground tree trunk.\n\nText: Beyond the grass, vehicles approach on a neighbouring roadway, initially showing chiefly as bright headlights partly hidden by the thick trunk. A low dark car and a taller boxy vehicle with a pale upper section become distinguishable among the approaching lights and move toward the right edge during the early approach. The low dark car passes out through the right edge first, followed by the taller boxy vehicle by about 3 seconds.\n\nText: The right-side traffic remains separated from the recording vehicle by the landscaped strip and does not enter the crossing approach."
+        },
+        {
+          "id": "CP_14d227b34d48d772031827a8",
+          "criterion": "As the early right-side vehicles leave, further approaching headlights appear beyond the tree and remain visibly exposed through gaps in the right-side trees during about 4.7–6.5 seconds while shifting toward the right edge on the separate roadway beyond the landscaped strip; the last of this later traffic leaves the right image edge around the 6.5 second transition, within about 6.0–6.9 seconds.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.0
+          },
+          "input_basis": "Text: Further approaching headlights appear beyond the tree as the earlier traffic passes out of view. The right-side traffic remains separated from the recording vehicle by the landscaped strip and does not enter the crossing approach.\n\nText: A car's approaching headlights remain visible through gaps in the trees on the separate roadway to the right, shifting toward the right edge without crossing the recording vehicle's route.\n\nText: The last approaching headlights on the separate right-hand roadway move out through the right edge near the beginning of the interval, leaving the near crossing and the visible connection clear."
+        },
+        {
+          "id": "CP030",
+          "criterion": "By about 6.8 seconds, a white parked vehicle becomes distinguishable behind the hedge beyond the reflective posts at the left access. Most of its body remains concealed, and it stays stationary through the end; its leftward image shift comes from the ego advancing.",
+          "time_scope": {
+            "start_s": 6.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Meanwhile, the pale bodywork of a white parked vehicle becomes distinguishable by about 6.8 seconds behind the hedge beyond the reflective posts at the left-side access. The hedge conceals most of the white parked vehicle. The white parked vehicle remains stationary through the end, shifting left in the view only as the recording vehicle advances."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Pedestrian Episodes: Close Pair and Distant Frontage Group",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "criterion": "The close pair walks toward the ego along the left footpath, side by side past the front of the white cabinet while jointly visible: the dark-top, pale-shorts pedestrian stays on the building side and the dark sleeveless-dress pedestrian nearer the kerb. They remain on the footpath through departure, with the pale-shorts pedestrian leaving the left image edge around 7.2 seconds and the dress pedestrian following around 7.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.5
+          },
+          "input_basis": "First frame: Left end of the distant crossing beside the white cabinet and building-side footpath; small initial figures do not independently establish gait or fine clothing.\n\nText: Closer to the left end of the crossing, two pedestrians gradually become clearer beside a white roadside cabinet. The pedestrian in a dark short-sleeved top and pale knee-length shorts walks toward the recording vehicle beside the pedestrian in a dark sleeveless knee-length dress. The pedestrian in pale shorts occupies the building side of the pair, while the pedestrian in the dark dress walks nearer the kerb. Both pedestrians remain on the footpath.\n\nText: The two pedestrians walk past the front of the white cabinet, remaining side by side behind the kerb without stepping onto the crossing.\n\nText: The pedestrian in pale shorts moves out through the left edge around 7.2 seconds, followed by the pedestrian in the dark dress around 7.5 seconds. Both pedestrians stay on the footpath at the last visible moment, and the crossing remains clear of pedestrians."
+        },
+        {
+          "id": "CP032",
+          "criterion": "Several initially indistinct distant pedestrians occupy the far building-side pavement and entrance ramp during the opening approach; in about 6.5-8 seconds this separate loose group remains spread along the pavement and ramp, with several dark-clothed members advancing toward the ego vehicle along the pavement rather than entering the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Several distant pedestrians are visible along the building-side pavement and the sloping entrance ramp, with clothing and individual actions initially indistinct.\n\nText: A loose group of roughly eight to ten distant pedestrians remains spread along the pavement and ramp, separate from the close pair that has passed out of view.\n\nText: The pedestrians remain beside the building rather than entering the road."
+        }
+      ]
+    }
+  ]
+}

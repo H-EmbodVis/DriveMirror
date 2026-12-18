@@ -1,0 +1,523 @@
+{
+  "case_id": "nuscenes_v2c_033",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "Initial Weather, Illumination, and Pavement Condition",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, depict overcast daytime with diffuse, shadowless illumination, clear visibility without falling rain, snow, or fog, and dry matte travel pavement rather than wet or specularly reflective asphalt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333s, use a rectilinear pinhole camera at 1280×720 with fx=fy=1002.2504816948244, cx=661.2704918251184, and cy=375.9877300979665. With HORIZONTAL sensor fit, normalize principal-point shifts by width 1280. Match the supplied 4×4 camera_to_ego transform: translation approximately [1.722, 0.005, 1.495] m from the ego rear-axle road origin, with Blender camera local +X right, +Y up, and −Z viewing direction aligned with columns [+0.010260, −0.999873, −0.012230], [−0.008433, −0.012316, +0.999889], and [−0.999912, −0.010156, −0.008559], respectively.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, keep the ego rear-axle origin on the local road surface and the active camera approximately 1.495 m above local pavement, without floating or sinking. Maintain smooth, level pitch and roll relative to the local road plane, without erratic tilt or attitude jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, prevent unintended solid-body penetration between participants, between wheels/tires and solid body or fender panels, and between participants and static geometry, including curbs, sidewalks, median blocks, drums, cones, posts, railings, and buildings. Provide open wheel arches or non-intersecting wheel-to-body clearance. Normal tire-to-road and foot-to-ground support contact is excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, the moving black sedan in the left forward lane maintains correctly supported chassis and wheel-axle geometry at local road grade, without floating above or sinking below the pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP006",
+          "quota_group": "B05",
+          "criterion": "From 5.25s to the end, the stationary black pickup beside the downstream right work zone rests at street-level road grade, flush with the adjacent right travel lane and traffic drums, not on an artificial raised block or plinth.",
+          "time_scope": {
+            "start_s": 5.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Lead Sedan Wheel Kinematics",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "Throughout the sedan's forward travel, its wheels rotate continuously and non-zero in the forward rolling direction, proportionally to distance traveled, without locked-wheel skidding or backward spin. Their planes remain upright within the arches and perpendicular to transverse horizontal axles, without sideways camber or roll/yaw-axis wobble.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all modeled vehicles and pedestrians maintain continuous world-space position, orientation, and scale, without teleportation, abrupt pose jumps, underground drops, or artificial visibility toggling. This includes the ego vehicle, lead sedan, stationary SUV, curbside parked vehicles, crossing pedestrians, and sidewalk pedestrians; unoccluded vehicles inside the camera frustum must not disappear or reappear artificially.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "B07",
+          "criterion": "Throughout forward travel, the black lead sedan's yaw follows the tangent of its horizontal world-space velocity, atan2(vy, vx), rather than retaining a hardcoded zero yaw and crabbing sideways during lateral displacement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, roads, curbs, building facades, sign posts, median concrete blocks, channelizing drums, right-side cones/delineators, and construction fences remain fixed in world coordinates, without camera-parented drift or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Corridor, Boundaries, and Median Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the road has two same-direction travel lanes between the central median and the right-side curb works, with an opposing travel corridor beyond the median on the left. The left forward lane provides passage beside the right-lane SUV, and the opposing corridor remains distinct from the far-left curbside parking row. Preserve the raised sidewalk edge along the left frontage and the right-side separation between roadway, curb works and protected sidewalk; do not turn the parking row or work strip into an additional through lane. The partly occluded left frontage transition between the nearer pale facade and the farther reddish-brown block is outside this criterion's scope; its connection to a side road is unresolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S2",
+          "criterion": "Preserve the median's longitudinal sequence: at 0.0–2.875s, the upstream separator is a street-level dark paved strip enclosed by yellow painted boundaries, supporting the upstream drum, not a raised curbed island; at 0.0–5.25s, the crosswalk crosses a flush street-level median gap immediately before the raised island nose; at 5.5s–end, beyond the raised island and No U-Turn sign, the separation becomes a flush yellow-bordered, diagonally yellow-hatched painted median.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane, Crosswalk, and Yield Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, a longitudinal broken white line separates the two forward travel lanes; it is not a continuous solid line and is not absent.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "At 0.0–3.0s, a transverse advance-yield row upstream of the forward ladder crosswalk contains seven white triangles across the two forward lanes: four in the left lane and three in the right. Initial occlusion by the lead sedan does not reduce the installation's count.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "At 0.0–4.5s, parallel transverse white border lines frame only the forward-carriageway half of the crosswalk. The opposing half has longitudinal continental zebra bars without those transverse framing lines.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "At 2.5s–end, white longitudinal road markings separate the median-side opposing travel corridor from the far-left curbside parking strip. Preserve the solid section visible beside the raised median and the separated white segments farther along the street. The transverse yield triangles on the opposing crosswalk approach are outside this criterion's longitudinal-marking scope; the video does not establish an additional continuous stop bar or two simultaneously usable opposing travel lanes beside the parked row.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "At 3.25–5.125s, a transverse row of white yield triangles crosses the opposing travel lane on its crosswalk approach, to the left of the raised median island.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 5.125
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Crosswalk Warning Posts, Beacons, and Regulatory Sign",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S4",
+          "criterion": "At 0.0–1.333333s, the right-curb crosswalk post faces approaching forward traffic and carries a fluorescent yellow-green diamond with a black walking-pedestrian pictogram, with a rectangular yellow-green plaque below displaying a black diagonal downward-left arrow toward the crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.333333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "D2",
+          "criterion": "At 0.0–2.75s, the right-curb crosswalk warning post carries a forward-facing horizontal beacon with two rectangular lamp modules between the upper pedestrian diamond and the lower downward-left arrow plaque, above the plaque. It flashes pale-white/amber. In the reference samples, neither module is clearly bright at 0.875s; the image-right module is bright at 1.0s, the image-left module at 2.0s, and the image-right module at 2.75s. These are sampled visible appearances, not uninterrupted illumination intervals or declarations of electrical off states. No fixed flash period or synchronization with the median beacon is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.75
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S3",
+          "criterion": "Register the two warning-post assemblies to the crossing: the right post stands at the right-curb end of the forward crosswalk, and the median post stands at the upstream nose of the raised island immediately beyond the flush crosswalk gap. During ego approach, the right assembly clips at the right image edge around 3.0–3.25s; the median assembly clips at the left edge around 5.25–5.5s. Preserve these separate road-relative anchors and the ordered exits without requiring an exact single-frame disappearance time.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S4",
+          "criterion": "At 0.0–5.25s, the median-nose post carries an upper diamond-sign assembly whose plain gray rear surface and support structure are visible to the approaching camera. Preserve its visible diamond outline, rear surface, and mounting structure without adding a pedestrian pictogram to that rear face. A separate rectangular yellow-green plaque on the same post bears a black diagonal downward-right arrow and faces approaching forward traffic. No particular count or face content of hidden opposite-facing plates is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S4",
+          "criterion": "At 3.0s–end, a rectangular white No U-Turn sign stands at the downstream end of the raised median, facing approaching forward traffic, with a black U-turn arrow inside a red prohibition circle and slash.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D2",
+          "criterion": "At 0.0–5.25s, the median-nose warning post carries a forward-facing horizontal beacon with two rectangular lamp modules between the upper diamond-sign assembly and the lower downward-right arrow plaque, above the plaque. It flashes warm amber/yellow-white. In the reference samples at 3.833333s and 4.166667s, neither module shows clear bright emission. During 4.5–5.25s, bright observations include the image-right module at 4.5s and the image-left module at 5.0s. These are sampled visible appearances, not uninterrupted illumination intervals or declarations of electrical off states. No fixed flash period or synchronization with the right-curb beacon is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Median Barrier and Drum Channelization",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "At 2.75s–end, several low concrete barrier blocks occupy the raised median downstream of the crosswalk. They form a staggered longitudinal group beginning behind the median-nose post, with an angled near block and overlapping blocks farther along the island. A smaller separated block lies near the downstream orange-and-white drum, which stands immediately beside the No U-Turn sign post. Preserve the group and its terminal drum/sign relationship without requiring a precise count of partly overlapping blocks.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "At 0.0–3.5s, a stationary orange-and-white construction drum stands on the flush central separator strip immediately upstream of the mid-block ladder crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Street Frontages and Right-Side Work-Zone Boundary",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, multi-story building frontages line both sidewalks. From about 4.0s to the end, preserve the visible transition behind the left parked-car row between the nearer pale facade with a dark ground-floor band and the farther reddish-brown block, including the exposed facade ends and visible sidewalk edges. Vehicles obscure part of the ground-level connection, so do not require a connected T-junction, a complete curb/sidewalk break, or a specific ordinal building location; do not infer that a side road is absent.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "S5",
+          "criterion": "Preserve the right-side construction boundary as one arrangement. Throughout the clip, orange-and-white longitudinal rails separate the building-side pedestrian walkway from the curb works. At 0.0–3.0s, orange cones/delineators and construction tape surround the near gravel planting bed with its visible concrete curb, along the road edge without closing the middle of the right lane. In the early views while the near work zone is in frame, a transverse board barricade spans the works immediately upstream of the silver SUV; this visibility requirement does not extend past its departure from the image. At 5.5s–end, the downstream strip toward the parked pickup includes visible curb/edge elements, unfinished gravel ground and low planting near a dark hydrant and an orange-and-white drum. Match these visible edges and height changes; do not flatten the whole strip to road level. No specific staked-tree form or additional separate transverse barricade behind the hydrant is required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Lead Sedan Identity, Initial Placement, and Passing Trajectory",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP054",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, the foreground vehicle ahead of the recording vehicle on the forward carriageway is a black sedan.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "S6",
+          "criterion": "At 0.0s, the black sedan in the left forward lane lies wholly upstream, on the camera side, of the ladder crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, the black sedan moves forward in the left forward lane, staying left of the broken divider without a visible stop, reversal or lane change. Initially behind the stationary silver SUV, it traverses the crosswalk around 2.0–3.25s and clears it before ego. It draws approximately abreast of the SUV on its left around 3.5–4.25s and is ahead by about 4.5s. After the crossing, its apparent size decreases as its gap from ego grows; by about 6.0s it is downstream of the No U-Turn sign and remains ahead in the left lane through the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Right-Lane SUV Identity, Pose, Stationarity, and Lamps",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP062",
+          "quota_group": "D2",
+          "criterion": "While the silver/grey SUV in the right forward travel lane just beyond the ladder crosswalk is present and its rear is visible during 0.0–6.5s, its right rear amber/yellow-white indicator flashes intermittently. For example, the right module is bright at 4.5s and 5.25s and is not clearly bright at 3.5s and 5.5s; the left rear cluster shows no comparable bright emission in these views. Preserve the asymmetric flashing appearance without interpreting red lens color as brake illumination or specifying an electrical off state for occluded lamps. This criterion assesses visible lamp behavior only, excluding whole-vehicle existence, placement, heading, and stationarity.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "D1",
+          "criterion": "At 0.0–6.75s, a silver/grey SUV remains stationary in world space in the right forward travel lane just beyond the ladder crosswalk, with its front facing forward along that carriageway's direction of travel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Curbside Parked-Vehicle Arrangements",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP067",
+          "quota_group": "S1",
+          "criterion": "At 5.25s–end, a dark pickup is parked along the downstream right curb/work-zone edge, farther down the road than the silver SUV, with its tailgate toward the camera and front facing downstream. From about 6.0s, a second dark vehicle is partly visible ahead of the pickup along the same curb. Preserve their stationary tandem ordering relative to the work-zone posts, without specifying an exact bumper gap or unobserved details of the obscured vehicle. They are separate from the distant white van, the moving black sedan and the nearer silver SUV.",
+          "time_scope": {
+            "start_s": 5.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP063",
+          "quota_group": "S1",
+          "criterion": "Preserve the far-left curbside parking as one arrangement, separate from the moving black sedan and the right-side vehicles. A silver sedan is parked beside the left crosswalk landing in the early and middle views. Farther downstream, at least five closely spaced passenger cars/SUVs form a parallel curbside row, most clearly visible from 3.0s to the end, with their front ends toward the approaching camera. Keep them stationary against the left sidewalk/building anchors and leave the median-side opposing passage open. A taller work-vehicle silhouette is visible near the distant end of the row in the late views; its exact body type and service function are unresolved. Do not require an exact first-five inventory counted from a mailbox.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Sidewalk Pedestrian Groups and Walking",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP071",
+          "quota_group": "S6",
+          "criterion": "Throughout the clip, the right-side sidewalk pedestrian group occupies the protected walkway between the building facade and the orange-and-white longitudinal rails, outside the curb works and forward travel lanes. In the main group visible around 3.5–4.875s, at least five people are present behind those rails. Treat the group count and protected placement as one configuration; walking behavior is outside this configuration criterion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "S1",
+          "criterion": "At 2.75–3.5s, at least two pedestrians are visible on the left sidewalk in front of the building facade, directly behind the silver sedan parked beside the left crosswalk landing along the camera's line of sight.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "D3",
+          "criterion": "At 5.0s–end, visible walkers on the mid-to-downstream right sidewalk move relative to fixed doorway and fence-post anchors, with changing leg and arm poses where unoccluded. In particular, the pair facing toward the camera in the late 7.0s–end views shows successive walking poses. Preserve this individual walking activity without requiring every sidewalk person to walk continuously, move in the same direction, or show limbs hidden by the rails or SUV.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Ego Forward Approach, Leftward Alignment, and SUV Pass",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP075",
+          "quota_group": "D1",
+          "criterion": "Ego advances through the clip without a visible stop or reversal. It begins aligned on the right side of the broken lane divider, progressively shifts left during the approach, and is aligned in the left forward lane by about 4.5–5.0s, remaining there through the end. The advance-yield row passes below the image around 3.0–3.25s and the crosswalk around 5.0–5.5s. Ego passes the stationary silver SUV on its left during the latter half of the clip; its front quarter remains at the right edge at 6.75–6.875s and it is out of frame by 7.125s. These are visible alignment and passage milestones, not measured world-coordinate thresholds.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Crosswalk Pedestrian Activity and Forward-Lane Clearance",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP082",
+          "quota_group": "D3",
+          "criterion": "At 0.0–2.0s, a person remains low in a crouching, bent-over, or sitting posture at the left curb edge, just ahead of the parked silver sedan and beside the crosswalk landing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP083",
+          "quota_group": "D3",
+          "criterion": "Keep the source-visible, unoccluded forward pedestrian-clear corridor empty of standing or walking pedestrians: the forward half of the crosswalk between the median nose and right curb at 3.25–4.75s, and the two forward lanes from the crosswalk's downstream edge to the raised median's downstream end beside the No U-Turn sign at 3.25–6.25s.",
+          "time_scope": {
+            "start_s": 3.25,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "D3",
+          "criterion": "At 1.0–2.25s, two crossing pedestrians are present on the unoccluded opposing-carriageway half of the crosswalk, left of the median. During 0.75–2.75s, this pair walks along the crosswalk away from the median toward the far-left curb, exiting the left image edge around 2.5–2.75s.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 2.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Observed Opposing-Lane Traffic Clearance",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP079",
+          "quota_group": "D1",
+          "criterion": "At 3.0–5.25s, no moving oncoming vehicle approaches the camera within the visible, unoccluded opposing lane segment between the raised median, from its nose post to the No U-Turn sign, and the far-left parked-car row.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 5.25
+          }
+        }
+      ]
+    }
+  ]
+}

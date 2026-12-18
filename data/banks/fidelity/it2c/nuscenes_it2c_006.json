@@ -1,0 +1,407 @@
+{
+  "case_id": "nuscenes_it2c_006",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During 0–8 s, the travelling ego rig's calibrated rear-axle origin remains supported at the local road surface with a road-following attitude, without unsupported floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle on the road surface (z = 0 is the road)\"\n\nText: From 0 to about 3.4 seconds, the recording vehicle travels straight at a slow city pace along the right-hand side of a broad, nearly level industrial street, following a cyclist close to the right edge of the asphalt.\n\nText: From about 3.4 to 8 seconds, the recording vehicle continues straight at a slow, fairly steady pace behind the blue-clad cyclist, gradually drawing nearer during the later part of the interval without completing an overtake."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and environmental solids have no obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During source-supported normal travel within 0–8 s, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road surfaces without evident floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther ahead, a silver sedan approaches on the left-hand opposing side of the street. A small dark car, initially just to the right of the silver sedan near the far buildings, turns leftward across the distant roadway toward an opening beside the low building on the left.\n\nText: At the end, the silver sedan is still visible approaching on the left rather than having completed a pass, and the blue-clad cyclist is still pedaling ahead beside the curb.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across their supported moving intervals within 0–8 s, all applicable participants maintain continuous position, heading and physical scale, including consistent identity across occlusion, without unsupported teleportation, numerical jumps or sudden rescaling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery and equipment remain fixed in world coordinates rather than following the camera, drifting independently or toggling visibility without a geometric explanation.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nText: The crane and nearby barriers move toward the edges of the view because the recording vehicle is passing, not because the equipment is moving."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Street Corridor, Curb and Carriageway Surface",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the broad, nearly level asphalt street continues ahead between the industrial frontages as a connected two-way corridor, with right-hand forward and left-hand opposing travel space.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Asphalt corridor from the foreground into the distant continuation between the left buildings and right industrial frontage.\n\nText: From 0 to about 3.4 seconds, the recording vehicle travels straight at a slow city pace along the right-hand side of a broad, nearly level industrial street, following a cyclist close to the right edge of the asphalt.\n\nText: Farther ahead, a silver sedan approaches on the left-hand opposing side of the street."
+        },
+        {
+          "id": "CP_435dd952394b7b3c9e5d8737",
+          "criterion": "During about 3.4–8 seconds, the right curb and the line of spaced pale rectangular blocks continue between the cyclist and the rough roadside ground, keeping the cyclist on the traveled asphalt beside them.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The right curb and spaced white blocks remain between the cyclist and the rough ground.\n\nText: The cyclist continues pedaling close to the right curb, with the bicycle nearly parallel to the line of white concrete blocks."
+        },
+        {
+          "id": "CP028",
+          "criterion": "At time zero, the dry gray asphalt carriageway shows worn faint longitudinal traces near the middle of the two-way road together with circular utility covers in the surface and rectangular drain grates set into the asphalt near the right edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Faint longitudinal traces run near the middle of the two-way road, but the color and type of any center marking are unclear. No separate bicycle lane is marked beside the curb.\n\nText: The dry gray asphalt has patches, circular utility covers, and rectangular drain grates near the right edge.\n\nFirst frame: Circular utility cover and worn longitudinal traces on the dry asphalt in the ego's forward path, with no painted centre or bicycle-lane lines."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Roadside Boundaries and Forecourt Access",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, pale tapered barriers line the rough left verge, while low pale rectangular blocks sit behind the right curb with visible ground gaps between adjacent foreground blocks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left foreground tapered barriers and right curb with separated rectangular blocks in front of the crane yard.\n\nText: Pale concrete barriers border both sides of the street, with tapered barriers on the left and lower rectangular blocks spaced along the right."
+        },
+        {
+          "id": "CP011",
+          "criterion": "During about 3.4–8 s, the open vehicle access beside the beige SUV connects the right-hand gravel forecourt to the street.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The open access beside the beige SUV connects the forecourt to the street, but no vehicle from the parked row enters the recording vehicle's immediate path."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Forecourt Parking Arrangement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "During about 3.4–8 s, the open right-hand gravel forecourt beside the taller building contains a parking row: a pale silver car angled toward the street near the blue-gray building, a maroon car and several dark cars farther along the taller building, and a side-on beige SUV at the outer end with its nose pointing right in the ego's approach view.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The right-hand aggregate heaps, stored frames, and white trailer pass out toward the right, revealing more of the blue-gray corrugated wall and the open gravel forecourt beside the taller grid-fronted building.\n\nText: A pale silver car is angled toward the road near the blue-gray building, with a maroon car and several dark cars continuing along the taller building. The beige SUV stands side-on near the outer end of the parking area, with the SUV's nose pointing toward the right."
+        },
+        {
+          "id": "CP_8b11884c7ad905ca8e88f448",
+          "criterion": "During about 3.4–8 s, a separate small gray-brown vehicle stands deeper in the right-hand gravel forecourt beyond the roadside parking row, not part of that row.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 3.4 to 8 seconds, the recording vehicle continues straight at a slow, fairly steady pace behind the blue-clad cyclist, gradually drawing nearer during the later part of the interval without completing an overtake.\n\nText: A small gray-brown vehicle deeper in the forecourt presents a tall rear toward the street; faint red rear lights are visible during the middle of the approach, although small movements within the parking area are difficult to distinguish from the changing viewpoint."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Left Frontage: Buildings and Regulatory Sign",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the left frontage progresses from trees on gravel ground to a fenced low cream-colored building and then a taller plain gray flat-roofed block, with the cream building's roof below the gray block's roof.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left gravel and trees, low cream building with roadside fencing, and taller gray block behind it.\n\nText: Scattered leafy trees stand in the gravel ground on the left, followed by a fenced low cream-colored building and a taller, plain gray block with a flat roof farther ahead."
+        },
+        {
+          "id": "CP_4bd75e33a53498f9a51fdb67",
+          "criterion": "At time zero, the low cream-colored building presents its broad windowed face toward the approaching camera, with a narrower side receding beside the street toward the taller gray block. Preserve this road-relative orientation of the building volume.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Low cream building beyond the trees: broad windowed near face and shorter projected side receding beside the street toward the gray block.\n\nText: Scattered leafy trees stand in the gravel ground on the left, followed by a fenced low cream-colored building and a taller, plain gray block with a flat roof farther ahead."
+        },
+        {
+          "id": "CP019",
+          "criterion": "The small square sign on the left streetlight pole is mounted beside the low cream-colored building rather than on the nearest prominent pole in the pre-building gravel verge, and displays a walking figure crossed out by a red circle and diagonal slash.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Bare shaft of the prominent nearest left pole and small square sign farther along beside the cream building.\n\nText: A square sign on the nearer left streetlight pole shows a walking figure crossed out by a red circle and diagonal slash."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During about 3.4–8 s, the left-hand temporary barriers fall behind the ego vehicle, leaving a narrow roadside strip beside the fenced cream-colored building, with its narrow windows, dark roof trim and box-shaped wall units readable from the ego view.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The left-hand temporary barriers fall behind, leaving a narrow roadside strip beside the fenced cream-colored building. Narrow windows, dark roof trim, and box-shaped wall units become clearer on the cream-colored building.\n\nFirst frame: Trees on the gravel verge in front of the low cream building at time zero, marking it as the next left frontage element the ego reaches."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Right Crane Yard and Enclosure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_a29eb22ac64ae19953ce804f",
+          "criterion": "At time zero, the yellow mobile crane's long folded boom has an open, braced lattice structure above its wheeled chassis, consistent with the large crane visible behind the right-hand yard fence.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: On the right, a stationary yellow mobile crane with several large wheels and a long folded lattice boom stands behind a chain-link fence topped with loops of wire.\n\nFirst frame: The large yellow mobile crane behind the right yard fence; the open braced boom spans above its chassis."
+        },
+        {
+          "id": "CP_5f13e66bf32babdf55f90fba",
+          "criterion": "At time zero, the fence separating the right-hand crane yard from the roadside has see-through chain-link infill spanning between its posts and carries coils of wire looped along its top, preserving the enclosed but visually open character of this industrial boundary.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: On the right, a stationary yellow mobile crane with several large wheels and a long folded lattice boom stands behind a chain-link fence topped with loops of wire.\n\nFirst frame: The right crane yard boundary, with slender fence posts and see-through fencing in front of the yellow crane."
+        },
+        {
+          "id": "CP016",
+          "criterion": "During 0–about 3.4 s, the white box trailer, stored metal frames and dark aggregate heaps occupy the crane yard on the near side of the blue-gray gabled building, rather than the parking forecourt beyond it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "Text: A white box trailer, stored metal frames, and heaps of dark aggregate occupy the same yard. A blue-gray corrugated building with a gabled end stands beyond the yard, with a taller pale rectangular building showing a regular grid of dark rectangular recesses behind. A gravel parking area beside the taller building contains a row of pale and dark cars and a light beige SUV near the far end."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During about 3.4–8 s, the right-hand aggregate heaps, stored metal frames and white box trailer pass out of view toward the right, so the blue-gray corrugated wall and the open gravel forecourt beside the taller grid-fronted building become revealed along the right side of the street.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: The right-hand aggregate heaps, stored frames, and white trailer pass out toward the right, revealing more of the blue-gray corrugated wall and the open gravel forecourt beside the taller grid-fronted building."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Right Industrial Buildings and Forecourt Signage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero, the blue-gray gabled building beyond the right crane yard forms a pitched-roof volume in front of a taller pale rectangular building whose exposed frontage has a regular grid of dark rectangular recesses.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right blue-gray gable and extending building volume, with the taller pale grid-fronted building visible behind it.\n\nText: A blue-gray corrugated building with a gabled end stands beyond the yard, with a taller pale rectangular building showing a regular grid of dark rectangular recesses behind."
+        },
+        {
+          "id": "CP_3f4d0a19c4a055dcd579295d",
+          "criterion": "During about 3.4–8 seconds, the exposed blue-gray wall of the gabled industrial building has recognizable corrugated cladding as the recording vehicle passes the crane yard and approaches the gravel forecourt.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue-gray corrugated building with a gabled end stands beyond the yard, with a taller pale rectangular building showing a regular grid of dark rectangular recesses behind.\n\nText: The right-hand aggregate heaps, stored frames, and white trailer pass out toward the right, revealing more of the blue-gray corrugated wall and the open gravel forecourt beside the taller grid-fronted building."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During about 3.4–8 s, the small pale sign on a slender post standing in front of the blue-gray corrugated wall on the right shows red markings on its face.",
+          "time_scope": {
+            "start_s": 3.4,
+            "end_s": 8
+          },
+          "input_basis": "Text: A small pale sign with red markings on a slender post stands in front of the blue-gray wall, though the wording is unreadable."
+        },
+        {
+          "id": "CP_i3_6888ad1a1fd16ecb8606",
+          "criterion": "At time zero, the blue-gray building's gabled end beyond the crane yard is seen across its full width behind the see-through yard fence; the white box trailer stands to its right, toward the yellow crane, instead of standing in front of the gable and hiding much of its blue-gray face.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Just right of the cyclist, beyond the right-hand yard fence, the blue-gray gabled end is visible whole, its triangular top peaking near its middle and its blue-gray face uncovered down to the fence line; a pale box-like structure behind the coiled-wire fence lies to its right, between the gable and the yellow crane.\n\nText: A white box trailer, stored metal frames, and heaps of dark aggregate occupy the same yard. A blue-gray corrugated building with a gabled end stands beyond the yard, with a taller pale rectangular building showing a regular grid of dark rectangular recesses behind."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego Approach toward the Distant Red Signal",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "criterion": "Throughout 0–8 s, the ego travels straight along the right-hand side at a slow city pace, fairly steadily during about 3.4–8 s, and finishes still moving forward before reaching the distant junction or turning into either roadside access.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 3.4 seconds, the recording vehicle travels straight at a slow city pace along the right-hand side of a broad, nearly level industrial street, following a cyclist close to the right edge of the asphalt.\n\nText: From about 3.4 to 8 seconds, the recording vehicle continues straight at a slow, fairly steady pace behind the blue-clad cyclist, gradually drawing nearer during the later part of the interval without completing an overtake.\n\nText: The recording vehicle remains in forward motion and has not reached the distant junction or turned into either roadside access."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During the opening approach in 0–about 3.4 s, the overhead signal beyond the far buildings becomes clearer with a red upper lamp visible. During about 3.4–8 s, it continues showing the red upper indication without a clearly visible change to another color.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: An overhead signal beyond the far buildings becomes clearer during the approach, with a red upper lamp visible; the intervening buildings and fencing obscure the exact layout of the more distant junction.\n\nText: The faint central traces continue along the dry road, and the distant overhead signal continues to show a red upper indication without a clearly visible change to another color."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Opposing Approach and Distant Left Turn",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "From its initial position on the distant left-hand opposing side, the silver sedan approaches through 0–8 s, reaches the near left side late in the clip, and remains visible approaching rather than having completed a pass at the end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Small pale sedan on the distant roadway left of the separate dark car.\n\nText: Farther ahead, a silver sedan approaches on the left-hand opposing side of the street.\n\nText: Meanwhile, the approaching silver sedan steadily enlarges on the left-hand opposing side of the road. The silver hood, front grille, windshield, and front corners become prominent as the sedan reaches the near left side.\n\nText: At the end, the silver sedan is still visible approaching on the left rather than having completed a pass, and the blue-clad cyclist is still pedaling ahead beside the curb."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During 0–about 3.4 s, the small dark car initially just right of the silver sedan near the far buildings turns leftward across the distant roadway toward the opening beside the low left building. It is briefly hidden by the sedan, reappears side-on farther left, and disappears behind the left building and fence near the interval's end.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "First frame: Two small distant cars, with the dark car just right of the pale sedan.\n\nText: A small dark car, initially just to the right of the silver sedan near the far buildings, turns leftward across the distant roadway toward an opening beside the low building on the left. The dark car becomes briefly obscured by the silver sedan, then reappears side-on farther left and disappears behind the building and fence near the end of the interval."
+        },
+        {
+          "id": "CP_079c7f20bde142e132bec607",
+          "criterion": "During its visible leftward turn across the distant roadway, the small dark car follows ordinary steering kinematics. Its body heading develops with its curved travel path rather than pivoting substantially about a stationary center.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.4
+          },
+          "input_basis": "Text: A small dark car, initially just to the right of the silver sedan near the far buildings, turns leftward across the distant roadway toward an opening beside the low building on the left.\n\nText: The dark car becomes briefly obscured by the silver sedan, then reappears side-on farther left and disappears behind the building and fence near the end of the interval."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Left-Verge Walking Passage",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "During their visible initial passage before about 1.7 s, the pedestrian in a dark top and khaki trousers and the medium-sized black dog walk with successive grounded steps along the rough left verge, parallel to the road toward the same end as the ego, with the dog slightly ahead and both remaining off the carriageway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.7
+          },
+          "input_basis": "Text: On the rough left verge, a pedestrian wearing a dark top, khaki trousers, and dark shoes walks with a medium-sized black dog. The black dog walks slightly ahead of the pedestrian, parallel to the road and toward the same end of the street as the recording vehicle.\n\nText: The pedestrian passes beyond the left edge first, followed by the black dog by about 1.7 seconds. Neither the pedestrian nor the black dog enters the carriageway.\n\nFirst frame: Pedestrian and black dog on the rough left verge behind the nearest left tapered barrier at time zero.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        },
+        {
+          "id": "CP027",
+          "criterion": "During the initial passage, the pedestrian leaves through the left image edge first and the black dog follows, with both out of view by about 1.7 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.7
+          },
+          "input_basis": "Text: The pedestrian passes beyond the left edge first, followed by the black dog by about 1.7 seconds."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Cyclist Following and Riding",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "Throughout 0–8 s, the blue-clad cyclist on the narrow-tired bicycle travels forward along the right curbside asphalt, with the ego following behind and somewhat to the bicycle's left. During the later part of about 3.4–8 s, the ego gradually closes the gap but does not complete an overtake.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Blue-clad cyclist and bicycle ahead-right, viewed from behind on the asphalt side of the right curb.\n\nText: The recording vehicle stays behind and somewhat to the left of the bicycle.\n\nText: The cyclist leans forward with arms down toward the curved handlebars of a light-framed, narrow-tired bicycle and pedals steadily in the recording vehicle's direction.\n\nText: From about 3.4 to 8 seconds, the recording vehicle continues straight at a slow, fairly steady pace behind the blue-clad cyclist, gradually drawing nearer during the later part of the interval without completing an overtake. The cyclist continues pedaling close to the right curb, with the bicycle nearly parallel to the line of white concrete blocks.\n\nText: At the end, the silver sedan is still visible approaching on the left rather than having completed a pass, and the blue-clad cyclist is still pedaling ahead beside the curb."
+        },
+        {
+          "id": "CP022",
+          "criterion": "Throughout 0–8 s, the cyclist actively pedals with alternating leg movements in a forward-leaning posture, arms directed toward the handlebars, while carrying the elongated dark case strapped diagonally across the back; during 0–about 3.4 s, the case projects above the left shoulder and obscures much of the head.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Foreground rider's forward lean and elongated dark load across the upper back and left shoulder.\n\nText: A large, elongated dark padded case is strapped diagonally across the cyclist's back, projecting above the left shoulder and obscuring much of the cyclist's head.\n\nText: The cyclist leans forward with arms down toward the curved handlebars of a light-framed, narrow-tired bicycle and pedals steadily in the recording vehicle's direction. Alternating leg movements and small side-to-side shifts accompany the pedaling, while the bicycle stays near the right roadside rather than moving across the recording vehicle's path."
+        }
+      ]
+    }
+  ]
+}

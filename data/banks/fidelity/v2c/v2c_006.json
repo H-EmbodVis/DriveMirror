@@ -1,0 +1,554 @@
+{
+  "case_id": "v2c_006",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Daylight",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, natural daytime illumination lights the road and surroundings beneath a continuous grey overcast sky. Roadside buildings, trees, and streetlights remain clearly visible horizontally, without active falling rain or snow particles or heavy fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, implement the supplied f-theta fisheye projection and forward/backward polynomial coefficients, with principal point cx=638.4652506666666 and cy=504.2796223333333 on the 1280×720 calibrated grid. Apply the supplied 4×4 camera_to_ego transform, including translation approximately [1.9807, -0.0386, 1.3598] m and its forward-looking rotation relative to the rear-axle road-surface origin, preserving uniform resolution scaling and the supplied camera/ego axis conventions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle and camera rig maintain stable support above the local road, with the camera approximately 1.36 m above local pavement and realistic road-aligned pitch and roll, without levitation, sinking, or unsupported tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Clearance",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, modeled vehicles and the crossing dog remain free of unintended solid-body interpenetration with one another and with static structures, including curbs, low retaining walls, raised grassy embankments, and roadside bushes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Participant Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "During 0.0–3.0 s, the dark hatchback circulating counter-clockwise around the roundabout remains supported with its tires resting on the local paved circulatory roadway, without floating above or sinking below the pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP006",
+          "quota_group": "B05",
+          "criterion": "During its visible interval within 0.0–0.55 s, the light-colored passenger car on the right-hand branch rests with its tires in contact with its underlying ground surface, without floating above or sinking below it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.55
+          }
+        },
+        {
+          "id": "CP007",
+          "quota_group": "B05",
+          "criterion": "During 0.0–1.5 s, the stationary pale boxy van on the left apron behind the central-island retaining wall rests with its wheels on the local road surface, without sinking beneath the asphalt or floating above it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        },
+        {
+          "id": "CP008",
+          "quota_group": "B05",
+          "criterion": "During 1.75–7.0 s, the crossing four-legged animal maintains continuous paw/foot ground support on the right curb, exit-carriageway asphalt, and left refuge surface, without floating in the air or sinking below the pavement.",
+          "time_scope": {
+            "start_s": 1.75,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Vehicle Wheel-System Integrity",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B06",
+          "criterion": "Within 0.0–3.0 s, while the dark hatchback and right-approach cars are visible and traveling forward, their wheels rotate forward about their lateral axles relative to their bodies. The hatchback's wheels remain properly positioned in their wheel wells and aligned with those axles, without detachment or non-axle tumbling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, the recording vehicle's world position and orientation evolve continuously, without unsupported teleportation or frame-to-frame numerical jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "B07",
+          "criterion": "Over their visible intervals, the circulating dark hatchback during 0.0–3.0 s and the right-branch passenger car during 0.0–0.541667 s maintain continuous world positions, orientations, and body scales, without teleportation, heading flips, or abrupt scale discontinuities.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "B07",
+          "criterion": "During 1.666667–7.25 s, the crossing four-legged animal's world trajectory, leftward crossing orientation, and body scale progress continuously, without sudden position jumps, heading flips, or abrupt scale discontinuities.",
+          "time_scope": {
+            "start_s": 1.666667,
+            "end_s": 7.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability and Anchoring",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, static roads, raised islands, curbs, pavement markings, traffic signs, streetlight poles, utility poles, billboards, and buildings remain rigidly fixed in world coordinates, without camera-following drift or unexplained visibility changes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "B08",
+          "criterion": "During 5.5–7.958333 s, static shrubs and bushes along the right grassy embankment downstream of the zebra crossing rest directly on the sloped ground, without visibly floating above the bank.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Roundabout and Exit-Road Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "During 0.0–3.5 s, the paved circulatory roadway curves counter-clockwise around the raised central island on the left and connects directly and seamlessly into the straight exit carriageway ahead along the ego route.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S2",
+          "criterion": "During 0.0–0.75 s, an open, at-grade paved right-hand approach connects directly to the outside of the roundabout between the near-right splitter and raised landscaped embankment. During 0.0–0.666667 s, the raised curbed splitter in the near-right foreground physically separates the entering branch from the circulatory roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "During 2.5–4.75 s, a raised, curbed, shrub-planted splitter separates the ego exit carriageway from the adjacent left approach corridor. Its upstream nose has a rounded curb around the streetlight base. At the zebra crossing, a paved pedestrian refuge/opening interrupts the planted sections at the left end of the crossing. During 4.5–7.958333 s, the raised curbed divider continues downstream with low rounded bushes between the two road corridors.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S2",
+          "criterion": "During 2.5–5.0 s, a separate paved approach corridor runs along the left side of the exit splitter and joins the roundabout past its upstream nose. It forms the return/entry side of the divided road, opposite the ego exit carriageway on the right of the splitter.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "During 5.0–7.958333 s, the exit carriageway downstream of the zebra crossing narrows along its right edge: the right-hand lane tapers toward the left/main through lane. Preserve this visible lane-reduction layout between the planted divider and the right curb.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Pavement Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S2",
+          "criterion": "During 0.0–2.5 s, a continuous solid white inner edge line follows the curved right-hand curb of the central island on the adjacent circulatory pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "The right-hand approach has broken white give-way/entry-boundary segments across its roundabout mouth during 0.0–1.125 s, together with white diagonal gore markings bordering the near-right splitter during 0.0–0.666667 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.125
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "During 2.5–4.666667 s, converging white V-shaped gore lines and diagonal hatches lie on the asphalt directly upstream of the exit splitter nose, in front of the Celorico/Guarda sign assembly, rather than being laterally offset into the adjacent left roadway corridor.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.666667
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S2",
+          "criterion": "During 3.0–6.75 s, the exit-road crossing has worn longitudinal white zebra bars spanning the ego carriageway between the right sidewalk and left refuge. Immediately upstream is a broad, worn transverse white approach bar, visible particularly during 3.333333–5.5 s; its visible portions do not form a regular row of separated rectangular blocks. A longitudinal white lane-divider approaches this layout during 3.0–5.5 s. Preserve the observed alignment without requiring uninterrupted paint through worn, reflective or masked portions.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S2",
+          "criterion": "During 6.0–7.958333 s, one white painted merge/deflection arrow on the right-hand portion of the exit carriageway downstream of the zebra crossing points obliquely forward-left toward the main/left lane.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "During 0.0–0.625 s, a rear-viewed circular upper sign directly above an inverted-triangle lower sign stands on a post at the near-right splitter nose, just left of the foreground curved streetlight pole.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.625
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S4",
+          "criterion": "During 0.0–1.5 s, the gravel central island left of the circulatory roadway carries a horizontal black-and-yellow chevron board mounted on posts, with its chevrons pointing right to direct counter-clockwise circulation. A circular blue mandatory-direction sign directly above the board displays a white right-pointing arrow. During 0.0–1.666667 s, a short vertical blue rectangular island marker with a vertical white reflective stripe stands at the central-island curb edge, in front of the board's right end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.666667
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S4",
+          "criterion": "During 2.5–5.0 s, the left exit splitter carries two stacked white rectangular direction panels with right-pointing chevron ends: the readable upper destination is 'Celorico' and the readable lower destination directly beneath it is 'Guarda'.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 5.0
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S4",
+          "criterion": "During 2.5–4.75 s, a post immediately left of the Celorico/Guarda panels carries a circular upper sign above an inverted-triangle lower sign. Their plain backs are visible from ego, with the faces oriented toward traffic approaching the roundabout along the left corridor. This signpost is separate from the adjacent streetlight mast.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "During 3.0–5.75 s, matching blue square pedestrian-crossing signs flank the zebra crossing, one on the left splitter and one on the right verge. Both face approaching exit-road traffic and show a black walking-person/zebra pictogram inside a white triangle.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 5.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Road Surfaces, Island Hardscape and Pedestrian Edges",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "The left central island has tan/brown gravel enclosed by a raised stone or concrete curb during 0.0–1.875 s. During 0.0–1.666667 s, a low dark retaining wall with shrubs separates its foreground gravel apron from the lower left roadway occupied by the pale van. During 0.0–1.0 s, a pale concrete sloped access ramp or walkway strip runs along the wall's near side.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.875
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "During 4.0–7.958333 s, a raised curbed sidewalk borders the right edge of the exit carriageway from the zebra-crossing area downstream.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S5",
+          "criterion": "Across the visible road, and particularly on the exit approach during 2.5–7.958333 s, the asphalt is wet with irregular darker patches and shallow reflective standing water. Puddles are visible near the right curb and across portions of the crossing approach, while the road remains passable. Reproduce the damp surface and localized reflections without inferring active rainfall or a flooded carriageway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Commercial Buildings and Advertising Landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "During 0.0–2.125 s, a large rectangular advertising billboard with a red upper header band and yellow/orange lower panels stands on vertical support posts on the raised right bank between the roundabout and the red-and-white commercial building.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.125
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "During 0.0–2.0 s, a multi-story red-and-white commercial building stands behind the red-and-yellow/orange billboard on the right side of the roundabout, with a red ground-floor storefront fascia displaying 'CASA CHINA'.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "During 4.0–7.958333 s, a tall freestanding red-and-green advertising sign stands on two red supports on the right embankment downstream of the tall pine tree. Its display face is visible from the approaching exit road, with a circular logo ring in the upper red panel and a green lower pictorial panel.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Streetlighting and Utility Infrastructure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S5",
+          "criterion": "During the opening views within 0.0–0.75 s, a tall curved metal streetlight pole rises from the near-right approach splitter beside, but on a separate pole from, the rear-viewed circular-over-triangle sign assembly. It lies to the left of the right-approach cars in the opening image; its upper arm/head is cropped by the frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S5",
+          "criterion": "During 2.5–7.958333 s, a row of tall metal streetlight masts stands along the left splitter island and downstream planted divider. The mast at the upstream splitter nose has three visible lamp heads, while the downstream masts have paired outreach arms.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "During 4.0–7.958333 s, two tall, separate poles stand close together on the right grassy embankment beside the red-and-green advertising sign. The thicker utility pole carries a short crossarm and insulators; the slimmer neighboring pole carries a small lamp on a bracket. Overhead lines extend along the roadside and high across the view, leaving the carriageway unobstructed. Their apparent slant in the fisheye image does not require a structural lean.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Non-Ego Vehicle Configurations and Behavior",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "S6",
+          "criterion": "During the opening visible interval, approximately 0.0–0.55 s, two passenger vehicles occupy the separate far-right paved approach below the raised grassy bank: a nearer silver/light-colored car and a smaller, more distant darker car behind it. They are on the lower road branch approaching the roundabout, not on the elevated grass. While visible, they remain on that approach without crossing into ego's circulatory path and pass out of the right image edge as ego follows the left-curving roundabout. Their world-space speed and behavior after leaving the camera view are unspecified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.55
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "S6",
+          "criterion": "During the opening views within 0.0–1.666667 s, a pale/grey boxy van or MPV appears on the lower far-left road beyond the central island, generally side-on with its front toward image-left. The low dark wall and hedge obscure its lower body, and the cabin/roof is intermittently visible as occlusion changes. Place it behind the island boundary on the lower road, rather than on the elevated background grass.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.666667
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S6",
+          "criterion": "During 2.5–7.958333 s, three parked vehicles occupy the elevated left frontage/service area above the grassy embankment, outside the ego exit carriageway and the adjacent left approach corridor. During 3.0–7.958333 s, two pale/silver vehicles cluster to image-left/upstream of a beige/tan sedan. In the clearer 4.333333–7.958333 s views, the beige sedan is broadly side-on with its nose toward image-right, while the pale pair partly overlap and are partly hidden by tree trunks. Preserve this single group's distribution and off-carriageway parking location without imposing an exact common heading on the obscured pair.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S6",
+          "criterion": "During 5.625–7.958333 s, a dark compact vehicle remains parked on the right commercial frontage beyond the grassy embankment, near the bare deciduous tree and camera-left of the red-and-green advertising sign. The bank partly hides its lower body; its exact body subtype and heading are not clearly resolved.",
+          "time_scope": {
+            "start_s": 5.625,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "S6",
+          "criterion": "During 0.0–1.25 s, the parked vehicle in front of the Casa China commercial building on the right side of the roundabout is a dark passenger car partly occluded by intervening roadside bushes and trees, rather than a large unoccluded pale/white minibus on an open lawn.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.25
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D1",
+          "criterion": "During 0.0–approximately 3.2 s, one dark hatchback travels ahead-left of ego on the roundabout roadway. Initially seen from the rear/side with its body aligned to the curve, it continues counter-clockwise around the central island and diverges left from ego's exit route. It remains partly visible at the far-left edge at 3.0 s and is out of view by 3.25 s, without taking the exit carriageway used by ego.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Crossing Dog",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "D3",
+          "criterion": "One dark four-legged dog makes a single right-to-left walking crossing. Around 1.333333–2.0 s it becomes visible beside the right-corner shrubs and sidewalk, initially partly hidden, then approaches the carriageway from the curb area. During roughly 2.5–3.333333 s it moves off the right edge into the crossing area; during 3.333333–6.0 s it walks leftward across the exit carriageway and zebra bars ahead of ego. During 6.0–7.25 s it reaches the left edge beside the paved refuge and planted divider, moves toward the lower-left image edge and is out of view by 7.25 s. Across the visible walking sequence its legs change in a stepping gait rather than its whole body sliding rigidly.",
+          "time_scope": {
+            "start_s": 1.333333,
+            "end_s": 7.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Exit and Yielding Maneuver",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "D1",
+          "criterion": "During 0.0–3.5 s, ego follows the roundabout curve, then steers toward and straightens onto the divided exit carriageway. During approximately 3.0–5.5 s it advances toward the zebra crossing while the dog walks across the lane ahead; at 5.5 s the transverse approach bar and zebra bars are still visible in front of the hood. Around 6.0–7.333333 s ego progresses onto and across the zebra crossing after the dog has moved to the left portion outside its forward corridor. It then continues straight between the planted divider and right sidewalk through 7.958333 s, with no sustained stop or turn off the road visible.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Actor Exclusions and Downstream Clearance",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP050",
+          "quota_group": "S1",
+          "criterion": "Throughout 0.0–7.958333 s, no human pedestrian, cyclist, or dog handler is present on the crosswalk, sidewalks, or roadways, and the dog crosses unaccompanied. During 2.5–7.958333 s, the visible near and middle exit-carriageway segment downstream of the zebra crossing is also free of obstructing vehicles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

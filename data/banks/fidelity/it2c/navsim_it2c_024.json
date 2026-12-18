@@ -1,0 +1,416 @@
+{
+  "case_id": "navsim_it2c_024",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego-to-Local-Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the ego approach and subsequent wait in 0–8 seconds, the rig uses the rear-axle-centre origin and +X-forward, +Y-left, +Z-up axes, with the local road about 0.3 m below that origin and a road-supported attitude rather than floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From about 6.8 to 8 seconds, the recording vehicle remains stationary behind the silver sedan in the right-turn lane, with no turn or lane change."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, applicable participants and solid structures are free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, normal support, holding, riding and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Ordinary image occlusion, harmless mesh overlap or insufficient evidence of hidden contact must not be treated as an interpenetration error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During eligible normal-travel phases within 0–8 seconds, all applicable non-ego vehicles and two-wheelers maintain wheel support on their corresponding local road surfaces, including any slope, without floating or sinking.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: A silver cross-street car travels from left to right beyond the queued traffic, initially partly hidden by the mixer and then visible across the opening near the pedestrians.\n\nText: A black wagon-like SUV passes from left to right across the opening beyond the silver sedan during the earlier part of the interval. From around 5.5 seconds, a black sedan follows along the cross street, passing behind the waiting cyclist toward the right.\n\nText: At about 7.3 seconds, a mustard-orange compact SUV enters the visible cross-street opening from the left and travels rightward beyond the queue."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their source-described appearances within 0–8 seconds, the ego rig and all applicable participants maintain continuous world position, heading, pose and physical scale through moving, stopped and waiting phases, without unsupported teleportation, pose jumps, sudden scaling or disappearance in unobstructed view. Legitimate occlusion and source-consistent image entry or exit are allowed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nText: From about 6.8 to 8 seconds, the recording vehicle remains stationary behind the silver sedan in the right-turn lane, with no turn or lane change.\n\nText: The cyclist with the patterned backpack stays astride the bicycle at the curb without entering the moving cross traffic."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, source-fixed roads, buildings and fixtures remain fixed in world coordinates; their apparent image motion follows the camera rather than independent drift, camera-following transforms or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Access and Roadside Boundary",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the straight two-vehicle-lane approach connects to the wider transverse road, with a narrow bicycle corridor between the right vehicle lane and the raised right curb. The broad sidewalk lies on the building side of that curb, with its paving contained behind the curb rather than projecting across the gutter into the bicycle corridor.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Two approach queues, transverse roadway beyond them, and the right bicycle corridor beside the gutter and raised sidewalk curb.\n\nText: The straight approach meets a wider road running across the front.\n\nText: A narrow bicycle lane runs beside the raised right curb, separated from the vehicle lane by broken white paint."
+        },
+        {
+          "id": "CP_df109667486e96397ff34b45",
+          "criterion": "At time zero, the broad pale apron across the right foreground sidewalk meets the gutter through a lowered curb opening between the raised brick-paved edges, preserving the visible level access from the road onto the apron.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right foreground: broad pale apron meets the gutter between a farther raised brick curb and the rounded raised brick-paved corner at the lower right.\n\nText: On the right, a broad brick-paved sidewalk follows a brick building with tall dark glazing and a projecting glass-and-metal entrance canopy."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Approach Lane Markings: Layout, Junction-Mouth Span, Condition and Surface Form",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "criterion": "At time zero, a solid longitudinal white line separates the two vehicle approach lanes. During approximately 0–2.8 seconds, the right lane used by ego carries a white right-turn arrow, while a left-turn arrow becomes visible within the neighboring left lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "First frame: Exposed longitudinal white divider to the right of the mixer, separating it from the silver sedan's lane.\n\nText: A worn white right-turn arrow marks the recording vehicle's lane, while a left-turn arrow becomes visible in the neighboring lane."
+        },
+        {
+          "id": "CP_23ab18c941b06b470879a4d7",
+          "criterion": "During approximately 0–2.8 seconds, broken white paint separates the curbside bicycle lane from the vehicle lane and leads toward the green-painted bicycle-lane section near the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: A narrow bicycle lane runs beside the raised right curb, separated from the vehicle lane by broken white paint. Worn bicycle and forward-arrow markings lead toward green surfacing nearer the junction.\n\nFirst frame: Broken white boundary beside the right approach lane, with the bicycle-lane green section ahead near the queued sedan and corner."
+        },
+        {
+          "id": "CP012",
+          "criterion": "During approximately 0–2.8 seconds, white transverse stop and crossing markings span the approach mouth beyond the queued cars.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: White transverse stop and crossing markings span the mouth of the approach beyond the queued cars."
+        },
+        {
+          "id": "CP_6781809c678548d467a53873",
+          "criterion": "Where visible during the approach, the bicycle and forward-arrow markings lie on the bicycle-lane pavement as surface markings. Their physical form preserves a continuous rideable surface through the marked portion of the lane.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: A narrow bicycle lane runs beside the raised right curb, separated from the vehicle lane by broken white paint.\n\nText: Worn bicycle and forward-arrow markings lead toward green surfacing nearer the junction.\n\nText: The right-turn arrow passes below the camera, while the broken white boundary and green-painted bicycle lane continue beside the recording vehicle toward the corner."
+        },
+        {
+          "id": "CP033",
+          "criterion": "During approximately 0-2.8 seconds, the vehicle-lane markings ahead of the ego vehicle, including the right-turn arrow in the ego lane, keep the overall worn and partly faded condition they show in the submitted first frame.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "First frame: Pale, patchily abraded right-turn arrow in the ego lane and faded boundary dashes along the bicycle-lane edge.\n\nText: A worn white right-turn arrow marks the recording vehicle's lane, while a left-turn arrow becomes visible in the neighboring lane."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Junction Signal Installations and Structural Support",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, an approach-facing signal head across the junction is above and ahead of the mixer, while a separate upper arm or bracket at the right corner carries two suspended heads above the sign-and-bin assembly, seen from oblique sides or backs rather than as that approach-facing head.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Approach-facing head immediately above and ahead of the mixer, contrasted with the two oblique suspended corner heads above the orange sign and yellow-sided bins, left of the Waterfront sign."
+        },
+        {
+          "id": "CP_dbf3fdec11b6b8277c7b141a",
+          "criterion": "The right-corner pole and its visible overhead fixtures form a physically connected installation. Exposed arms and mounted components have structural attachment to the supporting pole or brackets.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: The corner pole now clearly carries an orange sign that reads \"DETOUR NORTH\", with a route shield marked 93 and an upward arrow.\n\nText: Farther ahead, two tall street bins with black curved tops and yellow advertising panels stand beside the corner pole.\n\nFirst frame: Right-corner pole and connected fixture assembly beside the corner signs and bins."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Roadside Sign Content and Mounting",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero, the right-side green sign gives “S. Boston Waterfront” with a right-pointing arrow. The smaller upside-down bicycle-lane sign below it is mounted on the foreground ornate lamp-post shaft, separately from the farther green sign's support.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Green Waterfront sign and the inverted bicycle sign centered on the thick foreground lamp-post shaft on the right sidewalk.\n\nText: A green direction sign reads \"S. Boston Waterfront\" above a right-pointing arrow, with a smaller, upside-down bicycle-lane sign below."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During approximately 2.8–6.8 seconds, the orange sign on the right corner pole clearly conveys “DETOUR NORTH”, route 93 in a shield, and an upward arrow.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: The corner pole now clearly carries an orange sign that reads \"DETOUR NORTH\", with a route shield marked 93 and an upward arrow."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Right-Sidewalk Canopy and Corner Fixtures",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_1b57ed660e81f0cccc251040",
+          "criterion": "At time zero, the entrance canopy projecting from the right brick building has glazed roof panels within a metal support frame, forming an overhead shelter above the sidewalk entrance.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: On the right, a broad brick-paved sidewalk follows a brick building with tall dark glazing and a projecting glass-and-metal entrance canopy.\n\nFirst frame: Projecting entrance canopy above the right sidewalk; broad glazed roof divided and carried by exposed metal members."
+        },
+        {
+          "id": "CP029",
+          "criterion": "At time zero and throughout 0–8 seconds, two tall street bins with black curved tops and yellow advertising panels stand together beside the corner pole at the right corner, and the pair remains at that corner as the recording vehicle closes on the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Farther ahead, two tall street bins with black curved tops and yellow advertising panels stand beside the corner pole.\n\nText: The pair of yellow-sided street bins, the rounded corner curb, and circular covers set into the patterned brick sidewalk grow more prominent.\n\nFirst frame: Right corner: yellow-panel bin with black curved top at the corner pole and a second bin body edge-on immediately beside it."
+        },
+        {
+          "id": "CP_i3_ee35cbcf4ac45157e892",
+          "criterion": "During approximately 0-2.8 seconds, while the projecting entrance canopy of the right brick building is still in view, the lettering on its fascia spells the same words as in the submitted first frame: a long first word ending in 'NCE', followed by 'WHARF'.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "First frame: Readable pale lettering along the fascia of the projecting entrance canopy at the upper right: a long first word whose legible right end reads '...ENDENCE' (ending in 'NCE'), followed by 'WHARF'.\n\nText: On the right, a broad brick-paved sidewalk follows a brick building with tall dark glazing and a projecting glass-and-metal entrance canopy.\n\nText: The waterfront sign, hydrants, and entrance canopy move outward and largely leave the view as the recording vehicle advances."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Concrete Mixer Drum, Lettering and Discharge Structure",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP_3f620946654fc02b4e88889e",
+          "criterion": "While the concrete mixer's rear is visible during approximately 0–2.8 seconds, its folded metal discharge chute has a recognizable open channel that can guide material from the drum. The stowed assembly retains that basic chute structure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: A large concrete mixer is queued on the left, with a grimy off-white drum, dark red lettering, a folded metal discharge chute, and several rear wheels.\n\nFirst frame: Concrete mixer rear, showing the folded discharge equipment behind its pale drum."
+        },
+        {
+          "id": "CP_92340001d7bb3db33ea5ae2a",
+          "criterion": "While the concrete mixer's rear is exposed during approximately 0–2.8 seconds, the drum has a recognizable open rear mouth through which concrete can reach the discharge assembly.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: A large concrete mixer is queued on the left, with a grimy off-white drum, dark red lettering, a folded metal discharge chute, and several rear wheels.\n\nFirst frame: Exposed mixer rear drum mouth above the folded discharge chute."
+        },
+        {
+          "id": "CP034",
+          "criterion": "While the concrete mixer's drum side faces the ego vehicle during approximately 2.5-8 seconds, the dark red lettering on the drum spells the same word as the drum lettering in the submitted first frame.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A large concrete mixer is queued on the left, with a grimy off-white drum, dark red lettering, a folded metal discharge chute, and several rear wheels.\n\nFirst frame: Dark red lettering on the visible flank of the mixer drum."
+        }
+      ]
+    },
+    {
+      "id": "RB020",
+      "title": "Far-Side Junction Landmarks and Bridge Framing",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_i3_520c5044d78cd48f590d",
+          "criterion": "At time zero, a small gray booth with broad windows stands across the road beyond the junction mouth, with a white car beside it on the side nearer the left approach queue and short dark bollards in front of it; while the booth remains visible during the approach, the white car stays on that same side of the booth and becomes clearer there during approximately 2.8–6.8 seconds, distinct from the queued pale beige car.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: A small gray booth with broad windows stands across the road near a white car and short dark bollards.\n\nText: Across the junction, the gray booth, white car, white peaked canopy, planted red-edged enclosure, and dark bridge structure become clearer below the tall tan building.\n\nText: A pale beige car ahead of the mixer becomes visible near the crossing.\n\nFirst frame: Center beyond the junction: white car body immediately left of the gray windowed booth, with short dark posts in front."
+        },
+        {
+          "id": "CP031",
+          "criterion": "At time zero and through 8 seconds, the dark metal bridge structure extends away along the right-hand side of the cross street with open overcast sky above and behind it in the band between the tan-brown building and the right brick building; only isolated trees stand behind the bridge, and no continuous hedge or tree wall spans the junction mouth.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark metal bridge structure extends away along the right-hand side of the cross street.\n\nText: The sky is heavily clouded, producing flat, diffuse daylight.\n\nFirst frame: Right background band: dark bridge truss with open sky above and behind it, leafy trees only in isolated clumps behind the truss."
+        },
+        {
+          "id": "CP_i3_a7d382158ee7782c0a3c",
+          "criterion": "At time zero, beneath the right end of the projecting entrance canopy near the right image edge, a tall see-through opening between ground-floor brick piers of the right brick building reveals the dark bridge truss and paving beyond it, so this part of the frontage is open rather than a continuous closed wall.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right image edge below the right end of the canopy fascia: between two brick piers of the right building's ground floor, an open passage shows the dark lattice bridge truss against the sky, a small planter and pale paving beyond, left of a pale glass panel.\n\nText: A dark metal bridge structure extends away along the right-hand side of the cross street.\n\nText: On the right, a broad brick-paved sidewalk follows a brick building with tall dark glazing and a projecting glass-and-metal entrance canopy."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Approach into a Red-Signal Queue",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "Ego advances slowly straight in the right approach lane, closes on the silver sedan, and draws alongside the mixer on its left during approximately 2.8–6.8 seconds. It slows from around 4.8 seconds, stops near 6.8 seconds with a short waiting gap behind the sedan, and remains stationary through 8 seconds without turning or changing lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.8 seconds, the recording vehicle travels slowly straight toward a signal-controlled urban junction in the right of two vehicle approach lanes, closing on a waiting silver sedan.\n\nText: From about 2.8 to about 6.8 seconds, the recording vehicle continues straight in the right-turn approach, progressively closes the gap to the silver sedan, and slows from around 4.8 seconds to a crawl before coming to a stop near the end of the interval.\n\nText: The recording vehicle draws past the concrete mixer's rear wheel group and alongside the enormous pale drum.\n\nText: The recording vehicle finishes the interval a short waiting gap behind the silver sedan, still to the left of the bicycle lane and well before the cross-street traffic.\n\nText: From about 6.8 to 8 seconds, the recording vehicle remains stationary behind the silver sedan in the right-turn lane, with no turn or lane change."
+        },
+        {
+          "id": "CP_201cefcd965d18246276ee3a",
+          "criterion": "During 0–8 seconds, approach queues retain their lanes: the silver sedan follows the partly hidden gray car on the right; the mixer precedes the reddish-brown SUV and white work van on the left. Ego passes the waiting van and SUV, which exit the left image edge during approximately 0–2.8 seconds, while a pale beige car is revealed ahead of the mixer during approximately 2.8–6.8 seconds and remains ahead-left of its red cab through 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A gray car is queued immediately beyond the silver sedan, largely hidden apart from the upper rear body.\n\nText: A reddish-brown SUV with illuminated brake lights is behind the concrete mixer. The front portion of a white work van and a large black side mirror fill the extreme left foreground. The recording vehicle passes the positions of the white work van and reddish-brown SUV, which slide out through the left edge rather than moving across the recording vehicle's lane.\n\nText: A pale beige car ahead of the mixer becomes visible near the crossing. The queued mixer and cars do not turn into the recording vehicle's lane.\n\nText: The silver sedan's brake lights stay lit, the gray car remains partly obscured ahead, and the pale beige car remains ahead-left of the mixer's red cab."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The traffic signals facing the queued approach show red from the opening and remain red through 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The approach-facing traffic signals across the junction show red.\n\nText: The signals facing the queued approach remain red.\n\nText: The approach-facing signals remain red while the cross traffic continues."
+        },
+        {
+          "id": "CP022",
+          "criterion": "The waiting silver sedan's rear lamps and high central brake light remain illuminated throughout 0–8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A broad strip of alternating yellow and orange panels crosses the silver sedan's trunk below the number plate, and the rear lamps and high central brake light are illuminated.\n\nText: The silver sedan remains in the queue with the high central brake light and rear lamps illuminated, and the gray car remains partly visible immediately beyond.\n\nText: The silver sedan's brake lights stay lit, the gray car remains partly obscured ahead, and the pale beige car remains ahead-left of the mixer's red cab."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Cross-Street Traffic Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP023",
+          "criterion": "At time zero, a silver cross-street car is already present at the left end of the visible cross-street opening, left of the queued mixer and reddish-brown SUV. During approximately 0–2.8 seconds it travels from left to right beyond the queued traffic, initially partly hidden by the mixer and then visible across the opening near the pedestrians.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "First frame: Left end of the cross street: silver car in side view at the left end of the visible opening, left of the mixer queue.\n\nText: A silver cross-street car travels from left to right beyond the queued traffic, initially partly hidden by the mixer and then visible across the opening near the pedestrians."
+        },
+        {
+          "id": "CP024",
+          "criterion": "In the earlier part of approximately 2.8–6.8 seconds, a black wagon-like SUV passes left to right beyond the silver sedan. From around 5.5 seconds within that interval, a distinct black sedan follows rightward along the cross street, passing behind the waiting cyclist.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 6.8
+          },
+          "input_basis": "Text: A black wagon-like SUV passes from left to right across the opening beyond the silver sedan during the earlier part of the interval. From around 5.5 seconds, a black sedan follows along the cross street, passing behind the waiting cyclist toward the right."
+        },
+        {
+          "id": "CP025",
+          "criterion": "At about 7.3 seconds, a mustard-orange compact SUV enters the visible cross-street opening from the left, travels rightward beyond the queue, and is still crossing in front of the ego approach at the end.",
+          "time_scope": {
+            "start_s": 7.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: At about 7.3 seconds, a mustard-orange compact SUV enters the visible cross-street opening from the left and travels rightward beyond the queue. The mustard-orange compact SUV is still crossing in front of the recording vehicle's approach at the end."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Junction-Mouth Crossing Pedestrians and Waiting Cyclist",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "The dark-clad cyclist with the red-and-pale patterned backpack begins near the end of the green bicycle lane, with the bicycle oblique toward the cross street and briefly masked by the crossing pedestrians. Throughout 0–8 seconds, the cyclist waits astride at the right corner rather than riding into cross traffic, remaining outside the mustard-orange SUV's path in the final interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Partly occluded cyclist and bicycle near the right corner and green bicycle-lane end, behind the crossing pedestrians.\n\nText: Beside the corner, a dark-clad cyclist with a large red-and-pale patterned backpack waits astride a narrow-wheeled bicycle near the end of the green bicycle lane. The bicycle points obliquely toward the cross street, and the passing pedestrians briefly mask parts of the cyclist and bicycle.\n\nText: The cyclist with the patterned backpack stays astride the bicycle at the curb without entering the moving cross traffic.\n\nText: The cyclist with the red-and-pale patterned backpack remains at the right corner, astride the bicycle and outside the path of the passing SUV."
+        },
+        {
+          "id": "CP027",
+          "criterion": "Four pedestrians cross the approach mouth left to right beyond the queue: the pale-blue-shirted person leads the burgundy-shirted person, with the light-gray-clad person and dark-top/pale-shorts person following closely. They reach the right brick corner by about 2 seconds and continue toward the cones through the end. During approximately 2.8–6.8 seconds they pass on the far side of the nearer orange-jacketed and gray-trousered sidewalk pair; in the final interval they remain on the corner paving.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Four pedestrians are already crossing the mouth of the approach from left to right beyond the waiting cars. A pedestrian in a pale blue shirt and dark trousers leads, followed by a pedestrian in a burgundy top and dark trousers. A pedestrian in a light-gray top and gray trousers and a pedestrian in a dark top and pale shorts follow close together. The four pedestrians step onto the right-hand brick corner by about 2 seconds and continue rightward.\n\nText: The rightward-moving pedestrians pass behind the orange-jacketed pedestrian and the long-haired pedestrian in gray trousers, who continue away toward the corner.\n\nText: The pale-blue-shirted pedestrian and the burgundy-shirted pedestrian continue toward the right-side cones, followed by the pale-gray-clad pedestrian and the pedestrian in a dark top and pale shorts. The four pedestrians remain on the corner paving rather than entering the recording vehicle's immediate path."
+        }
+      ]
+    }
+  ]
+}

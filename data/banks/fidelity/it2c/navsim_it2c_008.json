@@ -1,0 +1,384 @@
+{
+  "case_id": "navsim_it2c_008",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described 0–8 second ego travel, the rear-axle rig origin remains about 0.3 m above the corresponding local road surface with a road-supported attitude, rather than floating, sinking or overturning. Local road slopes do not require world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: From 0 to about 1.5 seconds, the recording vehicle drives slowly through a pronounced left turn, steering progressively left from a wider paved joining approach into the open left-hand lane of a substantially straight divided road leading toward a covered pedestrian bridge.\n\nText: From about 1.5 to about 5 seconds, the recording vehicle continues steering left at a slow speed to align with the through road, remaining in the open left-hand lane between the double yellow kerb lines and the cone taper.\n\nText: From about 5 to about 6.2 seconds, the recording vehicle continues straight at a slow speed into the shade beneath the pedestrian bridge and passes the two nearby road workers on the right.\n\nText: From about 6.2 to 8 seconds, the recording vehicle maintains a slow forward pace, emerges from beneath the bridge, and continues straight along the open lane past the roadside bay and the works."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Solid-body Relationships",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid structures remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding, riding, seated occupancy and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Harmless mesh overlap, hidden contact or insufficient evidence alone does not establish a defect. Source-supported collision events are distinguished from persistent passage through solids caused by modeling errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships"
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During their eligible normal-travel phases, all applicable non-ego vehicles and two-wheelers remain supported by their corresponding local road or work surfaces, including slopes, without evident floating or sinking. Occluded contact regions alone do not establish a defect.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: A distant light-colored car approaches along the separate roadway beyond the railing, while a blue work vehicle is partly screened by trees farther back.\n\nText: Early in the interval, the light-colored car leaves the view to the right."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout applicable motion, the ego viewpoint and moving participants retain continuous position, orientation, articulated pose and physical scale, including across occlusion, without unsupported teleportation, pose jumps or rescaling. Genuine abrupt maneuvers are not automatically numerical discontinuities.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships\n\nTask instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed scenery remains fixed in world coordinates. Its screen movement and visibility changes follow camera motion and ordinary occlusion, not independent drift, camera-following motion or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Road Connections and Available Corridors",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the wider paved approach joins obliquely into the open left lane of the substantially straight two-lane road toward the pedestrian bridge. A taper of orange-and-white cones leads from the right kerb into the orange-and-white barrier boundary of the closed right lane, leaving the left route usable.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground joining pavement and road receding upper-left, with the right-side cone taper leading into the barrier wall and an open lane to its left."
+        },
+        {
+          "id": "CP_38019f7fc64bd0396bf93059",
+          "criterion": "During about 5–8 seconds, with the right-hand lane of the two-lane road closed behind the continuous orange-and-white barrier wall, the remaining passable corridor between the left-edge markings and the barrier wall forms a single undivided open lane, without an extra longitudinal lane-dividing line splitting the open roadway beside the barriers.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A broken white divider separates the two marked lanes ahead, and large white forward-pointing arrows follow the through road toward the bridge. The right-hand lane is occupied by roadworks, leaving a clear route along the left side.\n\nText: The large white forward arrow approaches and passes below the view, while the broken white lane divider runs alongside the taper.\n\nText: The open lane remains confined between the double yellow kerb lines and the continuous orange-and-white barrier wall.\n\nText: From about 6.2 to 8 seconds, the recording vehicle maintains a slow forward pace, emerges from beneath the bridge, and continues straight along the open lane past the roadside bay and the works."
+        },
+        {
+          "id": "CP_e5a8cabfa08eb01c7d758f1c",
+          "criterion": "During the visible 6.2–8 second passage beyond the bridge, the substantially straight through road retains a coherent, connected drivable continuation ahead beside the works and roadside bay, consistent with its function as the continuing traffic corridor.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.5 seconds, the recording vehicle drives slowly through a pronounced left turn, steering progressively left from a wider paved joining approach into the open left-hand lane of a substantially straight divided road leading toward a covered pedestrian bridge.\n\nText: From about 6.2 to 8 seconds, the recording vehicle maintains a slow forward pace, emerges from beneath the bridge, and continues straight along the open lane past the roadside bay and the works."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Road Marking System",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_i3_cf1213d3257d06140b00",
+          "criterion": "At time zero, paired white dashes cross the joining approach diagonally from the start of the left-kerb double yellow lines toward the near right. A separate solid white edge line follows the near-left kerb behind those paired dashes. The paired-dash line sweeps at a shallow angle across the foreground ahead of the ego vehicle and heads toward the lower edge of the view near or right of its centre, rather than descending steeply toward the lower left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower foreground paired diagonal dashes, their junction with the double yellow lines at the left kerb, and the solid white line continuing toward the lower-left edge.\n\nFirst frame: The paired dashes run at a shallow angle from the yellow-line start at the left kerb across the lower foreground; their nearest pair reaches the bottom edge right of the image centre, ahead of the ego's path.\n\nText: A double-dashed white line lies diagonally across the approach immediately ahead, extending from the start of the double yellow kerb lines toward the near right side.\n\nText: During the opening second or so, the recording vehicle rolls across the paired white dashes without stopping while continuing the leftward turn."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During 0–about 5 seconds, a broken white longitudinal divider separates the two through lanes alongside the cone taper where exposed. Double yellow lines define the left kerb of the open lane through the approach and the approximately 5–6.2 second bridge passage, and while exposed they keep a steady course along that kerb instead of swinging laterally in an S-shaped bulge away from it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: A broken white divider separates the two marked lanes ahead, and large white forward-pointing arrows follow the through road toward the bridge.\n\nText: Beyond the line, double yellow lines follow the left kerb beside a narrow drainage channel, rectangular drain grates, grass, clipped hedges, and mature trees.\n\nText: From about 1.5 to about 5 seconds, the recording vehicle continues steering left at a slow speed to align with the through road, remaining in the open left-hand lane between the double yellow kerb lines and the cone taper.\n\nText: The large white forward arrow approaches and passes below the view, while the broken white lane divider runs alongside the taper.\n\nText: The open lane remains confined between the double yellow kerb lines and the continuous orange-and-white barrier wall."
+        },
+        {
+          "id": "CP014",
+          "criterion": "Recognizable white straight-ahead arrows, with a distinguishable head and shaft, follow the open through lane toward the bridge. The approach arrow passes below the view during about 1.5–5 seconds; a further arrow is visible beyond the bridge during about 5–6.2 seconds; during about 6.2–8 seconds the large post-bridge arrow passes beneath the ego while a smaller forward arrow remains farther ahead beside the bay.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Large white headed arrow in the open lane, lower-left of centre, pointing along the road toward the bridge.\n\nText: A broken white divider separates the two marked lanes ahead, and large white forward-pointing arrows follow the through road toward the bridge.\n\nText: The large white forward arrow approaches and passes below the view, while the broken white lane divider runs alongside the taper.\n\nText: A further white straight-ahead arrow is visible on the road beyond the bridge.\n\nText: The large forward-pointing arrow passes beneath the recording vehicle, and a smaller forward arrow remains farther ahead along the straight lane beside the bay."
+        },
+        {
+          "id": "CP_32b02edf83d3c8109d78f241",
+          "criterion": "During about 6.2–8 seconds, a light-paved roadside bay opens alongside the left of the straight continuing lane, with short white dashes separating the bay from the straight lane and the double yellow kerb lines bending outward to trace continuously around the bay's outer edge.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.2 to 8 seconds, the recording vehicle maintains a slow forward pace, emerges from beneath the bridge, and continues straight along the open lane past the roadside bay and the works.\n\nText: The double yellow kerb lines bend outward around a light-paved bay on the left, while short white dashes separate the bay from the straight continuing lane."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Separated Right-side Roadway and Traffic Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_i3_1d0c85042384fab973b0",
+          "criterion": "During the opening 0–about 1.5 seconds, a separate roadway lies beyond the main road's black-and-white right kerb, narrow grassy divider and green railing, distinct from another lane of the ego's same-direction corridor; beyond that roadway a large dark-glazed building with horizontal green trim and a deeply shaded ground level frames the right side of the view. Directly behind the railing lies that paved roadway, not a wide lawn stretching from the railing to the building's covered walkway.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "Text: A green metal railing follows a narrow grassy divider behind the black-and-white right kerb. A separate roadway runs beyond the railing, with a tree-lined pedestrian route beside a large dark-glazed building with horizontal green trim and a deeply shaded open ground level.\n\nText: A distant light-colored car approaches along the separate roadway beyond the railing, while a blue work vehicle is partly screened by trees farther back.\n\nText: A roofed staircase descends diagonally from the pedestrian bridge toward the right sidewalk and joins a long, low covered walkway.\n\nFirst frame: Building ground level behind and to the right of the staircase, with column-separated dark openings behind the walkway and trees.\n\nFirst frame: Right half, directly behind the green railing: a pale paved roadway strip, bounded on its far side by its own black-and-white kerb, runs alongside the main road between the railing and the darker ground, hedge and trees in front of the covered walkway."
+        },
+        {
+          "id": "CP_562d21aaf366dcae11e3370d",
+          "criterion": "The light-colored car approaches on the separate roadway beyond the right railing through about 5 seconds, with intermittent screening. During about 5–6.2 seconds it travels toward the near right, then leaves the view to the right early in the approximately 6.2–8-second section.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A distant light-colored car approaches along the separate roadway beyond the railing, while a blue work vehicle is partly screened by trees farther back.\n\nText: The light-colored car continues approaching on the separate roadway beyond the green railing, intermittently screened by workers, warning boards, and trees.\n\nText: The light-colored car grows larger on the separate roadway beyond the railing and travels toward the near right side, repeatedly passing behind railing bars and a blue roadside bin.\n\nText: Early in the interval, the light-colored car leaves the view to the right."
+        },
+        {
+          "id": "CP_dab56f23cb2465a7e09468af",
+          "criterion": "During about 5–8 seconds, a dark bluish-purple car faces generally toward the recording vehicle on the separate roadway beyond the right railing, repeatedly partly screened by trees and equipment as the recording vehicle advances. No independent motion is prescribed for it.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A dark bluish-purple car faces toward the recording vehicle farther back along the same roadway, with a pale gray vehicle farther behind and partly hidden by the trees.\n\nText: The dark bluish-purple car remains visible behind the trees and equipment on the separate roadway, with the partly obscured pale gray vehicle farther back; independent movement remains unclear as the recording vehicle advances."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Pedestrian Bridge and Access",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "criterion": "At time zero the pedestrian bridge's right-hand access is a roofed staircase descending diagonally from the bridge deck toward the right sidewalk, and its foot joins a long, low covered walkway running along the right side behind the green railing; during the opening 0–1.5 second left turn both sweep rightward across the view. An open unroofed steel stair in place of the roofed staircase fails this checkpoint.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "First frame: Right-centre: pale curved roof over the diagonal staircase and the low walkway roof continuing to the right edge.\n\nText: A roofed staircase descends diagonally from the pedestrian bridge toward the right sidewalk and joins a long, low covered walkway.\n\nText: The cones, railing, right staircase, and dark-glazed building sweep rightward across the view as the recording vehicle swings left."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 1.5–5 seconds, the left roofed bridge staircase stands above a continuous clipped hedge. In the later 6.2–8 second section, that hedge gives way to an open paved area beside a tall gray bridge-side tower with closed metallic double doors, with a white-columned building frontage beyond the tower.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The bridge grows across the upper view, and the matching roofed staircase on the left becomes clearer above a continuous clipped hedge.\n\nText: The hedge on the left gives way to a more open paved area beside the tall gray bridge-side tower with closed metallic double doors, wheelchair symbols, and short metal handrails. A white-columned building frontage becomes visible beyond the tower."
+        },
+        {
+          "id": "CP_032a69cee8dc0f686addc6c6",
+          "criterion": "During the visible 6.2–8 second passage, the bridge-side tower's double-door entrance has a usable paved approach from the adjoining pedestrian area. The entrance space between its short handrails remains available for pedestrian access rather than being occupied by the hedge.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The hedge on the left gives way to a more open paved area beside the tall gray bridge-side tower with closed metallic double doors, wheelchair symbols, and short metal handrails."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Roadside and Bridge-mounted Signs and Warning Lamps",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "At time zero, two freestanding orange boards beside the cone taper carry large black left-pointing V-shaped directional marks guiding traffic around the closure. Along the approach, the orange information board stands between the nearer and the farther of those boards.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Near left-chevron board at centre-right, information board left of centre, and farther left-chevron board beside the near crew."
+        },
+        {
+          "id": "CP037",
+          "criterion": "Small warning lamps stand above the orange guidance boards beside the cone taper, and the nearer lamp glows amber intermittently during the 0–about 5 second approach: while the boards are in view its head is lit amber at some moments and unlit (pale) at others, rather than being permanently lit or permanently dark.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: Small warning lamps stand above the boards, with the nearer lamp intermittently glowing amber.\n\nFirst frame: Lamp head above the nearer orange board, unlit at t0."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During about 6.2–8 seconds a circular red-bordered sign with a crossed-out pedestrian pictogram stands on a post beside the left pedestrian area (between the left hedge/paved area and the building frontage), distinct from ordinary street furniture and from the blue directory board.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: A circular red-bordered sign with a crossed-out pedestrian pictogram stands beside the left pedestrian area."
+        },
+        {
+          "id": "CP041",
+          "criterion": "During about 1.5–5 seconds, a small circular red-bordered clearance sign is mounted on the front of the pedestrian bridge above the road, above the open lane the ego vehicle enters, and remains visible on the bridge front as the ego vehicle approaches.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 5
+          },
+          "input_basis": "Text: A small circular red-bordered clearance sign is mounted on the front of the bridge above the road."
+        }
+      ]
+    },
+    {
+      "id": "RB019",
+      "title": "Left-roadside Reveals in the Final Passage",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "criterion": "During about 6.2–8 seconds, a small white utility vehicle is visible more clearly through the gap between the left building and gray roadside cabinets before being screened again. Reproduce that gap-and-screening relationship without prescribing independent vehicle motion.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: The small white utility vehicle becomes clearer through the gap between the left building and gray roadside cabinets, with no clear independent movement before the utility vehicle is screened again."
+        },
+        {
+          "id": "CP026",
+          "criterion": "Near the end of the 6.2–8 second section, the viewpoint reveals a blue-short-sleeved, beige-trousered pedestrian from behind a gray cabinet beside a tree on the left footpath. The pedestrian is upright, generally facing the ego, with the lower legs partly screened by the hedge, and remains on the footpath separated from the open lane by grass and the hedge. No walking direction is prescribed.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the end, the changing viewpoint reveals a pedestrian in a blue short-sleeved top with pale markings and beige trousers from behind a gray cabinet beside a tree on the left footpath. The blue-shirted pedestrian is upright, facing generally toward the recording vehicle, with one leg slightly advanced and the lower legs partly screened by the hedge. The brief, partly obscured appearance does not make a walking direction clear. The blue-shirted pedestrian remains on the footpath, separated from the open lane by grass and the hedge."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Route through the Works Corridor",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "criterion": "From 0 to about 5 seconds, the ego turns progressively left from the joining approach into the open left lane, crossing the paired white dashes without stopping during the opening second or so. It gains a little speed while remaining slow in the opening 0–about 1.5 seconds, then eases its left steering and straightens at about 5 seconds without stopping or changing lanes. During this approach, the information board leaves the right edge at about 4.5 seconds, before the final chevron board near 5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: From 0 to about 1.5 seconds, the recording vehicle drives slowly through a pronounced left turn, steering progressively left from a wider paved joining approach into the open left-hand lane of a substantially straight divided road leading toward a covered pedestrian bridge.\n\nText: During the opening second or so, the recording vehicle rolls across the paired white dashes without stopping while continuing the leftward turn.\n\nText: The recording vehicle gains a little speed through the turn but continues at a slow pace.\n\nText: From about 1.5 to about 5 seconds, the recording vehicle continues steering left at a slow speed to align with the through road, remaining in the open left-hand lane between the double yellow kerb lines and the cone taper. The leftward steering gradually eases, and the recording vehicle straightens at about 5 seconds on the stretch beneath the pedestrian bridge.\n\nText: The orange information board passes out of view to the right at about 4.5 seconds, followed by the final chevron board near 5 seconds. The recording vehicle approaches the near crew without stopping or changing lanes and is moving straight by the end of the interval."
+        },
+        {
+          "id": "CP_c0a27da6b338303cca178827",
+          "criterion": "The near worker pair remains inside the closure during the approximately 1.5–6.2 second approach and pass. During about 5–6.2 seconds, the ego proceeds slowly straight beneath the bridge with the barrier between it and the workers on its right; the yellow-hard-hat worker leaves the right edge before the white-hard-hat worker and handled machine.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: Both workers stay inside the closure rather than entering the recording vehicle's lane.\n\nText: From about 5 to about 6.2 seconds, the recording vehicle continues straight at a slow speed into the shade beneath the pedestrian bridge and passes the two nearby road workers on the right.\n\nText: The barrier wall stays between the recording vehicle and the workers throughout the pass. The yellow-hard-hat worker leaves through the right edge first, followed by the white-hard-hat worker and handled machine as the recording vehicle advances beyond the near crew.\n\nText: From about 6.2 to 8 seconds, the recording vehicle maintains a slow forward pace, emerges from beneath the bridge, and continues straight along the open lane past the roadside bay and the works."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During about 6.2–8 seconds the ego vehicle maintains a slow straight-ahead pace, emerges from beneath the pedestrian bridge and continues straight along the single open lane with the left roadside bay on its left and the continuous orange-and-white barrier wall on its right, without stopping, turning or changing lane, and is still moving straight beside the barriers when the view ends.",
+          "time_scope": {
+            "start_s": 6.2,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 6.2 to 8 seconds, the recording vehicle maintains a slow forward pace, emerges from beneath the bridge, and continues straight along the open lane past the roadside bay and the works.\n\nText: The recording vehicle is still moving straight beside the construction barriers when the view ends."
+        },
+        {
+          "id": "CP_i3_8de868eade7254b12857",
+          "criterion": "During about 4–6.2 seconds, while the ego vehicle finishes aligning with the through road and continues straight toward and beneath the bridge, it stays within the open lane: the double yellow kerb lines pass along its left side, rather than running just left of the forward view's centre beneath its left half with its left wheels on or beyond those lines and the kerb-side drainage channel.",
+          "time_scope": {
+            "start_s": 4,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: From about 1.5 to about 5 seconds, the recording vehicle continues steering left at a slow speed to align with the through road, remaining in the open left-hand lane between the double yellow kerb lines and the cone taper.\n\nText: Beyond the line, double yellow lines follow the left kerb beside a narrow drainage channel, rectangular drain grates, grass, clipped hedges, and mature trees.\n\nText: From about 5 to about 6.2 seconds, the recording vehicle continues straight at a slow speed into the shade beneath the pedestrian bridge and passes the two nearby road workers on the right.\n\nText: The open lane remains confined between the double yellow kerb lines and the continuous orange-and-white barrier wall."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Worksite Crew and Equipment inside the Closure",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "criterion": "During the 0–about 5 second approach the near crew and its equipment are present inside the closed right-hand lane from time zero: the white-hard-hat and yellow-hard-hat workers are visible around the equipment, and beyond them stand the yellow construction machine and the high dark rear body of the work truck; the small gray roadworking machine remains stationary and unattended beside the right railing behind the nearer cones, distinct from the green-and-black machine guided by the white-hard-hat worker.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: An orange information board stands among the cones, and a small gray roadworking machine rests nearer the railing.\n\nText: The gray roadworking machine remains unattended beside the railing behind the nearer cones.\n\nText: The white-hard-hat worker holds the long handle of a compact green-and-black roadworking machine and takes short working steps while guiding the machine over a dark resurfaced patch.\n\nFirst frame: Left-of-centre closure: two small hi-vis figures around the equipment, yellow machine and dark truck body at the left edge."
+        },
+        {
+          "id": "CP040",
+          "criterion": "Inside the right-hand closure during about 1.5–6.2 seconds, the yellow-hard-hat worker (muted grey-green vest, tall yellow boots, long-handled tool with a broad horizontal head) repositions from the barrier side of the green-and-black machine toward the railing side, passing close to the machine's long handle, and then stands more upright with the broad tool head held down at the work surface near the railing; during about 5–6.2 seconds this worker stays nearer the railing with the tool directed down while the white-hard-hat worker keeps guiding the machine.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: The yellow-hard-hat worker walks from the barrier side of the machine toward the railing side, passing close to the long machine handle and briefly obscuring part of the white-hard-hat worker. The yellow-hard-hat worker then stands more upright with the broad tool head down at the work surface.\n\nText: The yellow-hard-hat worker in tall yellow boots stands nearer the railing, shifts stance, and keeps the long-handled tool directed down to the gray work surface."
+        },
+        {
+          "id": "CP035",
+          "criterion": "The yellow tracked excavator beyond the near crew begins slewing its upper body toward the right railing late in the approximately 5–6.2 second section and continues during about 6.2–8 seconds while its tracks stay in place inside the closure. Its raised blue boom swings away from the truck, revealing the curled bucket over the work strip rather than the ego lane. During the final section, the seated operator is visible inside the turning cab through its side, partly screened by the cab frame.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A yellow construction machine and the high rear body of a dark work truck stand beyond the near crew.\n\nText: Farther ahead, the yellow construction machine becomes identifiable as a small tracked excavator with turquoise lower bodywork and a raised blue boom.\n\nText: Toward the end of the interval, the excavator upper body begins turning toward the right railing while the tracked base remains in place.\n\nText: The truck and excavator tracks remain in place inside the closure. The excavator upper body continues turning toward the right railing, swinging the raised blue boom away from the truck and bringing a curled dark bucket into clearer side view against the trees. The bucket stays over the work strip rather than extending into the recording vehicle's lane. A seated operator in gray sleeves and reflective clothing becomes more visible through the side of the excavator cab, partly obscured by the cab frame."
+        },
+        {
+          "id": "CP_e8b9770b27fb96baec1b2b5e",
+          "criterion": "During about 5–8 seconds, the reddish-orange-hard-hat worker works with a long tool between the excavator and right railing. In the approximately 6.2–8-second phase, the worker draws that tool across the rough work surface.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A worker in a reddish-orange hard hat, dark long sleeves, reflective straps, gray trousers, and yellow boots works with a long tool between the excavator and the right railing.\n\nText: The reddish-orange-hard-hat worker stands with feet apart, bends slightly, and draws the long-handled tool across the rough surface, then repositions the feet and leans forward again."
+        }
+      ]
+    }
+  ]
+}

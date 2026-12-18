@@ -1,0 +1,568 @@
+{
+  "case_id": "navsim_v2c_012",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Lighting and Atmospheric Clarity",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene has a dark dusk or nighttime sky, urban nighttime illumination across the boulevard, and clear atmospheric visibility without falling rain, snow streaks or dense visibility-obscuring fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s–7.958333s, use a pinhole camera with fx=fy=1030.0, cx=640.0 and cy=373.3333333333333 at 1280×720, or uniformly scaled equivalents without uncalibrated cropping or aspect stretching. Maintain the supplied camera-to-ego matrix for column vectors, using Blender camera local -Z as the viewing direction and +Y as up, relative to the rear-axle ego frame with +X forward, +Y left and +Z up.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s–7.958333s, maintain the ego rear-axle origin approximately 0.30 m above the local asphalt, placing the calibrated camera near 1.825 m above the road, with stable upright road-consistent roll and pitch. Allow the source-described small late-travel nose-up adjustment, without levitation, sinking or erratic tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s–7.958333s, independent vehicles, pedestrians and roadside structures remain free of clearly visible unintended 3D solid-body interpenetration, including interactions with curbs, bollards, railings, raised entrance landings/stairs and building facades. Exclude normal support contacts, joined structural components and ordinary 2D occlusion. Exclude vehicle-to-road support discrepancies.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0s–7.958333s, all visible stationary and moving non-ego vehicles in the same-direction queues and opposing carriageway remain supported on the local asphalt, with tires resting on the pavement rather than visibly floating above or sinking below it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Vehicle Wheel Rotation Consistency",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "Across visible non-ego vehicle tracks during 0.0s–7.958333s, wheels rotate forward about their transverse axles in agreement with forward body travel and remain still while their vehicle body is stationary, including the initial holds of the dark blue, lead dark and near-left black SUVs.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0s–7.958333s, modelled vehicles and pedestrians maintain continuous world-space positions and orientations, stable physical dimensions and persistent identities, without unexplained teleportation, heading snaps, scale jumps, stretching or pop-in/out. Natural occlusion and image-boundary crossings are permitted.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Temporal Integrity",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0s–7.958333s, constructed static road, curb, bollard, railing, signal-support, facade and pylon/billboard structures remain fixed in world coordinates and persist without unexplained appearance, disappearance or flicker. They do not drift with the ego rig. Exclude natural occlusion, boundary crossings, intentional screen-content changes and permanently omitted entities.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Boulevard Road Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the boulevard has a same-direction carriageway accommodating at least four parallel traffic lanes, from the curbside queue to the leftmost visible taxi queue. A central divider separates these lanes from the opposing carriageway on the left, with exposed raised sections visible as the foreground queues advance. The obscured outer cross-section and distant junction do not establish an exact total lane count or the permitted movement of every lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the visible foreground and midground right road edge beside ego and the lead SUV is continuous, without a connecting vehicular side street, alley or driveway opening.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Approach Lane and Road Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "On exposed foreground and midground approach pavement during 0.0s–7.958333s, the boundary between the rightmost lane and its adjacent left lane is delineated by intermittent separated pale markers or short dashes, particularly visible during 5.0s–7.958333s. This exposed approach contains no transverse crosswalk stripes or stop lines.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Right-Side Pedestrian Edge Infrastructure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a broad concrete edge/gutter strip and raised curb border the rightmost lane, leading to an elevated pedestrian walkway. Regularly spaced dark cylindrical bollards with pale bands and a continuous looped metal railing separate this sidewalk from traffic.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Architectural Frontages and Entrances",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S5",
+          "criterion": "Throughout visible observations from 0.0s–7.958333s, a multi-level commercial facade with ground-level storefront glazing stands behind the right sidewalk. Separate metal entrance/landing handrails are visible behind the crowd and above the street-edge looped railing in the image. Their upper rail runs across the lower storefront zone with sloped end portions; partially obscured stairs, landing dimensions and a fixed rail height relative to moving pedestrians are not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a classical building facade with pale columns and arches stands on the boulevard's left side below and left of the Caesars Palace pylon.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Lighting and Overhead Hardware",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–4.0s, a roadside streetlight pole with a curved arm and illuminated white lamp stands near the left image border in front of the classical colonnade.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a tall central-left median/roadside streetlight mast has two curved upper arms and two illuminated white lamps between the left monument pylon and central distant hotel pylon.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "Across visible observations from 0.0s–7.958333s, a foreground overhead arm bearing dark rectangular hardware intrudes from the left above the classical frontage. It is partly clipped by the left image boundary and becomes more clipped late in the clip as ego advances. The complete support pole and the hardware's precise function are not resolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Boulevard Palm Vegetation",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, palms populate the boulevard midground and background, including dark crown silhouettes in front of the central pylon's bright lower panel and along roadside building frontages.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Traffic-Control Assemblies and Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "S3",
+          "criterion": "Throughout visible observations from 0.0s–7.958333s, a nearer diagonal signal/control arm crosses the midground below the Nobu signage and in front of the Mirage facade, sloping down toward image-right toward the central-left mast area. Two dark vertical housings hang beneath this arm. Their illuminated fronts are not resolved, so no lens color, controlled lane or turn is assigned. Occlusion prevents a precise reconstruction of every pole connection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S3",
+          "criterion": "Across visible observations from 0.0s–7.958333s, four distant elevated signal heads span the view in front of the lower Mirage pylon, with their illuminated faces visible from ego. From image-left to right their visible indications remain one red followed by three green, without an observed phase change. They form an overhead installation associated with the visible support arms. Tiny brackets and the exact shared-pole arrangement are not individually resolved; no specific controlled lane, turn or arrow shape is inferred.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S3",
+          "criterion": "Across visible observations from 0.0s–7.958333s, a separate lower-right signal head is positioned below and right of the distant central/right overhead heads. Its illuminated face is visible from ego's viewpoint and displays steady green without changing color or flashing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S3",
+          "criterion": "Across visible observations from 0.0s–7.958333s, a separate lower-left signal head is positioned beneath and left of the distant overhead group, near the lower end of the nearer diagonal-arm area. Its illuminated face is visible from ego's viewpoint and displays steady red without changing color or flashing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S3",
+          "criterion": "Across visible observations from 0.0s–7.958333s, the far-left roadside assembly in front of the classical colonnade has an upper signal head showing steady red and a separate small housing directly beneath it showing steady amber/orange, without color changes or flashing.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Wayfinding Signs and Landmark Displays",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "A tall vertical digital billboard rises above the right roadside behind the sidewalk and ahead of the foreground frontage throughout 0.0s–7.958333s, with its display face visible from the boulevard. Its display shows the MAGIC REINVENTED portrait advertisement during 0.0s–1.666667s, becomes very dim/dark during 1.916667s–3.375s, and presents a bright, predominantly white replacement advertisement with readable SHOP during 3.666667s–7.958333s. Faint residual portrait or lettering may remain visible early in the dim/dark interval; that interval does not require a completely blank display.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, a tall freestanding monument sign tower stands on the left beyond the opposing carriageway and faces the boulevard. Its warm illuminated upper header shows the visible portion of CAESARS PALACE, including readable PALACE, and readable NOBU HOTEL appears below its lower screen. The upper CAESARS line may be clipped by the image boundary; the whole header need not be fully in frame at every time.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, a tall illuminated Mirage pylon stands near the center of the corridor ahead of the queues, with its display face visible from ego, a readable THE MIRAGE header, an upper blue show panel and a tall bright lower display. The upper show caption reads LOVE through at least 0.583333s and changes by 0.75s to SHIN LIM, which remains identifiable through the end. Small secondary lettering does not impose an exact wording or layout requirement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S4",
+          "criterion": "Throughout visible observations from 0.0s–7.958333s, the background tower to image-right of the central Mirage pylon carries readable illuminated TRUMP rooftop lettering on its camera-visible face. This roofline appears above and image-left of the separate TREASURE roofline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S4",
+          "criterion": "Throughout visible observations from 0.0s–7.958333s, a separate background tower to image-right of the central Mirage pylon carries readable illuminated TREASURE rooftop lettering on its camera-visible face. This roofline appears below and image-right of the TRUMP roofline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S4",
+          "criterion": "Throughout visible observations from 0.0s–7.958333s, an illuminated wayfinding sign beneath the right vertical billboard presents its face toward the boulevard and camera, displaying the two-line text IN-N-OUT and BURGER with a yellow/orange arrow pointing image-right. Its face is elevated above the curbside railing, with the lettering identifiable in exposed observations. Nearby foreground/crowd silhouettes may partially overlap the lower-right face, including the right end of BURGER; uninterrupted whole-face clearance above every pedestrian head is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Vehicle Population and Spatial Arrangement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S6",
+          "criterion": "At 0.0s, ego occupies the rightmost traffic lane beside the right gutter and raised curb, with no same-direction lane to its right, and a dark compact SUV/crossover directly ahead, facing forward with its rear toward the camera. Across 0.0s–7.958333s, the exposed foreground gap between the bottom of the view and this lead SUV stays free of additional vehicles, two-wheelers and static obstacles.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S6",
+          "criterion": "At 0.0s, the lane immediately left of ego contains a near-left large black SUV beside ego, a dark blue medium SUV ahead of it, and a taller dark SUV farther ahead, all facing forward. The near-left SUV rear is closer than the rear of the lead crossover directly ahead of ego, while the blue SUV rear is farther ahead than the lead crossover rear; no metric separation is required. In exposed observations through 7.958333s, the farther tall SUV has illuminated red rear lights and a cluster of three small upper red lights; their exact classification as marker or brake lamps is not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S1",
+          "criterion": "At 0.0s, a silver or light-colored sedan is present in the second lane to ego's left, laterally left of the dark blue SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S6",
+          "criterion": "Across visible observations from 0.0s–7.958333s, light-colored queued vehicles occupy both the second lane to ego's left ahead of the silver sedan and the third lane to ego's left, containing the leftmost visible same-direction queue. At least two light-colored vehicles in these left-hand queues carry illuminated rooftop taxi advertising boxes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S6",
+          "criterion": "From 0.0s–4.0s, a light/silver car queues directly ahead of the lead dark SUV in the rightmost lane, with its roof and upper cabin visible above and beyond that SUV.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "Across visible observations from 0.0s–7.958333s, two tall double-decker transit buses occupy the opposing carriageway beyond the divider on the left. Their fronts face toward the camera and approach, with front displays and headlights illuminated when exposed. They are staggered in the view; the obscured lane markings do not establish that both occupy one lane, and destination wording is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S6",
+          "criterion": "During 5.0s–7.958333s, a separate oncoming passenger car is visible near the buses in the opposing carriageway beyond the divider, with paired white headlights facing the camera as it approaches. Its lower vehicle profile distinguishes it from the tall buses. Exact longitudinal order relative to both buses and its precise opposing-lane assignment are not required where obscured.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Vehicle Departure and Progression Events",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "D1",
+          "criterion": "The lead dark SUV directly ahead of ego in the rightmost lane remains stationary from 0.0s through at least 2.0s, begins straight forward creeping between 2.0s and 3.0s, and continues straight within its lane without changing lanes through 7.958333s. Assess this motion only if this vehicle is initially present; exclude its initial omission.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "Ego remains essentially stationary from 0.0s through at least 4.0s, begins slow forward creeping between 4.0s and 5.2s, and continues through 7.958333s within the curbside lane. Forward motion is supported by the increasing parallax of the fixed right curb and nearby bollards. Small smooth view changes are allowed; no exact steering angle is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "The near-left black SUV remains approximately stationary through at least 3.2s, begins forward movement between 3.2s and 3.8s, and advances in the adjacent-left lane without crossing into ego's lane through 7.958333s. Its rear becomes progressively visible in the lower-left view: at 6.666667s the rear quarter, right rear lamp assembly and bumper are exposed while part of the rear remains clipped, and by the end the central rear plate is inside the image. During the late interval around 7.0s–7.958333s, its cabin increasingly overlaps and obscures the second-left silver sedan's lower rear. These are visible outcomes of the same progression, without requiring a reconstructed distance advantage over the sedan. Assess this motion only if the near-left black SUV is initially present; exclude its initial omission.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "The dark blue SUV initially ahead of the near-left black SUV in the lane immediately left of ego remains stopped from 0.0s through at least 1.0s, begins straight forward movement between 1.0s and 1.6s, and continues advancing straight within its lane across its visible track through 7.958333s. Assess this motion only if this vehicle is initially present; exclude its initial omission.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "The second-left silver sedan creeps forward from the beginning while the dark SUV directly ahead of ego and the near-left black and dark blue SUVs initially hold. Its rear and body progress within the same second-left lane across exposed observations through approximately 5.666667s. Later it is increasingly hidden by the near-left black SUV; the video does not establish its speed or exact trajectory during the hidden portion. Assess this motion only if the second-left silver sedan is initially present; exclude its initial omission.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Foreground Vehicle Brake-Light Sequences",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "quota_group": "D2",
+          "criterion": "The brake lights of the lead dark SUV directly ahead of ego in the rightmost lane, including its high-mounted center stop lamp, remain lit from 0.0s through at least 2.0s, switch off between 2.15s and 2.67s, and remain off through 7.958333s while ordinary rear tail lamps stay illuminated. Assess this lamp sequence only if this vehicle is initially present; exclude its initial omission.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D2",
+          "criterion": "The brake lights of the dark blue SUV initially ahead of the near-left black SUV in the lane immediately left of ego, including its high-mounted center stop lamp, remain lit from 0.0s through at least 1.25s, switch off between 1.333333s and 1.75s, and remain off across visible observations through 7.958333s while ordinary rear tail lamps stay lit. Assess this lamp sequence only if this vehicle is initially present; exclude its initial omission.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D2",
+          "criterion": "The brake lights of the silver sedan in the second lane to ego's left, including its high-mounted center lamp, remain lit from 0.0s through 3.5s, switch off between 3.625s and 4.0s, and remain off across visible observations through 5.666667s while ordinary tail lamps remain lit. Assess this lamp sequence only if this vehicle is initially present; exclude its initial omission.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.666667
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Sidewalk Pedestrian Population and Movement",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP047",
+          "quota_group": "S1",
+          "criterion": "Across 0.0s–7.958333s, at least four distinct pedestrians remain visible along the right sidewalk, behind the raised curb, bollards and railing. The crowd engages in ordinary standing and walking along the sidewalk without entering the exposed asphalt roadway. Additional midground and later-revealed people continue longitudinal sidewalk movement during 3.0s–7.958333s. There is no visible traffic-control activity or stop/go paddle. Exclude the particular routes and exit timing of the two initial foreground walkers on the right sidewalk, one in a dark/black sleeveless top and the other in a pale grey top.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "Between 0.0s and 2.5s, the nearest light-haired pedestrian in a dark/black sleeveless top on the right sidewalk walks toward ego's rear and exits the right edge of the camera view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D3",
+          "criterion": "From 0.0s–3.333333s, the foreground light-haired pedestrian in a pale grey top on the right sidewalk walks toward ego's rear, progressing past stationary bollards toward the lower-right image edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.333333
+          }
+        }
+      ]
+    }
+  ]
+}

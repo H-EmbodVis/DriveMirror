@@ -1,0 +1,402 @@
+{
+  "case_id": "nuscenes_it2c_070",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Bridge",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "Throughout the described bridge travel, keep the ego rig's calibrated rear-axle origin on the local road surface with a road-consistent attitude, without floating, sinking or overturning. Do not substitute a fixed world Z=0 plane for the sloping bridge surface.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle on the road surface (z = 0 is the road)\"\n\nText: From 0 to about 1.3 seconds, the recording vehicle advances slowly onto an urban bridge while completing a gentle rightward swing into alignment with the right-hand lane.\n\nText: From about 1.3 to about 4.5 seconds, the recording vehicle continues at a slow, fairly steady pace along the right-hand lane, initially traveling straight and then easing the heading slightly left from about 3 seconds.\n\nText: From about 4.5 to 8 seconds, the recording vehicle maintains a slow forward pace toward the gantry and gradually eases leftward toward the double yellow lines while staying within the right-hand lane."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and structures must avoid unintended solid-body interpenetration. Legitimate support, riding, holding and connections between parts of one entity are excluded.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every eligible normal-travel phase, all non-ego vehicles and two-wheelers, and the pushed stroller, must remain supported by their corresponding road or walkway, including slopes, without floating or sinking. Occluded contact points need not be visible. Ego support is assessed only by B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white sedan approaches beside the yellow lines in the opposing lane, followed by a silver sedan and a black sedan with bright white front running lights. A smaller dark gray sedan follows farther back near the far end of the bridge.\n\nText: A pedestrian in a pale mint sleeveless top and light cap pushes a black stroller toward the recording vehicle.\n\nText: The distant cyclist approaches along the outer edge of the opposing lane, with the narrow bicycle outline partly blending into the bridge railing, and remains farther ahead at the end.\n\nTask instructions: Where both are silent, choose plausible defaults"
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable motion, all moving participants, including the ego rig, must preserve continuous world position, heading and physical scale through temporary occlusion, without numerical jumps, teleportation or sudden resizing. Genuine source-supported maneuvers are not continuity errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: give every participant one root object whose descendants form the whole participant, and animate it through that root"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery must remain fixed in world coordinates. Apparent movement and visibility changes must follow camera travel, occlusion or image boundaries, not independent drift, camera-following motion or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB_M06",
+      "title": "Bridge Carriageway Lanes, Deck Profile and Road-Surface Appearance",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_579535f26ade1966e0e234d4",
+          "criterion": "The bridge carriageway has one lane in each direction: the recording vehicle’s lane lies to the right of the double solid yellow divider, and the opposing lane lies to its left throughout the described bridge travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Bridge roadway between the flanking barriers; both traffic lanes and the initial rise toward the crest.\n\nText: The bridge carries one lane in each direction, with a short transverse white marking across the near part of the opposing lane.\n\nText: All the opposing cars remain to the left of the yellow lines, and the recording vehicle keeps moving without crossing into the opposing lane.\n\nText: From about 4.5 to 8 seconds, the recording vehicle maintains a slow forward pace toward the gantry and gradually eases leftward toward the double yellow lines while staying within the right-hand lane."
+        },
+        {
+          "id": "CP_f3aba156ce86b3252cdf078e",
+          "criterion": "Preserve the bridge deck’s longitudinal profile: a gentle rise toward the crest at time zero and a gently raised approach during about 1.3–4.5 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "First frame: Bridge roadway between the flanking barriers; both traffic lanes and the initial rise toward the crest.\n\nText: The gantry grows larger ahead, and the bridge remains a gently raised, unobstructed road leading toward the distant junction."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At time zero, the double solid yellow divider terminates at the foreground transverse white marking across the opposing lane; neither yellow line continues toward the camera beyond that junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower-left white transverse bar meeting the two yellow near ends, with bare asphalt camera-side of the meeting point."
+        },
+        {
+          "id": "CP038",
+          "criterion": "During about 1.3–4.5 seconds, sunlight covers the middle of the dry asphalt while the right-hand barrier and the lantern pillars cast long angular shadows across the right lane edge.",
+          "time_scope": {
+            "start_s": 1.3,
+            "end_s": 4.5
+          },
+          "input_basis": "First frame: Right lane edge with broad dark angular shadow bands from the barrier and lantern pillars.\n\nText: Sunlight covers the middle of the dry asphalt, while the right barrier and lantern pillars cast long angular shadows over the lane edge."
+        },
+        {
+          "id": "CP_i3_5d4df4e5d22d343c3535",
+          "criterion": "During about 1.3-4.5 seconds, a small pale piece of debris lies on the asphalt beside the right barrier ahead of the ego vehicle and remains visible there until the ego vehicle passes it at about 4 seconds, when the debris leaves the view at the lower right. Judge this compact fragment, not the thin faint pale streaks along the barrier.",
+          "time_scope": {
+            "start_s": 1.3,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: A small pale piece of debris remains on the asphalt beside the right barrier until the recording vehicle passes the debris at about 4 seconds.\n\nText: Thin, faint, intermittent pale streaks become clearer close to the right barrier, mostly inside the barrier's shadow, but whether the streaks are painted markings or light passing through the railing is unclear."
+        }
+      ]
+    },
+    {
+      "id": "RB_M08",
+      "title": "Bridge Structures, Gantry Machinery and Walkway Boundaries",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "criterion": "At time zero, raised walkways flank both sides of the road. Their roadway-facing edges have low gray metal barriers on concrete bases, while their outer edges have vertical-bar railings punctuated by substantial pale stone pillars carrying dark lanterns.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Both bridge edges, especially the right foreground road barrier, concrete base, walkway, outer railing and stone lantern pillars."
+        },
+        {
+          "id": "CP_10047936501937ad7d66b5a5",
+          "criterion": "At time zero, preserve the tall pale steel gantry spanning the bridge roadway, with its broad rectangular upper lattice, diagonal bracing and substantial supports beside the road.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Pale lattice spanning gantry and its roadside uprights in the upper middle-right of I0.\n\nText: Ahead, a tall pale-gray steel gantry spans the bridge, with a broad rectangular upper lattice, diagonal bracing, and substantial supports beside the road."
+        },
+        {
+          "id": "CP037",
+          "criterion": "At time zero the left walkway's outer railing carries a run of small red-and-white fan-shaped bunting decorations along its top; this decorative run is present at the opening and remains part of the left railing as the recording vehicle advances through about the first 2 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "First frame: Left outer walkway railing top carrying the repeated red/white fan-shaped bunting run."
+        },
+        {
+          "id": "CP039",
+          "criterion": "During the approach, hanging cables and dark circular pulley-like fittings appear within the pale steel gantry span, becoming clearer from about 1.3 seconds on.",
+          "time_scope": {
+            "start_s": 1.3,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Gantry upper lattice corners with dark round fittings and thin hanging cables.\n\nText: Hanging cables and dark circular pulley-like fittings become clearer within the pale steel gantry."
+        }
+      ]
+    },
+    {
+      "id": "RB_M09",
+      "title": "Roadside Buildings and the Far-End Corridor Framing",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At time zero, the left frontage has a substantial red-brown gabled building with a small white cupola and a nearby dark-roofed booth, with red, white and blue flags projecting from the building on angled poles; the flags stay attached to the building through about 1.3-4.5 seconds. Farther left, lower gray roofs and a separate elevated pale deck railing lie in front of taller gray blocks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "First frame: Left half: main gabled building and cupola, booth toward the gantry, and far-left low roofs with pale elevated deck railing below taller gray blocks.\n\nText: Red, white, and blue flags project from the building."
+        },
+        {
+          "id": "CP_c1af2175e1376e6999b6c2f9",
+          "criterion": "At time zero, preserve the far bridge end framed by red-brown brick blocks and the white red-capped bottle landmark on the left, and the broad green glass-fronted building on the right, with a taller tan building rising beyond the green facade. During about 4.5-8 seconds, the bottle remains left of the far roadway and leafy trees partly mask distant building bases.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Red-brown brick blocks, a conspicuous white bottle-shaped structure with a red cap on the left, and a broad green glass-fronted building on the right frame the far end of the bridge.\n\nText: The white bottle-shaped structure with the red cap remains to the left of the far roadway. Slender cranes rise beyond the brick roofs, and leafy trees partly mask the bases of the distant buildings.\n\nFirst frame: Far end of the bridge framed by red-brown brick blocks and the unoccluded white red-capped bottle landmark on the left, leafy trees behind the bottle masking the bases of the distant brick buildings, and the broad green glass-fronted building on the right.\n\nText: A taller tan building rises beyond the green facade."
+        },
+        {
+          "id": "CP_edad8c49badc74d30d955590",
+          "criterion": "During about 4.5–8 seconds, beyond the bridge crest, the distant street between the red-brown brick blocks on the left and the green glass-fronted building on the right must remain an open corridor between those two building masses, rather than being closed across the roadway axis by a continuous front-facing building wall.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The center lines continue toward the gently descending far portion of the bridge and the distant street between the brick blocks and the green glass building.\n\nText: Red-brown brick blocks, a conspicuous white bottle-shaped structure with a red cap on the left, and a broad green glass-fronted building on the right frame the far end of the bridge.\n\nFirst frame: Far end of the bridge beneath the gantry where the left-side red-brown brick blocks recede along the distant street and leave an open corridor beside the right-side green glass building."
+        }
+      ]
+    },
+    {
+      "id": "RB_M10",
+      "title": "Bridge Traffic Signs and Signal Control",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_c5e53022cfad9c18378568cc",
+          "criterion": "During the opening alignment and the following bridge approach through about 4.5 seconds, red-bordered white regulatory boards stand above the right walkway, including the nearer board that enters the upper-right view, facing approaching roadway users. The boards must not be blank, rear-facing or replaced by unrelated signage; their exact printed wording is not assessed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: Red-and-white restriction signs stand above the right walkway, including a nearer tow-zone and no-stopping sign that enters the upper right during the rightward alignment.\n\nText: The red-and-white signs along the right walkway indicate a tow zone and no stopping."
+        },
+        {
+          "id": "CP_07e1f2f518c676988f7427a3",
+          "criterion": "Beyond the bridge, the upper signal lamp toward the right is carried by a horizontal signal arm. Preserve this arm-mounted arrangement, distinct from the lower lamp farther left near the bottle-shaped structure.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Beyond the bridge, distant signal heads show at least two red lamps: a red lamp toward the right side of a horizontal arm and a lower red lamp farther left near the bottle-shaped structure.\n\nText: The two discernible red signals remain red beyond the bridge, and the low dark silhouette remains fixed near the far junction, partly hidden by the crest.\n\nText: The lamp on the right of the distant signal arm and the lower lamp farther left remain red, with no visible color change."
+        },
+        {
+          "id": "CP_7fae35707ad6cee62150ec19",
+          "criterion": "Throughout the described bridge approach, preserve the red state of the two discernible distant signal lamps beyond the bridge: the upper-right lamp and the separate lower-left lamp near the bottle-shaped structure. Assess their state during exposed portions of the full interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Distant signal region beyond the bridge crest showing the horizontal signal arm with its right-side red lamp and the separate lower red lamp farther left near the white bottle-shaped structure.\n\nText: Beyond the bridge, distant signal heads show at least two red lamps: a red lamp toward the right side of a horizontal arm and a lower red lamp farther left near the bottle-shaped structure.\n\nText: The two discernible red signals remain red beyond the bridge, and the low dark silhouette remains fixed near the far junction, partly hidden by the crest.\n\nText: The lamp on the right of the distant signal arm and the lower lamp farther left remain red, with no visible color change."
+        },
+        {
+          "id": "CP034",
+          "criterion": "A yellow warning sign stands near the far-right approach beyond the bridge, just to the right of the horizontal signal arm. It is discernible as a small yellow sign at time zero and remains standing in the same far-right position through about 4.5-8 seconds. Judge presence, colour and far-right placement only, not any sign text.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Small yellow sign patch at the far junction, right of the horizontal signal arm.\n\nText: A yellow warning sign stands near the far-right approach, while the road profile and distance still obscure the precise connections at the junction."
+        }
+      ]
+    },
+    {
+      "id": "RB_M12",
+      "title": "Ego Advance and Opposing-Traffic Encounters",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_c165c64184a31670b5a48fdc",
+          "criterion": "The ego advances slowly within the right-hand lane throughout the clip. From an initially leftward heading, it gently turns right into alignment by about 1.3 seconds, travels roughly straight, then eases left from about 3 seconds toward the double yellow lines until about 7.5 seconds before slightly straightening. It continues forward without stopping or taking a side road and ends before passing beneath the gantry’s upper lattice.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.3 seconds, the recording vehicle advances slowly onto an urban bridge while completing a gentle rightward swing into alignment with the right-hand lane. The recording vehicle initially points slightly left of the bridge roadway, then turns the heading right without crossing the double solid yellow center lines.\n\nText: From about 1.3 to about 4.5 seconds, the recording vehicle continues at a slow, fairly steady pace along the right-hand lane, initially traveling straight and then easing the heading slightly left from about 3 seconds.\n\nText: From about 4.5 to 8 seconds, the recording vehicle maintains a slow forward pace toward the gantry and gradually eases leftward toward the double yellow lines while staying within the right-hand lane. The mild drift continues until about 7.5 seconds, followed by a slight straightening near the end. The recording vehicle does not stop or turn into a side road.\n\nText: The roadway directly ahead stays clear, the pedestrians remain behind the barriers, and the recording vehicle is still advancing toward the gantry without yet passing beneath the upper lattice when the view ends."
+        },
+        {
+          "id": "CP020",
+          "criterion": "At time zero the white sedan is fully inside the image and is the nearest opposing car, ahead of the silver sedan. Both approach and pass on the ego's left while staying left of the double yellow lines: the white sedan disappears by about 1.2 seconds, then the silver sedan becomes the nearest opposing car and its last rear corner disappears at about 3.3 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.3
+          },
+          "input_basis": "First frame: Complete nearest white sedan in the lower-left road, with surrounding asphalt and the silver sedan behind.\n\nText: A white sedan approaches beside the yellow lines in the opposing lane, followed by a silver sedan and a black sedan with bright white front running lights.\n\nText: The white sedan passes close down the left side and disappears by about 1.2 seconds, leaving the silver sedan as the nearest opposing car.\n\nText: The silver sedan approaches and passes along the left side, with the last silver rear corner disappearing at about 3.3 seconds.\n\nText: All the opposing cars remain to the left of the yellow lines, and the recording vehicle keeps moving without crossing into the opposing lane."
+        },
+        {
+          "id": "CP021",
+          "criterion": "The black sedan follows the silver sedan in the opposing lane, remains left of the double yellow lines, becomes the leading opposing car after the silver passes at about 3.3 seconds, and completes its own left-side pass by disappearing at about 6.6 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.6
+          },
+          "input_basis": "Text: A white sedan approaches beside the yellow lines in the opposing lane, followed by a silver sedan and a black sedan with bright white front running lights.\n\nText: The silver sedan approaches and passes along the left side, with the last silver rear corner disappearing at about 3.3 seconds. The black sedan follows within the opposing lane, keeping the bright white running lights visible as the dark grille grows larger.\n\nText: All the opposing cars remain to the left of the yellow lines, and the recording vehicle keeps moving without crossing into the opposing lane.\n\nText: The black sedan draws alongside on the left and completes the pass, disappearing at about 6.6 seconds."
+        },
+        {
+          "id": "CP033",
+          "criterion": "The dark gray sedan is the fourth and last opposing car: at time zero it is farthest back near the far end of the bridge behind the black sedan; after the black sedan completes its pass at about 6.6 seconds, the dark gray sedan becomes the nearest opposing car, continues straight toward the recording vehicle and passes down the left side without crossing the double yellow lines, leaving only a small rear portion at the extreme left when the view ends.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Fourth opposing car far back near the far end of the bridge, behind the black sedan.\n\nText: A smaller dark gray sedan follows farther back near the far end of the bridge.\n\nText: The dark gray sedan with a more horizontal grille becomes the nearest opposing car, continues straight toward the recording vehicle, and passes down the left side without crossing the yellow lines. Only a small rear portion of the dark gray sedan remains at the extreme left when the view ends."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Carriageway-Edge Two-wheelers and Protected Walkway Separation",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "criterion": "At time zero a partly cropped cyclist in a reddish-orange short-sleeved top, dark shorts, pale shoes and a gray backpack rides toward the recording vehicle beside the outer edge of the opposing lane at the extreme left, with the head already beyond the left image edge; this near cyclist passes out of view within about the first 1.2 seconds and does not reappear afterwards.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.3
+          },
+          "input_basis": "First frame: Extreme-left partly cropped cyclist with orange top, gray backpack and bicycle wheel, head beyond the left edge.\n\nText: At the extreme left, a partly cropped cyclist in a reddish-orange short-sleeved top, dark shorts, pale shoes, and a gray backpack rides toward the recording vehicle beside the outer edge of the opposing lane and quickly passes out of view. The cyclist's head is already beyond the left edge."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 4.5–8 seconds, the distant gray/dark-clothed cyclist beyond the passing cars approaches along the left curb at the opposing lane's outer edge and remains farther ahead at the end.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the dark gray sedan draws alongside, a distant cyclist in muted gray and dark clothing becomes clearer near the left curb beyond the passing cars. The distant cyclist approaches along the outer edge of the opposing lane, with the narrow bicycle outline partly blending into the bridge railing, and remains farther ahead at the end."
+        },
+        {
+          "id": "CP036",
+          "criterion": "Throughout 0-8 seconds every pedestrian and the pushed stroller stay on the raised walkways behind the roadway-facing barriers: no pedestrian steps onto the carriageway or crosses the double yellow lines at any time, including while opposing cars pass and while pedestrians are partly concealed by cars, pillars or the barrier.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Both walkways at t=0 with all pedestrians behind the roadway-facing barriers.\n\nText: The pedestrians remain behind the roadway barriers while the recording vehicle continues forward.\n\nText: The pedestrians continue along the walkways without entering the road.\n\nText: the pedestrians remain behind the barriers"
+        }
+      ]
+    },
+    {
+      "id": "RB_M13",
+      "title": "Left-walkway Pedestrian Flows and the Stroller Procession",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "The left-walkway orange-top/pale-cap and white-long-sleeved pair approaches beside a stone pillar and finishes passing beyond the left edge early in the about 1.3–4.5-second interval. In that middle interval, the farther charcoal-top pedestrian with tan lower clothing also approaches along the left walkway and passes toward the left edge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.5
+          },
+          "input_basis": "Text: On the left walkway, a pedestrian in a reddish-orange top and pale cap and a pedestrian in a white long-sleeved top approach beside a stone pillar.\n\nText: The pedestrian in the reddish-orange top and the pedestrian in the white long-sleeved top finish passing beyond the left edge early in the interval. Farther along the left walkway, a pedestrian in a charcoal short-sleeved top and tan lower clothing approaches and passes toward the left edge."
+        },
+        {
+          "id": "CP027",
+          "criterion": "From about 1.3 seconds, the mint-top, light-capped pedestrian pushes a black stroller with a rounded dark canopy toward the recording vehicle along the left walkway; later the pair is partly concealed by the passing black sedan and disappears toward the left edge by about 5.5 seconds.",
+          "time_scope": {
+            "start_s": 1.3,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A pedestrian in a pale mint sleeveless top and light cap pushes a black stroller toward the recording vehicle. The stroller's rounded dark canopy is visible above the barrier, while the wheels and lower frame are obscured.\n\nText: The mint-top pedestrian and the black stroller move toward the left edge, become partly concealed by the passing black sedan, and disappear by about 5.5 seconds."
+        },
+        {
+          "id": "CP_3986c5d4ca041ec9481cdfa6",
+          "criterion": "From about 1.3 seconds to the end, two pedestrians near the booth walk away along the left walkway. During about 4.5–8 seconds, two shorter yellow-top pedestrians and a third pedestrian continue away farther along the same walkway.",
+          "time_scope": {
+            "start_s": 1.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near the booth, two dark-haired pedestrians carrying black and pale-gray backpacks walk away along the left walkway.\n\nText: The pedestrians carrying black and pale-gray backpacks continue away near the booth. Two shorter pedestrians in yellow tops and a pale-capped pedestrian carrying a large white bag also continue away farther along the same walkway."
+        },
+        {
+          "id": "CP_3ca1a71087aa6b156064d91b",
+          "criterion": "During the visible approaches of the left-walkway pedestrians who walk toward the recording vehicle - the charcoal-top, tan-clothed pedestrian in about 1.3-4.5 seconds and the tall light-gray-shirted pedestrian with the dark backpack behind the stroller through about 6.6 seconds - keep each torso facing direction compatible with ordinary forward walking toward the recording vehicle along that walkway.",
+          "time_scope": {
+            "start_s": 1.3,
+            "end_s": 6.6
+          },
+          "input_basis": "Text: Farther along the left walkway, a pedestrian in a charcoal short-sleeved top and tan lower clothing approaches and passes toward the left edge.\n\nText: Behind the stroller, a shorter dark-haired pedestrian in a dark sleeveless top walks toward the recording vehicle just ahead of a tall pedestrian in a light-gray short-sleeved top, black shorts, and a dark backpack."
+        }
+      ]
+    },
+    {
+      "id": "RB_M15",
+      "title": "Right-walkway Pedestrian Approaches and Actions",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "criterion": "The pale-broad-hatted pedestrian in the dark-red dress approaches along the right walkway from the opening and exits through the close right edge by about 5.5 seconds. Within about 1.3-4.5 seconds this pedestrian holds a small indistinct object between both hands in front of the torso; the exact instant is not fixed and the pose need not persist through the interval. The head's downward gaze is not assessed.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: On the right walkway, a pedestrian wearing a pale broad-brimmed hat and a dark red dress approaches between the lantern pillars.\n\nText: The broad-hatted pedestrian looks down at a small indistinct object held between both hands in front of the torso.\n\nText: The broad-hatted pedestrian reaches the close right edge and passes out of view by about 5.5 seconds."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Around 5.5 seconds, the dark-haired light-dress pedestrian on the right walkway is briefly hidden by a stone pillar, then reappears and continues approaching with the black shoulder bag beside the body; near the end this pedestrian raises a hand beside the face. Through this late approach the visible torso heading stays coherent with ordinary forward walking along the walkway toward the recording vehicle.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The broad-hatted pedestrian reaches the close right edge and passes out of view by about 5.5 seconds. The dark-haired pedestrian in the light sleeveless dress is briefly hidden by a stone pillar around the same time, then becomes visible again and continues approaching with the black shoulder bag beside the body. Near the end, the light-dress pedestrian raises a hand beside the face."
+        }
+      ]
+    }
+  ]
+}

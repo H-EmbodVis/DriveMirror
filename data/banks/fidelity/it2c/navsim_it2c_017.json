@@ -1,0 +1,402 @@
+{
+  "case_id": "navsim_it2c_017",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the opening creep from 0 to about 1.5 s, the ego rig remains upright and road-supported, with its rear-axle origin about 0.3 m above the local road surface rather than floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 1.5
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle at axle height; the road surface is about 0.3 m below the origin\"\n\nText: From 0 to about 1.5 seconds, the recording vehicle creeps forward at walking pace while steering gently to the left on the approach to a broad urban intersection, then comes to a stop just short of the foreground zebra crossing.\n\nText: White lane boundaries extend across the level roadway."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 s, all applicable participants and solid structures avoid unintended interpenetration. Ordinary occlusion, legitimate support, riding, holding and contact between parts of one entity are not penetration errors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During every eligible normal-travel phase within 0–8 s, all applicable non-ego vehicles, bicycles, scooters and strollers remain supported by their corresponding road, sidewalk or curb-transition surfaces without evident floating or sinking. The stroller's wheel-by-wheel curb transition is allowed; ego support belongs only to B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: The stroller's front wheels cross the curb transition first, followed by the rear wheels and the woman.\n\nText: The light-rimmed stroller wheels roll leftward across the alternating white paint and dark asphalt without a pause.\n\nTask instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable moving phases within 0–8 s, participants preserve continuous world position, heading and physical scale, including across temporary occlusion, without numerical teleportation, orientation jumps or sudden resizing. A source-supported abrupt maneuver is not itself a continuity error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 s, all source-fixed scenery remains fixed in world coordinates; its image motion follows camera motion rather than scenery following the camera or toggling visibility without a geometric cause.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: 4. Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Junction Road Space, Sidewalk Edges and Daylight Shadows",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At t=0, the ego approach meets a broad left-to-right cross street at grade, with a narrower street opening opposite. Both transverse branches remain connected carriageway space rather than being closed or narrowed into a forward corridor by projecting sidewalks.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Full roadway beyond the foreground zebra: continuous transverse asphalt beneath the cyclist to the left, the right branch, and the narrower opposite street between the dark facade and rounded building."
+        },
+        {
+          "id": "CP010",
+          "criterion": "At t=0, the rounded near-right sidewalk corner provides a curb-ramp transition to the foreground zebra, with its yellow tactile surface integrated into that access rather than projecting over the roadway as a separate elevated platform.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Rounded near-right curb and yellow tactile surface at the right endpoint of the foreground zebra."
+        },
+        {
+          "id": "CP_i3_09c76a8f0188aa8ae53e",
+          "criterion": "During the opening leftward change of heading and the following approach stop, from 0 to about 4 s, a tall glass-and-metal corner building comes more fully into view at the far-left corner, with low metal railings and a gray roadside cabinet bordering its sidewalk. At t=0, a narrow slice of this building's glass-and-metal grid already shows at the extreme left edge, immediately left of the long darker facade receding beside the narrower opposite street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4
+          },
+          "input_basis": "Text: A tall glass-and-metal corner building comes more fully into view at the far left during the leftward change of heading.\n\nText: Low metal railings and a gray roadside cabinet border the far-left sidewalk.\n\nText: A long, darker facade extends away beside the narrower opposite street, and a reddish-brown building with regular rows of windows closes the distant view.\n\nFirst frame: Extreme left edge (original x~0-50, y~0-400): a narrow slice of a pale glass-and-metal grid building carrying a dark vertical blade sign, immediately left of the long darker facade that recedes from x~50 toward the reddish-brown building."
+        },
+        {
+          "id": "CP036",
+          "criterion": "Under the scene's bright daylight, pedestrians, riders, poles and other upright objects cast elongated shadows across the pavement and the roadway throughout 0-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Bright daylight filters through a mostly cloudy sky, while pedestrians and poles cast elongated shadows across the pavement.\n\nText: Beyond the foreground shadows, the green bicycle panels and white lane markings remain brightly visible across the dry cross street.\n\nFirst frame: Long pole and pedestrian shadows raking across the near-right sidewalk and the foreground crossing bars."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Crossing and Bicycle-Route Markings and Their Worn State",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At t=0, the foreground zebra consists of white bars painted flush with the asphalt, with a separate thick white stop line on its ego-approach side.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground white zebra bars on asphalt and the separate thick stop line along the lower image."
+        },
+        {
+          "id": "CP012",
+          "criterion": "At t=0, separated green rectangular panels and short white dashes identify a left-to-right bicycle route immediately beyond the foreground zebra, parallel to the cross street.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Green rectangular panels and short white markings spanning the transverse roadway just beyond the foreground zebra."
+        },
+        {
+          "id": "CP013",
+          "criterion": "At t=0, the two visible road mouths carry opposite crossing ownership: the second zebra belongs to the right branch of the cross street, connecting the near-right corner to the planted opposite-right corner, while the visible passage across the narrower opposite street mouth stays plain dark asphalt with only the cross-street lane lines and no bar row of its own.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Right-branch ladder bars at original ~943-1010 x 437-477; opposite narrower mouth as dark asphalt with only cross-street lane lines at original ~200-560 x 360-440.\n\nText: A further zebra crossing on the right connects the near corner with the planted corner across the cross street."
+        },
+        {
+          "id": "CP037",
+          "criterion": "The foreground zebra keeps its visibly worn, patchy bar paint and the dry asphalt around it its cracked, patched character throughout 0-8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A thick white stop line on the approach side of the worn crossing bars drops below the view as the recording vehicle advances.\n\nText: The dry asphalt is cracked and patched, with dark utility covers near the green bicycle markings.\n\nText: The light-rimmed stroller wheels roll leftward across the alternating white paint and dark asphalt without a pause.\n\nFirst frame: Foreground zebra bars along the lower image: faded, broken-up white paint on cracked, patched asphalt."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Corner Signal Control, Sustained Indications and Sign Assemblies",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "At t=0, four distinct dark vehicular signal heads are supported on metal arms to the left of the near-right gray mast. Their vertical multi-section housings present oblique side or rear aspects to the ego camera, not a bank of front-facing circular lenses.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Four dark vehicular housings on the near-right arm assembly left of the gray mast, excluding the decorative streetlamp and pedestrian boxes."
+        },
+        {
+          "id": "CP017",
+          "criterion": "The three smaller vehicular signals across the junction show red from the opening through the end, while the pedestrian hand below the opposite-right storefront signal stays illuminated orange. The separate far-left pedestrian hand, below the side-on signal head in front of the tall glass building, is orange when revealed during the opening turn and remains so thereafter. Occlusion does not count as a change of indication.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Three far-side red lamp centers at the left corner, rounded building corner and right storefront; orange pedestrian display below the storefront lamp.\n\nText: Three smaller signals across the junction show red; an orange pedestrian hand is illuminated below the red signal near the right-hand storefront.\n\nText: As the far-left corner comes into view, a separate orange pedestrian hand is visible on a pole in front of the tall glass building, below a dark signal head seen side-on on a short arm.\n\nText: The opposite red signals and the orange pedestrian hands at the far-left and opposite-right corners remain illuminated.\n\nText: The red lamps and both orange pedestrian hands remain unchanged.\n\nText: The opposite red lamps and the orange pedestrian hands on both the far-left and opposite-right corners show no visible change."
+        },
+        {
+          "id": "CP038",
+          "criterion": "Throughout 0-8 s, no pedestrian hand is illuminated anywhere across the junction beyond the hand below the opposite-right storefront signal and the separate far-left hand in front of the tall glass building; in particular the leftmost of the three smaller across-junction red signals carries no pedestrian hand below it at any time.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Three smaller signals across the junction show red; an orange pedestrian hand is illuminated below the red signal near the right-hand storefront.\n\nText: The red lamps and both orange pedestrian hands remain unchanged.\n\nFirst frame: Across-junction signal row: hands only below the storefront-side red signal at t=0, none below the leftmost of the three smaller red signals."
+        },
+        {
+          "id": "CP_b83024c6604176963005c51a",
+          "criterion": "At t=0, the blue circular sign beside the red lamp at the rounded building's corner is recognizable as a parking sign through its white P symbol.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A blue circular parking sign and a small white rectangular regulatory sign with dark lettering stand at the rounded building's corner beside a red lamp.\n\nFirst frame: Native crop of the blue circular parking sign below and left of the red lamp at the rounded building corner; its white P is visible."
+        },
+        {
+          "id": "CP_5237c9e123d6132b5025ed31",
+          "criterion": "At t=0, the two green street-name plates on the near-right mast form differently directed blades for the intersecting streets. Preserve the distinct blade orientations visible in the opening image, without requiring exact projected angles or lettering style.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: Metal arms support dark traffic-signal heads near the right corner, beside green street-name plates and a low yellow pedestrian-button placard.\n\nFirst frame: The two green street-name blades to the right of the near-right gray mast: the upper blade recedes obliquely, while the lower blade has a different direction."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego Opening Swing, Sustained Stop and Near-Right Sidewalk Group",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "From 0 to about 1.5 s, the ego creeps forward at walking pace while steering gently left, bringing its view from the near-right corner toward the narrower opposite street. It stops just short of the foreground zebra by about 1.5 s and remains stationary in that approach position through 8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 1.5 seconds, the recording vehicle creeps forward at walking pace while steering gently to the left on the approach to a broad urban intersection, then comes to a stop just short of the foreground zebra crossing. The recording vehicle initially faces slightly toward the near-right sidewalk corner; the leftward steering brings the view around toward the narrower street directly across the broad cross street.\n\nText: From about 1.5 to about 3.8 seconds, the recording vehicle remains stationary before the zebra crossing, facing straight across the junction\n\nText: From about 3.8 to about 5.5 seconds, the recording vehicle continues waiting stationary just short of the zebra crossing\n\nText: From about 5.5 to 8 seconds, the recording vehicle remains stationary in the same approach position"
+        },
+        {
+          "id": "CP030",
+          "criterion": "At t=0, a large black street bin with pale curved graphics, a silver-gray receptacle and a dark-haired pedestrian in a black top partly hidden behind them with bent arms held near the chest occupy the near-right sidewalk beside the greenery; during the opening leftward swing of about 0-1.5 s the whole group slides beyond the right edge of view instead of vanishing at once or remaining planted in the turned view, and the pedestrian makes no visible entry onto the foreground zebra at any later time.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Near-right sidewalk bin group at original x~1140-1280, y~405-580.\n\nText: A large black street bin with pale curved graphics and a silver-gray receptacle occupy the near-right sidewalk beside the greenery, sliding beyond the right edge as the recording vehicle turns away from the corner.\n\nFirst frame: Partly hidden black-topped pedestrian behind the receptacle at original x~1150-1215, y~365-435.\n\nText: A separate dark-haired pedestrian in a black top is partly hidden behind the bins farther back on the near-right sidewalk, with bent arms held near the chest. The partly hidden pedestrian passes beyond the right edge along with the bins during the camera's leftward swing, without a visible entry onto the crossing."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Foreground Crossing Group",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "Starting nearest the near-right ramp at t=0, the black-collared-shirt man carrying the black bag approaches it during the opening section, steps off it during about 1.5–3.8 s and walks right to left along the foreground zebra ahead of the stroller group. He continues toward the left edge during 3.8–5.5 s and exits shortly after 5.5 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Near-right adults: black-collared-shirt man nearest the yellow ramp, older man behind him and stroller group farther right.\n\nText: A dark-haired man wearing sunglasses, a black collared short-sleeved shirt with a small white chest emblem, gray trousers, and dark shoes walks toward the yellow ramp from the right, carrying a black bag with loose straps and a blue bottle in separate hands.\n\nText: the dark-haired man in the black collared shirt walks off the near-right ramp and continues directly ahead from right to left.\n\nText: The dark-haired man with the black bag continues toward the left edge, farther along the same crossing.\n\nText: The dark-haired man with the black bag disappears beyond the left edge shortly after the interval begins."
+        },
+        {
+          "id": "CP_07b667cb0098c33499244897",
+          "criterion": "At t=0, the green-shirted woman is behind the occupied stroller on the near-right sidewalk, farther right than both accompanying men. She brings it across the yellow pad toward the curb during about 1.5-3.8 s; during about 3.8-5.5 s, she pushes with both hands as the front wheels, rear wheels and then herself enter the zebra. During 5.5-8 s, she continues leftward through the central zebra with the child seated beneath the stroller's pale-gray canopy, without completing the crossing.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Woman behind the occupied stroller at the far right, to the right of the two accompanying men on the near-right sidewalk.\n\nText: A small light-haired child is already seated beneath the stroller's pale-gray canopy.\n\nText: The woman in the muted green T-shirt brings the occupied stroller across the yellow tactile pad toward the curb transition.\n\nText: From about 3.8 to about 5.5 seconds, the recording vehicle continues waiting stationary just short of the zebra crossing as the woman in the muted green T-shirt pushes the stroller from the near-right ramp onto the white-striped roadway. The stroller's front wheels cross the curb transition first, followed by the rear wheels and the woman.\n\nText: The woman keeps both hands on the handle\n\nText: From about 5.5 to 8 seconds, the recording vehicle remains stationary in the same approach position while the stroller group continues right to left directly ahead.\n\nText: The stroller and accompanying adults move across the central portion of the zebra, leaving the yellow ramp and near-right pole behind. The child remains seated, and the stroller group has not completed the crossing by the end."
+        },
+        {
+          "id": "CP020",
+          "criterion": "The older light-haired man starts between the leading black-collared-shirt man and the woman at the near-right corner. During about 1.5–3.8 s, he reaches the ramp behind the bag-carrying man. During about 3.8–5.5 s, he walks leftward slightly ahead of the stroller on its side farther from the ego, and during 5.5–8 s he remains just ahead of it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Older light-haired man in pale shorts between the black-collared-shirt man and the green-shirted woman at the near-right corner.\n\nText: The older light-haired man reaches the ramp behind the bag-carrying man and briefly raises a hand to the face while keeping the clear bottle in the opposite hand.\n\nText: The older light-haired man walks slightly ahead and on the farther side of the stroller, lowering the raised hand and continuing with the clear bottle at the side.\n\nText: The older light-haired man maintains a position just ahead of the stroller and brings a hand back toward the mouth in the final moments."
+        },
+        {
+          "id": "CP032",
+          "criterion": "Near 7.5 s (about frames 176-186 at 24 fps), the muted-green-shirted woman pushing the occupied stroller briefly turns her head toward the recording vehicle while continuing to push leftward, and faces leftward again before 8 s.",
+          "time_scope": {
+            "start_s": 7,
+            "end_s": 8
+          },
+          "input_basis": "Text: Near 7.5 seconds, the woman briefly turns the head toward the recording vehicle while continuing to push the stroller leftward, then faces leftward again."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Transverse Passages Beyond the Foreground Crossing",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "The blue bicycle starts at the left edge on the roadway route beyond the foreground zebra and travels steadily rightward along the green markings. During about 1.5–3.8 s it passes behind the foreground walkers, briefly becoming occluded before reappearing. It passes the right-hand crossing and exits right shortly after 5 s, continuing across the junction rather than turning into the ego approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.5
+          },
+          "input_basis": "First frame: Blue bicycle and rider at the left edge, wheels on transverse asphalt beyond the foreground zebra near the green route.\n\nText: The cyclist pedals steadily rightward along the green-marked route beyond the foreground crosswalk.\n\nText: The cyclist on the blue bicycle continues rightward behind the foreground pedestrians, becoming briefly hidden by the black-shirted figures before reappearing.\n\nText: Neither rider turns into the recording vehicle's approach.\n\nText: Beyond the occupied zebra, the blue-bicycle cyclist passes the right-hand crossing and leaves to the right shortly after 5 seconds."
+        },
+        {
+          "id": "CP_b932a9bb76fe00683a01ac01",
+          "criterion": "Around 1 s, the white-shirted rider enters left on a dark standing scooter, following the bicycle rightward beyond the foreground crossing. During about 1.5–3.8 s, the rider glides upright with hands at the handlebar and a white shopping bag in front; during about 3.8–5.5 s, the scooter passes partly behind the woman and stroller toward the right edge. It exits right near the beginning of the 5.5–8 s section, continuing across rather than entering the ego approach.",
+          "time_scope": {
+            "start_s": 1,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around a second into the sequence, a rider in a loose white T-shirt and pale shorts enters from the left on a dark standing scooter, following the bicycle with a white shopping bag hanging at the handlebar.\n\nText: The white-shirted scooter rider glides steadily rightward behind the bicycle, upright with hands at the handlebar and the white shopping bag hanging in front. Neither rider turns into the recording vehicle's approach.\n\nText: The white-shirted scooter rider follows, becoming partly hidden by the woman and stroller before reaching the right edge near the end of the interval.\n\nText: The white-shirted scooter rider completes the rightward exit near the beginning of the interval."
+        },
+        {
+          "id": "CP_1535a5f8323f287517999d0b",
+          "criterion": "During 5.5-8 s, a compact white crossover enters from the left and travels rightward beyond the green bicycle route. Around 6.8 s, a larger white SUV with dark side windows enters a nearer cross-traffic lane, gains on the crossover, draws alongside and progressively obscures it; both pass beyond the green bicycle markings and behind the foreground crossing pedestrians rather than onto the green route or the occupied foreground zebra. At the end, the SUV remains in the junction with the compact crossover largely hidden behind.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: A compact white crossover enters the cross street from the left and travels rightward behind the foreground pedestrians. Around 6.8 seconds, a larger white SUV with dark side windows enters from the left in a nearer cross-traffic lane. The larger white SUV gains on the compact white crossover, draws alongside, and progressively hides the smaller vehicle. The cross-street vehicles pass beyond the green bicycle markings rather than entering the occupied foreground zebra."
+        },
+        {
+          "id": "CP034",
+          "criterion": "In the final moments (about 7.5-8 s), the front of a dark reddish, boxy vehicle starts to appear at the extreme left edge of the view in the nearer cross-traffic lane, separate from the white cross-street vehicles.",
+          "time_scope": {
+            "start_s": 7.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The front of a dark reddish, boxy vehicle starts to appear at the extreme left in the final moments."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Opposite Street-Mouth Interactions",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "The initially distinct silver crossover and boxy light vehicle occupy the opposite street. During about 1.5–3.8 s, the crossover creeps toward the street-mouth crossing and shifts slightly left relative to the boxy vehicle, which remains stationary near the left curb during that phase. The crossover continues approaching, holds near the crossing from about 4.5 s and remains there through the final interval.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Front pair of distinct light and silver vehicles in the narrower opposite street.\n\nText: A boxy light vehicle, a silver crossover, and smaller gray and dark vehicles occupy the opposite side street, with a pale van bearing a yellow side panel farther back.\n\nText: The silver crossover creeps toward the opposite side-street crossing, growing closer and moving slightly leftward relative to the boxy light vehicle, which remains stationary near the left curb.\n\nText: The silver crossover continues the slow approach and holds near the opposite crossing from about 4.5 seconds as the shopping-bag pedestrians walk leftward in front of the crossover.\n\nText: Farther away, the silver crossover continues holding near the opposite crossing, becoming partly hidden by the pedestrians and passing white vehicles."
+        },
+        {
+          "id": "CP025",
+          "criterion": "At the opening, the salmon-topped and pale-clothed shopping-bag pair walks leftward across the opposite street mouth while the gray-purple-clad pedestrian approaches it from the left. During about 1.5–5.5 s, the pair continues leftward and the gray-purple pedestrian crosses the same opening rightward; from about 4.5 s the pair passes in front of the holding silver crossover. During 5.5–8 s, the pair progresses toward the left sidewalk and the gray-purple pedestrian toward the right corner, allowing the described foreground occlusions.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Across the junction, two distant pedestrians, one in a salmon-colored top and one in a pale outfit, carry shopping bags leftward across the mouth of the narrower street. A gray-purple-clad pedestrian approaches the same distant crossing from the left.\n\nText: The distant pair with shopping bags continues leftward across the opposite side-street mouth, while the gray-purple-clad pedestrian moves rightward across the same opening.\n\nText: The silver crossover continues the slow approach and holds near the opposite crossing from about 4.5 seconds as the shopping-bag pedestrians walk leftward in front of the crossover.\n\nText: the distant pair with shopping bags and the gray-purple-clad pedestrian continue in opposite directions across the side-street opening behind the nearer activity.\n\nText: The far-side pedestrians with shopping bags continue toward the left sidewalk and become intermittently hidden by the passing white vehicles; the gray-purple-clad pedestrian progresses toward the right corner before the nearer pedestrians and traffic partly obstruct the view."
+        },
+        {
+          "id": "CP_i3_fdfc145551fc80db2bb8",
+          "criterion": "Around 5 s, a separate silver-white sedan emerges from behind the corner poles on the right side of the opposite street mouth and moves slowly leftward across that opening. It continues during 5.5–8 s despite intermittent foreground occlusion and remains distinguishable beside the opening's right side in the final view. It first appears at the rounded building's corner edge, not partway along that building's storefront, and never travels on the storefront pavement behind the walkers there.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Around 5 seconds, a silver-white sedan begins emerging from behind the corner poles at the right side of the narrower street's mouth, beside the rounded building. The silver-white sedan moves slowly leftward across the distant opening, separate from the vehicles standing along the opposite street.\n\nText: The silver-white sedan continues slowly leftward across the opposite side-street mouth, emerging between the fixed corner poles before becoming intermittently obscured by the nearer crossing adults. The silver-white sedan remains distinguishable beside the right side of the opening in the final view.\n\nText: The yellow-topped pedestrian continues leftward beside the glass storefront, followed farther along the pavement by a pedestrian in a dark top and pale shorts.\n\nTask instructions: 2. Road layout: topology, number and width of lanes, lane markings, kerbs and road edges, and where every object stands relative to the road."
+        },
+        {
+          "id": "CP033",
+          "criterion": "Along the opposite side street behind the creeping silver crossover, the smaller gray and dark vehicles remain standing farther back and the pale van with a yellow side panel remains parked against the reddish-brown building, with this back queue holding the same positions from 0 to 8 s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Opposite side-street back queue with the pale van's yellow side panel at original x~300-375, y~378-410.\n\nText: The smaller gray and dark vehicles stay farther back along the side street, with the pale van still against the reddish-brown building.\n\nText: A boxy light vehicle, a silver crossover, and smaller gray and dark vehicles occupy the opposite side street, with a pale van bearing a yellow side panel farther back."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Opposite Frontage Routes and the Opposite-Right Corner Wait",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_a8e0178e41f8cb4d32b2ffab",
+          "criterion": "The yellow-topped pedestrian walks along the rounded building's frontage at the opening. From about 1.5 s through 8 s, that pedestrian continues leftward along the sidewalk, followed farther back by the dark-topped pedestrian, with both progressing past the storefront doors.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A yellow-topped pedestrian walks along the rounded building's frontage, while a pale-blue-topped pedestrian is visible near the bicycle racks.\n\nText: The yellow-topped pedestrian continues leftward beside the glass storefront, followed farther along the pavement by a pedestrian in a dark top and pale shorts.\n\nText: The yellow-topped pedestrian and the dark-top, pale-shorts pedestrian continue leftward past the storefront doors, while the distant pair with shopping bags and the gray-purple-clad pedestrian continue in opposite directions across the side-street opening behind the nearer activity.\n\nText: The yellow-topped pedestrian and the distant dark-top, pale-shorts pedestrian continue leftward along the rounded building."
+        },
+        {
+          "id": "CP029",
+          "criterion": "The pale-blue-topped pedestrian is initially near the opposite-right bicycle racks. During about 1.5–3.8 s, this pedestrian moves toward the corner carrying a dark item around waist level, and continues toward the curb during about 3.8–5.5 s. In the final moments, the pedestrian reaches the yellow curb pad beside the right-hand crossing and pauses facing across the road, with the item in front and the grass planter and parked bicycle row behind.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Pale-blue-topped pedestrian near the opposite-right bicycle racks behind the low planting.\n\nText: a pale-blue-topped pedestrian is visible near the bicycle racks.\n\nText: Near the opposite-right bicycle racks, the pale-blue-topped pedestrian becomes easier to distinguish, wearing dark trousers and light shoes and carrying a dark item around waist level while moving toward the corner.\n\nText: The pale-blue-topped pedestrian continues approaching the opposite-right curb.\n\nText: Near the planted opposite-right corner, the pale-blue-topped pedestrian reaches the yellow curb pad and pauses beside the right-hand crossing in the final moments, facing across the road with the dark carried item held in front. The grass planter and row of bicycles remain behind the waiting pedestrian."
+        }
+      ]
+    }
+  ]
+}

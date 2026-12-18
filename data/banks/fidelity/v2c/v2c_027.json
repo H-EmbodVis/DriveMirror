@@ -1,0 +1,559 @@
+{
+  "case_id": "v2c_027",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Daylight",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, depict clear, dry daytime weather: bright blue sky, direct sunlight and shadows on dry pavement, with no rain, snow or fog.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Ego Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use the supplied f-theta fisheye polynomial projection, principal point (cx=637.41, cy=504.31) on the 1280×720 grid, uniform resolution scaling, and the exact supplied 4×4 camera_to_ego matrix in the rear-axle road-projected ego frame (+X forward, +Y left, +Z up).",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, the ego vehicle and camera rig must maintain source-consistent vertical support height and road-aligned pitch and roll while following the locally sloping approach pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Non-Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, moving and stationary vehicles must not unintentionally interpenetrate other vehicles or fixed roadside structures, including curbs, sidewalks, the far-side barrier, utility and signal poles, signposts, hydrants and residential buildings. Normal tire-to-road contact is exempt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "From 0.0s to 6.666667s, all front and rear tires of the red fire engine must remain flush with the local cross-street pavement as it crosses from the descending left branch, through the intersection grade break, onto the ascending right branch, without floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.666667
+          }
+        },
+        {
+          "id": "CP006",
+          "quota_group": "B05",
+          "criterion": "Throughout their represented intervals, left-branch non-ego vehicles—including the early departing dark SUV during 0.0s–4.75s and the late inbound dark car during 5.666667s–7.958333s—must remain supported on the local pavement, with pitch and roll following the descending branch grade and no floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP007",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, represented right-branch queued vehicles—including the leading light car and dark sedan, boxy yellow SUV and trailing white pickup/van—must remain supported on the ascending local pavement without floating or sinking, both while waiting and during any applicable late creep from 6.333333s onward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP008",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, the white pickup parked behind the far barrier in front of the cream/tan two-story residence must rest on driveway ground at an elevation consistent with the adjacent far sidewalk and frontage. Its tires must contact that ground, with lower body, wheel arches and upper tires at driveway level above the curb/barrier base, not buried in a terrain depression.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rotation During Forward Motion",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B06",
+          "criterion": "During active forward travel, represented non-ego wheels must rotate forward about their axles relative to the vehicle bodies. For the fire engine during 0.0s–6.666667s, front and rear rotation must be proportional to travel distance. Apply forward rolling to the departing SUV, late inbound car and creeping right-branch passenger vehicles during their active intervals within 0.0s–7.958333s; exclude stationary waiting intervals.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Pose and Identity Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all traffic participants must retain constant 3D body dimensions and category identity without stretching, shrinking or model swaps. Moving participants—including ego, the fire engine, both left-branch vehicles and creeping right-branch vehicles—must maintain continuous world positions and headings, including through occlusion, without teleportation, position jumps or orientation snaps. The parked white pickup must remain fixed in world pose.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, road surfaces, curbs, sidewalks, pavement markings, buildings, barriers, utility poles, signal poles/mast arms and signs must remain fixed in world coordinates, without drift, ground-plane sliding or camera-coupled motion. Roadside infrastructure must not toggle visibility without explanation; normal vehicle occlusion and signal-lamp state changes are exempt.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Topology, Grades and Curb Access",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S2",
+          "criterion": "The network must be a skewed three-way T-intersection: ego approaches downhill into a continuous cross street descending to the left and ascending to the right. There must be no fourth road continuing straight ahead; continuous curb, sidewalk, roadside barrier and residential frontage must close the far side opposite ego.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "During the approach, raised red-painted curbs and adjoining concrete sidewalks bound both sides of ego's road and curve around the near corners. The near-right corner has a wider planted sidewalk/verge beside the curb-side lane. In the initial view, the left curb includes a recessed concrete driveway apron in front of the boundary wall and resumes beside the red timber gate. Preserve these roadside boundaries and the driveway opening rather than turning the sidewalks or planting into extra traffic lanes.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP074",
+          "quota_group": "S5",
+          "criterion": "In the exposed views, the left branch descends away from the junction beside dense roadside trees and foliage near and beyond the blue information board. Vegetation screens the more distant roadway while the nearer paved branch remains visible. Keep this stable sightline geometry throughout the clip; vehicle appearance timing is excluded from this sightline-geometry assessment.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Lane, Crosswalk and Road Marking Layout",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "quota_group": "S2",
+          "criterion": "During the approach, a double solid yellow centerline separates ego's main lane from the opposing lane on its left. Two curved solid white lines enclose a narrow channelizing buffer between the main lane and the wider curb-side lane on its right. The buffer has isolated white chevron/tie markings separated by open asphalt, rather than repeated dense diagonal hatching. In the exposed approach views, the white buffer lines join the transverse white approach bar before the near crosswalk; do not require all longitudinal lines to meet the crosswalk bars flush.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S2",
+          "criterion": "A high-visibility white continental/ladder crosswalk spans the ego-approach mouth. Before it, a transverse white approach/stop bar is visible across the main ego lane from the double-yellow boundary to the inner white buffer line and continues across the right approach area. Preserve the asphalt separation between this transverse bar and the longitudinal crosswalk bars in the exposed approach views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, the left-branch mouth between the near-left and far-left corners must have no painted white longitudinal-bar ladder/continental pedestrian crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S2",
+          "criterion": "Throughout the clip, a white longitudinal-bar ladder crosswalk must span the right branch at its intersection entrance, immediately downhill of the two leading cars' waiting positions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S2",
+          "criterion": "The right branch has double-yellow center markings separating its camera-near uphill outbound side from the house-side downhill inbound lanes. Preserve this opposing-direction separation through the exposed branch mouth. The precise pattern of the inbound white lane divider beneath the queue is not required where it cannot be resolved.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "S2",
+          "criterion": "From 2.666667s to the end, a double solid yellow centerline must extend continuously along the left branch past the blue roadside information board into the branch throat toward the intersection.",
+          "time_scope": {
+            "start_s": 2.666667,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Far-Side Guardrail and Residential Frontage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, a low roadside barrier on posts follows the far sidewalk edge between the far-left mast-arm assembly and the far-right signal post. Preserve the darker broad-beam segment in front of the teal house and the light-coloured two-horizontal-rail segment, with a visible open gap between its rails, in front of the parked white pickup and tan residence. Do not impose one dark W-beam construction across both segments. Exact beam cross-sections and material specifications are not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, the far-side setback frontage must contain a low teal/blue-green house on the left and a larger tan two-story hipped-roof residence with roof solar panels on the right, behind the parked white pickup.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Near-Left Corner Hedge",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–2.666667s, dense green bushes and magenta/pink flowering hedges must stand behind the near-left corner sidewalk, bounding the sightline toward the left branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.666667
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Traffic Signal Assemblies and Phase Sequence",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S3",
+          "criterion": "The far-left signal assembly has a mast arm extending image-left with two distinguishable overhead heads, plus a lower pole-mounted head facing ego's approach. Include the adjacent side-oriented lower head/visor assembly where exposed. In the closer views, preserve the overhead heads' predominantly side/oblique aspects and projecting visors rather than making both present frontal lamp faces to ego; do not assign unseen lamp states from these aspects.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, the far-center post in front of the left side of the tan two-story house must carry a primary head facing ego's approach and a secondary head angled along the cross street in profile/oblique view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, the far-right post near the barrier's right end, in front of the tan two-story house's right side, must carry two distinguishable upper three-lamp vehicular heads, with their differing orientations preserved as the camera advances. In unobstructed views from 2.0s onward, one must present an oblique lamp face toward the camera and the other must be seen predominantly in side profile along the cross street, rather than turning both heads toward ego. Below them, retain the separate dark rectangular lower signal housing with its observed oblique facing and pole attachment. The lower display's pictogram and illuminated state are not resolved in the native reference views, so no specific Don't Walk hand or lower-display state is prescribed. Allow fire-engine occlusion around 4.0s–4.666667s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S3",
+          "criterion": "Throughout the clip, the overhead vertical three-lamp head beside the near-right '25th St' sign, on the mast arm extending leftward toward the intersection, must appear in dark side/rear-oblique profile for cross-street traffic, not expose illuminated lamps toward ego.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP082",
+          "quota_group": "D2",
+          "criterion": "The visible ego-facing heads on the near-left pole, far-left lower mount, far-center post and near-right pole must show green during 0.0s–0.458333s, change to yellow around 0.5s within 0.458333s–0.666667s, and remain yellow in unobstructed views through 4.333333s. The far-left lower and far-center ego-facing heads must then change yellow to red during 4.333333s–4.666667s and hold illuminated red from 4.666667s to the end.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Street, Warning and Information Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP038",
+          "quota_group": "S4",
+          "criterion": "On the far-left signal assembly, a horizontal blue 'Gaffey' street-name blade must be mounted immediately below the ego-facing lower signal head from 2.333333s onward, without a large vertical gap. From 2.0s onward, a horizontal blue '25th St' blade must sit on the overhead mast arm between its two signal heads.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, a yellow rectangular warning sign with a black two-way horizontal arrow must face ego below the signal heads on or beside the far-center post in front of the tan two-story house's left side; it is clearly resolvable from 2.0s onward.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S4",
+          "criterion": "Throughout the clip, the near-right assembly must have a horizontal blue street-name blade bearing white '25th St' lettering to the right of its overhead three-lamp head. The lettering must be readable in the closer unobstructed views. The blade must be physically supported by short vertical fittings below the upper curved mast arm, alongside the lower portion of the signal head, rather than detached or floating well below the assembly.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S4",
+          "criterion": "From 2.0s onward, two separate warning-sign posts must stand near the near-left curb beyond the near-left signal pole, each with a yellow rectangular top panel and lower orange/yellow diamond markers. The shorter image-left post must show a black left-and-right horizontal arrow; the taller image-right post must show a single black right-pointing horizontal arrow.",
+          "time_scope": {
+            "start_s": 2.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S4",
+          "criterion": "From 2.5s onward, a large rectangular blue information board on two vertical posts must stand along the left branch behind the near-left warning signs, facing the intersection.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Right-Branch Queue Configuration and Response",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP053",
+          "quota_group": "S1",
+          "criterion": "The right-branch inbound queue contains a white/silver leading car nearer the centerline and a dark grey/black leading sedan nearer the house-side curb, side by side and facing downhill/leftward toward the junction. A boxy yellow SUV/utility vehicle follows the dark sedan uphill, with a white pickup/utility vehicle farther uphill near the right edge. Preserve the partly visible taller white bodywork at the far-right edge without requiring it to be a separately identified additional vehicle. During approximately 0.0s–4.666667s, both leaders must remain recognizable in the exposed views; the foreground planting and near-right pole may partly obscure them during the approach, but must not hide either leader throughout this early interval. Allow the observed partial occlusion and trailing-vehicle frame-edge clipping. The later fire-engine occlusion sequence is excluded from this assessment. Keep the lane/order relationships as the leaders advance, without prescribing hidden bumper gaps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP078",
+          "quota_group": "D1",
+          "criterion": "The two right-branch leaders wait at the uphill edge of their crosswalk while the fire engine passes. They remain near their waiting positions through about 6.5s, then begin a small downhill/leftward advance around 6.5s–7.0s after the engine clears in front of them. Their displacement is visible by 7.0s and continues through the final frame, bringing their fronts farther onto the crossing in their respective lanes without reaching ego’s forward path.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "D1",
+          "criterion": "In exposed views after ego has stopped, approximately 3.625s–7.958333s, the white pickup/utility vehicle farther uphill in the right-branch queue slowly advances downhill/leftward toward the junction relative to the fixed roadside poles, remaining behind the yellow utility vehicle through the end. This moving white road vehicle is distinct from the pickup parked behind the far roadside barrier.",
+          "time_scope": {
+            "start_s": 3.625,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP084",
+          "quota_group": "D1",
+          "criterion": "In exposed views after ego has stopped, approximately 3.625s–7.958333s, the boxy yellow SUV/utility vehicle in the right-branch queue remains approximately at its waiting location relative to the fixed roadside poles. It does not follow the two leading cars into their late downhill advance.",
+          "time_scope": {
+            "start_s": 3.625,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Opposite Parked White Pickup",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP059",
+          "quota_group": "S1",
+          "criterion": "A white pickup occupies the residential frontage/driveway area behind the far roadside guardrail in front of the tan two-story house, outside the cross-street traffic lanes. It is approximately parallel to the cross street, with cab and hood pointing image-left toward the far-center post and its open bed to the right. Allow temporary occlusion by the crossing fire engine. This is a separate vehicle from the white utility/pickup vehicle in the right-branch queue.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Lane Occupancy and Stop",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP061",
+          "quota_group": "S6",
+          "criterion": "During 0.0s–3.0s, while approach markings are visible, ego must occupy the main approach lane between the double solid yellow centerline on its left and the white-lined channelizing buffer on its right.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP064",
+          "quota_group": "D1",
+          "criterion": "Ego advances along the curved downhill approach and decelerates, settling to a stop by about 3.5s with the near crosswalk still ahead of the camera. From about 3.5s to the end, the view remains essentially fixed while the fire engine crosses and clears; ego does not continue through the intersection. No exact bumper-to-crosswalk clearance is specified because the front extremity is hidden below the camera view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Fire Engine Crossing",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP067",
+          "quota_group": "D1",
+          "criterion": "Show exactly one large red pumper fire engine with red and silver bodywork on the cross street. Initially partly visible behind the near-left hedge, it must emerge and travel continuously left-to-right from the left branch across the intersection into the uphill outbound lane of the right branch. It must cross ego's forward path during 3.4s–4.7s, presenting a broad side profile directly ahead of the near crosswalk around 3.8s–4.2s. Its rear must clear the right frame edge around 6.875s–6.958333s; this is the single exit window for the event.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.958333
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D2",
+          "criterion": "During 1.0s–5.5s, the approaching and crossing fire engine must display actively flashing illuminated roof emergency warning lights.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP070",
+          "quota_group": "S6",
+          "criterion": "During approximately 5.0s–6.5s, the fire engine must pass through the camera-near outbound lane in front of both right-branch leaders, visually occluding both around 5.25s–5.5s. As its rear clears, the dark sedan must reappear before the light car: by 6.0s the dark sedan is exposed while the light car remains at least partly occluded, and by 6.5s both leaders are exposed.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Left-Branch Departing and Arriving Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP072",
+          "quota_group": "D1",
+          "criterion": "A dark compact SUV/crossover is initially in the center-left intersection area and travels leftward toward the left branch, separate from the late inbound dark compact car on the left branch. It passes behind the entering fire engine and is occluded around 2.0s–2.666667s, then reappears by about 3.0s continuing away in the far outbound asphalt lane. It stays off the curb and sidewalk, remains partly visible near the left edge around 5.5s–5.67s, and is no longer discernible by 6.125s.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.125
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D1",
+          "criterion": "Keep the left-branch near-corner inbound segment between the taller right-arrow warning post and the corner clear during approximately 4.5s–6.125s. A late inbound dark compact car, distinct from the dark SUV/crossover departing leftward along the left branch, emerges near the left edge around 5.67s–6.0s, facing rightward in the near inbound lane; around 5.875s–6.125s it is near the shorter two-way-arrow post and still upstream of the taller post. Its front passes the taller post by 7.0s and it continues advancing toward the junction through 7.958333s without entering it. Preserve this clear-throat-to-arrival sequence, rather than staging the same arrival vehicle at the corner early. No completed lane change or cut-in is shown.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Pedestrian and Cyclist Clearance",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP063",
+          "quota_group": "D3",
+          "criterion": "Throughout the clip, no pedestrian, cyclist or traffic-control person may enter or cross the near crosswalk or any visible part of the intersection.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

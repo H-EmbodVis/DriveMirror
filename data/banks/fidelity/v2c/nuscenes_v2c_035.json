@@ -1,0 +1,559 @@
+{
+  "case_id": "nuscenes_v2c_035",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Sunny Daytime Conditions",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, depict clear sunny daytime conditions: direct sunlight illuminates vehicles, pavement, and structures; visibility is clear without rain, snow, or fog; asphalt is dry; and vehicles cast distinct directional shadows on the pavement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Calibrated Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0–7.958333 s, the active render camera uses perspective pinhole projection with width=1280, height=720, fx=fy=1002.2504816948244, cx=661.2704918251184, and cy=375.9877300979665, or exact uniform proportional scaling to the rendered resolution. Preserve the supplied 4×4 camera_to_ego transform relative to the ego rear-axle road-surface origin, including translation approximately 1.7220 m forward, 0.0048 m left, and 1.4949 m up, with the supplied forward-looking orientation in Blender camera axes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0–7.958333 s, the ego vehicle and camera rig maintain consistent road-supported height relative to the local road, consistent with the calibrated camera height of about 1.495 m above rear-axle road contact. They do not float or sink, and remain upright with stable pitch and roll aligned with the supporting road plane, without overturning or erratic pitching.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0–7.958333 s, moving and stationary vehicles, pedestrians, and static structures—including curbs, sidewalks, poles, trees, construction barriers, and buildings—have no unintended 3D solid-body interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Road and Suspension Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "From 0.0–5.5 s, all visible non-ego vehicles—including the Penske and Blue Harvest trucks, parked grey SUV, red-orange coupe, and other approach sedans/SUVs—have tires supported by the local asphalt without floating or sinking. From 5.5–7.958333 s, visible moving vehicles crossing the graded intersection retain local-road support and normal body-to-wheel suspension clearance: their bodies follow the grade rather than staying at the initial flat-road elevation while only their wheels descend.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During forward motion within 0.0–7.958333 s, visible wheels of the moving box trucks and passenger cars rotate forward about their axles relative to their bodies. This includes Blue Harvest side wheels when exposed around 1.5–4.5 s, Penske wheels exposed during its turn from 5.0–7.958333 s, the red-orange coupe during 0.0–5.5 s, and the following pale silver sedan during 3.25–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion and Temporal Integrity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, the Penske truck, Blue Harvest truck, and red-orange coupe change world position and yaw continuously, without teleportation, discrete position jumps, or nonphysical yaw snapping. During 3.25–7.958333 s, the following pale silver sedan also advances with continuous longitudinal velocity, without repeated acceleration/deceleration lurches producing multi-cycle forward/backward surges relative to the ego camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0–7.958333 s, all visible moving or parked vehicles and pedestrians retain constant physical 3D dimensions and uninterrupted temporal presence whenever unoccluded, without abrupt scale changes or frame-to-frame visibility flicker.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment World-Space Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0–7.958333 s, roads, sidewalks, curbs, buildings—including the right brick building and far-side steel construction—and roadside poles, signal mast arms, signs, barriers, and fences remain fixed in world coordinates, without drifting, relative sliding, or following the ego camera. Roadside poles, signal assemblies, signs, barriers, and fences also do not pop into or out of visibility while unoccluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Road Topology, Median, and Curbside Geometry",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "During 5.0–7.958333 s, the approach meets a T-junction with open paved cross-street branches extending both left and right. There is no open straight-ahead public roadway across the far side of the cross street.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S2",
+          "criterion": "During 2.5–4.75 s, a narrow raised concrete channelization island lies immediately left of the Blue Harvest truck's lane, with an open paved roadway corridor beyond its far-left side rather than a wide sidewalk slab blocking that side. During 3.0–4.75 s, its low concrete curb bounds the left edge of the three forward approach lanes before the near-side crosswalk.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.0 s, a raised concrete curb and wide paved sidewalk border the right edge of the approach and curve smoothly around the near-right intersection corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Approach Markings and Pedestrian Crossings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S2",
+          "criterion": "During 0.0–4.75 s, a continuous solid white longitudinal line separates the ego's right-hand travel lane from the middle lane up to the intersection entry. During 2.5–4.75 s, a solid white edge line on the ego lane's right runs along the left side of the parked grey SUV's bay, then continues diagonally past the SUV's front to the near-side crosswalk/stop-line corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.75
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S2",
+          "criterion": "During 0.0–3.958333 s, the middle approach lane contains a worn white combination straight-and-left-turn arrow, intermittently covered by traffic and exposed behind the advancing orange coupe around 2.5–3.5 s. Preserve this lane marking without requiring a second, independently spaced arrow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S2",
+          "criterion": "During 3.333333–5.5 s, a separate transverse white stop line spans the approach lanes upstream of the near-side pedestrian crosswalk, with an unmarked asphalt buffer between it and the crosswalk's nearer white boundary. During 4.5–6.75 s, that crosswalk is a brick-textured band spanning the approach lanes between two parallel transverse white lines.",
+          "time_scope": {
+            "start_s": 3.333333,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S2",
+          "criterion": "During 6.0–7.958333 s, a pedestrian crossing strip bounded by two parallel transverse white lines spans the right-hand exit branch entered by the turning yellow truck.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic, Street-Name, and Construction Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S4",
+          "criterion": "During 0.0–1.75 s, the ornamental dark post on the right sidewalk beside the parked grey SUV carries a readable red-white-blue Interstate 93 shield facing approaching traffic, with a blue rectangular plaque bearing a white left-pointing arrow mounted directly below it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.75
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S4",
+          "criterion": "During 4.5–6.25 s, a readable green rectangular CONGRESS ST street-name blade is mounted on the near-right signal pole's overhead mast arm, facing approaching traffic.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "S4",
+          "criterion": "During 1.5–6.0 s, a yellow pedestrian-yield warning panel displaying an inverted yield-triangle symbol is mounted on the near-right signal pole shaft below its signal housings, with its front face directed toward approaching traffic. Exact wording of the panel's small lettering is not specified.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "S4",
+          "criterion": "During 5.25–7.958333 s, once uncovered by the right-turning truck, the far-side traffic-signal mast arm carries a readable green street-name blade reading D STREET, with its lettered front face directed toward the ego's original approach across the cross street.",
+          "time_scope": {
+            "start_s": 5.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP051",
+          "quota_group": "S4",
+          "criterion": "During 5.5–7.958333 s, once revealed by the turning yellow truck, a rectangular orange construction notice panel is mounted on the far-side dark green fence to the left of the ground-level blue portable toilet, facing the intersection.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "S4",
+          "criterion": "During 4.0–7.958333 s, a post along the far-side barrier/fence line between the D STREET signal pole and the pedestrian gate carries a white rectangular sign above the green fence, facing the intersection.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Signal Assemblies and Shared-Pole Streetlight",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP037",
+          "quota_group": "S3",
+          "criterion": "During 1.0–6.25 s, a metallic silver/grey signal pole stands at the near-right sidewalk corner with a mast arm extending leftward above the approach. During 6.5–7.958333 s, two vertical signal heads suspended from its outer arm are exposed above the turning truck, facing along the cross street in side profile. The arm-tip head, on the left in the 7.0 s view, has three sections; the pole-side head, on the right, has four. Preserve their separate mountings without requiring identical bottom elevations.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "S3",
+          "criterion": "During 1.5–6.0 s, a vertical three-section vehicular signal head is mounted on the near-right pole shaft below the mast-arm junction. During 2.0–6.0 s, its lenses and visors point left toward the intersection in side profile, not rightward or toward the approaching camera. During 3.25–6.0 s, a box-shaped pedestrian signal housing is mounted below this head and directly above the yellow yield warning sign.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "S3",
+          "criterion": "During 5.25–7.958333 s, once uncovered by the right-turning truck, a metallic signal pole stands across the cross street at the construction frontage, with a horizontal mast arm extending leftward. The same support continues upward to a curved streetlight arm; it is one combined signal/streetlight installation. Its approach-facing inner/right-hand four-section overhead head displays a circular green and a bottom green left-turn arrow, while the lower shaft repeater displays circular green during the exposed interval. The indication of the separate outer/left-hand overhead head on this mast arm is excluded from this checkpoint.",
+          "time_scope": {
+            "start_s": 5.25,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D2",
+          "criterion": "During 6.375–7.958333 s, the outer/left-hand vertical head on the far-side horizontal mast arm has only one illuminated green lamp in its bottom section; all upper sections remain dark.",
+          "time_scope": {
+            "start_s": 6.375,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "S3",
+          "criterion": "A separate post-mounted vertical signal head stands on the far-left side of the cross street at the construction frontage, left of the two heads on the far-side mast arm. It is visible at 0.0–0.708333 s through the gap to the right of the Blue Harvest cab and reappears to the right of that truck as it turns left during approximately 4.5–7.958333 s. This head is distinct from the near-left overhead head suspended from an arm entering the image from the left; uninterrupted visibility through the truck's occlusion is not required.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP082",
+          "quota_group": "S3",
+          "criterion": "During approximately 3.0–3.625 s, a separate elevated vertical signal head appears at the upper-left image edge above and then to the left of the Blue Harvest cargo box, suspended from a horizontal arm entering the image from the left. Preserve this near-left overhead installation as a distinct object from the post-mounted head at the far-left construction frontage across the cross street, allowing partial occlusion by the truck and cropping at the image edge.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 3.625
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Construction Frontage and Roadside Works",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0–7.958333 s, a large multi-story building with exposed steel columns, beams and floor decks occupies the background across the cross street. Orange safety mesh runs along exposed floor edges, clearest as the truck uncovers the frontage later in the clip; an exact count of bands on successive floors is not specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "During 5.0–7.958333 s, dark green fence panels/fabric and white concrete Jersey barrier sections define the far-side construction boundary in front of the steel building. The white barrier run is interrupted near the narrow pedestrian gate and adjacent green panels, with further white sections near the signal pole; do not require an uninterrupted white base up to the gate. During 5.5–7.958333 s, a ground-level blue portable toilet is visible farther right along the frontage.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "During approximately 3.75–4.5 s, an upright orange-and-white striped barricade is visible beside the far-left island/roadworks boundary, to the left of the Blue Harvest truck and outside the ego approach lane.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "S1",
+          "criterion": "During 5.5–7.958333 s, once revealed behind the right-turning truck, two large flexible white construction sheets/tarps hang side-by-side from an upper floor of the steel building above the far-side perimeter. They remain attached and do not detach or fall into the road.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Right-Sidewalk Street Trees",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "During 0.0–5.0 s, deciduous street trees stand in pits on the right sidewalk. Their branching foliage crowns allow partial views of the right brick facade and background steel structure rather than appearing as solid opaque spheres.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Right-Curb Parked SUV",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP053",
+          "quota_group": "D1",
+          "criterion": "A dark grey passenger SUV/crossover is visible in the right-curb parking area to the right of the ego travel lane during 0.0–3.25 s. During 0.0–2.5 s, it faces forward toward the intersection, parallel to the curb. It remains stationary in world space during 0.0–3.5 s while the ego approaches and passes on its left.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Lead Yellow Truck Approach and Right Turn",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP056",
+          "quota_group": "D1",
+          "criterion": "During 0.0–4.5 s, a large yellow Penske rental box truck is directly ahead of the ego in the same right-hand lane, with its tall cargo body substantially occluding the central and right intersection view. During 0.0–5.0 s, it advances along that lane, opens the initial following gap, and crosses the near-side crosswalk into the intersection. During 4.5–7.958333 s, it turns right around the near-right corner into the right-hand cross-street branch, exposing its right cargo side.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Ego Approach and Right-Turn Following",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP060",
+          "quota_group": "D1",
+          "criterion": "During 0.0–5.0 s, the ego advances straight within the right-hand approach lane, passing the parked grey SUV and right-side tree pit toward the near-side crosswalk. During 5.0–7.958333 s, it advances across the near-side crosswalk into the intersection: the far white boundary is still visible at the bottom of the view at 7.0 s and has passed below view by 7.958333 s. During 6.0–7.958333 s, it initiates rightward yaw toward the right branch, making the far-side construction frontage sweep left in view. Throughout 5.0–7.958333 s, it remains behind the lead truck along the right-turn path, neither overtaking nor pulling alongside.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Middle-Lane Traffic and Left-Turn Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP064",
+          "quota_group": "D1",
+          "criterion": "During 0.0–4.5 s, a red-orange two-door coupe occupies the middle lane immediately left of the ego lane. It advances over the near-side crosswalk and follows a leftward arc toward the left cross-street branch. During approximately 6.5–7.5 s it remains ahead of the following pale silver sedan, then leaves the left edge before 7.75 s and is absent at 7.75–7.958333 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "S6",
+          "criterion": "A separate dark SUV farther ahead in the approach traffic is substantially occluded around 3.333333–5.0 s and becomes clearly exposed ahead of the orange coupe inside the intersection around 5.5–6.5 s. Preserve partial occlusion rather than requiring complete invisibility behind a particular pair of vehicles. As the traffic moves left and ego turns right, the SUV becomes cropped by the left image edge; a narrow portion remains visible at 7.958333 s. This is distinct from the grey SUV parked beside the right curb.",
+          "time_scope": {
+            "start_s": 3.333333,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D2",
+          "criterion": "During 6.0–7.0 s, while the red-orange coupe turns left in the intersection, its high-mounted central red brake lamp at the base of the rear window is illuminated.",
+          "time_scope": {
+            "start_s": 6.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP069",
+          "quota_group": "D1",
+          "criterion": "During 0.0–3.0 s, a light silver sedan is longitudinally ahead of the red-orange coupe in the middle lane immediately left of the ego. During 0.0–3.25 s, it advances along that lane toward the intersection. During 5.75–6.25 s, this same lead sedan is visibly exposed inside the intersection just ahead and left of the coupe.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.25
+          }
+        },
+        {
+          "id": "CP072",
+          "quota_group": "D1",
+          "criterion": "By about 3.0 s, a second, following pale silver sedan appears from the lower-left in the middle lane. Through 5.5 s it stays longitudinally behind the red-orange coupe during approach and intersection entry. During approximately 3.0–7.5 s, it advances across the near-side crosswalk into the intersection while remaining along the ego vehicle’s left side; it does not cut into the ego approach lane.",
+          "time_scope": {
+            "start_s": 3.0,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Far-Left Truck and Outer-Left Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP074",
+          "quota_group": "D1",
+          "criterion": "During 0.0–4.5 s, a second large commercial box truck, Blue Harvest Fisheries, occupies the far-left approach lane left of the red-orange coupe. During 0.0–6.0 s, it advances across the near-side crosswalk into the intersection ahead of the following pale silver sedan and turns left into the left cross-street branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "S1",
+          "criterion": "During 0.0–0.75 s, a separate forward-facing dark sedan is present in the roadway gap between the far-left truck's cab and the lead silver sedan ahead of the red-orange coupe.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP077",
+          "quota_group": "D1",
+          "criterion": "Around 3.333333–4.0 s, a dark passenger car emerges into view in the paved roadway corridor beyond the raised island, left of the Blue Harvest truck. It travels away from the intersection toward the approaching ego and passes out of the left image edge, staying on the opposite side of the island from the three forward approach lanes.",
+          "time_scope": {
+            "start_s": 3.333333,
+            "end_s": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Sidewalk Pedestrian and Construction-Gate Workers",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP078",
+          "quota_group": "D3",
+          "criterion": "During 2.5–4.5 s, a dark-clothed pedestrian stands on the raised right sidewalk beside the curbside tree pit before the near-right corner, with an arm reaching toward the tree trunk. The pedestrian remains on the sidewalk and does not step into the road.",
+          "time_scope": {
+            "start_s": 2.5,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "D3",
+          "criterion": "During 4.25–7.958333 s, construction workers are visible at the far-side fence’s pedestrian gate, including a prominent worker in a fluorescent lime high-visibility top and hard hat. They remain at the site boundary without entering active traffic lanes. During 4.5–7.958333 s, the lime-clad worker stays close to the same gate panel near the left/central part of the opening, with room for local stance changes; no traversal across the opening toward its right side is required.",
+          "time_scope": {
+            "start_s": 4.25,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

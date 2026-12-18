@@ -1,0 +1,384 @@
+{
+  "case_id": "it2c_028",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Road Support",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8-second travel, the ego rig remains supported and oriented relative to its local road under the supplied rear-axle-projected origin convention, without unsupported floating, sinking or overturning; the road need not lie at world Z=0.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: From 0 to about 2.7 seconds, the recording vehicle drives slowly around a tight left-hand bend on a rural approach, following a glossy black low passenger car while keeping to the right-hand part of the pavement.\n\nText: From about 6.3 to 8 seconds, the recording vehicle continues at a moderate road speed in the right-hand lane as the rightward curve gradually eases and the heading becomes nearly straight toward the end."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and environmental structures remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies. Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "Throughout the clip, every applicable non-ego vehicle or two-wheeler remains supported by its corresponding local road surface during normal travel, including slopes and any permitted queue creep, without evident floating or sinking. Stationary phases do not require travel.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: The black passenger car drives slowly ahead around the same left-hand bend, remaining ahead and left of the recording vehicle's forward direction.\n\nText: The opposing line remains slow or stationary while the recording vehicle continues through the unobstructed right-hand lane.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout their applicable moving phases, the ego rig and every moving participant maintain continuous world position, orientation and physical scale, including across occlusion, without unsupported teleportation, orientation jumps or sudden scaling. A source-supported abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame"
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, source-fixed roads, vegetation, buildings, signs and other fixed structures remain fixed in world coordinates. Their image movement and visibility changes arise from camera motion, occlusion and field of view, not camera-following scenery or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Bend, Fork and Connected Road Space",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, the asphalt roadway forms a tight left bend around the grassy inside corner, bounded on the inner left by a pale raised kerb and narrow drainage strip and on the right by a grassy bank.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Lower visible roadway above the hood: curving inside grass, pale kerb and adjacent drainage strip at image left, and grassy outside bank at image right."
+        },
+        {
+          "id": "CP010",
+          "criterion": "As the bend opens during 0-about 2.7 seconds, a fork with a raised traffic island appears, with a left branch along the inside grassy corner and a right route beside the wooded bank. During about 2.7-4.3 seconds the island is elongated and triangular, with a broad near end, tapering far end and pale raised kerb enclosing a dry grassy center, and during about 4.3-5 seconds its broad near end beside the ego vehicle's left remains a raised kerbed island end rather than a flat pad flush with the junction pavement.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5
+          },
+          "input_basis": "Text: As the wooded bend opens, a fork with a raised traffic island gradually comes into view. A leftward branch follows the inside grassy corner, while the route to the right continues along the wooded bank.\n\nText: The elongated triangular island has a pale concrete kerb, a dry grassy center, and a broad near end.\n\nText: A gray triangular sign back stands toward the left side of the junction, and a gray round sign back above a narrow rectangular panel marks the island's farther, tapering end."
+        },
+        {
+          "id": "CP040",
+          "criterion": "At time zero the fork, the yellow direction board and the opposing queue are not yet visible: tall dry grass and the small reddish structure on the inside of the bend close the left edge of the view, and these junction elements come into view only gradually during 0-about 2.7 seconds as the bend opens and the foreground vegetation and the lead black car cease to overlap the distant traffic.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "First frame: Left edge at time zero: tall dry grass and the small reddish rectangular structure close the view; no fork, board or opposing vehicle is visible.\n\nText: Tall dry grass at the far left partly hides a small reddish rectangular structure.\n\nText: As the wooded bend opens, a fork with a raised traffic island gradually comes into view.\n\nText: The fluorescent yellow-green high-roof van, a dark low car, and a white-cab truck with a yellow trailer become distinguishable farther along the opposing roadway as the foreground vegetation and black passenger car cease to overlap the distant traffic."
+        },
+        {
+          "id": "CP_cba6fab82e0bd4b3af8a0cf8",
+          "criterion": "From about 4.3 seconds to the end, the paved route right of the island continues as a two-way road with one lane in each direction. Its right-hand lane remains a connected paved corridor through the rightward curve and the nearly straight final section. During about 4.3-5 seconds this right-hand lane between the island kerb and the right edge line is also clear of fixed solid obstacles, so tree trunks and other roadside structures stay outside the usable lane.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The right-hand route opens into a two-way rural road with a lane in each direction, open fields on the left, and dense trees on the right.\n\nText: From 5 to about 6.3 seconds, the recording vehicle maintains a moderate road speed and follows the main right-hand curve onto the road beyond the island while passing the ambulance and approaching the convertible.\n\nText: From about 6.3 to 8 seconds, the recording vehicle continues at a moderate road speed in the right-hand lane as the rightward curve gradually eases and the heading becomes nearly straight toward the end.\n\nText: The opposing line remains slow or stationary while the recording vehicle continues through the unobstructed right-hand lane."
+        },
+        {
+          "id": "CP_i3_fada1cd94586a3078226",
+          "criterion": "During about 2.7-5 seconds, the broadening junction pavement around the fork is one continuous drivable surface joining the end of the bend, the leftward branch and the opposing roadway beyond the island; apart from the island's own raised kerb, no raised paved platform or vertical step face cuts across this pavement or across the leftward branch taken by the black passenger car.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 5
+          },
+          "input_basis": "Text: As the wooded bend opens, a fork with a raised traffic island gradually comes into view. A leftward branch follows the inside grassy corner, while the route to the right continues along the wooded bank.\n\nText: Worn short white guide marks cross the broadening junction pavement, and the longer white guide line follows the leftward branch.\n\nText: The black passenger car drives onward along the leftward branch, passing the grassy corner and becoming more side-on before leaving the left edge around 4.3 seconds.\n\nText: The recording vehicle approaches the roadway on the right side of the island, with opposing traffic beyond the island to the left.\n\nText: The brown delivery van remains on the opposite side of the island rather than crossing ahead, and the fluorescent ambulance becomes the nearest unobstructed vehicle in the opposing line."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Pavement Guidance and Roadside Delineation",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "During about 2.7–4.3 seconds, the longer white guide line follows the leftward branch, while short separated white guide marks cross the broadening junction pavement.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: Worn short white guide marks cross the broadening junction pavement, and the longer white guide line follows the leftward branch."
+        },
+        {
+          "id": "CP041",
+          "criterion": "The white guide-line markings along the grassy inside of the left bend (0-about 2.7 seconds) and the short guide marks crossing the broadening junction pavement (about 2.7-4.3 seconds) read as worn, faded and broken into patches as in the first frame, rather than as crisp freshly painted bright lines.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.3
+          },
+          "input_basis": "First frame: Inner-left pavement beside the kerb and drainage strip: the white guide line appears as worn, faded arcs broken by gaps rather than a continuous bright line.\n\nText: A pale raised kerb and a narrow drainage strip follow the grassy inside of the bend on the left, with a worn white guide line farther into the pavement.\n\nText: Worn short white guide marks cross the broadening junction pavement, and the longer white guide line follows the leftward branch."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During 5–about 6.3 seconds, paired white center markings extend beyond the island between ego and the opposing line. During about 6.3–8 seconds, a broken white center line becomes visible farther along the road beyond the nearer opposing cars.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 8
+          },
+          "input_basis": "Text: Paired white center markings continue beyond the island between the recording vehicle and the opposing line.\n\nText: Two tall gray rectangular sign backs stand beside the opposing roadway beyond the nearer cars, and a broken white center line becomes visible farther along the road."
+        },
+        {
+          "id": "CP034",
+          "criterion": "A thin solid white edge line borders the grassy bank on the right from time zero and continues as a solid white edge line along the grassy right shoulder through the right-hand curve (about 4.3-6.3 seconds), separating the drivable lane from the verge.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A thin white edge line borders the grassy bank on the right.\n\nText: A solid white edge line and successive reflector posts follow the grassy right shoulder, where dense sunlit trees and shrubs remain close to the road."
+        },
+        {
+          "id": "CP033",
+          "criterion": "White reflector posts with dark panels stand along the verges at time zero (near the black car on the left, mid-view and close on the right), and during about 6.3-8 seconds regularly spaced white reflector posts continue beside the right edge line.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: White reflector posts with dark panels stand along the verges.\n\nText: The grassy right verge and dense trees remain sunlit, with a small low white rectangular marker and regularly spaced white reflector posts beside the edge line."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Traffic Signs and Sign Backs at the Fork",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "During about 2.7-4.3 seconds, the large yellow direction board near the island presents its directing face to the ego vehicle's approach without substantial fixed vegetation concealing the face, and that face carries a blue upper panel, dark destination lettering and a bold right-pointing arrow. No particular destination name above the panel is required.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: The large yellow direction board stands on slender posts and carries a blue upper panel, dark destination lettering, and a bold right-pointing arrow.\n\nText: A yellow direction board and a dark tall-sided delivery van emerge near the island."
+        },
+        {
+          "id": "CP_i3_08a831d9b1b22b8a3690",
+          "criterion": "During about 2.7-4.3 seconds, the junction has a gray triangular sign back toward its left side, seen as a clearly visible triangle rather than an edge-on sliver, and a gray round sign back above a narrow rectangular panel at the island's farther tapering end; during about 5-6.3 seconds that round sign back with its narrow panel becomes prominent beside the left edge of the ego vehicle's lane before dropping out of view. Unseen sign-face instructions are not specified.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: A gray triangular sign back stands toward the left side of the junction, and a gray round sign back above a narrow rectangular panel marks the island's farther, tapering end.\n\nText: The island narrows alongside the recording vehicle, and the round sign back and narrow rectangular panel become prominent beside the left edge of the lane before dropping out of view."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Wooded Boundary and Open Rural Setting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "During 5–about 6.3 seconds, the road has open green fields with isolated trees and low reddish-roofed buildings to the left, contrasting with dense trees and shrubs close to the grassy right shoulder.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: A solid white edge line and successive reflector posts follow the grassy right shoulder, where dense sunlit trees and shrubs remain close to the road. Open green fields, isolated trees, and low reddish-roofed buildings remain visible to the left."
+        },
+        {
+          "id": "CP_3a2f252bff2d765cc7679b98",
+          "criterion": "As the junction opens during about 2.7–4.3 seconds, a green field and brown cultivated ground extend behind the junction, and a distant wooded horizon closes the background beyond the open ground.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: A green field, a brown cultivated patch, scattered small trees, and a distant wooded horizon become visible beyond the junction.\n\nText: The sunlit green field and brown cultivated ground extend behind the junction, while the wooded bank remains close to the recording vehicle's right."
+        },
+        {
+          "id": "CP_cc57dbce70b11fee255bbc6e",
+          "criterion": "During 5–about 6.3 seconds, the low reddish-roofed buildings visible across the open green fields to the left rest in continuous contact with the underlying ground terrain, without their lower walls hovering or floating above the hillside with an open gap beneath the base.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: From 5 to about 6.3 seconds, the recording vehicle maintains a moderate road speed and follows the main right-hand curve onto the road beyond the island while passing the ambulance and approaching the convertible.\n\nText: Open green fields, isolated trees, and low reddish-roofed buildings remain visible to the left."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Opposing Line Order and Road-Space Placement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "During about 2.7–4.3 seconds, the opposing line beyond the island to ego's left is ordered from the junction backward as the brown delivery van, a fluorescent yellow-green high-roof ambulance with green checkerboard bands and blue rooftop beacon housings, a dark open-top convertible, and a white-cab articulated truck.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: The recording vehicle approaches the roadway on the right side of the island, with opposing traffic beyond the island to the left.\n\nText: The fluorescent yellow-green high-roof van is an ambulance, with green checkerboard bands, green lower bodywork, dark side windows, a raised pale roof, and blue rooftop beacon housings.\n\nText: The ambulance follows the delivery van in the opposing line, with a dark open-top convertible behind the ambulance and the white-cab articulated truck behind the convertible.\n\nText: The dark tall-sided delivery van is dark brown, with a box-shaped body and a gold UPS shield on the side."
+        },
+        {
+          "id": "CP_1e83e2939c2cb3fc91be6545",
+          "criterion": "During about 2.7–4.3 seconds, the brown delivery van at the head of the opposing line stands on the paved roadway beside and beyond the raised traffic island, rather than positioning its wheels or body on the raised grassy island.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: The elongated triangular island has a pale concrete kerb, a dry grassy center, and a broad near end. The recording vehicle approaches the roadway on the right side of the island, with opposing traffic beyond the island to the left.\n\nText: The delivery van faces left beside the island, with the yellow board overlapping part of the rear body."
+        },
+        {
+          "id": "CP024",
+          "criterion": "During about 6.3-8 seconds the opposing line encountered alongside the ego vehicle stays on the paved opposing roadway left of the center markings: the white cab and yellow trailer remain on the opposing side throughout the close pass without the truck's solid body intruding into the ego vehicle's right-hand lane, and the queue revealed behind the trailer occupies the opposing pavement rather than the roadside field.",
+          "time_scope": {
+            "start_s": 6.3,
+            "end_s": 8
+          },
+          "input_basis": "Text: The white truck cab grows rapidly ahead on the opposing side of the center markings.\n\nText: As the recording vehicle travels alongside the yellow trailer, more of the opposing queue becomes visible ahead.\n\nText: Two tall gray rectangular sign backs stand beside the opposing roadway beyond the nearer cars, and a broken white center line becomes visible farther along the road."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Principal Vehicle Body Structure and Identification Details",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP043",
+          "criterion": "During 0-about 2 seconds, while it drives slowly ahead around the bend, the lead black passenger car shows the first frame's body structure: a glazed side greenhouse with window pillars and fully exposed wheels.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2
+          },
+          "input_basis": "First frame: Lead black passenger car ahead-left: dark glazed side windows with a visible pillar, exposed rimmed wheels, red rear lamps and pale plate.\n\nText: From 0 to about 2.7 seconds, the recording vehicle drives slowly around a tight left-hand bend on a rural approach, following a glossy black low passenger car while keeping to the right-hand part of the pavement."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During 5-about 6.3 seconds, the opposing articulated truck has a tall white tractor cab attached to a long yellow trailer, with a large dark grille and a broad windshield forming the cab front.",
+          "time_scope": {
+            "start_s": 5,
+            "end_s": 6.3
+          },
+          "input_basis": "Text: The white-cab articulated truck remains behind the convertible, facing the recording vehicle, with a tall white front, a large dark grille, a broad windshield reflecting sunlight, and a long yellow trailer."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Progression and Lead-car Divergence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "criterion": "During 0–about 4.3 seconds, ego follows the tight left bend on the right-hand part of the pavement, turning left through most of a right angle by the fork. It briefly straightens around 4.3 seconds, begins bearing right around 4.4 seconds and passes right of the island. It then follows the main right curve to the right of the center markings; during about 6.3–8 seconds the curve eases and its heading becomes nearly straight.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.7 seconds, the recording vehicle drives slowly around a tight left-hand bend on a rural approach, following a glossy black low passenger car while keeping to the right-hand part of the pavement.\n\nText: From about 2.7 to 4.3 seconds, the recording vehicle continues slowly toward the island while finishing the tight left-hand bend. By the fork, the continuing bend has redirected the recording vehicle left through most of a right angle.\n\nText: From about 4.3 to 5 seconds, the recording vehicle straightens briefly and begins bearing gently right around 4.4 seconds, passing to the right of the island.\n\nText: The recording vehicle continues around the curve at a moderate pace, staying to the right of the center markings and beginning to draw alongside the convertible near the end of the interval.\n\nText: From about 6.3 to 8 seconds, the recording vehicle continues at a moderate road speed in the right-hand lane as the rightward curve gradually eases and the heading becomes nearly straight toward the end."
+        },
+        {
+          "id": "CP028",
+          "criterion": "The low black passenger car initially ahead near the inside of the left bend proceeds slowly ahead-left during 0–about 2.7 seconds while ego gains only slightly, leaving the following gap little changed. During about 2.7–4.3 seconds, it takes the separate left branch past the grassy corner and leaves the image's left edge around 4.3 seconds while ego approaches the fork's right side.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.3
+          },
+          "input_basis": "First frame: Low black passenger car near the lower-left inside bend, with rear and left side visible ahead of the camera.\n\nText: The black passenger car drives slowly ahead around the same left-hand bend, remaining ahead and left of the recording vehicle's forward direction. The recording vehicle gains only slightly on the black passenger car, so the following gap changes little despite the continuing left turn.\n\nText: The black passenger car drives onward along the leftward branch, passing the grassy corner and becoming more side-on before leaving the left edge around 4.3 seconds. The recording vehicle continues toward the right side of the fork as the black passenger car follows the separate leftward route."
+        },
+        {
+          "id": "CP_i3_12687c21ce2401eb7b5d",
+          "criterion": "During the black passenger car's left-branch departure at about 2.7-4.3 seconds, its body becomes more side-on to the ego vehicle before it leaves the left edge of the view; compared with its appearance while being followed around the bend during 0-about 2.7 seconds, its visible side grows longer relative to its rear face rather than the car turning more rear-on.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 4.3
+          },
+          "input_basis": "Text: The black passenger car drives onward along the leftward branch, passing the grassy corner and becoming more side-on before leaving the left edge around 4.3 seconds.\n\nText: The black passenger car drives slowly ahead around the same left-hand bend, remaining ahead and left of the recording vehicle's forward direction.\n\nFirst frame: Low black passenger car near the lower-left inside bend, seen from behind and to its left, with both its rear face and its left side visible."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Slow Opposing Queue and Successive Encounters",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP029",
+          "criterion": "The opposing vehicles remain queued or move only very slowly during the approach around 2.7–4.3 seconds; during the final phase around 6.3–8 seconds, the opposing line again remains slow or stationary. This checkpoint imposes no queue-speed state during the intervening 4.3–6.3-second gap.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The opposing vehicles remain queued or move only very slowly, with no vehicle entering the recording vehicle's path.\n\nText: The opposing line remains slow or stationary while the recording vehicle continues through the unobstructed right-hand lane."
+        },
+        {
+          "id": "CP030",
+          "criterion": "During about 4.3–5 seconds, ego passes the island while the brown delivery van remains on its opposite side. Ego next draws alongside the opposing ambulance around 5.4 seconds and it leaves the left view around 5.9 seconds without entering ego's lane; ego then passes the dark open-top convertible around 6.4 seconds, with that car leaving the left image edge by about 6.7 seconds.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 6.7
+          },
+          "input_basis": "Text: From about 4.3 to 5 seconds, the recording vehicle straightens briefly and begins bearing gently right around 4.4 seconds, passing to the right of the island.\n\nText: The brown delivery van remains on the opposite side of the island rather than crossing ahead, and the fluorescent ambulance becomes the nearest unobstructed vehicle in the opposing line.\n\nText: The recording vehicle draws alongside the ambulance around 5.4 seconds. The ambulance's yellow-and-green side expands across the left side and leaves the view around 5.9 seconds without moving across the central island or into the recording vehicle's lane.\n\nText: The recording vehicle passes the dark open-top convertible around 6.4 seconds, and the convertible leaves the left edge by about 6.7 seconds."
+        },
+        {
+          "id": "CP031",
+          "criterion": "Ego passes the articulated truck's front around 7 seconds and its cab leaves the left edge around 7.2 seconds, after which the yellow trailer fills much of the left view. At the end, the trailer's rear portion still occupies the left edge and the blue hatchback behind it remains ahead, not yet passed by ego.",
+          "time_scope": {
+            "start_s": 7,
+            "end_s": 8
+          },
+          "input_basis": "Text: The recording vehicle passes the truck's front around 7 seconds, and the cab disappears at the left edge around 7.2 seconds. The long yellow trailer then fills much of the left side, with large red DHL lettering and dark wheels and underbody below the yellow side.\n\nText: At the end, the rear portion of the yellow trailer still occupies the left edge, the blue hatchback remains ahead without having passed the recording vehicle, the small dark silhouette remains farther along the opposing line, and the recording vehicle continues forward as the bend flattens."
+        },
+        {
+          "id": "CP044",
+          "criterion": "During its visible approach and pass (about 4.3-5.9 seconds), the opposing ambulance's rooftop beacon housings remain steady housings without a clear flashing pattern.",
+          "time_scope": {
+            "start_s": 4.3,
+            "end_s": 5.9
+          },
+          "input_basis": "Text: The ambulance's roof lights show no clear flashing pattern.\n\nText: The recording vehicle draws alongside the ambulance around 5.4 seconds. The ambulance's yellow-and-green side expands across the left side and leaves the view around 5.9 seconds without moving across the central island or into the recording vehicle's lane."
+        }
+      ]
+    }
+  ]
+}

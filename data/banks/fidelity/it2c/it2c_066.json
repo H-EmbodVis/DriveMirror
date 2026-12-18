@@ -1,0 +1,375 @@
+{
+  "case_id": "it2c_066",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the described 0–8-second approach, the ego rig maintains a road-supported attitude, with its calibrated rear-axle reference related to the local road surface rather than floating, sinking or overturning. This is not a requirement that the road have a fixed world-Z value.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Calibration (ego_frame): {\"axes\": \"+X forward, +Y left, +Z up\", \"origin\": \"centre of the rear axle projected onto the road surface (z = 0 is the road)\"}\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes (whether and how the ego drives, accelerates, slows down, turns or stops, and when), consistent with the view in the first frame\n\nText: From 0 to about 2.8 seconds, the recording vehicle travels slowly forward along a broad, essentially straight parking aisle through a shopping-centre car park, heading toward a wider cross aisle beside a retail building.\n\nText: From about 2.8 to 5.5 seconds, the recording vehicle continues slowly toward the storefront cross aisle and progressively reduces the forward pace from around 3.5 seconds as the dark-clothed pedestrian walks out from the right-hand parking row.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues decelerating, reaches a walking-pace creep by about 6 seconds, and keeps creeping straight along the aisle toward the storefront cross aisle through the end."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Interpenetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout the clip, all applicable participants and solid environmental geometry remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Legitimate contact, ordinary image occlusion, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration. Harmless mesh overlap, hidden contact or insufficient evidence does not establish an error. Source-supported collision events must be distinguished from modelling errors in which solids persistently pass through one another.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nTask instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nTask instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During any source-supported normal travel, all applicable non-ego vehicles and two-wheelers maintain wheel support on their corresponding local road surfaces without floating or sinking. Ego support is excluded and belongs only to B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Where both are silent, choose plausible defaults, cross-checking scale cues (lane width, vehicle dimensions, human height, cones, road markings, the calibrated camera height), and record them as assumptions.\n\nText: No parked vehicle pulls into the recording vehicle's path."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Across their applicable motion and occlusion intervals, all moving participants, including the ego rig, maintain continuous positions, orientations and physical scales without unsupported teleportation or numerical transform jumps. A source-supported abrupt maneuver is not automatically a continuity error.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: 9. Human action and interaction: continuous plausible poses, stepping rather than rigid sliding when walking, planted support when standing, maintained hand/prop relationships, and the correct order of responses between people and between people and vehicles.\n\nTask instructions: 6. Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-world Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout the clip, all source-fixed scenery remains fixed in world coordinates; its rendered displacement and visibility changes result from camera motion and occlusion rather than independent drift, camera-following motion or unexplained toggling.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Open Driving Aisle and Circulation Connections",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time zero, a broad, essentially straight driving aisle between the parked rows connects to the wider cross aisle opening laterally beside the retail storefront ahead-left.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Central exposed pavement between the parked rows, opening laterally across the area in front of the left storefront."
+        },
+        {
+          "id": "CP010",
+          "criterion": "From about 2.8 seconds to the end of the clip, the opening beside the small structure with the steep reddish triangular roof stays open between the buildings, showing an open strip of asphalt with further parked cars standing in it; in the late approach the same opening still shows the reddish triangular roof, shrubs and distant parked vehicles.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The aisle opens laterally along the storefront, and the opening beside the reddish triangular-roofed structure reveals further parked cars and an open strip of asphalt between the buildings.\n\nText: Between the buildings, a smaller structure with a steep reddish triangular roof is visible behind shrubs and trees.\n\nText: The pale storefront supports and yellow posts stay behind the pedestrians, with the reddish triangular roof, shrubs and distant parked vehicles visible through the opening between the buildings."
+        },
+        {
+          "id": "CP021",
+          "criterion": "At time zero the nearest marked parking bays on both sides of the driving aisle are empty: only white bay outlines on bare asphalt occupy the foreground, so the ego vehicle's immediate path between the parked rows is unobstructed by parked vehicles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: No centre line divides the aisle, and several foreground bays are empty.\n\nFirst frame: Foreground of the view: doubled white bay outlines on bare asphalt at both lower sides, no vehicles inside them."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Parking Bay Dividers and Planting Islands",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP011",
+          "criterion": "At time zero, parking spaces on both sides of the aisle use narrow doubled white divider strips with separate aisle-facing ends. The right-hand strips slant forward-right relative to the aisle's forward direction, forming angled bays; adjacent bay mouths are not joined by a continuous longitudinal painted line.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground parking strips on both sides above the hood, including the separate bay-mouth ends and the rightward-slanting right-row dividers."
+        },
+        {
+          "id": "CP_343ee1bd7f01918a515133d4",
+          "criterion": "During the initial approach (0-about 2.8 seconds), the small trees planted within the right-hand parking row stand in distinct planting islands separated from the surrounding parking surface, including the tree at the row end beside the parked dark SUV, which sits in a large cylindrical gray planter on its island.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "Text: Tall slender lamp posts rise among the parking rows, including a double-headed lamp near the centre-left, and small trees occupy islands between spaces.\n\nText: The side-on silver sedan remains parked beside a small kerbed island with a tree in a large cylindrical gray planter.\n\nFirst frame: Right-row planting locations: raised kerbed island pockets between bays and, at the row end beside the dark SUV, a small tree in a large cylindrical gray planter."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Accessible Parking Area beside the Left Tree Island",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_502ddc49f534a8cc73aac035",
+          "criterion": "During about 2.8–5.5 seconds, a blue-painted kerb section borders the accessible parking area beside the left tree island.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A blue-painted section of kerb, a wheelchair symbol and white diagonal access hatching become clearer beside the island.\n\nText: The side-on silver sedan remains parked beside a small kerbed island with a tree in a large cylindrical gray planter."
+        },
+        {
+          "id": "CP_52876aac0878fecf92ade9bc",
+          "criterion": "During about 2.8–5.5 seconds, white diagonal access hatching marks the accessible parking area beside the left tree island, next to the farther side-on silver sedan.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: A blue-painted section of kerb, a wheelchair symbol and white diagonal access hatching become clearer beside the island.\n\nText: The side-on silver sedan remains parked beside a small kerbed island with a tree in a large cylindrical gray planter."
+        },
+        {
+          "id": "CP027",
+          "criterion": "From about 2.8 seconds through the end of the clip, the accessible parking area beside the left tree island carries a painted wheelchair symbol, which becomes clearer and larger as the ego vehicle approaches.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A blue-painted section of kerb, a wheelchair symbol and white diagonal access hatching become clearer beside the island.\n\nText: The gray planter, blue kerb and accessible-space hatching enlarge and move lower in the view because of the continuing approach."
+        },
+        {
+          "id": "CP_48d29139d11ad6df33b25545",
+          "criterion": "While the farther left side-on silver sedan is visibly parked beside the tree island (about 2.8-8 seconds), it occupies its parking space and the diagonally hatched access area beside the island remains an open, unoccupied access surface.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The side-on silver sedan remains parked beside a small kerbed island with a tree in a large cylindrical gray planter.\n\nText: A blue-painted section of kerb, a wheelchair symbol and white diagonal access hatching become clearer beside the island.\n\nText: The silver tall-roof hatchback passes beyond the right border, while the side-on silver sedan slides toward the left border until only the rear portion remains visible."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Storefront Frontage, Roofed Structure and Lot Lighting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "criterion": "At time zero, the low retail frontage ahead-left has a projecting flat canopy above pale columns and beams, with tall glazed sections and solid dark-red wall panels in the right-end frontage bays rather than glazing or a pale wall replacing those panels.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Left retail facade, especially the projecting canopy and pale-framed dark-red wall bays at the right end near the central roofed structure."
+        },
+        {
+          "id": "CP023",
+          "criterion": "The lot is lit by ordinary slender parking-lot lamp posts, including a double-headed lamp on a crossbar near the centre-left at time zero, and no traffic-signal heads or other traffic-control lights appear anywhere in the view during 0-8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Tall slender lamp posts rise among the parking rows, including a double-headed lamp near the centre-left, and small trees occupy islands between spaces.\n\nFirst frame: Double-headed parking lamp on a crossbar near the centre-left, with single-head slender lamp posts left and right; no signal heads."
+        },
+        {
+          "id": "CP028",
+          "criterion": "Throughout 0-8 seconds the small structure standing between the retail storefront and the taller tan building keeps a steep reddish triangular roof, visible behind shrubs and trees.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Between the buildings, a smaller structure with a steep reddish triangular roof is visible behind shrubs and trees.\n\nText: The pale storefront supports and yellow posts stay behind the pedestrians, with the reddish triangular roof, shrubs and distant parked vehicles visible through the opening between the buildings.\n\nFirst frame: Centre of the view behind the shrubs: small A-frame structure with a steep reddish-brown triangular roof between the storefront and the tan glazed building."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Near-Approach Parked Rows and Row-end Composition",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP_8312a1a926d91ec1ad16832c",
+          "criterion": "At time zero, a side-on white sedan marks the nearer left edge of the driving aisle, with a taller silver minivan parked in adjoining spaces farther left. Their relative placement defines the occupied left boundary of the approach.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: A white sedan is parked side-on at the nearer left aisle edge, with a silver minivan and a pale SUV in adjoining spaces farther left.\n\nFirst frame: Near-left side-on white sedan and taller silver minivan immediately farther left."
+        },
+        {
+          "id": "CP_7a8da5f3423060cabe86ba86",
+          "criterion": "At time zero, the partly cropped pale sedan at the extreme right presents its front toward the approaching ego vehicle beside the nearer empty parking spaces.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "Text: At the extreme right, the front of a pale sedan is partly cropped beside the nearer empty spaces.\n\nFirst frame: Cropped pale sedan at the extreme right beside the empty foreground diagonal bays."
+        },
+        {
+          "id": "CP024",
+          "criterion": "At time zero the far end of the left-hand parked row is occupied by dark vehicles, including a dark-red (maroon) minivan between a dark pickup and a dark sedan, rather than by pale-coloured vehicles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Far end of the left parked row at the left image border: dark pickup, maroon minivan and dark sedan in adjoining spaces."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Right-Row Configuration Around the Departure Area",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP016",
+          "criterion": "During about 2.8–5.5 seconds, the dark SUV occupies the interior of its diagonal white-lined bay in the right row. An aisle-facing white compact sedan and an aisle-facing silver crossover occupy neighboring spaces on opposite sides of it, allowing ordinary foreground occlusion.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 5.5
+          },
+          "input_basis": "Text: The dark SUV remains fixed inside the diagonal white bay lines, with the raised hatch exposing a broad shaded cargo opening.\n\nText: A silver crossover faces the aisle from the neighboring space on the opposite side of the dark SUV from the white compact sedan, with dark sedans farther back beneath the glazed building.\n\nText: Still farther ahead, a dark SUV is parked with the rear hatch raised, immediately beside a front-facing white compact sedan."
+        },
+        {
+          "id": "CP_b6c32d691023aa36106fbecc",
+          "criterion": "During the late approach at about 5.5–8 seconds, the front of a parked dark sedan becomes clearer just beyond the white compact sedan beside the dark SUV, continuing the right-hand parked row.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The front of a parked dark sedan becomes clearer just beyond the white compact sedan.\n\nText: The dark SUV stays parked beside the front-facing white compact sedan and the neighboring silver crossover."
+        },
+        {
+          "id": "CP025",
+          "criterion": "After the nearer rear-facing silver sedan passes out through the right border, the silver tall-roof hatchback becomes the nearest prominent parked vehicle on the right and later leaves the view past the right border while remaining parked in its bay; no parked vehicle pulls into the ego vehicle's path at any time.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The nearer right silver sedan passes out through the right border as the recording vehicle draws forward, and the silver tall-roof hatchback becomes the nearest prominent parked vehicle on the right.\n\nText: No parked vehicle pulls into the recording vehicle's path.\n\nText: The silver tall-roof hatchback passes beyond the right border, while the side-on silver sedan slides toward the left border until only the rear portion remains visible."
+        }
+      ]
+    },
+    {
+      "id": "RB013",
+      "title": "Ego-Vehicle Approach and Near-Field View Changes",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP017",
+          "criterion": "Ego advances slowly between the parked rows toward the storefront cross aisle during 0–about 2.8 seconds, progressively slows from around 3.5 seconds as the dark-clothed pedestrian walks out, and reaches a walking-pace creep by about 6 seconds. It remains aligned with the aisle and continues creeping straight through the end without stopping or swerving.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: From 0 to about 2.8 seconds, the recording vehicle travels slowly forward along a broad, essentially straight parking aisle through a shopping-centre car park, heading toward a wider cross aisle beside a retail building. The recording vehicle stays between the parked rows without turning into a bay.\n\nText: From about 2.8 to 5.5 seconds, the recording vehicle continues slowly toward the storefront cross aisle and progressively reduces the forward pace from around 3.5 seconds as the dark-clothed pedestrian walks out from the right-hand parking row.\n\nText: The recording vehicle remains aligned with the aisle, slowing behind the dark-clothed pedestrian without stopping or swerving.\n\nText: From about 5.5 to 8 seconds, the recording vehicle continues decelerating, reaches a walking-pace creep by about 6 seconds, and keeps creeping straight along the aisle toward the storefront cross aisle through the end. The recording vehicle does not come to a stop."
+        },
+        {
+          "id": "CP018",
+          "criterion": "During about 5.5–8 seconds, the creeping ego vehicle stays behind the walking dark-clothed pedestrian with a roughly steady longitudinal gap of about two to three car lengths.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark-clothed pedestrian drifts from slightly right of the recording vehicle's centreline to slightly left of the centreline while maintaining a roughly steady gap of about two to three car lengths ahead of the creeping recording vehicle."
+        },
+        {
+          "id": "CP_df24c8522e0a34a58687d2a7",
+          "criterion": "During about 5.5–8 seconds, the farther left side-on silver sedan moves toward the left image border as the ego vehicle approaches. By the end, only the sedan’s rear portion remains visible.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 8
+          },
+          "input_basis": "Text: The silver tall-roof hatchback passes beyond the right border, while the side-on silver sedan slides toward the left border until only the rear portion remains visible.\n\nText: The side-on silver sedan remains parked beside a small kerbed island with a tree in a large cylindrical gray planter."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "SUV Hatch Event and Forecourt Pedestrian Movement",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP019",
+          "criterion": "During 0–about 2.8 seconds, the dark-clothed pedestrian starts beside the open rear of the right-row SUV, partly obscured by the cargo opening and parked row, leans toward the cargo area, straightens and reaches toward the hatch underside by about 2 seconds. After briefly holding the arm overhead, the pedestrian begins stepping away near the interval's end with the arm still partly raised.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.8
+          },
+          "input_basis": "First frame: Small partly occluded dark-clothed person beside the raised rear hatch near the far end of the right parking row.\n\nText: A dark-clothed pedestrian is already beside the open rear of the dark SUV, partly obscured by the shaded cargo opening and the intervening parked row.\n\nText: The dark-clothed pedestrian initially leans toward the cargo area, straightens as the recording vehicle approaches, and reaches an arm toward the underside of the hatch by about 2 seconds. The dark-clothed pedestrian briefly holds the arm overhead and begins stepping away from the SUV near the end of the interval, with the arm still partly raised."
+        },
+        {
+          "id": "CP020",
+          "criterion": "The parked dark SUV's rear hatch remains raised until about 5.5 seconds, then gradually swings downward after the dark-clothed pedestrian has moved clear. At the end it is still descending and not fully closed, with a band of cargo interior visible above the rear bumper.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Still farther ahead, a dark SUV is parked with the rear hatch raised, immediately beside a front-facing white compact sedan.\n\nText: The dark SUV remains fixed inside the diagonal white bay lines, with the raised hatch exposing a broad shaded cargo opening.\n\nText: The dark SUV's rear hatch begins lowering at about 5.5 seconds and swings gradually downward while the dark-clothed pedestrian continues away. No person remains immediately beneath the descending hatch. The cargo opening becomes lower, but the hatch is still descending and has not fully closed by the end; a horizontal band of brown cargo interior remains visible above the rear bumper.\n\nText: The dark SUV stays parked beside the front-facing white compact sedan and the neighboring silver crossover."
+        },
+        {
+          "id": "CP_d1a6c8ce83044d448885b9ab",
+          "criterion": "From about 2.8 seconds, the dark-clothed pedestrian moves left across the front of the right-row white compact sedan, turns diagonally away toward the storefront and yellow protective posts around 4 seconds, and continues ahead-left through the end, remaining on open asphalt short of the raised storefront edge.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark-clothed pedestrian initially walks essentially sideways to the left along the front of the parked white compact sedan, lowering the arm previously raised toward the hatch.\n\nText: Around 4 seconds, the walking direction begins turning diagonally away from the recording vehicle, ahead and to the left toward the storefront and the yellow protective posts.\n\nText: The dark-clothed pedestrian walks diagonally away at an ordinary walking pace, ahead and to the left toward the storefront and the yellow posts.\n\nText: The dark-clothed pedestrian remains on the open asphalt short of the raised storefront edge at the end."
+        },
+        {
+          "id": "CP_2f07a30a94451a4b2c8f9c16",
+          "criterion": "During the dark-clothed pedestrian’s visible walk from the right parking row into the aisle, the body advances through a physically coherent walking gait, with supporting-foot contact and leg movement consistent with progress across the asphalt.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: The dark-clothed pedestrian takes alternating steps and briefly changes head and upper-body orientation while continuing into the open aisle.\n\nText: The dark-clothed pedestrian walks diagonally away at an ordinary walking pace, ahead and to the left toward the storefront and the yellow posts."
+        },
+        {
+          "id": "CP_32f592b78a74a63a4453adb6",
+          "criterion": "Initially partly hidden by the farther left side-on silver sedan, the gray-top pedestrian emerges around 3.5 seconds and follows a rightward route along the storefront and across the farther open pavement. The route ends farther from ego and slightly left of the dark-clothed pedestrian.",
+          "time_scope": {
+            "start_s": 2.8,
+            "end_s": 8
+          },
+          "input_basis": "Text: A gray-top pedestrian becomes visible near the left storefront, initially partly hidden by the side-on silver sedan.\n\nText: The gray-top pedestrian emerges beyond the silver sedan around 3.5 seconds, wearing a light gray hooded top, dark trousers and pale shoes.\n\nText: The gray-top pedestrian walks rightward along the building frontage toward the pale corner columns and yellow posts, farther from the recording vehicle than the dark-clothed pedestrian.\n\nText: Meanwhile, the gray-top pedestrian continues rightward from the left storefront corner across the farther part of the open pavement.\n\nText: The gray-top pedestrian draws nearer to the dark-clothed pedestrian's route but remains farther from the recording vehicle and slightly to the left of the dark-clothed pedestrian at the end."
+        }
+      ]
+    }
+  ]
+}

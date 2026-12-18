@@ -1,0 +1,595 @@
+{
+  "case_id": "navsim_v2c_086",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Daylight and Weather",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0 s, show bright, clear daytime weather, direct sunlight, a clear sky, and distinct directional shadows on dry roadway and sidewalk surfaces—not night, dusk, overcast conditions, or active precipitation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout the clip, use pinhole projection with fx=1030.0, fy=1030.0, cx=640.0, cy=373.3333333333333 on a 1280×720 grid, allowing uniform resolution scaling, and the supplied 4×4 camera_to_ego matrix under Blender camera-local (-Z forward, +Y up) and rear-axle ego (+X forward, +Y left, +Z up) conventions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout the clip, keep the stationary ego vehicle and camera rig at a constant, source-consistent support height: rear-axle origin approximately 0.3 m above the local road and camera centre approximately 1.791 m above it. Maintain stable, level pitch and roll without floating, sinking, or tilting.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Solid-Body Separation",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout the clip, vehicles, mobility scooters, and pedestrians must avoid unintended visible solid-body interpenetration with each other and with fixed structures, including curbs, medians, bollards, lampposts, and buildings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Surface Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout the clip, keep all stationary and moving non-ego road vehicles supported directly by the asphalt, and all wheeled mobility scooters and right-frontage participants supported by their local paved apron or sidewalk, without visible floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B06",
+          "criterion": "During normal forward vehicle travel, wheels must rotate about their axles in the forward rolling direction consistent with the vehicle's movement.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B07",
+          "criterion": "Throughout the clip, all modeled stationary and moving road vehicles, pedestrians, and mobility-scooter riders must maintain continuous world positions, orientations, and scales, without unsupported teleportation or sudden frame-to-frame jumps.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static-World Stability and Persistence",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "B08",
+          "criterion": "Throughout the clip, source-static roads, curbs, medians, bollards, lampposts, signal structures, signs, and buildings must remain fixed in world coordinates and persist without unexplained pop-in, disappearance, or flicker. Normal occlusion by passing participants is allowed.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Boulevard, Right-Side Connection and Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Provide four same-direction approach lanes, including the curbside ego lane and three through lanes to its left. A raised, curbed median separates them from the opposing carriageway on the far-left side; opposing vehicles must not share the ego-side lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP081",
+          "quota_group": "S2",
+          "criterion": "Beside the stopped minivan, provide a paved side-road/access connection extending to the right of the boulevard. Its mouth meets a raised corner sidewalk with a curb curving rightward beside the bollards. Keep this connection separate from the straight through lanes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Keep the foreground boulevard as worn dark asphalt without prominent white dashed lane separators or a zebra crossing across the main through lanes. Retain the short yellow painted edge beside the right corner bollards.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signal Assemblies",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S3",
+          "criterion": "Place the main signal arm on a right-side support, extending left over the same-direction approach and ending near the palm median. Mount four exposed vertical signal heads along this arm, facing the ego approach. Their small, dark lamp faces do not establish a reliable color phase; do not require an additional head below the green street-name panel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP027",
+          "quota_group": "S3",
+          "criterion": "Near the median palms, provide the separate angled signal pole-and-arm assembly with three vertical heads. Preserve their oblique/side-facing orientation across the boulevard toward the right-hand side-road connection; no approach-facing lamp color is resolved from this view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Overhead Traffic Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP030",
+          "quota_group": "S4",
+          "criterion": "Mount a green horizontal street-name panel near the right end of the main signal arm, between its rightmost suspended head and support pole. It must face the ego approach and display readable light-colored 'Paris' text.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "S4",
+          "criterion": "Between the leftmost and second main-arm signal heads, mount an approach-facing light rectangular no-left-turn sign, with a red prohibition circle and slash over a dark left-bending arrow.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Boulevard Streetscape Fixtures and Planting",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S5",
+          "criterion": "Throughout the clip, provide at least four black cylindrical, slant-topped bollards with two pale reflective bands each in the nearer group along the curved right foreground curb, including the foreground post clipped by the right image border. Continue the reflective bollard boundary along the inner access-apron edge behind this group and at the far-right edge behind the ornate green lamppost. The rear continuation posts do not substitute for the foreground minimum. Allow normal partial occlusion by passing participants; four is a supported lower bound, not the total number of bollards in the scene.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S5",
+          "criterion": "Place a tall dark-green decorative streetlamp with three lantern heads on the right foreground corner sidewalk, just behind the curbside bollards.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "Provide tall gray curved-arm streetlights along the median and right side of the boulevard. On the right, the curved lighting arm rises from the same support pole as the main traffic-signal arm and extends left over the approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "Maintain a row of tall palm trees along the raised central median between the carriageways.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S5",
+          "criterion": "From 0.0–7.5 s, maintain a continuous leafy broadleaf tree line along the far-left outer roadside beyond the opposing carriageway, spatially distinct from the median palms.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Right-Side Architectural Landmarks",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP036",
+          "quota_group": "S5",
+          "criterion": "Maintain large multistory classical/ornate building massing with colonnades and cornices behind the right-side sidewalk and access area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S5",
+          "criterion": "Behind the right-side pedestrian area, retain the dark-blue commercial pavilion, shaded patio frontage and large open steel-lattice legs rising above the roofline.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Stopped Ego and Lead Minivan",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, keep the ego vehicle completely stationary in the rightmost lane, without forward, backward, or lateral translation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "Throughout the clip, keep a white minivan directly ahead of the ego vehicle in the rightmost curb-adjacent lane beside the curved curb and bollards. Its rear tailgate faces the camera, with a slight rightward yaw toward the access opening exposing its right-side panels, windows, and wheels. It remains stopped without creeping, reversing, changing lanes, or turning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D2",
+          "criterion": "The stopped minivan repeatedly flashes its right rear indicator amber/orange while its left rear indicator remains non-flashing. The right indicator is bright near 7.8 s and dims before the final frame.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Immediate-Left-Lane Traffic Sequence",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "D1",
+          "criterion": "At the opening, a silver/light-colored SUV is already ahead of the minivan in the lane immediately to its left. It continues straight away toward the intersection through about 4.5 s; the visible trailing portion of this lane remains empty for roughly the first second.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D1",
+          "criterion": "Around 1.45–1.75 s, a dark-gray crossover/SUV must enter from behind at the lower-left edge, travel straight in the lane immediately left of the stopped minivan, overtake it, and continue toward the intersection.",
+          "time_scope": {
+            "start_s": 1.4,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D1",
+          "criterion": "Around 2.9–3.15 s, a white SUV must enter from behind at the lower-left edge, travel straight in the lane immediately left of the stopped minivan, overtake it, and continue toward the intersection.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP052",
+          "quota_group": "D1",
+          "criterion": "Around 7.5 s, a large white tour shuttle/cutaway minibus begins entering from the lower-left edge in the lane immediately left of the minivan. It advances forward and remains partly clipped by the left/lower border at the endpoint.",
+          "time_scope": {
+            "start_s": 7.3,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Same-Direction Traffic in the Second and Third Lanes Left of Ego",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP054",
+          "quota_group": "D1",
+          "criterion": "During 0.25–3.0 s, the early dark sedan entering at the left edge must travel straight toward the intersection in the second lane left of the stopped minivan.",
+          "time_scope": {
+            "start_s": 0.25,
+            "end_s": 3.0
+          }
+        },
+        {
+          "id": "CP055",
+          "quota_group": "D1",
+          "criterion": "During 5.5–7.958333 s, the later dark sedan entering at the lower-left edge around 5.5 s must travel straight toward the intersection in the second lane left of the stopped minivan.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP056",
+          "quota_group": "D1",
+          "criterion": "During 0.75–2.0 s, a white sedan must enter at the far-left edge and travel straight toward the intersection in the outer same-direction lane, third left of the stopped minivan.",
+          "time_scope": {
+            "start_s": 0.75,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP057",
+          "quota_group": "D1",
+          "criterion": "During 2.25–3.3 s, the second dark sedan must enter at the far-left edge and travel straight in the outer same-direction lane, to the left of the overtaking gray crossover.",
+          "time_scope": {
+            "start_s": 2.25,
+            "end_s": 3.3
+          }
+        },
+        {
+          "id": "CP058",
+          "quota_group": "D1",
+          "criterion": "Around 4.0 s, a third dark sedan enters from the far-left edge in the outer same-direction lane, left of the passing white boxy SUV. It advances straight toward the intersection and is clearly exposed by about 4.5 s.",
+          "time_scope": {
+            "start_s": 3.75,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP059",
+          "quota_group": "D1",
+          "criterion": "Around 5.25 s, a light/silver crossover enters from the left edge in the outer same-direction lane. During approximately 5.75–6.5 s it advances ahead-left of the later dark sedan in the neighboring lane.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP060",
+          "quota_group": "S1",
+          "criterion": "Around 6.75–7.25 s, retain the dark compact crossover with large orange/tan advertising panels in the outer same-direction traffic stream near the median. It is distinct from the small reddish oncoming car beyond the median.",
+          "time_scope": {
+            "start_s": 6.75,
+            "end_s": 7.25
+          }
+        },
+        {
+          "id": "CP061",
+          "quota_group": "D1",
+          "criterion": "Around 7.1–7.75 s, a late white crossover/SUV enters from the left and travels straight in the second lane left of the stopped minivan, roadward of the advertising crossover’s near-median lane. It remains ahead-left of the entering shuttle until the shuttle begins to occlude it.",
+          "time_scope": {
+            "start_s": 7.1,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R021",
+      "title": "Opposing Waiting and Moving Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP063",
+          "quota_group": "D1",
+          "criterion": "Keep the distant dark car, white minivan/crossover and silver SUV grouped just beyond the palm median in the opposing carriageway, below the angled signal arm. Their fronts face obliquely toward the camera. The white vehicle and adjacent dark car wait at approximately fixed positions through about 6 s, with normal occlusion by nearer traffic.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.5
+          }
+        },
+        {
+          "id": "CP064",
+          "quota_group": "D1",
+          "criterion": "Along the far-left tree-lined outer boundary beyond the median, show oncoming vehicles advancing toward the left frame edge during both 2.9–3.3 s and 4.5–5.25 s; the latter is a light-colored SUV/crossover.",
+          "time_scope": {
+            "start_s": 2.9,
+            "end_s": 5.25
+          }
+        },
+        {
+          "id": "CP065",
+          "quota_group": "D1",
+          "criterion": "During 5.75–6.5 s, the white passenger car beside the far-left tree-lined outer curb must advance in the oncoming direction along the opposing carriageway.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 6.5
+          }
+        },
+        {
+          "id": "CP066",
+          "quota_group": "D1",
+          "criterion": "During 6.625–7.125 s, the reddish passenger car following the white oncoming car beside the far-left tree-lined outer curb, beyond the palm median, must advance in the opposing carriageway toward the left frame edge. This is a separate vehicle from both the preceding white car and the nearer dark advertising crossover in the same-direction lanes.",
+          "time_scope": {
+            "start_s": 6.625,
+            "end_s": 7.125
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Right-Access Vehicles",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP067",
+          "quota_group": "S1",
+          "criterion": "Throughout the clip, keep a partially occluded vehicle with an orange/light-colored roof advertisement board visibly present in the right-hand driveway/access area behind the pedestrian crowd.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP068",
+          "quota_group": "D1",
+          "criterion": "In the right-side access area, keep the initial white SUV stationary behind the far-right hedge, with mainly its roof, cabin and windows exposed. A different light-colored vehicle emerges left of the foreground lamp around 2.5 s and advances nose-first toward image left until about 4 s, then holds approximately that position to the end. Preserve both vehicles as separate identities and allow crowd/hedge occlusion; neither visibly enters the ego lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Right-Frontage Pedestrian Flow and Paths",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP071",
+          "quota_group": "D3",
+          "criterion": "Maintain a dense crowd of at least ten distinguishable pedestrians in the right-side connection and adjoining corner walkway. People cross the connection in both directions beside the stopped minivan. Keep the visible ego-lane patch behind its rear bumper and the active through lanes to its left clear of pedestrians.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP073",
+          "quota_group": "D3",
+          "criterion": "The leading cup-carrier in a gray/olive shirt and light shorts approaches from beside the minivan, then walks rightward past the bollards and green lamp, clearing the right border around 5.5–6.0 s. His distinct green-sleeveless companion approaches beside or just behind him and follows the visible rightward progression, with normal body/lamp occlusion.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.15
+          }
+        },
+        {
+          "id": "CP075",
+          "quota_group": "D3",
+          "criterion": "The opening walkers at the far-right border, including the dark-top/long-skirt pedestrian and light-top companion, move away from the camera along the frontage. During roughly the first 2 s they shift image-left toward and behind the green lamp into the crowd.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP076",
+          "quota_group": "D3",
+          "criterion": "The dark-blouse, dark-trouser pedestrian beside the minivan around 2.75 s approaches along the roadward side of the bollards until about 6.5 s. The person then continues rightward into the bollard/lamp area; nearer posts partly hide the lower body in the final views. Preserve this visible rightward progression and distinct identity.",
+          "time_scope": {
+            "start_s": 2.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP080",
+          "quota_group": "D3",
+          "criterion": "The woman in a black sleeveless top, blue jeans, and sunglasses must approach the camera and pass on the roadward/left side of the ornate green lamppost. During 6.5–7.958333 s, she must be between the lamp shaft and foreground curbside bollards.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "title": "Opposing Mobility-Scooter Riders",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP078",
+          "quota_group": "D3",
+          "criterion": "The rear-facing seated rider in a blue shirt and white cap must be absent from the walkway left of the ornate green lamp during 0.0–2.0 s. First enter at the extreme right border around 2.25–2.75 s, to the right of the lamp shaft, then recede along the sidewalk behind/left of the lamp through 5.75 s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.75
+          }
+        },
+        {
+          "id": "CP079",
+          "quota_group": "D3",
+          "criterion": "Retain the distinct approaching mobility-scooter rider in a white shirt and light hat/cap, initially among the right-side crowd. The rider moves toward the camera and rightward toward the corner, opposite the blue-shirt rider’s receding direction, with intermittent occlusion by pedestrians, bollards and the lamp in the later views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    }
+  ]
+}

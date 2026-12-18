@@ -1,0 +1,554 @@
+{
+  "case_id": "v2c_062",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Winter Weather and Illumination",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, depict clear winter daytime weather with an unobstructed sky, no active precipitation or fog, a bright low sun near the horizon ahead-left casting forward shadows, wet reflective asphalt, and snow on surrounding islands and verges.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Projection and Mounting",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s–7.958333s, the rendered camera matches the supplied 1280x720 f-theta fisheye projection model, polynomial distortion coefficients, principal point (cx=636.61, cy=502.61), and complete 4x4 camera_to_ego mounting matrix, including translation [2.144, -0.089, 1.632] m relative to the rear-axle road-plane origin.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s–7.958333s, the ego vehicle and camera rig maintain a consistent road-supported height, with camera height approximately 1.63 m, and stable upright pitch and roll aligned with the local approach road surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene-Wide Solid-Body Non-Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s–7.958333s, no unintended 3D solid-body interpenetration occurs between moving or stationary vehicles or pedestrians and other traffic participants, buildings, pedestrian safety railings/fences, raised curbs, raised splitter or central roundabout islands, or roadside signal/sign poles. Ordinary tire-to-road and foot-to-ground support contact and attached carried items are excluded.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0s–7.958333s, the lead cyan delivery van and all moving passenger cars remain vertically supported by their tires on local drivable surfaces without floating or sinking, including the early circulating car, any outbound left-branch cars, and the late inbound station wagon/SUV across the tramway-roadway crossing. During stance phases, the crossing pedestrian over 0.0s–5.458333s and the right-footpath pedestrian over 0.0s–3.666667s maintain plausible foot-to-ground support on their respective tramway crossing, zebra, refuge passage or footpath surfaces without floating or sinking.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Forward Wheel Rolling",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "During visible forward travel within 0.0s–7.958333s, the lead delivery van and all moving passenger cars rotate their wheels forward about their axles relative to their bodies. This includes the van's approach and circulation, the early circulating car exiting right over 0.0s–3.5s, any outbound left-branch cars, and the late inbound dark station wagon/SUV in near side profile over 6.5s–7.958333s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Dynamic Entity Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0s–7.958333s, all moving vehicles, including the ego, delivery van, early circulating car, late inbound station wagon/SUV and any outbound left-branch cars, maintain continuous world positions, headings and 3D scales without teleportation, abrupt jumps or orientation flips. During both pedestrians' visible intervals within 0.0s–5.458333s, their root positions, body orientations, limb articulation, scales and any modeled worn or carried accessories remain continuous, without sudden pose jumps or detached body parts.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0s–7.958333s, all static road surfaces, curbs, raised splitter and central islands, surface markings and embedded tram rails remain fixed in world coordinates. All present static vertical streetscape structures and stationary roadside objects—including catenary masts and wires, street lamps, sign posts and boards, signal housings, pedestrian railings, the bicycle rack and any present parked cycles/scooter, the service-station canopy and price pylon, and all background buildings—also remain fixed, without drifting, sliding with the camera, popping in/out or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "Roundabout and Tramway Topology",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the junction ahead is a roundabout with a large raised, curbed, snow-covered circular central island surrounded by continuous paved asphalt circulating roadway, seamlessly connected without unpaved gaps to all four arms: the ego approach, left branch, right branch and far exit.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "Over 0.0s–6.5s, a raised curbed refuge-and-divider system immediately right of the ego channel separates two adjacent paved approach channels leading toward the roundabout; the ego and cyan van use the left channel. Over 0.0s–5.5s, a level paved pedestrian passage at the zebra crossing separates the small near refuge from the elongated downstream snow-covered island. In the closer views over 3.5s–7.958333s, that downstream island has continuous curbed sides and tapers to a tip beside the entry, leaving paved connections from both channels into the circulating roadway.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Over 3.5s–7.0s, the raised snow-covered left refuge separating the ego approach from the inbound tram track has a continuous raised stone curb along the roadway edge, extending from downstream of the pedestrian crossing to the roundabout entry boundary and left yield sign.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, a dedicated double-track tram corridor with four embedded steel rails runs parallel to the approach's left side and continues straight across the near circulating roadway through the left portion of the raised central island. Over 4.5s–7.958333s, where the near circulating lane from the left branch crosses the rails between the curved central-island curb and left yield sign, continuous flush asphalt extends to the island curb without an exposed snow/ballast gap or a raised slab step across the lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Crossing and Lane Markings",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Over 0.0s–4.5s, white zebra stripes cross the ego channel and the adjacent right channel on either side of the level refuge passage. A transverse row of small white square/rectangular blocks borders the downstream edge of the ego-side stripes. The right-hand zebra segment is staggered relative to the ego-side segment; the same block row does not continue straight through the middle of its stripes.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP013",
+          "quota_group": "S2",
+          "criterion": "Downstream of the pedestrian crossing, a transverse row of white give-way triangles spans the ego approach channel at the roundabout entry, beside the tapering divider-island tip and between the entry yield/roundabout sign assemblies. This row is visible in the approach views over 3.5s–6.75s.",
+          "time_scope": {
+            "start_s": 3.5,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "S2",
+          "criterion": "Over 7.0s–7.958333s, a curved broken white line between the central-island curb and ego approach entry divides the asphalt circulating roadway into inner and outer concentric lanes.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Tram and Pedestrian Signals",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP015",
+          "quota_group": "S3",
+          "criterion": "On the upstream left signal pole immediately beside the near pedestrian-crossing sign, a tall upper vertical multi-aspect tram head is mounted above the circular '30' plate over 0.0s–3.75s. Its front faces back along the tram corridor toward the ego-side approach; over 0.0s–2.5s, the camera's view changes from a readable front to an increasingly oblique, visor-dominated profile. Over 0.0s–3.333333s, a smaller vertical crossing-signal housing is attached on the crossing-facing side of the same installation, above the '30' plate and beside the lower portion of the upper head, with its face directed across the near crosswalk toward its right-hand end rather than along the tram approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "D2",
+          "criterion": "At the readable opening reference states at 0.0s and 0.5s, the top aspect of the upper tram head above the circular '30' plate on the upstream-left pole beside the near pedestrian crossing displays the same illuminated pale/white 'S', rather than an unlit aspect or a red, yellow or green indication. Within the remaining views of 0.0s–2.5s, the head becomes increasingly oblique and visor-obscured; those non-readable views do not establish extinction or a change of indication. This assesses the indication of the head when present; the pole and '30' plate serve only to identify it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S3",
+          "criterion": "Over 1.333333s–5.458333s, a low vertical post carrying a vertical signal housing stands on the narrow intermediate refuge strip between the tram tracks and ego approach lane just downstream of the near crosswalk, with its face and projecting visors directed across the roadway crossing toward the right-hand end of the crosswalk.",
+          "time_scope": {
+            "start_s": 1.333333,
+            "end_s": 5.458333
+          }
+        },
+        {
+          "id": "CP018",
+          "quota_group": "S3",
+          "criterion": "Over 4.0s–7.0s, a separate vertical pole carrying a vertical signal housing stands on the left refuge immediately upstream of the roundabout entry, adjacent to the two-post yield-and-roundabout sign assembly. It appears image-left of the assembly in earlier approach views and image-right of it in the later close views as the camera advances. The later views show a narrow side/back profile rather than a readable frontal indication.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.0
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S3",
+          "criterion": "Within the 0.0s–3.5s approach interval, the opening view shows a vertical post carrying a pedestrian/crossing signal housing on the right sidewalk at the right end of the near zebra crossing, immediately beside the right pedestrian-crossing sign post. The housing is seen obliquely from its side/back, without a readable frontal signal indication. The installation is progressively cropped at the right frame edge as the ego advances and is outside the image in the 1.0s view. The interval describes the approach context and does not require the installation to remain visible after it leaves the field of view.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Traffic and Roadside Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "Over 0.0s–2.5s, a pale circular plate displaying '30' is mounted below the upper tram head on the upstream left signal pole, just before the near pedestrian crossing, with its face directed toward the approaching corridor.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP021",
+          "quota_group": "S4",
+          "criterion": "Over 0.0s–3.75s, a low circular blue pass-either-side sign displaying two downward-diverging white arrows stands within an arched two-leg support frame on the near splitter-refuge nose to the ego lane's right, facing approaching traffic.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.75
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S4",
+          "criterion": "The near crossing is flanked by approach-facing square blue-and-white pedestrian-crossing signs. Over 0.0s–3.25s, the left sign stands just upstream and shows a white triangle containing a black walking figure and zebra bars. In the opening views within 0.0s–2.5s, the corresponding right sign stands on the right sidewalk beside the crossing. Its small lower-edge detail is not clear enough to establish a separate supplementary plate or any wording.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S4",
+          "criterion": "Over 0.0s–6.75s, the left refuge immediately before the roundabout entry carries an approach-facing inverted yellow-and-red yield triangle directly above a blue roundabout disc with white counterclockwise arrows. Over 4.0s–6.75s, a blue rectangular plaque with two lines of white lettering sits directly beneath that left disc, also facing the approach. Over 0.0s–5.25s, the raised right island downstream of the crossing beside the bicycle area carries an approach-facing yield triangle above a blue roundabout disc, with a blue rectangular supplementary plate directly beneath the disc; that lower space is not bare. Exact wording on the two supplementary plaques is not specified because it cannot be reliably read in the native views.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.75
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, a freestanding service-station price pylon stands near the roundabout's right outer edge between the circulating roadway and station canopy, with a red-and-white top emblem panel above a dark display body carrying illuminated red price numerals.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Support and Pedestrian Infrastructure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, tall metal catenary masts with projecting horizontal and diagonal truss arms support overhead contact/messenger wires along the left tramway. The near mast beside the pedestrian crossing stands in the snow-covered strip between the two tram tracks, with one rail pair on each side. The following mast farther into the junction on the central island, beyond the left entry yield sign and near the low sun in the approach views, follows that same inter-track alignment rather than standing on the roadway-side track edge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "S5",
+          "criterion": "Over 0.0s–5.5s, curved-neck streetlamp poles and a group of tall vertical flagpoles stand along the right roadside behind the right sidewalk and bicycle parking area.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S5",
+          "criterion": "Over 0.0s–4.5s, the right sidewalk between the adjacent roadway curb and the brown roadside hedge near the crossing and right corner forms a continuous, smoothly graded curb-height footway, without a prominent steep-sided raised platform interrupting the walking surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S5",
+          "criterion": "Over 0.0s–4.5s, dark tubular pedestrian railings on the left side of the tramway near the crossing form a staggered passage with transverse return segments. Narrow pale rectangular marker boards with red markings stand on posts beside the tracks and left-branch crossing. Preserve this railing-and-marker arrangement as one installation; the small boards do not establish a separate yellow/red warning or priority sign group or readable legends.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Buildings and Urban Corridor Enclosure",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP031",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, prominent multi-story apartment buildings with light facades, vertical reddish-brown/brick accent strips, windows and balconies stand beyond the far-right side of the roundabout behind the right branch and service station.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP032",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, lower attached multi-story rowhouses beyond the central island and immediately image-left of the main apartment block behind the right-side service station recede along the far exit road's right side. Beneath the low sun, the corridor between those rowhouses and the left wooded hill/ridge is continuously framed by distant overhead portals/gantries, trees and connected urban/terrain silhouettes, without an abrupt vertical ridge cutoff or a bare flat ground-plane gap occupied only by isolated box primitives.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP033",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, a flat-roofed service-station canopy with red-and-white fascia supported by vertical columns stands beyond the roundabout's right side in front of the background apartment buildings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP034",
+          "quota_group": "S5",
+          "criterion": "Over 0.0s–6.5s, a low light-colored commercial building stands on the far-left side beyond the left roundabout branch.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Parked and Background Actors",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "Over 0.0s–4.25s, multiple unridden bicycles are parked in a rack on the raised right roadside island downstream of the near crossing, with an upright, unridden stationary kick scooter beside them and no cyclist or scooter rider present.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP036",
+          "quota_group": "S1",
+          "criterion": "Over 0.0s–1.666667s, a stationary white commercial van is behind the far-right brown hedge near the right pedestrian-crossing sign, with its white upper body and roof visible above the hedge.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.666667
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "Over 5.75s–7.958333s, at least one stationary dark passenger car is parked beneath the service-station canopy on the right side of the scene.",
+          "time_scope": {
+            "start_s": 5.75,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S1",
+          "criterion": "Within 0.0s–6.5s, the left-background layout beyond the left branch includes both a small pale/gray car on the far-left road and a small dark stationary car outside beside the low commercial building. Both are visible in the opening reference views around 0.0s–0.5s. Preserve their respective road-side and building-side placements, allowing the later reference-view occlusion and cropping rather than requiring both cars to remain simultaneously unobscured throughout the interval.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Vehicle Movements and Spatial Interactions",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP039",
+          "quota_group": "D1",
+          "criterion": "Over 0.0s–2.0s, a cyan/blue high-roof delivery van is directly ahead of the ego in its approach lane; over 0.0s–0.5s, its front points toward the roundabout and its rear doors face the camera. Across 0.0s–7.958333s, it moves forward off the near crosswalk, enters the roundabout and circulates counterclockwise around the central island's right side toward its far side. Over 7.5s–7.958333s, while rounding the far curve of the snow-covered island, the van appears to image-right of the left vertical corner of the main apartment block behind the right-side service station and overlaps its lower facade, rather than appearing in front of the lower receding rowhouses to the left of that corner.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "Over 0.0s–1.5s, a dark passenger car is present on the circulating roadway ahead of the ego approach and beyond the lead van; over 0.0s–0.5s it is broadside with its front directed left-to-right. Over 0.0s–4.0s, it travels left-to-right behind the van, exits onto the right branch beside the service station and advances rightward past the right-island yield-and-roundabout signs and bicycle area. Within the 0.0s–4.5s interaction, it crosses the van's entry path first during 0.0s–2.0s, and the van enters only after it passes. During 1.0s–2.5s, after emerging to the van's right, it continues in broadside/oblique profile along the outer circulating arc across the gap to the right-island yield-and-roundabout sign assembly through at least 2.2s before curving into the right branch, rather than leaving the circular roadway before 2.0s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "Over 0.0s–1.5s, a red passenger car is present on the near outbound lane of the left branch beyond the tramway, with its front and headlamps facing outward away from the roundabout toward the left foreground. Within 0.0s–2.5s, it drives outward along that route and exits through the left frame edge: it is still partly visible at that edge around 1.8s and is out of view by 2.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.5
+          }
+        },
+        {
+          "id": "CP043",
+          "quota_group": "D1",
+          "criterion": "Over 1.0s–4.5s, a second dark/gray passenger car follows the outward route of a preceding red passenger car along the near outbound lane of the left branch beyond the tramway, travels leftward along the branch and exits the left frame edge around 3.8s–4.5s. It is distinct from the preceding red car and from the later station wagon/SUV approaching the roundabout along the left branch.",
+          "time_scope": {
+            "start_s": 1.0,
+            "end_s": 4.5
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "Over 4.0s–7.25s, the late dark station wagon/SUV on the left branch has its front and illuminated headlamps facing toward the roundabout entry. Over 4.8s–6.7s, its approach follows the left-entry curve; in the close views around 6.5s–6.7s it remains image-left of the left-island yield-and-roundabout sign boards. Around 6.8s, its image overlaps the assembly's lower plaque/support area and a foreground sign-support post briefly occludes part of the vehicle, while the elevated yield triangle and roundabout disc remain above it. These sign-relative relations apply only when the assembly is present; its omission and resulting absence of occlusion are excluded here. Vehicle motion remains assessable against the rails, central-island curb and ego entry. Over 5.75s–7.958333s, it follows a continuously curving counterclockwise trajectory on the paved circulating roadway outside the central island and across the tram-road interface. By 7.958333s, its front has advanced onto the near asphalt circulating roadway ahead of the ego approach, while the vehicle is still completing the tram-road crossing. Over 6.0s–7.958333s, it enters this foreground zone ahead of the ego while the ego remains on the approach rather than entering first.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP046",
+          "quota_group": "D1",
+          "criterion": "Across 0.0s–7.958333s, the ego approaches in the left-hand inbound lane, slows to a creep upstream of the zebra crossing around 2.0s–3.8s while the pedestrian crosses, then re-accelerates across the zebra toward the roundabout entry while bearing gently right along the approach channel.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0s–7.958333s, no tram enters or traverses the track corridor alongside the ego approach or across the roundabout entry.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Delivery Van Brake-Lamp Sequence",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP048",
+          "quota_group": "D2",
+          "criterion": "Within the opening 0.0s–2.2s sequence, the lead cyan van's rear lamps change from bright to substantially dimmer. At 0.0s and 0.5s, both vertical red rear tail/brake-lamp strips and the red high-mounted center stop lamp are brightly illuminated. By the 0.75s view, this bright brake illumination has substantially reduced; the later sampled views at 1.0s, 1.5s, approximately 1.67s and 2.0s also show the dimmer appearance as the van clears the zebra and approaches the roundabout entry. The observed reduction is bracketed between approximately 0.5s and 0.75s, and does not require the rear lamp lenses or tail lamps to become completely black.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Pedestrian Traversals and Crossing Interaction",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "Over 0.0s–4.5s, an adult in dark winter clothing with a backpack and a small pale hand-held bag or item is present on the near marked zebra crossing. Within 0.0s–5.5s, the pedestrian walks continuously left-to-right from the tramway-side approach across the ego inbound lane, through the level splitter passage and across the adjacent right channel, leaving the right frame edge between approximately 5.0s and 5.5s. Within 0.0s–6.0s, the lead cyan delivery van clears the inbound crossing first, the pedestrian crosses that lane second, and the ego crosses third only after the pedestrian has cleared the inbound lane into the refuge gap.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 6.0
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D3",
+          "criterion": "During their visible traversal within 0.0s–4.5s, a second adult walks along the far-right sidewalk/footpath beside the brown hedge and remains on it without stepping into the roadway. The pedestrian has their back to the camera and walks away toward the roundabout/service-station corner, while ego forward motion sweeps their image position rightward. The pedestrian is partly clipped by the right frame edge in the late visible views around 3.5s–3.75s and is out of view by 4.5s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.5
+          }
+        }
+      ]
+    }
+  ]
+}

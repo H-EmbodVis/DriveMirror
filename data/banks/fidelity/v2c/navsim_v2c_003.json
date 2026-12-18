@@ -1,0 +1,570 @@
+{
+  "case_id": "navsim_v2c_003",
+  "rubrics": [
+    {
+      "id": "R001",
+      "title": "First-Frame Weather and Pavement",
+      "primary_group": "B01",
+      "checkpoints": [
+        {
+          "id": "CP001",
+          "quota_group": "B01",
+          "criterion": "At 0.0s, the scene has clear daytime illumination, a bright pale-blue sky, direct sunlight shadows, and dry roadway surfaces without precipitation, fog, or standing water.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "title": "Camera Calibration",
+      "primary_group": "B02",
+      "checkpoints": [
+        {
+          "id": "CP002",
+          "quota_group": "B02",
+          "criterion": "Throughout 0.0s–7.958333s, the render camera uses pinhole projection with fx=fy=1030.0, cx=640.0, cy=373.3333333333333 at 1280×720, or uniformly scaled equivalents, and the camera_to_ego matrix recorded in camera_calibration, interpreted as a column-vector Blender-camera-local-to-rear-axle-ego transform.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "title": "Ego Ground Support and Attitude",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "quota_group": "B03",
+          "criterion": "Throughout 0.0s–7.958333s, the recording vehicle and camera rig maintain road-supported height consistent with approximately 0.3 m rear-axle height and 1.82 m camera height, with upright pitch and roll relative to the local driveway surface.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "title": "Scene Solid-Body Integrity",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "quota_group": "B04",
+          "criterion": "Throughout 0.0s–7.958333s, visible vehicles, pedestrians, and solid roadside structures, including curbs, bollards, and trimmed shrubs or hedges, remain free of unintended solid-body geometric interpenetration.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "title": "Non-Ego Vehicle Ground Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "quota_group": "B05",
+          "criterion": "Throughout 0.0s–7.958333s, all visible non-ego vehicles on the approach driveway and boulevard have their tires supported on their respective local roadway surfaces without floating or sinking, including the taxis, right-edge vehicles, bus, billboard trucks, SUVs, crossovers, and passenger cars.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "title": "Wheel Rotation Consistent with Travel",
+      "primary_group": "B06",
+      "checkpoints": [
+        {
+          "id": "CP006",
+          "quota_group": "B06",
+          "criterion": "Throughout 0.0s–7.958333s, moving vehicles' wheels rotate about their axles relative to their bodies in the forward rolling direction consistent with travel velocity, while stationary vehicles, including both waiting taxis, keep their wheels unspun.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "title": "Actor Transform Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "quota_group": "B07",
+          "criterion": "Throughout 0.0s–7.958333s, vehicles and pedestrians maintain temporally continuous world positions, orientations, and scales without teleportation or sudden jumps, including pedestrian tracks across partial taxi and bollard occlusions.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "title": "Static Environment World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "quota_group": "B08",
+          "criterion": "Throughout 0.0s–7.958333s, static roads, curbs, hedges, shrubs, bollards, signal poles and arms, mounted signs, streetlamps, and hotel buildings remain fixed and undeformed in world coordinates, without camera-following drift or unexplained visibility toggling.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "title": "T-Junction and Opposing Boulevard Traffic",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the outbound driveway meets Las Vegas Boulevard at a T-junction, with no visible straight-through road leg opposite. The boulevard carries nearer traffic from image-left to image-right and farther traffic from image-right to image-left. The visible posts, pale wall, trees, and center-left signal pole lie at the opposite frontage; the video does not establish a continuous raised, planted median between the two traffic streams or a specific left-turn-pocket layout.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "title": "Approach Markings and Paving Delineation",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP010",
+          "quota_group": "S2",
+          "criterion": "The approach's longitudinal dividers have an unbroken solid-white line style, with the line-specific extents and time windows specified below. Throughout 0.0s–7.958333s, the inner divider between the left approach lane occupied by a sedan taxi and the adjacent right-turn lane occupied by a minivan taxi reaches the near transverse crosswalk boundary without a noticeable unmarked gap. During 0.0s–2.0s, the outer divider to the minivan's right extends through the lower-right foreground alongside the turn arrow. During 0.0s–3.0s, the dividers end at the near crossing boundary, with the outer line permitted to end just before it, rather than continuing through the crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP011",
+          "quota_group": "S2",
+          "criterion": "During 0.0s–2.0s, a white right-curving turn arrow is painted directly behind the queued minivan taxi in the approach lane immediately right of the sedan taxi lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP012",
+          "quota_group": "S2",
+          "criterion": "Throughout 0.0s–7.958333s, the driveway mouth has a pedestrian crossing defined by transverse boundary lines immediately ahead of the waiting taxis. Behind the crossing, textured brick/paver surfacing meets a broad pale transverse stone or concrete transition band spanning the outbound lanes, not plain asphalt with thin single-lane seams.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "title": "Traffic Signal Assemblies and Indications",
+      "primary_group": "S3",
+      "checkpoints": [
+        {
+          "id": "CP013",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, the main signal assembly has a right-side vertical pole supporting a long arm extending leftward across the approach view, with three spaced vertical overhead vehicle-signal housings facing the approach. The same right pole also supports a lower approach-facing signal head below the green LAS VEGAS BLVD street-name sign.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP014",
+          "quota_group": "D2",
+          "criterion": "Across the inspected 0.0s–7.958333s views, the approach-facing signal heads on the long arm extending leftward from the right-side pole and below its LAS VEGAS BLVD sign, when present and visible, show a red left-pointing indication on the leftmost overhead head, a red right-pointing indication on the rightmost overhead head, and a red indication on the lower right-pole head. The middle overhead head has a red upper indication discernible in the late views around 7.0s–7.958333s; it is much dimmer in earlier views. Preserve this visible red-control configuration without requiring constant lamp brightness or inferring an unobserved color transition.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP015",
+          "quota_group": "S3",
+          "criterion": "During 0.0s–4.0s, a secondary horizontal signal arm stands on the far right in front of the palm trees, right of the main LAS VEGAS BLVD pole, carrying multiple vertical housings oriented along the boulevard and seen in side or back profile.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 4.0
+          }
+        },
+        {
+          "id": "CP016",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, a standalone vertical signal pole is visible toward the center-left at the opposite boulevard frontage, below and left of the leftmost signal on the long arm spanning the approach. It supports a cluster of dark signal housings, with boulevard traffic passing in front of it.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP017",
+          "quota_group": "S3",
+          "criterion": "Throughout 0.0s–7.958333s, a secondary horizontal overhead signal arm immediately right of the far-left palm trees supports a group of vertical signal housings.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "title": "Mast-Mounted Traffic and Street Signs",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, an approach-facing white rectangular lane-control sign with two black right-curving arrows is mounted between the middle and rightmost heads on the long signal arm spanning the approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP019",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, a horizontal green street-name blade reading LAS VEGAS BLVD in white lettering is mounted near the right vertical pole on the long signal arm spanning the approach, facing the approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP020",
+          "quota_group": "S4",
+          "criterion": "Throughout 0.0s–7.958333s, two small approach-facing white regulatory plates accompany the outer signal heads on the long arm spanning the approach: a square plate with a dark central mark immediately right of the leftmost head, and a vertical rectangular plate immediately right of the rightmost head. The exact symbol identity and lettering on these plates are not reliably readable in the native reference views; no exact prohibition, wording, or regulatory instruction is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "title": "Roadside Boundaries and Street Furniture",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, the approach's immediate left edge has a raised concrete curb with a continuous low clipped hedge and large rounded trimmed shrubs, leading to a left crosswalk landing lined with dark vertical bollards bearing light horizontal reflective bands beyond the shrubs.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP022",
+          "quota_group": "S5",
+          "criterion": "During 0.0s–2.0s, the right crosswalk landing beside the queued minivan taxi in the right-turn approach lane has dark vertical bollards with light horizontal bands along a raised paved sidewalk edge. A dark curb-edge or gutter-shadow strip is visible where the landing meets the roadway. The native views do not resolve a specific ramp slope, a flush drop, or the depth of a drainage recess.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP023",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, the far boulevard sidewalk opposite the driveway is lined by a continuous horizontal row of short vertical bollards with an ornamental pale garden wall or railing behind them.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP024",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, tall palm trees with frond crowns frame both the left and right sides of the junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP025",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, tall streetlamp poles with curved overhanging arms stand on both the left and right sides of the junction.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "title": "Resort Skyline and Frontage",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP026",
+          "quota_group": "S5",
+          "criterion": "Throughout 0.0s–7.958333s, the skyline contains a dark horizontally banded glass high-rise on the left, a cream stepped-roof hotel at center-left, and a larger cream window-grid hotel wing on the right. Trees and low pale architectural elements occupy the opposite frontage below the hotels; some lower facade areas are obscured by vegetation.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "title": "Approach Queue and Ego Movement",
+      "primary_group": "S6",
+      "checkpoints": [
+        {
+          "id": "CP027",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0s–7.958333s, the recording vehicle is centered in the left outbound approach lane between the hedge-lined curb and solid white divider, directly behind the sedan taxi, with the visible pavement gap to that taxi free of intervening vehicles or pedestrians.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP028",
+          "quota_group": "D1",
+          "criterion": "From 0.0s, the recording vehicle creeps straight forward toward the stopped sedan taxi and closes the gap, decelerating to a stop around 5.0s–5.5s. From 5.5s through 7.958333s, it remains stationary without further creep, reversal, or turning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP029",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0s–7.958333s, a single white four-door sedan taxi with a rooftop advertising board occupies the lead position in the left approach lane, facing forward toward the boulevard with its rear trunk and bumper toward the camera.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP030",
+          "quota_group": "S6",
+          "criterion": "Throughout 0.0s–7.958333s, a white-and-black minivan taxi with a rooftop advertising board occupies the approach lane marked for a right turn, immediately to the right of the white sedan taxi in the left approach lane. Its nose points toward the boulevard and its rear tailgate faces the camera. The two taxis are approximately side-by-side at their lane heads immediately behind the crosswalk.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP031",
+          "quota_group": "D1",
+          "criterion": "Throughout 0.0s–7.958333s, the queued sedan taxi in the left approach lane and the minivan taxi in the adjacent right-turn lane hold their waiting positions without advancing, creeping, reversing, or turning.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "title": "Queued Vehicle Rear Lamps",
+      "primary_group": "D2",
+      "checkpoints": [
+        {
+          "id": "CP032",
+          "quota_group": "D2",
+          "criterion": "During 0.0s–7.958333s, the waiting sedan taxi in the left approach lane, when present and visible, shows red/orange rear lamp illumination and a narrow red illuminated strip below its rooftop advertisement. Its left rear cluster varies noticeably in apparent brightness between views, so both clusters need not appear continuously bright. The minivan taxi in the adjacent right-turn approach lane shows bright red/orange-toned rear lamp regions where its rear is visible; later portions are cropped at the right edge. No exact blink frequency or separate brake-versus-indicator assignment is specified.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "title": "Peripheral Vehicle Occupancy",
+      "primary_group": "S1",
+      "checkpoints": [
+        {
+          "id": "CP033",
+          "quota_group": "S6",
+          "criterion": "During the opening 0.0s–2.0s, two distinct vehicle fronts are successively exposed along the right foreground road edge, outside the minivan taxi’s lane: a dark SUV/pickup front quarter at about 0.0s–0.5s, then a partly cropped white passenger-car nose from about 0.5s to 2.0s. Their fronts point toward the foreground/image-left, unlike the rear-facing taxis. Keep their order and separate identities; the edge views do not establish that they are parked or that either changes into the ego lane.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.0
+          }
+        },
+        {
+          "id": "CP035",
+          "quota_group": "S1",
+          "criterion": "During 0.0s–0.75s, at least one passenger vehicle is present immediately beyond the black bollard row at the far-right edge of the approach.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 0.75
+          }
+        },
+        {
+          "id": "CP037",
+          "quota_group": "S1",
+          "criterion": "In the exposed middle and late views, especially around 5.0s–7.958333s, at least two gray/silver passenger-vehicle fronts form a persistent group near the right-side signal pole bearing the LAS VEGAS BLVD sign, behind the nearer moving boulevard stream. They face generally toward image-left/foreground and hold approximately the same placement relative to the pole, with intermittent occlusion by passing vehicles. This is a distinct waiting-looking group; the video does not establish legal parking or an exact lane allocation.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP038",
+          "quota_group": "S1",
+          "criterion": "Around 5.0s–7.0s, as the double-decker bus clears the far-left frontage, a small light-gray passenger car is intermittently visible near the opposite sidewalk, facing generally left. It remains in the far-left region of the view, with partial occlusion by nearer vehicles. Keep it distinct from the darker gray sedan passing leftward across that area and from the late silver coupe in the nearer corridor; the small car’s partly hidden track does not establish a fixed parked position.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "title": "Boulevard Vehicle Motion Sequences",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP040",
+          "quota_group": "D1",
+          "criterion": "During 0.0s–5.5s, a cream double-decker bus travels right to left along the farther boulevard corridor toward the far-left edge. During the opening 0.0s–1.2s, a dark pickup or SUV ahead of that bus also travels right to left behind Taxi 59, emerging left of the central round shrub around 0.6s–1.1s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 5.5
+          }
+        },
+        {
+          "id": "CP041",
+          "quota_group": "D1",
+          "criterion": "Two mobile billboard box trucks travel right to left in succession along the farther boulevard corridor: the first has a white cab and blue advertisement box and enters near the right-side signal pole bearing the LAS VEGAS BLVD sign around 4.0s, continuing through 7.958333s; the second has dark advertisement side panels and enters there around 6.75s, following the first through the end.",
+          "time_scope": {
+            "start_s": 4.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP042",
+          "quota_group": "D1",
+          "criterion": "During approximately 0.0s–2.125s, two light-colored crossovers/SUVs progress from the left behind the foreground shrubs and crowd into the nearer boulevard’s left-to-right flow. The larger leading crossover advances behind the roof area of the sedan taxi in the left approach lane around 1.0s and into the gap between that sedan and the minivan taxi to its right by about 1.25s; the smaller second crossover follows through the central view around 1.25s–2.125s. Preserve both identities and their rightward order through occlusions. The opening white crossover is the larger leading vehicle and continues into this passage rather than forming a separate stopped vehicle behind the foliage.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 2.125
+          }
+        },
+        {
+          "id": "CP044",
+          "quota_group": "D1",
+          "criterion": "An orange/red compact hatchback enters from the left around 1.5s and crosses left to right during 1.5s–4.25s; a dark SUV, crossover, or minivan crosses in the same direction behind the pedestrian crowd during 1.75s–4.0s. Across their 2.9s–4.1s paired-placement interval, preserve the orange car's camera-nearer lane and its image-left/trailing placement relative to the dark vehicle at the supplied reference samples. Their exposure becomes increasingly restricted by the foreground minivan taxi in the right-turn approach lane; continuous side-by-side alignment or continuous lower-body overlap is not required.",
+          "time_scope": {
+            "start_s": 1.5,
+            "end_s": 4.25
+          }
+        },
+        {
+          "id": "CP045",
+          "quota_group": "D1",
+          "criterion": "During approximately 5.0s–7.958333s, a dark SUV and a white/light SUV travel from left to right along neighboring tracks in the nearer boulevard corridor. The dark SUV occupies the camera-nearer track and is ahead/image-right of the light SUV in the exposed middle views. The prominent dark roof cargo box belongs to the light SUV. Their close parallel progression does not establish a lane change or a single-file same-lane following maneuver.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP039",
+          "quota_group": "S6",
+          "criterion": "During the late 7.0s–7.958333s interval, the low silver coupe entering from the boulevard's left has the following sample-bound placement: at 7.0s it is near the left image edge, substantially left of the near left landing's bollard region beside Taxi 59; at 7.5s it is farther right but still left of that region; at 7.958333s it reaches the region behind the near left bollard row, remaining left of Taxi 59. It is not required to occupy the final bollard region throughout the interval.",
+          "time_scope": {
+            "start_s": 7.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP083",
+          "quota_group": "D1",
+          "criterion": "A separate orange/red sedan taxi with a rooftop sign becomes visible from the boulevard’s left between 5.5s and 6.0s and travels left to right behind the dark SUV and white/light SUV in the nearer boulevard’s late left-to-right flow through 7.958333s. It progresses from the left at 6.0s to the middle by 7.5s and farther right near the end, with foreground taxi-board occlusion. It is distinct from the earlier orange compact hatchback that passes during approximately 1.5s–4.25s.",
+          "time_scope": {
+            "start_s": 5.5,
+            "end_s": 7.958333
+          }
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "title": "Pedestrian Crossing and Landing Behavior",
+      "primary_group": "D3",
+      "checkpoints": [
+        {
+          "id": "CP046",
+          "quota_group": "D3",
+          "criterion": "Throughout 0.0s–7.958333s, at least five pedestrians are simultaneously present across the crosswalk and adjacent left landing ahead of the taxis. Multiple pedestrians form a continuous left-to-right crossing stream, with multiple right-to-left counterflow walkers heading toward the left bollards.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP047",
+          "quota_group": "D3",
+          "criterion": "The early rightward crossing sequence includes a dark-shirt/light-shorts pedestrian initially beside the front-right area of the sedan taxi in the left approach lane who walks toward the minivan taxi in the adjacent lane to its right and becomes occluded during about 0.0s–2.5s. A light/white-haired pedestrian with a shoulder bag is already visible beside the sedan by 1.0s and follows across the same gap, reaching the minivan’s occlusion area around 3.0s–3.25s.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 3.25
+          }
+        },
+        {
+          "id": "CP048",
+          "quota_group": "D3",
+          "criterion": "During 5.0s–7.958333s, late left-to-right walkers follow the crosswalk axis with a longitudinal buffer ahead of Taxi 59's front bumper rather than drifting backward into the queue. During 6.375s–7.958333s, pedestrians also remain out of the exposed road strip between Taxi 59's left flank and the raised left curb/bollards; the crosswalk ahead and raised landing behind the bollards are outside that exclusion strip.",
+          "time_scope": {
+            "start_s": 5.0,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP049",
+          "quota_group": "D3",
+          "criterion": "During 4.5s–7.958333s, pedestrians finishing right-to-left crossings slow down, congregate, or turn along the paved left sidewalk/plaza near the bollards rather than continuing straight through the raised planting bed and bushes.",
+          "time_scope": {
+            "start_s": 4.5,
+            "end_s": 7.958333
+          }
+        },
+        {
+          "id": "CP050",
+          "quota_group": "D3",
+          "criterion": "In the opening views around 0.0s–1.5s, two light-clothed pedestrians are visible together on the paved right-corner landing near its bollards, remaining on that landing while exposed. The advancing viewpoint and the minivan taxi beside the right landing subsequently obscure this area, so no continued waiting state or later crossing decision is specified for those two people.",
+          "time_scope": {
+            "start_s": 0.0,
+            "end_s": 1.5
+          }
+        }
+      ]
+    }
+  ]
+}

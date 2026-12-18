@@ -1,0 +1,364 @@
+{
+  "case_id": "nuscenes_it2c_010",
+  "rubrics": [
+    {
+      "id": "RB003",
+      "title": "Ego Support on the Local Road",
+      "primary_group": "B03",
+      "checkpoints": [
+        {
+          "id": "CP003",
+          "criterion": "During the ego's approach and final creep from 0 to about 6.2 seconds, its rear-axle-centre rig origin remains on the corresponding local road surface with a supported road-consistent attitude, without unsupported floating, sinking or overturning.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.2
+          },
+          "input_basis": "Calibration (ego_frame.origin): \"centre of the rear axle on the road surface (z = 0 is the road)\"\n\nTask instructions: Model the ego vehicle as a rig object whose local axes and origin are exactly the ego frame (+X forward, +Y left, +Z up; origin at the rear-axle centre at the height the file states), animate the rig along the ego motion the text describes\n\nText: From 0 to about 2.7 seconds, the recording vehicle travels slowly along the left-hand lane of a narrow two-way road, following a gentle right-hand bend and gradually straightening toward a junction.\n\nText: From about 2.7 to about 5.1 seconds, the recording vehicle continues slowing on the now-straighter approach, moving toward the transverse stop line without turning into the junction.\n\nText: From about 5.1 to about 6.2 seconds, the recording vehicle creeps straight forward along the left-hand approach and comes to rest at the junction mouth."
+        }
+      ]
+    },
+    {
+      "id": "RB004",
+      "title": "Unintended Solid-Body Penetration",
+      "primary_group": "B04",
+      "checkpoints": [
+        {
+          "id": "CP004",
+          "criterion": "Throughout 0–8 seconds, all applicable participants and solid structures remain free of obvious unintended solid-body interpenetration, including accidental intersections between components of the same entity. Ordinary image occlusion, legitimate contact, normal support, holding or riding, and intended component connections or assembly do not automatically count as penetration; intended assembly does not exempt accidental self-interpenetration.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Do not add events, collisions or participants that neither the text nor the first frame implies.\n\nText: The dark car and the silver-gray minivan pass through the branch mouth in opposite directions."
+        }
+      ]
+    },
+    {
+      "id": "RB005",
+      "title": "Non-Ego Travel Support",
+      "primary_group": "B05",
+      "checkpoints": [
+        {
+          "id": "CP005",
+          "criterion": "During each eligible normal-travel phase within 0–8 seconds, every applicable non-ego vehicle or two-wheeler remains supported by its corresponding local road surface, including any local slope, without evident floating or sinking. Ego support is excluded and belongs to B03.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nText: The dark car and the silver-gray minivan pass through the branch mouth in opposite directions.\n\nText: The white long-roof car continues receding along the barrier-lined left side of the road as the dark oncoming car draws alongside farther ahead in the opposite lane."
+        }
+      ]
+    },
+    {
+      "id": "RB007",
+      "title": "Participant Motion Continuity",
+      "primary_group": "B07",
+      "checkpoints": [
+        {
+          "id": "CP007",
+          "criterion": "Throughout 0–8 seconds, all applicable moving participants, including the ego rig, maintain continuous world position, heading and physical scale through their motion and occlusion, without unsupported teleportation, pose jumps or sudden resizing. A genuine abrupt maneuver is not itself a numerical discontinuity.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Participant motion: for every key participant, whether it moves or stays still, its direction and speed, when it enters or leaves the view, and what it does (crossing, stopping, yielding, cutting in, turning), in the order and at the times the text gives, relative to the ego vehicle and to each other.\n\nTask instructions: Do not add events, collisions or participants that neither the text nor the first frame implies."
+        }
+      ]
+    },
+    {
+      "id": "RB008",
+      "title": "Static-World Stability",
+      "primary_group": "B08",
+      "checkpoints": [
+        {
+          "id": "CP008",
+          "criterion": "Throughout 0–8 seconds, all source-fixed scenery remains fixed in world coordinates, with image changes consistent with camera motion, lighting and ordinary occlusion rather than camera-following geometry or unexplained visibility toggles.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Task instructions: Static scenery must move through the render consistently with the camera.\n\nTask instructions: Render the delivered video from the animated scene camera saved in `scene.blend` (with its parent rig); do not fake camera motion by moving the world or by compositing."
+        }
+      ]
+    },
+    {
+      "id": "RB009",
+      "title": "Approach Road Space and Junction Connectivity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP009",
+          "criterion": "At time 0, the approach is a narrow two-way road bending gently right toward the junction, with one lane in each direction: the ego's travel lane on the left and the opposing lane on the right.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 0
+          },
+          "input_basis": "First frame: Foreground roadway between the left pale kerb and right roadside, with a curving divider and one visible lane on either side leading toward the junction.\n\nText: From 0 to about 2.7 seconds, the recording vehicle travels slowly along the left-hand lane of a narrow two-way road, following a gentle right-hand bend and gradually straightening toward a junction."
+        },
+        {
+          "id": "CP_826eb4610c4f1d716a713440",
+          "criterion": "As the junction opens during 0–about 2.7 seconds, the approach connects to a usable left branch and a straighter continuation ahead, slightly right. The forward road remains connected and traversable for departing and opposing traffic through the final stop interval ending at 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: As the recording vehicle rounds the bend, the junction opens into a broader paved area with a road entering from the left and a straighter continuation running away ahead, slightly to the right.\n\nText: The dark car and the silver-gray minivan pass through the branch mouth in opposite directions.\n\nText: Wet open asphalt fills the junction in front of the recording vehicle.\n\nText: The white long-roof car continues away beside the barriers, straightening along the outgoing lane and becoming smaller beneath the receding lamps.\n\nText: The white long-roof car continues receding along the barrier-lined left side of the road as the dark oncoming car draws alongside farther ahead in the opposite lane."
+        }
+      ]
+    },
+    {
+      "id": "RB010",
+      "title": "Approach and Outgoing Road Surface: Markings and Wet Reflectivity",
+      "primary_group": "S2",
+      "checkpoints": [
+        {
+          "id": "CP_c114ccb2ba60fe37709365f2",
+          "criterion": "From 0 to about 6.2 seconds, a continuous white dividing line separates the left-hand approach lane from the opposing lane, and a broad transverse white stop line spans the approach lane between the left-corner kerb and that divider before the left-branch opening; throughout the approach and the final creep the junction mouth in front of the ego stays open wet asphalt with no transverse stripe or detached painted band inside it.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 6.2
+          },
+          "input_basis": "First frame: Foreground approach roadway with the continuous white dividing line curving right toward the junction.\n\nText: A continuous white dividing line separates the recording vehicle's lane from the opposing lane on the right.\n\nText: As the recording vehicle rounds the bend, the junction opens into a broader paved area with a road entering from the left and a straighter continuation running away ahead, slightly to the right. A broad transverse white stop line spans the recording vehicle's approach lane and meets the continuous dividing line.\n\nText: From about 2.7 to about 5.1 seconds, the recording vehicle continues slowing on the now-straighter approach, moving toward the transverse stop line without turning into the junction.\n\nText: The transverse stop line moves down and disappears beneath the lower edge of the view as the recording vehicle closes the final gap. The stop sign is now out of view on the left, while the dark pale-framed entrance, the near streetlight, and the corner of the red and white barrier row remain visible. Wet open asphalt fills the junction in front of the recording vehicle.\n\nText: Wet open asphalt fills the junction in front of the recording vehicle."
+        },
+        {
+          "id": "CP_09e22b865f10a99590873fb4",
+          "criterion": "During about 5.1–6.2 seconds, as the separate dark oncoming car advances along the opposite side of the outgoing road, a bright edge line marks the road surface beside the right-hand grass verge under the oncoming headlights.",
+          "time_scope": {
+            "start_s": 5.1,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: From about 5.1 to about 6.2 seconds, the recording vehicle creeps straight forward along the left-hand approach and comes to rest at the junction mouth.\n\nText: The separate dark oncoming car advances along the opposite side, with headlights illuminating the wet road and the bright edge line beside the right-hand grass verge."
+        },
+        {
+          "id": "CP030",
+          "criterion": "Throughout 0-8 seconds the carriageway reads as wet dark asphalt: streetlight glare, vehicle headlight beams and red rear-light streaks produce elongated bright reflections on the road surface, including the dark lead car's red rear-light reflections at the start.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "First frame: Lower half of the first frame: mirror-like dark asphalt with white lamp streaks right of the divider and red streaks under the dark car.\n\nText: Tall streetlights cast white glare and long reflections across the wet black asphalt.\n\nText: A dark car is already ahead near the junction, with bright red rear lights reflected on the road.\n\nText: Strong headlight glare obscures the dark oncoming car's finer body details and spreads into broad white reflections across the wet surface."
+        },
+        {
+          "id": "CP032",
+          "criterion": "During about 5.1-8 seconds, as the separate dark oncoming car advances along the opposite side toward the stopped ego vehicle, its headlights produce strong glare that obscures the car's finer body details and spreads broad white reflections across the wet road surface.",
+          "time_scope": {
+            "start_s": 5.1,
+            "end_s": 8
+          },
+          "input_basis": "Text: Strong headlight glare obscures the dark oncoming car's finer body details and spreads into broad white reflections across the wet surface.\n\nText: The separate dark oncoming car advances along the opposite side, with headlights illuminating the wet road and the bright edge line beside the right-hand grass verge."
+        }
+      ]
+    },
+    {
+      "id": "RB011",
+      "title": "Junction Traffic Information",
+      "primary_group": "S4",
+      "checkpoints": [
+        {
+          "id": "CP_bba0aae9ad7ae34500c4e775",
+          "criterion": "During the slowing approach around 2.7–5.1 seconds, the left-corner red octagonal sign becomes clearly readable as \"STOP\" from the ego approach, beneath the green road-name board reading \"Coronation Rd\".",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 5.1
+          },
+          "input_basis": "Text: A red octagonal sign beneath a narrow green road-name board is visible at the left corner ahead, with low red and white barriers beyond the junction.\n\nText: The left corner sign becomes clearly readable as \"STOP\", beneath a green board reading \"Coronation Rd\".\n\nText: From about 2.7 to about 5.1 seconds, the recording vehicle continues slowing on the now-straighter approach, moving toward the transverse stop line without turning into the junction."
+        },
+        {
+          "id": "CP013",
+          "criterion": "During about 2.7–5.1 seconds, a yellow-orange panel attached to the barriers on the left side of the junction carries a recognizable black walking-person symbol and a left-pointing arrow.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 5.1
+          },
+          "input_basis": "Text: Across the left side of the junction, alternating orange-red and white plastic barriers wrap around the corner and extend beside the outgoing road. A small striped traffic cone stands near the barrier end. A yellow-orange panel attached to the barriers carries a black walking-person symbol and a left-pointing arrow, with a round orange-rimmed roadside mirror mounted above the barrier line."
+        }
+      ]
+    },
+    {
+      "id": "RB012",
+      "title": "Left Approach Boundary and Junction-Corner Objects",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP014",
+          "criterion": "Along the opening 0–about 2.7-second approach, the left road edge has a raised pale kerb and narrow pavement bordered by green metal railings, passing a black gate between pale rectangular pillars.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: Along the left side, a raised pale kerb and narrow pavement follow green metal railings past a black gate between pale rectangular pillars."
+        },
+        {
+          "id": "CP015",
+          "criterion": "During about 2.7–5.1 seconds, low plastic barriers with alternating orange-red and white segments wrap around the left junction corner and extend beside the outgoing road, with a round orange-rimmed roadside mirror mounted above the barrier line.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 5.1
+          },
+          "input_basis": "Text: Across the left side of the junction, alternating orange-red and white plastic barriers wrap around the corner and extend beside the outgoing road.\n\nText: A yellow-orange panel attached to the barriers carries a black walking-person symbol and a left-pointing arrow, with a round orange-rimmed roadside mirror mounted above the barrier line."
+        },
+        {
+          "id": "CP028",
+          "criterion": "During about 2.7-5.1 seconds a low structure with a pale rectangular entrance surround stands behind the left-corner sign assembly, and through about 6.2 seconds it remains visible beside the barrier corner while the ego is stopped at the junction mouth.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: Behind the signs stands a dark low structure with a pale rectangular entrance surround.\n\nText: The stop sign is now out of view on the left, while the dark pale-framed entrance, the near streetlight, and the corner of the red and white barrier row remain visible."
+        },
+        {
+          "id": "CP031",
+          "criterion": "During about 2.7-6.2 seconds the raised pale kerb and narrow pavement of the left approach continue around the left junction corner as a bounded kerb edge in front of the orange-red and white barrier row, which wraps around that corner.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: Along the left side, a raised pale kerb and narrow pavement follow green metal railings past a black gate between pale rectangular pillars.\n\nText: Across the left side of the junction, alternating orange-red and white plastic barriers wrap around the corner and extend beside the outgoing road.\n\nFirst frame: Left pale kerb running toward the left junction corner ahead, approx x 270-700, y 460-720 of 1280x720."
+        }
+      ]
+    },
+    {
+      "id": "RB017",
+      "title": "Boundaries Beside the Outgoing Road",
+      "primary_group": "S5",
+      "checkpoints": [
+        {
+          "id": "CP_cc0ff39fec27d1fa8a1946c8",
+          "criterion": "During about 2.7-6.2 seconds, the right-hand road edge shows a curved pale kerb with a narrow dark verge strip (grass per the text) immediately beyond it, and dark railings set back behind that strip; assess this arrangement where traffic leaves it visible.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: On the right, a curved pale kerb borders a narrow grassy strip, trees, dark railings, and a low pale boundary beside the road ahead.\n\nText: The separate dark oncoming car advances along the opposite side, with headlights illuminating the wet road and the bright edge line beside the right-hand grass verge."
+        },
+        {
+          "id": "CP_a9757cd4bab4fe3488a87bdd",
+          "criterion": "During about 2.7-5.1 seconds, small round white lamps trace the dark boundary behind the left-side junction barriers as a visible receding sequence; from time 0 through 8 seconds a separate row of tall streetlight poles recedes along the outgoing road to the right beyond the junction, visibly taller than those boundary lamps.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Small round white lamps trace the dark boundary farther behind the barriers.\n\nText: Across the left side of the junction, alternating orange-red and white plastic barriers wrap around the corner and extend beside the outgoing road.\n\nText: Tall lamps recede along the road beyond the junction, and a separate pair of approaching headlights becomes visible farther along the opposing lane."
+        }
+      ]
+    },
+    {
+      "id": "RB014",
+      "title": "Ego Approach and Stop",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP018",
+          "criterion": "During 0–about 2.7 seconds, the ego advances slowly in the left-hand lane around the gentle right bend and straightens toward the stop line while slowing; during about 2.7–5.1 seconds, it continues slowing on the straighter approach without turning into the junction.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.1
+          },
+          "input_basis": "Text: From 0 to about 2.7 seconds, the recording vehicle travels slowly along the left-hand lane of a narrow two-way road, following a gentle right-hand bend and gradually straightening toward a junction.\n\nText: The recording vehicle slows toward the stop line while remaining on the left side of the divider.\n\nText: From about 2.7 to about 5.1 seconds, the recording vehicle continues slowing on the now-straighter approach, moving toward the transverse stop line without turning into the junction."
+        },
+        {
+          "id": "CP019",
+          "criterion": "During about 5.1–6.2 seconds, the ego creeps straight along the left-hand approach and comes to rest at the junction mouth, with the stop line disappearing below the camera view as the final gap closes; during about 6.2–8 seconds, it remains stationary facing ahead, without turning or advancing again.",
+          "time_scope": {
+            "start_s": 5.1,
+            "end_s": 8
+          },
+          "input_basis": "Text: From about 5.1 to about 6.2 seconds, the recording vehicle creeps straight forward along the left-hand approach and comes to rest at the junction mouth. The transverse stop line moves down and disappears beneath the lower edge of the view as the recording vehicle closes the final gap.\n\nText: From about 6.2 to 8 seconds, the recording vehicle remains stationary at the junction mouth, facing the road ahead without beginning a turn or pulling forward again."
+        }
+      ]
+    },
+    {
+      "id": "RB015",
+      "title": "Left-Branch Vehicle Exchange",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_26221554e0f886ca0cd67e78",
+          "criterion": "During 0–about 2.7 seconds, the initial dark car ahead steers left into the branch road opening on the drivable carriageway beyond the left-corner kerb and pavement, rather than cutting across the raised corner pavement, following a physically plausible steering path whose changing heading stays compatible with its travel across the branch mouth, and becomes obscured behind the corner railings and sign.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "First frame: Native first-frame junction region containing the dark car, broadside minivan, left-corner signs, raised approach kerb and paved branch mouth.\n\nText: Along the left side, a raised pale kerb and narrow pavement follow green metal railings past a black gate between pale rectangular pillars.\n\nText: The dark car steers left into the branch road, changing from a rear view to an oblique side view and moving behind the corner railings and sign.\n\nText: The dark car and the silver-gray minivan pass through the branch mouth in opposite directions. The dark car becomes obscured to the left, while the minivan's front and headlights turn toward the recording vehicle."
+        },
+        {
+          "id": "CP022",
+          "criterion": "During 0–about 2.7 seconds, the dark car entering the left branch and the silver-gray minivan leaving it pass through the branch mouth in opposite directions with overlapping movement, rather than as two separated sequential passages.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 2.7
+          },
+          "input_basis": "Text: The dark car steers left into the branch road, changing from a rear view to an oblique side view and moving behind the corner railings and sign. At the same time, a silver-gray boxy minivan with a row of side windows moves outward from the left branch.\n\nText: The dark car and the silver-gray minivan pass through the branch mouth in opposite directions."
+        }
+      ]
+    },
+    {
+      "id": "RB018",
+      "title": "Minivan Turn and Close Pass",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP021",
+          "criterion": "Starting broadside at the left branch mouth beyond the dark car, with its front toward image right, the silver-gray boxy minivan with side windows swings outward toward the opposing lane during 0–about 2.7 seconds. During about 2.7–5.1 seconds, it completes the turn, advances to the right of the divider and passes close along the ego's right side, exiting the right image edge around 5.1 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 5.1
+          },
+          "input_basis": "First frame: Silver-gray broadside vehicle at the left branch mouth, left of and beyond the dark car.\n\nText: At the same time, a silver-gray boxy minivan with a row of side windows moves outward from the left branch.\n\nText: The silver-gray minivan is initially broadside beyond the dark car, with the front pointing toward the right, then swings across the junction toward the opposing lane beside the recording vehicle.\n\nText: The silver-gray minivan completes the turn into the opposing lane, advances on the right of the solid white divider, and passes close along the recording vehicle's right side. The minivan's rectangular headlights cast two strong white reflections before the tall side body and windows sweep out through the right edge around the end of the interval."
+        },
+        {
+          "id": "CP023",
+          "criterion": "During about 2.7–5.1 seconds, the minivan's rectangular headlights are illuminated as it approaches and passes on the ego's right, producing paired white reflections on the wet road before it leaves view.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 5.1
+          },
+          "input_basis": "Text: The minivan's rectangular headlights cast two strong white reflections before the tall side body and windows sweep out through the right edge around the end of the interval."
+        }
+      ]
+    },
+    {
+      "id": "RB016",
+      "title": "Departure and Oncoming Traffic",
+      "primary_group": "D1",
+      "checkpoints": [
+        {
+          "id": "CP024",
+          "criterion": "Near the end of 0–about 2.7 seconds, a white long-roof car begins emerging from the left branch behind the minivan. During about 2.7–5.1 seconds, the car with dark side windows becomes fully visible, crosses the opening behind the minivan on a plausible steering path whose heading follows its travel rather than pronounced sideways translation, and curves away onto the outgoing road's left-hand side beside the barriers. During about 5.1–6.2 seconds, it straightens along the outgoing lane while receding, and during about 6.2–8 seconds it continues receding along the barrier-lined left side.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: A white long-roof car begins to emerge from the left branch behind the minivan near the end of the interval.\n\nText: Meanwhile, the white long-roof car with dark side windows becomes fully visible coming from the left branch, travels across the opening behind the minivan, and curves away along the left-hand side of the road beyond the junction.\n\nText: The white long-roof car continues away beside the barriers, straightening along the outgoing lane and becoming smaller beneath the receding lamps.\n\nText: The white long-roof car continues receding along the barrier-lined left side of the road as the dark oncoming car draws alongside farther ahead in the opposite lane."
+        },
+        {
+          "id": "CP025",
+          "criterion": "During about 5.1–8 seconds, the separate dark oncoming car advances toward the ego on the right-hand opposing side. During about 6.2–8 seconds it draws alongside the receding white car farther ahead in the opposite lane, but by the end it remains ahead on the ego's right and has not yet passed the ego.",
+          "time_scope": {
+            "start_s": 5.1,
+            "end_s": 8
+          },
+          "input_basis": "Text: The separate dark oncoming car advances along the opposite side, with headlights illuminating the wet road and the bright edge line beside the right-hand grass verge.\n\nText: The white long-roof car continues receding along the barrier-lined left side of the road as the dark oncoming car draws alongside farther ahead in the opposite lane.\n\nText: By the end, the white long-roof car is smaller in the distance and the dark oncoming car is closer but still ahead on the right, not yet passing the recording vehicle."
+        },
+        {
+          "id": "CP026",
+          "criterion": "A separate pair of approaching headlights becomes visible farther along the opposing lane during 0–about 2.7 seconds; that separate oncoming car's headlights remain illuminated in its subsequent unoccluded views through 8 seconds.",
+          "time_scope": {
+            "start_s": 0,
+            "end_s": 8
+          },
+          "input_basis": "Text: Tall lamps recede along the road beyond the junction, and a separate pair of approaching headlights becomes visible farther along the opposing lane.\n\nText: The separate oncoming car remains farther ahead, visible mainly through bright headlights on the right side of the outgoing road.\n\nText: The separate dark oncoming car advances along the opposite side, with headlights illuminating the wet road and the bright edge line beside the right-hand grass verge.\n\nText: Strong headlight glare obscures the dark oncoming car's finer body details and spreads into broad white reflections across the wet surface."
+        },
+        {
+          "id": "CP_i3_2ad81d005d9fb74e7538",
+          "criterion": "During about 2.7–6.2 seconds, apart from masking by the approaching and passing minivan, the separate oncoming car stays at least partly visible farther ahead through its bright headlights on the right side of the outgoing road, to the right of the white long-roof car departing along the left-hand side, rather than vanishing behind that white car.",
+          "time_scope": {
+            "start_s": 2.7,
+            "end_s": 6.2
+          },
+          "input_basis": "Text: The separate oncoming car remains farther ahead, visible mainly through bright headlights on the right side of the outgoing road.\n\nText: Meanwhile, the white long-roof car with dark side windows becomes fully visible coming from the left branch, travels across the opening behind the minivan, and curves away along the left-hand side of the road beyond the junction.\n\nText: The silver-gray minivan completes the turn into the opposing lane, advances on the right of the solid white divider, and passes close along the recording vehicle's right side.\n\nText: The white long-roof car continues away beside the barriers, straightening along the outgoing lane and becoming smaller beneath the receding lamps. The separate dark oncoming car advances along the opposite side, with headlights illuminating the wet road and the bright edge line beside the right-hand grass verge."
+        }
+      ]
+    }
+  ]
+}
