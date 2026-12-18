@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DriveMirror: Benchmarking Executable Driving Scene Construction</title>
+<meta name="description" content="DriveMirror is a benchmark for coding agents that build executable Blender driving scenes from real-world video (V2C) or from an image, a description and a future ego trajectory (IT2C).">
+<meta property="og:title" content="DriveMirror: Benchmarking Executable Driving Scene Construction from Video and Language">
+<meta property="og:description" content="200 real driving clips, two tasks, 15 frontier coding agents. Fidelity rubrics, bird's-eye-view plausibility, geometry, appearance and ego trajectory.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://h-embodvis.github.io/DriveMirror/">
+<meta property="og:image" content="https://h-embodvis.github.io/DriveMirror/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DriveMirror: recorded driving clips next to Blender scenes rebuilt by coding agents">
+<meta property="og:site_name" content="DriveMirror">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DriveMirror: Benchmarking Executable Driving Scene Construction">
+<meta name="twitter:description" content="200 real driving clips, two tasks, 15 frontier coding agents.">
+<meta name="twitter:image" content="https://h-embodvis.github.io/DriveMirror/assets/img/og-image.jpg">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/favicon-32.png?v=20261209c" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css?v=20261218b">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add("js");
+    try { var t = localStorage.getItem("dm-theme"); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#main" aria-label="DriveMirror, back to top">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/img/logo.png?v=20261209c" alt="" width="73" height="32"></span>
+      <span class="brand-word">Drive<b>Mirror</b></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Sections">
+      <a href="#benchmark">Benchmark</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#showcase">Scenes</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#applications">Applications</a>
+      <a href="#citation">Citation</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open section menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================== HERO ============================== -->
+<section class="hero wrap" id="top">
+  <p class="eyebrow"><span class="small-line" aria-hidden="true"></span>A benchmark for coding agents that rebuild driving scenes</p>
+  <h1 class="wordmark" id="hero-title">Drive<b>Mirror</b></h1>
+  <p class="subtitle">Benchmarking Executable Driving Scene Construction<br class="desktop-break"> from Video and Language</p>
+  <p class="authors">
+    <span class="author">Xin Zhou<sup>1*</sup></span>,
+    <span class="author">Zongchuang Zhao<sup>1*</sup></span>,
+    <span class="author">Zhibo Yang<sup>2†</sup></span>,
+    <span class="author">Zhaohai Li<sup>2</sup></span>,
+    <span class="author"><a href="https://dk-liang.github.io/" target="_blank" rel="noopener">Dingkang Liang</a><sup>1†</sup></span>,
+    <span class="author">Xiang Bai<sup>1</sup></span>
+  </p>
+  <p class="affiliations"><sup>1</sup>Huazhong University of Science and Technology &nbsp;&nbsp; <sup>2</sup>Alibaba Token Hub, Alibaba Group<br><span class="author-notes">* Equal contribution. &nbsp; † Project lead</span></p>
+  <div class="res-links">
+    <a class="res-link" href="https://arxiv.org/pdf/2612.29442" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+      arXiv <span class="arr" aria-hidden="true">&#8599;</span></a>
+    <a class="res-link" href="https://github.com/H-EmbodVis/DriveMirror" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+      Code <span class="arr" aria-hidden="true">&#8599;</span></a>
+    <a class="res-link" href="#citation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h4v4H7zM13 7h4v4h-4z"/><path d="M7 11c0 3-1 5-3 6M13 11c0 3-1 5-3 6"/></svg>
+      BibTeX</a>
+  </div>
+  <div class="hero-actions">
+    <a class="button primary" href="#intro-video"><span aria-hidden="true">&#9654;</span> Watch the overview</a>
+    <a class="button" href="#leaderboard">View scores <span aria-hidden="true">&#8599;</span></a>
+    <a class="button" href="#showcase"><span aria-hidden="true">&#9671;</span> Explore scenes</a>
+  </div>
+
+  <div class="hero-gallery">
+    <button class="hero-tile" type="button" data-scene="it2c_080" data-tab="views" aria-label="Open the roundabout scene by GPT-6 Astra, aerial novel view">
+      <img src="assets/img/posters/aerial/it2c_080_chase.webp" alt="" width="960" height="640">
+      <video muted loop playsinline preload="none" data-src="assets/video/aerial/it2c_080/chase.mp4" aria-hidden="true"></video>
+      <span class="tile-label"><span><small>IT2C &middot; Novel view &middot; GPT-6 Astra</small><b>One program, any viewpoint</b></span><span class="tile-go" aria-hidden="true">&#9654;</span></span>
+    </button>
+    <button class="hero-tile" type="button" data-scene="v2c_019" data-agent="claude-opus-5.5" data-tab="grid" aria-label="Open the bridge checkpoint scene rebuilt by Claude Opus 5.5">
+      <img src="assets/img/posters/v2c_019/claude-opus-5.5.webp" alt="" width="960" height="540">
+      <video muted loop playsinline preload="none" data-src="assets/video/scenes/v2c_019/claude-opus-5.5.mp4" aria-hidden="true"></video>
+      <span class="tile-label"><span><small>V2C &middot; Claude Opus 5.5 &middot; 14 / 19 rubrics</small><b>Police checkpoint, replicated from video</b></span><span class="tile-go" aria-hidden="true">&#9654;</span></span>
+    </button>
+    <button class="hero-tile" type="button" data-scene="it2c_034" data-agent="claude-opus-5.5" data-tab="grid" aria-label="Open the snowy night junction scene imagined by Claude Opus 5.5">
+      <img src="assets/img/posters/it2c_034/claude-opus-5.5.webp" alt="" width="960" height="540">
+      <video muted loop playsinline preload="none" data-src="assets/video/scenes/it2c_034/claude-opus-5.5.mp4" aria-hidden="true"></video>
+      <span class="tile-label"><span><small>IT2C &middot; Claude Opus 5.5 &middot; 12 / 13 rubrics</small><b>Snowy night junction, imagined from one frame</b></span><span class="tile-go" aria-hidden="true">&#9654;</span></span>
+    </button>
+  </div>
+  <div class="hero-caption">
+    <span>Real clips in, executable scenes out.</span>
+    <a href="#showcase">Open the scenes <span aria-hidden="true">&#8599;</span></a>
+  </div>
+
+  <div class="stat-row" role="list">
+    <div class="stat" role="listitem"><b>200</b><span>real driving clips</span></div>
+    <div class="stat" role="listitem"><b>2</b><span>tasks, V2C and IT2C</span></div>
+    <div class="stat" role="listitem"><b>15</b><span>frontier coding agents</span></div>
+    <div class="stat" role="listitem"><b>3</b><span>public data sources</span></div>
+    <div class="stat" role="listitem"><b>3,222</b><span>fidelity rubrics</span></div>
+    <div class="stat" role="listitem"><b>7,733</b><span>rubric checkpoints</span></div>
+    <div class="stat" role="listitem"><b>2,036</b><span>BEV plausibility rubrics</span></div>
+  </div>
+</section>
+
+<!-- ============================== INTRO FILM ============================== -->
+<section class="intro-film wrap" id="intro-video">
+  <div class="intro-film-grid">
+    <div>
+      <div class="film-head">
+        <h2>Meet DriveMirror.</h2>
+      </div>
+      <video class="film" id="intro-player" controls controlslist="nodownload" playsinline preload="none" poster="assets/img/posters/intro/overview.webp?v=20261209c" width="1280" height="720" aria-label="Introduction film: the benchmark in numbers, the two tasks, how scenes are judged with the leaderboard, and what executable scenes enable">
+        <source src="assets/video/intro/overview.mp4?v=20261216a" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 01 BENCHMARK ============================== -->
+<section class="section wrap" id="benchmark">
+  <div class="section-label"><span>01</span> The benchmark</div>
+  <div class="intro-layout">
+    <div>
+      <h2 class="h2-big">Replicate what you see.<br>Imagine what you cannot.</h2>
+      <p class="lead">DriveMirror asks coding agents to generate the world itself, an executable scene program that can be re-rendered from any camera, edited and driven in closed loop.</p>
+    </div>
+    <div>
+      <p class="body-text">Starting from an empty Blender scene, the agent writes the road, the buildings, every participant and its motion, the lighting and the camera rig as code. No 3D assets, maps, tracks or depth are given, and input pixels cannot be reused as textures.</p>
+      <div class="input-distribution" role="img" aria-label="Clips per task by source: 60 PhysicalAI-AV, 20 NAVSIM, 20 nuScenes">
+        <div style="--portion:60;--segment:var(--seg1)"><b>60</b> PhysicalAI-AV</div>
+        <div style="--portion:20;--segment:var(--seg2)"><b>20</b> NAVSIM</div>
+        <div style="--portion:20;--segment:var(--seg3)"><b>20</b> nuScenes</div>
+      </div>
+      <p class="micro">Agents work offline in a container with Blender 5.2 and MCP tools. The GPT-6.1 Sol judge runs in a separate container, so agents never see the rubrics.</p>
+    </div>
+  </div>
+
+  <div class="bench-inputs">
+    <article class="input-kind">
+      <p class="step-label">Task A &middot; Replication</p>
+      <h3>Video-to-code (V2C)</h3>
+      <p>Recover ego motion, participant motion, road topology and scene changes from a calibrated front video, and reproduce each event at its recorded time.</p>
+      <dl class="io">
+        <dt>Input</dt><dd>front-camera video &middot; camera intrinsics and extrinsics</dd>
+        <dt>Output</dt><dd><code>build.py</code>, <code>scene.blend</code>, <code>world.json</code> and the rendered <code>render.mp4</code></dd>
+      </dl>
+    </article>
+    <article class="input-kind">
+      <p class="step-label">Task B &middot; Imagination</p>
+      <h3>Image-and-text-to-code (IT2C)</h3>
+      <p>Act as a driving world model with an explicit scene. Match the first frame, evolve as the description says and follow the given future ego trajectory.</p>
+      <dl class="io">
+        <dt>Input</dt><dd>first frame &middot; detailed description &middot; future ego trajectory &middot; calibration</dd>
+        <dt>Output</dt><dd><code>build.py</code>, <code>scene.blend</code>, <code>world.json</code> and the rendered <code>render.mp4</code></dd>
+      </dl>
+    </article>
+  </div>
+
+  <div class="bench-detail">
+    <div class="detail-card">
+      <h3>Rubrics by category &middot; <span id="bank-total">3,222</span></h3>
+      <div class="cat-distribution" id="bank-bars" role="list" aria-label="Fidelity rubrics by category and task"></div>
+      <p class="micro">Fidelity rubrics over both tasks (<span id="bank-split">1,884 V2C, 1,338 IT2C</span>), checked through <span id="bank-cp">7,733</span> time-windowed checkpoints. Plus 1,038 (V2C) and 998 (IT2C) plausibility rubrics drawn from 15 expert rules.</p>
+    </div>
+    <div class="detail-card prompt-card">
+      <h3>An IT2C description, verbatim &middot; <span class="mono-id">it2c_089</span></h3>
+      <pre class="prompt-pre" id="bench-prompt" tabindex="0" aria-label="IT2C scene description for it2c_089"></pre>
+      <p class="micro">One of the roughly 1,500-word descriptions an IT2C agent reads next to the first frame and the future ego trajectory.</p>
+    </div>
+  </div>
+
+  <details class="guide">
+    <summary>More about the data, related benchmarks and the rubric taxonomy <span class="plus" aria-hidden="true"></span></summary>
+    <div class="differs">
+      <div class="d-h1"><p class="eyebrow">Composition</p><h3>What the clips cover</h3></div>
+      <div class="d-h2"><p class="eyebrow">Related benchmarks</p><h3>How DriveMirror differs</h3></div>
+      <figure class="fig d-fig">
+        <img src="assets/img/figures/bench-overview.webp" alt="Sunburst chart of the benchmark composition over scene conditions, road layout, participants and ego motion." loading="lazy" width="1663" height="1275">
+      </figure>
+      <div class="table-scroll d-tab"><table class="data compact tight" id="comparison-table" aria-label="Comparison with related benchmarks"></table></div>
+      <p class="micro d-c1">Scene conditions, road layout, participants and ego motion over the benchmark clips.</p>
+      <p class="micro d-c2">Inputs combine (+) or select (/) text (T), image (I), video (V) and future trajectory (&tau;). 4D marks dynamic scenes, Motion a moving camera among moving actors, Code an executable scene, and &#9675; marks partial coverage.</p>
+    </div>
+    <p class="eyebrow guide-sub">Rubric taxonomy</p>
+    <div class="guide-grid">
+      <div class="table-scroll"><table class="data compact tight" id="taxonomy-table" aria-label="Fidelity rubric sub-dimensions"></table></div>
+      <div class="guide-col">
+        <div class="table-scroll"><table class="data compact tight" id="questions-table" aria-label="Fixed plausibility questions with pass rates over all agents"></table></div>
+        <p class="micro">Scenes counts the clips that keep each question and Pass is the pass rate (%) over all agents. Questions marked * apply only to scenes with a junction, ramp or roundabout.</p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================== 02 RESULTS ============================== -->
+<section class="band" id="leaderboard">
+  <div class="wrap section">
+    <div class="section-label"><span>02</span> The results</div>
+    <div class="section-heading">
+      <div>
+        <h2>How well do agents rebuild a scene?</h2>
+        <p class="dek">Fifteen frontier agents, two tasks. Visual fidelity and physical consistency come apart, and metric 3D understanding is the main gap.</p>
+      </div>
+    </div>
+    <div class="findings-grid top-findings">
+      <article class="finding-card"><p class="step-label">Finding 01</p><p class="finding-num">&lt;60<small>% V2C rubrics</small></p><h4>Faithful construction is far from solved</h4>
+        <p>No agent passes 60% of V2C rubrics, and traffic layout and motion fail most.</p></article>
+      <article class="finding-card"><p class="step-label">Finding 02</p><p class="finding-num">40.0<small>% best V2C plausibility</small></p><h4>Good front views may hide 3D errors</h4>
+        <p>Every agent scores lower on bird&rsquo;s-eye plausibility than on fidelity.</p></article>
+      <article class="finding-card"><p class="step-label">Finding 03</p><p class="finding-num">&gt;3<small>m ego ADE</small></p><h4>Metric 3D understanding is a key bottleneck</h4>
+        <p>Most V2C agents drift more than a lane width in 8 s without scale fitting.</p></article>
+      <article class="finding-card"><p class="step-label">Finding 04</p><p class="finding-num">Top 4<small>identical in both tasks</small></p><h4>Both tasks draw on shared spatial understanding</h4>
+        <p>Both tasks rank agents almost identically. More tokens do not fix geometry.</p></article>
+    </div>
+
+    <div class="table-toolbar">
+      <div class="toolbar-groups">
+        <div class="segmented" role="group" aria-label="Task" id="lb-task">
+          <button type="button" data-v="v2c" aria-pressed="true" class="active">V2C</button>
+          <button type="button" data-v="it2c" aria-pressed="false">IT2C</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Metric group" id="lb-group">
+          <button type="button" data-v="fid" aria-pressed="true" class="active">Fidelity</button>
+          <button type="button" data-v="plaus" aria-pressed="false">Plausibility</button>
+          <button type="button" data-v="geo" aria-pressed="false">Geometry</button>
+          <button type="button" data-v="app" aria-pressed="false">Appearance</button>
+          <button type="button" data-v="traj" aria-pressed="false">Trajectory</button>
+          <button type="button" data-v="use" aria-pressed="false">Usage</button>
+        </div>
+      </div>
+      <label class="search"><span aria-hidden="true">&#8981;</span><span class="sr-only">Find a model</span><input type="search" id="lb-search" placeholder="Find a model&hellip;" autocomplete="off"></label>
+    </div>
+    <div class="table-scroll lb-scroll" tabindex="0" role="region" aria-label="Leaderboard table, scrolls horizontally on small screens">
+      <table class="leaderboard" id="lb-table" aria-describedby="lb-caption"></table>
+    </div>
+    <p class="table-note" id="lb-caption">GPT models run in Codex, all others in Claude Code, at each model's highest reasoning effort with a 16 h limit. Values as reported in the <a href="https://arxiv.org/pdf/2612.29442" target="_blank" rel="noopener">paper</a>. Bars are relative to the largest value in each column, and for &darr; columns the shortest bar is best. Click a heading to sort.</p>
+
+    <!-- Category / reference-metric explorer -->
+    <div class="explorer" id="viewers">
+      <div class="explorer-intro">
+        <div>
+          <p class="eyebrow">Look beyond the average</p>
+          <h3>Different scenes,<br>different strengths.</h3>
+          <p class="micro">Rank all 15 agents by a breakdown or a reference measure.</p>
+          <div class="segmented small" role="group" aria-label="Task for the explorer" id="ex-task">
+            <button type="button" data-v="v2c" aria-pressed="true" class="active">V2C</button>
+            <button type="button" data-v="it2c" aria-pressed="false">IT2C</button>
+          </div>
+          <div class="segmented small ex-groups" role="group" aria-label="Kind of breakdown" id="ex-group">
+            <button type="button" data-v="fid" aria-pressed="true" class="active">Fidelity</button>
+            <button type="button" data-v="plaus" aria-pressed="false">Plausibility</button>
+            <button type="button" data-v="src" aria-pressed="false">Source</button>
+            <button type="button" data-v="ref" aria-pressed="false">Reference</button>
+          </div>
+        </div>
+        <div class="explorer-list" id="ex-list" role="group" aria-label="Breakdown"></div>
+        <label class="explorer-select"><span class="sr-only">Breakdown</span><select id="ex-select"></select></label>
+      </div>
+      <div class="chart-card" id="ex-chart" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 SCENES ============================== -->
+<section class="section wrap" id="showcase">
+  <div class="section-label"><span>03</span> The scenes</div>
+  <div class="section-heading">
+    <div>
+      <h2>A closer look at the work.</h2>
+    </div>
+    <p class="kicker" id="showcase-summary">8 scenes &middot; 8 agents &middot; 72 clips</p>
+  </div>
+
+  <div class="gallery-kinds" role="group" aria-label="Task" id="kind-group"></div>
+  <div class="gallery-filters" role="group" aria-label="Data source" id="source-chips"></div>
+  <div class="gallery-status">
+    <p id="gallery-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="showcase-grid" id="showcase-grid"></div>
+  <div class="center"><button type="button" class="button more-btn" id="showcase-more" hidden>Show all scenes</button></div>
+
+  <!-- Novel views -->
+  <div class="views" id="novel-views">
+    <div class="section-heading sub">
+      <div>
+        <p class="eyebrow">Novel views</p>
+        <h3>One program, any viewpoint.</h3>
+        <p class="micro">The scene is a program, so it can be explored in 3D and re-rendered from any camera (display only, not scored).</p>
+      </div>
+    </div>
+    <div class="gallery-filters" role="group" aria-label="Scene for the novel views" id="aerial-chips"></div>
+    <div class="player" id="aerial-player"></div>
+  </div>
+</section>
+
+<!-- ============================== 04 EVALUATION ============================== -->
+<section class="band band-eval" id="evaluation">
+  <div class="wrap section">
+    <div class="section-label"><span>04</span> The evaluation</div>
+    <div class="section-heading">
+      <div>
+        <h2>More than a good-looking render.</h2>
+        <p class="dek">Judged rubrics for what the input shows, and reference measures for what it does not.</p>
+      </div>
+    </div>
+    <div class="evaluation-cards">
+      <article><p class="step-label">01 / Fidelity</p><h3>Does it match the input?</h3>
+        <p>An agentic judge compares the rendered video with the source video (V2C) or with the first frame and description (IT2C), checking each time-windowed checkpoint on ordered frame sheets and native-resolution crops. Basic checkpoints on non-visual parameters also get a read-only code review. A rubric passes only if all its checkpoints pass.</p></article>
+      <article><p class="step-label">02 / Plausibility</p><h3>Does it hold up in 3D?</h3>
+        <p>A first-frame bird's-eye view of every entity, with time-labelled 0&ndash;8 s trajectories, lets the judge check collisions, road topology and participant motion across the whole scene, including what the front camera never shows. For unclear positions or timings the judge may run up to three rounds of read-only source queries and bounded arithmetic.</p></article>
+      <article><p class="step-label">03 / Reference</p><h3>How far off is it?</h3>
+        <p>Geometry against real LiDAR returns (Chamfer distance, AbsRel, &delta;<sub>1</sub>) at 0, 2, 4, 6 s and the last frame; appearance with FID and FVD over front and side views; and, for V2C, the rear-axle ego trajectory (ADE, FDE) without scale fitting.</p></article>
+    </div>
+    <div class="human-alignment">
+      <div>
+        <div><p class="eyebrow">Agreement with human raters</p>
+        <h3>The judge agrees with humans as well as humans agree with each other.</h3></div>
+        <p>Two raters compared about 200 anonymized render pairs per task. Every judge ranks the 15 agents with &rho; = 0.95&ndash;0.97 against the human ranking, on par with the two raters themselves. Swapping the judge keeps per-agent pass rates at Pearson r &ge; 0.90, so the scores reflect scene quality rather than the judge.</p>
+      </div>
+      <div class="agree-viz" id="judge-human" role="img" aria-label="Spearman rank correlation of each judge with the human ranking, against the agreement between the two raters"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 05 APPLICATIONS ============================== -->
+<section class="section wrap" id="applications">
+  <div class="section-label"><span>05</span> The applications</div>
+  <div class="section-heading">
+    <div>
+      <h2>Built scenes as testbeds and training data.</h2>
+      <p class="dek">Edit one participant, re-render, and a driving policy meets a new hazard.</p>
+    </div>
+  </div>
+<div class="apps-player rv" id="apps-player">
+    <div class="app-tabs" role="tablist" aria-label="Application videos">
+      <button type="button" class="app-tab" role="tab" aria-selected="false" data-app="edit_school_street" data-src="assets/video/apps/edit_school_street.mp4?v=20261209c" data-poster="assets/img/posters/apps/edit_school_street.webp?v=20261209c" data-caption="One GPT-6 Astra scene, edited three ways. A crossing guard steps out with a STOP sign, cones close the lane, a parked SUV pulls out. Faint copies mark the original poses.">Controllable editing</button>
+      <button type="button" class="app-tab" role="tab" aria-selected="false" data-app="closed_loop" data-src="assets/video/apps/closed_loop.mp4?v=20261209c" data-poster="assets/img/posters/apps/closed_loop.webp?v=20261209c" data-caption="Qwen-Drive-1.0 drives all four versions in closed loop, the band showing its 2 s plan. It slows for the guard but squeezes past the cones and treats the moving SUV as parked.">Closed-loop evaluation</button>
+    </div>
+    <figure class="app-stage">
+      <video id="app-video" muted loop playsinline preload="none" poster="assets/img/posters/apps/edit_school_street.webp?v=20261209c" width="2560" height="960" aria-label="Controllable editing"></video>
+      <figcaption id="app-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="evaluation-cards plain">
+    <article><p class="step-label">01 / Test</p><h3>Closed-loop testing</h3>
+      <p>One edit exposes one weakness. The policy slows from <b>22.3 m</b> to <b>5.3 m</b> of travel in 4 s for the crossing guard, yet hits the cones at <b>3.1 s</b> and the moving SUV at <b>2.6 s</b>.</p></article>
+    <article><p class="step-label">02 / Train</p><h3>Targeted fine-tuning</h3>
+      <p>Edited dog encounters, labeled from the exact scene state, cut planning ADE by <b>18.1%</b> on an unseen street with no human labels.</p></article>
+    <article><p class="step-label">03 / Compare</p><h3>Relation to world models</h3>
+      <p>Video world models drift and cannot change viewpoint, and CARLA cannot match the real road. A scene built from scratch keeps geometry and motion explicit, so it renders from any camera.</p></article>
+  </div>
+  <details class="guide" id="worldmodel">
+    <summary>Comparison with video world models and CARLA <span class="plus" aria-hidden="true"></span></summary>
+    <div class="guide-body wm-body">
+      <p class="micro" id="wm-note"></p>
+      <div class="gallery-filters" role="group" aria-label="Clip for the comparison" id="wm-chips"></div>
+      <div class="player" id="wm-player"></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================== 06 CITATION ============================== -->
+<section class="band" id="citation">
+  <div class="wrap section">
+    <div class="section-label"><span>06</span> Citation</div>
+    <div class="citation-head">
+      <h2>Cite DriveMirror</h2>
+      <button class="button" type="button" id="copy-bib"><span aria-hidden="true">&#10697;</span> <span class="copy-label">Copy BibTeX</span></button>
+    </div>
+    <p class="micro">Read the paper on <a href="https://arxiv.org/pdf/2612.29442" target="_blank" rel="noopener">arXiv:2612.29442</a>. The benchmark data and evaluation toolkit are in the <a href="https://github.com/H-EmbodVis/DriveMirror" target="_blank" rel="noopener">GitHub repository</a>.</p>
+<pre class="bibtex" id="bibtex" tabindex="0" aria-label="BibTeX entry">@article{zhou2026drivemirror,
+  title={DriveMirror: Benchmarking Executable Driving Scene Construction from Video and Language},
+  author={Zhou, Xin and Zhao, Zongchuang and Yang, Zhibo and Li, Zhaohai and Liang, Dingkang and Bai, Xiang},
+  journal={arXiv preprint arXiv:2612.29442},
+  year={2026},
+  url={https://arxiv.org/pdf/2612.29442}
+}</pre>
+    <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"><img src="assets/img/logo.png?v=20261209c" alt="" width="73" height="32"></span><span class="brand-word">Drive<b>Mirror</b></span></a>
+      <p class="footer-tag">A benchmark for coding agents that build executable driving scenes in Blender from video and language. Code and data links will be added on release.</p>
+      <a class="to-top" href="#main">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+    <div class="credit">
+      <span>Recorded clips: PhysicalAI-AV, NAVSIM / nuPlan and nuScenes, shown for non-commercial research.</span>
+      <span>&copy; 2026 Xin Zhou, Zongchuang Zhao, Zhibo Yang, Zhaohai Li, Dingkang Liang, Xiang Bai</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scene viewer -->
+<dialog class="task-dialog" id="scene-dialog" aria-labelledby="dlg-title">
+  <div class="dialog-top">
+    <span class="dialog-cat" id="dlg-cat"></span>
+    <div class="dialog-nav">
+      <button class="round-btn" type="button" id="dlg-prev" aria-label="Previous scene">&larr;</button>
+      <button class="round-btn" type="button" id="dlg-next" aria-label="Next scene">&rarr;</button>
+      <button class="round-btn close" type="button" id="dlg-close" aria-label="Close">&times;</button>
+    </div>
+  </div>
+  <div class="dialog-heading">
+    <div>
+      <p class="eyebrow" id="dlg-eyebrow"></p>
+      <h2 id="dlg-title"></h2>
+      <p class="dlg-desc" id="dlg-desc"></p>
+    </div>
+    <label class="made-by"><span>Compare with</span><select id="dlg-agent"></select></label>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Scene views" id="dlg-tabs"></div>
+  <div id="dlg-panels"></div>
+</dialog>
+
+<!-- Figure lightbox -->
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <div class="dialog-top"><span class="dialog-cat">Figure</span><div class="dialog-nav"><button class="round-btn close" type="button" id="lightbox-close" aria-label="Close">&times;</button></div></div>
+  <img src="data:," alt="">
+  <p class="lightbox-cap" id="lightbox-cap"></p>
+</dialog>
+
+<script src="assets/data/paper.js?v=20261209c"></script>
+<script src="assets/data/leaderboard.js?v=20261209c"></script>
+<script src="assets/data/scenes.js?v=20261209c"></script>
+<script src="assets/data/worldmodel.js?v=20261209c"></script>
+<script src="assets/data/captions.js?v=20261209c"></script>
+<script src="assets/js/glb-viewer.js?v=20261209c" defer></script>
+<script src="assets/js/site.js?v=20261218b" defer></script>
+</body>
+</html>

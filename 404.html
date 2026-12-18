@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>Page not found · DriveMirror</title>
+<!-- GitHub Pages serves this file for a missing path at any depth. The relative stylesheet works for a missing
+     page at the site root or project root; the script below finds the real site root and re-points the
+     stylesheet and the home link for deeper paths. The inline rules keep the page readable until then. -->
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" id="site-css" href="assets/css/site.css?v=20261209c">
+<style>
+  html, body { margin: 0; min-height: 100%; }
+  body { background: #ffffff; color: #1f2430; font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; }
+  .nf { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; box-sizing: border-box; text-align: center; }
+  .nf main { max-width: 560px; }
+  .nf .brand { justify-content: center; margin-bottom: 40px; }
+  .nf h1 { font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 14px; }
+  .nf .eyebrow { justify-content: center; }
+  .nf p.msg { color: #5f6878; font-size: 18px; line-height: 1.7; margin: 0 0 28px; }
+  @media (max-width: 560px) { .nf h1 { font-size: 40px; } }
+</style>
+</head>
+<body class="nf">
+<main>
+  <a class="brand" href="./" data-home aria-label="DriveMirror home">
+    <span class="brand-mark" aria-hidden="true"><img src="assets/img/logo.png?v=20261209c" alt="" width="73" height="32"></span>
+    <span class="brand-word">Drive<b>Mirror</b></span>
+  </a>
+  <p class="eyebrow"><span class="small-line" aria-hidden="true"></span>Error 404</p>
+  <h1>Page not found.</h1>
+  <p class="msg">This address does not exist. The DriveMirror project page has everything on one page.</p>
+  <a class="button primary" href="./" data-home>Back to DriveMirror</a>
+</main>
+<script>
+  /* Find the site root: the longest prefix of the current path that serves assets/js/site.js. */
+  (function () {
+    if (!window.fetch || location.protocol === "file:") return;
+    var segs = location.pathname.split("/").filter(Boolean);
+    var cands = [];
+    for (var i = segs.length - 1; i >= 0; i--) cands.push("/" + segs.slice(0, i).join("/") + (i ? "/" : ""));
+    (function next(k) {
+      if (k >= cands.length) return;
+      fetch(cands[k] + "assets/js/site.js", { method: "HEAD" }).then(function (r) {
+        if (!r.ok) return next(k + 1);
+        Array.prototype.forEach.call(document.querySelectorAll("[data-home]"), function (a) { a.href = cands[k]; });
+        var css = document.getElementById("site-css");
+        if (css) css.href = cands[k] + "assets/css/site.css";
+      }).catch(function () { next(k + 1); });
+    })(0);
+  })();
+</script>
+</body>
+</html>

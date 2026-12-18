@@ -1,0 +1,75 @@
+# build.py, v2c_019 (police checkpoint on a bridge), written by GPT-6 Astra - excerpt
+
+def make_camera():
+    rig = empty("EgoRig", group="Camera and motion")
+    rig["axes"] = "+X forward, +Y left, +Z up"
+    rig["origin"] = "Rear-axle centre projected onto the road, z=0"
+    rig["ego_geometry"] = "None. The ego vehicle is represented only by this empty."
+    data = bpy.data.cameras.new("Calibrated_FTheta")
+    camera = bpy.data.objects.new("EgoCamera", data)
+    collection("Camera and motion").objects.link(camera)
+    camera.parent = rig
+    camera.matrix_parent_inverse = Matrix.Identity(4)
+    camera.matrix_basis = Matrix(CALIBRATION["camera_to_ego"])
+    data.type = "PANO"
+    data.panorama_type = "FISHEYE_LENS_POLYNOMIAL"
+    data.sensor_fit = "HORIZONTAL"
+    data.sensor_width = 36.0
+    data.sensor_height = 36.0 * 720 / 1280
+    intrinsics = CALIBRATION["camera"]
+    pixels_per_mm = intrinsics["width"] / data.sensor_width
+    for power, coefficient in enumerate(intrinsics["bw_polynomial_ascending"]):
+        setattr(data, f"fisheye_polynomial_k{power}", -coefficient * pixels_per_mm ** power)
+    data.fisheye_fov = math.radians(190)
+    ...
+
+
+def make_police_van():
+    root = actor("police_van", "PoliceVan", "vehicle", "police van", "key",
+                 "Stationary navy police van facing forward, with POLICÍA livery and blue warning lamps.",
+                 (29.2838, -4.41567, 0), yaw=0.04064)
+    box("Van lower body", (0, 0, 0.91), (6.05, 2.05, 0.97), "Police navy", root, 0.16)
+    stations = [(-3.02, 0.96, 2.60), (-2.75, 1.01, 2.72), (1.43, 1.01, 2.70), (2.12, 0.94, 2.25), (2.83, 0.93, 1.42)]
+    vertices = []
+    for forward, half_width, height in stations:
+        vertices.extend([(forward, -half_width, 1.10), (forward, half_width, 1.10),
+                         (forward, half_width, height), (forward, -half_width, height)])
+    faces = [(0, 3, 2, 1)]
+    for station_index in range(len(stations) - 1):
+        for corner in range(4):
+            next_corner = (corner + 1) % 4
+            faces.append((station_index * 4 + corner, (station_index + 1) * 4 + corner,
+                          (station_index + 1) * 4 + next_corner, station_index * 4 + next_corner))
+    faces.append(tuple(range((len(stations) - 1) * 4, len(stations) * 4)))
+    upper_body = mesh("Van high roof and cab", vertices, faces, "Police navy", root)
+    rounded_roof = upper_body.modifiers.new("Rounded van roof seams", "BEVEL")
+    rounded_roof.width = 0.065
+    rounded_roof.segments = 3
+    ...
+
+
+def make_people_and_luggage():
+    main = make_person("officer_stop", "Officer_Stop", (32.8685, -2.75635, 0), "key",
+                       "Stands facing ego, raises right palm around 3.8 s, holds through stopping, lowers at 7 s, then steps toward the van.",
+                       police=True, stature=1.7516)
+    middle = make_person("officer_inspection_front", "Officer_InspectionFront", (42.0, -3.85, 0), "key",
+                         "Stationary officer by the inspected hatchback, facing the approaching road, hand near shoulder radio.",
+                         police=True, stature=1.80)
+    pose_person(middle, radio=True)
+    inspector = make_person("officer_inspector", "Officer_Inspector", (49.2, -7.1, 0), "key",
+                            "Partly occluded uniformed officer beside the civilian and open luggage compartment.",
+                            police=True, yaw=-math.pi / 2, stature=1.77)
+    civilian = make_person("civilian_driver", "Civilian_Driver", (48.0, -7.25, 0.16), "key",
+                           "Civilian in black shirt and knee-length shorts, standing by the stopped car and luggage.",
+                           shorts=True, shirt="Civilian black", yaw=math.pi / 2, stature=1.71)
+    for frame in range(1, FRAME_COUNT + 1):
+        time = (frame - 1) / FPS
+        raise_amount = smoothstep((frame - 88) / 10) * (1 - smoothstep((frame - 165) / 12))
+        turn = smoothstep((frame - 178) / 14)
+        main["root"].location = (32.8685 - 0.02 * turn, -2.75635 - 0.38 * turn, 0)
+        main["root"].rotation_euler.z = math.pi + 0.13 * turn
+        key(main["root"], "location", frame)
+        key(main["root"], "rotation_euler", frame)
+        main["head"].rotation_euler.z = 0.43 * smoothstep((frame - 173) / 8)
+        key(main["head"], "rotation_euler", frame)
+    ...
